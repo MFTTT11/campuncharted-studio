@@ -1,79 +1,88 @@
 {
   "period": {
-    "start": "2026-10-26",
-    "end": "2026-11-25"
+    "start": "2026-10-27",
+    "end": "2026-11-26"
   },
   "channel_stats": {
     "subscribers": 29,
-    "total_views": 39030,
+    "total_views": 41587,
     "video_count": 252
   },
   "rolling_30d": {
-    "views": 6646,
-    "watch_minutes": 1172.0,
-    "avg_view_duration_sec": 23.0,
-    "avg_view_percentage": 53.6,
+    "views": 8238,
+    "watch_minutes": 1383.0,
+    "avg_view_duration_sec": 21.0,
+    "avg_view_percentage": 55.9,
     "subscribers_gained": 26,
     "subscribers_lost": 22,
     "net_subscribers": 4,
-    "likes": 66,
+    "likes": 89,
     "comments": 7
   },
   "series_metrics": {
     "WILD_STAYS": {
       "count": 1,
-      "avg_views": 1237.0,
-      "avg_avp": 64.9,
+      "avg_views": 1243.0,
+      "avg_avp": 64.2,
       "net_subs": 0
     },
     "CAMP_MISTAKES": {
       "count": 2,
-      "avg_views": 813.0,
-      "avg_avp": 59.6,
+      "avg_views": 824.0,
+      "avg_avp": 59.2,
       "net_subs": 2
     },
     "GEAR_AND_HACKS": {
       "count": 2,
-      "avg_views": 551.5,
-      "avg_avp": 72.1,
+      "avg_views": 695.5,
+      "avg_avp": 77.4,
       "net_subs": 0
     },
     "TURKEY_AND_EURASIA_HIDDEN": {
       "count": 1,
-      "avg_views": 569.0,
-      "avg_avp": 73.9,
+      "avg_views": 636.0,
+      "avg_avp": 71.3,
       "net_subs": 0
     },
     "EXTREME_WEATHER_NATURE": {
       "count": 1,
-      "avg_views": 408.0,
-      "avg_avp": 61.8,
+      "avg_views": 450.0,
+      "avg_avp": 63.5,
       "net_subs": 0
     }
   },
   "series_weights": {
-    "CAMP_MISTAKES": 0.2899,
+    "CAMP_MISTAKES": 0.2787,
     "WILD_STAYS": 0.25,
-    "GEAR_AND_HACKS": 0.2101,
+    "GEAR_AND_HACKS": 0.2213,
     "EXTREME_WEATHER_NATURE": 0.15,
     "TURKEY_AND_EURASIA_HIDDEN": 0.1
   },
   "top_videos": [
     {
+      "video_id": "BIrh6btPydk",
+      "title": "Why Your 10-Foot Bear Bag Is Failing You",
+      "series": "LEGACY",
+      "views": 1263,
+      "avp": 62.8,
+      "avd": 13.0,
+      "net_subs": 0
+    },
+    {
       "video_id": "TH7tpGQNVfQ",
       "title": "Why Sailors Feared Namibia's Skeleton Coast",
       "series": "WILD_STAYS",
-      "views": 1237,
-      "avp": 64.9,
-      "avd": 24.0,
+      "views": 1243,
+      "avp": 64.2,
+      "avd": 23.0,
       "net_subs": 0
     },
     {
       "video_id": "4Mkitwsv_uE",
       "title": "Your Sleeping Bag Is Useless Without Ground Insulation",
       "series": "CAMP_MISTAKES",
-      "views": 1077,
-      "avp": 79.1,
+      "views": 1099,
+      "avp": 78.4,
       "avd": 27.0,
       "net_subs": 2
     },
@@ -81,18 +90,18 @@
       "video_id": "K2wRMQHo-XQ",
       "title": "Why Tight Space Blankets Can Still Freeze You",
       "series": "GEAR_AND_HACKS",
-      "views": 629,
-      "avp": 69.4,
-      "avd": 17.0,
+      "views": 918,
+      "avp": 80.0,
+      "avd": 19.0,
       "net_subs": 0
     },
     {
       "video_id": "eM9KEwi1S1M",
       "title": "The Mountain Lake Born From a Catastrophic Earthquake",
       "series": "TURKEY_AND_EURASIA_HIDDEN",
-      "views": 569,
-      "avp": 73.9,
-      "avd": 24.0,
+      "views": 636,
+      "avp": 71.3,
+      "avd": 23.0,
       "net_subs": 0
     },
     {
@@ -108,7 +117,7 @@
       "video_id": "tfYyd6e93jM",
       "title": "Why Wise Campers Collect Pine Resin in Rain",
       "series": "GEAR_AND_HACKS",
-      "views": 474,
+      "views": 473,
       "avp": 74.9,
       "avd": 32.0,
       "net_subs": 0
@@ -117,27 +126,17 @@
       "video_id": "bkmbj6XY8LA",
       "title": "Why You Must Never Camp on a Canyon Floor",
       "series": "EXTREME_WEATHER_NATURE",
-      "views": 408,
-      "avp": 61.8,
+      "views": 450,
+      "avp": 63.5,
       "avd": 17.0,
-      "net_subs": 0
-    },
-    {
-      "video_id": "JgrGBJRFwtM",
-      "title": "Gezer: Ancient Foothills and Biblical History | Judaean Mountains... #Shorts #Camp",
-      "series": "LEGACY",
-      "views": 121,
-      "avp": 103.2,
-      "avd": 30.0,
       "net_subs": 0
     }
   ],
-  "summary_guidance": "Last 30d channel performance: 6646 views, 53.6% average view percentage, +4 net subscribers. Top-performing series right now: TURKEY_AND_EURASIA_HIDDEN (74% avg AVP, 569 avg views). Keep Shorts ultra-tight (20-26s, 55-78 words), hit with a <=10-word danger/curiosity hook in Beat 1, deliver a save-worthy survival or gear fix, and end on a seamless loop lead-in with ZERO closing questions. Live YouTube trends: High-urgency DIY survival hacks like stormproof matches and chemical fire-starting (foil and batteries) trigger millions of views through rapid, satisfying visual payoffs. | Counter-intuitive outdoor safety warnings ('Don't go camping until...') combine personal danger stakes with immediate instructional value.",
+  "summary_guidance": "Last 30d channel performance: 8238 views, 55.9% average view percentage, +4 net subscribers. Top-performing series right now: GEAR_AND_HACKS (77% avg AVP, 696 avg views). Keep Shorts ultra-tight (20-26s, 55-78 words), hit with a <=10-word danger/curiosity hook in Beat 1, deliver a save-worthy survival or gear fix, and end on a seamless loop lead-in with ZERO closing questions. Live YouTube trends: Quick improvised gear hacks solving immediate physical pain points or hazards (like thorns or wet tinder) are pulling massive multi-million view velocities in under 24 hours. | Micro-engineering demonstrations showing how to manipulate raw natural elements into instant mechanical tools (friction saws, impromptu barriers) drive extremely high retention and loops.",
   "live_youtube_trends": [
-    "High-urgency DIY survival hacks like stormproof matches and chemical fire-starting (foil and batteries) trigger millions of views through rapid, satisfying visual payoffs.",
-    "Counter-intuitive outdoor safety warnings ('Don't go camping until...') combine personal danger stakes with immediate instructional value.",
-    "Compact off-grid utility items like rocket stoves and desert/river natural cooling systems dominate through clever physical engineering.",
-    "Short-form structural survival tips framed as sequential problem-solving ('Smart forest survival skills') retain viewers past the 15-second mark."
+    "Quick improvised gear hacks solving immediate physical pain points or hazards (like thorns or wet tinder) are pulling massive multi-million view velocities in under 24 hours.",
+    "Micro-engineering demonstrations showing how to manipulate raw natural elements into instant mechanical tools (friction saws, impromptu barriers) drive extremely high retention and loops.",
+    "Addressing hidden camping dangers that destroy everyday gear or compromise warmth without warning hooks viewers instantly through intense curiosity gaps."
   ],
-  "updated_at": "2026-11-27T15:04:25.299475+00:00"
+  "updated_at": "2026-11-28T14:14:56.220122+00:00"
 }
