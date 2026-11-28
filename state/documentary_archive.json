@@ -66,5 +66,13 @@
     "duration_seconds": 391.2,
     "published_at": "2026-11-25T20:42:50.325669+00:00",
     "status": "UPLOADED"
+  },
+  "yellowstone_national_park": {
+    "place": "Yellowstone National Park",
+    "video_id": "AjZ0yI5TIKw",
+    "title": "Inside the Supervolcano: The Hidden Power Beneath Yellowstone",
+    "duration_seconds": 471.8,
+    "published_at": "2026-11-28T17:13:08.650478+00:00",
+    "status": "UPLOADED"
   }
 }

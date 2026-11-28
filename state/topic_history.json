@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-26T21:06:38.419421+00:00",
+  "updated_at": "2026-11-28T17:13:08.651348+00:00",
   "topics": [
     {
       "topic_id": "mistake_cotton_kills_trail",
@@ -90,6 +90,15 @@
       "duration_seconds": 19.8,
       "format": "short",
       "created_at": "2026-11-26T21:06:38.419413+00:00"
+    },
+    {
+      "topic_id": "doc_yellowstone_national_park",
+      "series": "DOCUMENTARY",
+      "title": "Inside the Supervolcano: The Hidden Power Beneath Yellowstone",
+      "video_id": "AjZ0yI5TIKw",
+      "duration_seconds": 471.8,
+      "format": "documentary",
+      "created_at": "2026-11-28T17:13:08.651330+00:00"
     }
   ]
 }

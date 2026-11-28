@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-26T21:06:38.418339+00:00",
+  "updated_at": "2026-11-28T17:13:08.649425+00:00",
   "slots": [
     {
       "publish_at": "2026-11-23T13:15:00Z",
@@ -49,6 +49,13 @@
       "video_id": "hfkim-MEKVM",
       "title": "Why Banff's Lakes Turn Neon Turquoise",
       "recorded_at": "2026-11-26T21:06:38.418301+00:00"
+    },
+    {
+      "publish_at": "2026-11-29T16:00:00Z",
+      "format": "documentary",
+      "video_id": "AjZ0yI5TIKw",
+      "title": "Inside the Supervolcano: The Hidden Power Beneath Yellowstone",
+      "recorded_at": "2026-11-28T17:13:08.649391+00:00"
     }
   ]
 }
