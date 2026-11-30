@@ -1,97 +1,106 @@
 {
   "period": {
-    "start": "2026-10-28",
-    "end": "2026-11-27"
+    "start": "2026-10-29",
+    "end": "2026-11-28"
   },
   "channel_stats": {
     "subscribers": 29,
-    "total_views": 41681,
-    "video_count": 252
+    "total_views": 42020,
+    "video_count": 253
   },
   "rolling_30d": {
-    "views": 9584,
-    "watch_minutes": 1565.0,
-    "avg_view_duration_sec": 20.0,
-    "avg_view_percentage": 57.7,
+    "views": 10803,
+    "watch_minutes": 1698.0,
+    "avg_view_duration_sec": 19.0,
+    "avg_view_percentage": 58.6,
     "subscribers_gained": 27,
     "subscribers_lost": 22,
     "net_subscribers": 5,
-    "likes": 101,
-    "comments": 7
+    "likes": 112,
+    "comments": 8
   },
   "series_metrics": {
     "CAMP_MISTAKES": {
       "count": 3,
-      "avg_views": 980.7,
-      "avg_avp": 64.4,
+      "avg_views": 994.7,
+      "avg_avp": 64.3,
       "net_subs": 3
     },
     "WILD_STAYS": {
       "count": 1,
-      "avg_views": 1253.0,
-      "avg_avp": 64.0,
+      "avg_views": 1255.0,
+      "avg_avp": 63.9,
+      "net_subs": 0
+    },
+    "EXTREME_WEATHER_NATURE": {
+      "count": 2,
+      "avg_views": 809.5,
+      "avg_avp": 71.7,
       "net_subs": 0
     },
     "GEAR_AND_HACKS": {
       "count": 2,
-      "avg_views": 725.0,
-      "avg_avp": 76.3,
+      "avg_views": 730.5,
+      "avg_avp": 76.1,
       "net_subs": 0
     },
     "TURKEY_AND_EURASIA_HIDDEN": {
       "count": 1,
-      "avg_views": 636.0,
+      "avg_views": 643.0,
       "avg_avp": 71.1,
-      "net_subs": 0
-    },
-    "EXTREME_WEATHER_NATURE": {
-      "count": 1,
-      "avg_views": 451.0,
-      "avg_avp": 63.5,
       "net_subs": 0
     }
   },
   "series_weights": {
-    "CAMP_MISTAKES": 0.2793,
+    "CAMP_MISTAKES": 0.2727,
     "WILD_STAYS": 0.25,
-    "GEAR_AND_HACKS": 0.2207,
-    "EXTREME_WEATHER_NATURE": 0.15,
+    "GEAR_AND_HACKS": 0.2147,
+    "EXTREME_WEATHER_NATURE": 0.1626,
     "TURKEY_AND_EURASIA_HIDDEN": 0.1
   },
   "top_videos": [
     {
-      "video_id": "BIrh6btPydk",
-      "title": "Why Your 10-Foot Bear Bag Is Failing You",
-      "series": "LEGACY",
-      "views": 1292,
-      "avp": 63.1,
-      "avd": 13.0,
-      "net_subs": 0
-    },
-    {
       "video_id": "kVjPP4e1Pkk",
       "title": "Why Placing Hot Cast Iron on Cold Ground Destroys It",
       "series": "CAMP_MISTAKES",
-      "views": 1291,
-      "avp": 74.5,
+      "views": 1300,
+      "avp": 74.4,
       "avd": 14.0,
       "net_subs": 1
+    },
+    {
+      "video_id": "BIrh6btPydk",
+      "title": "Why Your 10-Foot Bear Bag Is Failing You",
+      "series": "LEGACY",
+      "views": 1298,
+      "avp": 63.3,
+      "avd": 13.0,
+      "net_subs": 0
     },
     {
       "video_id": "TH7tpGQNVfQ",
       "title": "Why Sailors Feared Namibia's Skeleton Coast",
       "series": "WILD_STAYS",
-      "views": 1253,
-      "avp": 64.0,
+      "views": 1255,
+      "avp": 63.9,
       "avd": 23.0,
+      "net_subs": 0
+    },
+    {
+      "video_id": "hfkim-MEKVM",
+      "title": "Why Banff's Lakes Turn Neon Turquoise",
+      "series": "EXTREME_WEATHER_NATURE",
+      "views": 1165,
+      "avp": 79.9,
+      "avd": 15.0,
       "net_subs": 0
     },
     {
       "video_id": "4Mkitwsv_uE",
       "title": "Your Sleeping Bag Is Useless Without Ground Insulation",
       "series": "CAMP_MISTAKES",
-      "views": 1102,
-      "avp": 78.5,
+      "views": 1135,
+      "avp": 78.4,
       "avd": 27.0,
       "net_subs": 2
     },
@@ -99,8 +108,8 @@
       "video_id": "K2wRMQHo-XQ",
       "title": "Why Tight Space Blankets Can Still Freeze You",
       "series": "GEAR_AND_HACKS",
-      "views": 977,
-      "avp": 77.8,
+      "views": 988,
+      "avp": 77.3,
       "avd": 19.0,
       "net_subs": 0
     },
@@ -108,7 +117,7 @@
       "video_id": "eM9KEwi1S1M",
       "title": "The Mountain Lake Born From a Catastrophic Earthquake",
       "series": "TURKEY_AND_EURASIA_HIDDEN",
-      "views": 636,
+      "views": 643,
       "avp": 71.1,
       "avd": 23.0,
       "net_subs": 0
@@ -121,22 +130,13 @@
       "avp": 40.1,
       "avd": 17.0,
       "net_subs": 0
-    },
-    {
-      "video_id": "tfYyd6e93jM",
-      "title": "Why Wise Campers Collect Pine Resin in Rain",
-      "series": "GEAR_AND_HACKS",
-      "views": 473,
-      "avp": 74.9,
-      "avd": 32.0,
-      "net_subs": 0
     }
   ],
-  "summary_guidance": "Last 30d channel performance: 9584 views, 57.7% average view percentage, +5 net subscribers. Top-performing series right now: GEAR_AND_HACKS (76% avg AVP, 725 avg views). Keep Shorts ultra-tight (20-26s, 55-78 words), hit with a <=10-word danger/curiosity hook in Beat 1, deliver a save-worthy survival or gear fix, and end on a seamless loop lead-in with ZERO closing questions. Live YouTube trends: Immediate tactile problem-solving (e.g., makeshift gloves for thorns or tools from natural materials) drives massive multi-million view velocity within hours of publishing. | Hyper-focused 15-25 second instructional micro-hacks that solve unexpected wilderness frustrations outperform long exposition formats.",
+  "summary_guidance": "Last 30d channel performance: 10803 views, 58.6% average view percentage, +5 net subscribers. Top-performing series right now: GEAR_AND_HACKS (76% avg AVP, 730 avg views). Keep Shorts ultra-tight (20-26s, 55-78 words), hit with a <=10-word danger/curiosity hook in Beat 1, deliver a save-worthy survival or gear fix, and end on a seamless loop lead-in with ZERO closing questions. Live YouTube trends: High-retention shorts are leveraging counter-intuitive gear physics and simple survival geometry tricks (like rope-and-pole chairs) that instantly solve wilderness discomfort. | Extreme weather preparation hooks (heavy snowstorms, torrential rain floods) drive immediate high-velocity curiosity by addressing immediate safety panic.",
   "live_youtube_trends": [
-    "Immediate tactile problem-solving (e.g., makeshift gloves for thorns or tools from natural materials) drives massive multi-million view velocity within hours of publishing.",
-    "Hyper-focused 15-25 second instructional micro-hacks that solve unexpected wilderness frustrations outperform long exposition formats.",
-    "Visual contrast between a fragile human problem (cold, thorns, broken gear) and a brilliant low-tech physical workaround hooks viewers in the first 2 seconds."
+    "High-retention shorts are leveraging counter-intuitive gear physics and simple survival geometry tricks (like rope-and-pole chairs) that instantly solve wilderness discomfort.",
+    "Extreme weather preparation hooks (heavy snowstorms, torrential rain floods) drive immediate high-velocity curiosity by addressing immediate safety panic.",
+    "Minimalist no-gear and stealth camping hacks outperform standard vlogs because they offer high-utility secrets for solo backpackers looking to travel lighter."
   ],
-  "updated_at": "2026-11-29T14:16:33.359297+00:00"
+  "updated_at": "2026-11-30T16:55:41.273136+00:00"
 }
