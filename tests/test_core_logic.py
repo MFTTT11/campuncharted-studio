@@ -1778,3 +1778,39 @@ def test_v4_documentary_bridge_batched_i18n_health_cooldown_and_progress_bar(
         r_right, _, _ = rgb.getpixel((300, 4))
     assert r_left > 200 and g_left < 110  # Filled coral-red bar on left half at t=50%
     assert r_right < 60  # Unfilled dark track on right half at t=50%
+
+
+def test_short_description_and_youtube_sanitizer_strip_angle_brackets() -> None:
+    from campuncharted.content_engine import ShortBeat, ShortScript, build_short_description
+    from campuncharted.topic_catalog import ShortTopic
+    from campuncharted.youtube_engine import sanitize_youtube_text
+
+    script = ShortScript(
+        title="Why Rain Tarp Angles Matter",
+        thumbnail_hook="STOP DOING THIS",
+        pill_label="GEAR HACK",
+        description_hook="One small tarp pitch mistake floods your camp overnight.",
+        key_takeaway="Pitch ridge lines taut with a drip line.",
+        faq_question="Does tarp angle stop condensation?",
+        faq_answer="Yes, airflow and steep pitch cut interior moisture.",
+        pinned_comment="Have you ever woken up to a flooded tent?",
+        tags=["camping", "tarp", "outdoors"],
+        beats=[ShortBeat(narration="Pitch it wrong and water pours in.", visual_query="camping tarp rain")],
+    )
+    topic = ShortTopic(
+        topic_id="gear_tarp_test",
+        series="GEAR_AND_HACKS",
+        subject="Tarp ventilation",
+        angle_hook="Condensation physics",
+        visual_queries=("camping tarp rain",),
+    )
+    desc = build_short_description(
+        script,
+        topic,
+        [{"url": "https://en.wikipedia.org/wiki/Tarp_tent"}],
+        featured_documentary={"video_id": "AjZ0yI5TIKw", "title": "Yellowstone Documentary"},
+    )
+    assert "<" not in desc and ">" not in desc
+    assert "https://youtu.be/AjZ0yI5TIKw" in desc
+    assert sanitize_youtube_text("Watch -> https://youtu.be/abc <tag>", max_len=100) == "Watch — https://youtu.be/abc tag"
+

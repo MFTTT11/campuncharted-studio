@@ -262,6 +262,13 @@ def record_reserved_slot(store: StateStore, *, publish_at: str | None, format_ty
     store.save_publish_schedule(slots)
 
 
+def sanitize_youtube_text(text: str, *, max_len: int) -> str:
+    """Strip characters rejected by YouTube Data API v3 metadata validation ('<' and '>')."""
+    cleaned = str(text or "").replace("->", "—").replace("<-", "—")
+    cleaned = cleaned.replace("<", "").replace(">", "")
+    return cleaned.strip()[:max_len]
+
+
 def upload_video_resumable(
     youtube: Any,
     video_path: Path,
@@ -285,8 +292,8 @@ def upload_video_resumable(
 
     body = {
         "snippet": {
-            "title": title[:100],
-            "description": description[:5000],
+            "title": sanitize_youtube_text(title, max_len=100),
+            "description": sanitize_youtube_text(description, max_len=5000),
             "tags": [t[:30] for t in tags[:12]],
             "categoryId": str(category_id),
             "defaultLanguage": default_language,
@@ -649,7 +656,14 @@ def process_subtitle_queue(
             items = vid_resp.get("items") or []
             if items:
                 existing_loc = dict(items[0].get("localizations") or {})
-                existing_loc.update(pending_for_vid)
+                sanitized_loc = {
+                    lang: {
+                        "title": sanitize_youtube_text(payload.get("title", ""), max_len=100),
+                        "description": sanitize_youtube_text(payload.get("description", ""), max_len=5000),
+                    }
+                    for lang, payload in pending_for_vid.items()
+                }
+                existing_loc.update(sanitized_loc)
                 snippet = items[0].get("snippet", {})
                 snippet.setdefault("defaultLanguage", "en")
                 youtube.videos().update(

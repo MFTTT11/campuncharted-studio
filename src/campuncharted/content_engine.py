@@ -528,7 +528,7 @@ def build_short_description(
     if script.faq_question and script.faq_answer:
         lines.extend(["", f"Q: {script.faq_question}", f"A: {script.faq_answer}"])
     if not is_bridge and doc_vid:
-        lines.extend(["", f"Full 4K Wilderness Documentary: {doc_title or 'Watch Now'} -> https://youtu.be/{doc_vid}"])
+        lines.extend(["", f"Full 4K Wilderness Documentary: {doc_title or 'Watch Now'} — https://youtu.be/{doc_vid}"])
     lines.extend(
         [
             "",
