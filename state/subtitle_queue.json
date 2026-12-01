@@ -1,6 +1,6 @@
 {
   "quota": {
-    "2026-11-30": 1200
+    "2026-12-01": 450
   },
   "videos": {
     "KNkAeiRp3so": {
@@ -1667,7 +1667,61 @@
       "comment_posted": true,
       "publish_at": "2026-11-29T16:00:00Z",
       "queued_at": "2026-11-28T17:13:08.654919+00:00"
+    },
+    "tSwc6Mh0028": {
+      "title": "Why Survivalists Pack Charcoal in Emergency Water Kits",
+      "description": "Boiling wild water kills bacteria, but it leaves behind harmful chemicals and heavy metals. Here is how a simple charcoal filter column can save your life in the backcountry. Have you ever tried filtering water in the wild?\n\nKey Takeaway: Hardwood charcoal purifies water through adsorption, using its vast porous surface area to trap dissolved chemicals and toxins that boiling cannot eliminate.\n\nQ: Why do survivalists put charcoal in emergency water filters?\nA: Charcoal removes dissolved chemical contaminants and heavy metals through adsorption, trapping microscopic toxins within its porous carbon structure where standard boiling or cloth filtration fails.\n\nFull 4K Wilderness Documentary: Inside the Supervolcano: The Hidden Power Beneath Yellowstone — https://youtu.be/AjZ0yI5TIKw\n\nSubscribe to @CampUncharted for real outdoor stories, backcountry safety, and Earth's wildest places.\n\nReferences:\n- https://en.wikipedia.org/wiki/Carbon_filtering\n- https://en.wikipedia.org/wiki/Water_purification\n\n#WaterFiltration #SurvivalSkills #BushcraftWaterFilter #CharcoalWaterFilter #Shorts",
+      "cues": [
+        [
+          0.0,
+          3.327,
+          "Untreated wild water can destroy your body within hours."
+        ],
+        [
+          3.367,
+          7.233,
+          "Boiling kills bacteria, but leaves dissolved toxins and heavy metals."
+        ],
+        [
+          7.273,
+          11.173,
+          "Seasoned survivalists pack hardwood charcoal to build an emergency column."
+        ],
+        [
+          11.213,
+          14.99,
+          "Layer crushed charcoal between clean sand and coarse gravel in cloth."
+        ],
+        [
+          15.03,
+          19.831,
+          "Charcoal uses adsorption, trapping hidden chemicals in microscopic surface pores."
+        ],
+        [
+          19.871,
+          24.682,
+          "Gravel catches debris, sand removes silt, and charcoal purifies toxins."
+        ],
+        [
+          24.722,
+          27.914,
+          "Ignoring emergency charcoal filtration means..."
+        ]
+      ],
+      "done_langs": [
+        "en"
+      ],
+      "localized_langs": [
+        "de",
+        "es",
+        "fr",
+        "tr"
+      ],
+      "pinned_comment": "Would you trust a homemade charcoal filter over boiling in a survival emergency?",
+      "comment_posted": true,
+      "publish_at": "",
+      "queued_at": "2026-12-01T07:24:01.986126+00:00"
     }
   },
-  "updated_at": "2026-11-30T19:38:07.784424+00:00"
+  "updated_at": "2026-12-01T07:24:18.464386+00:00"
 }
