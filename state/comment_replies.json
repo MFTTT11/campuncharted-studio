@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-11-30T19:38:09.087452+00:00",
+  "updated_at": "2026-12-01T12:00:57.170153+00:00",
   "quota": {
-    "2026-11-30": 0
+    "2026-12-01": 50
   },
   "processed": {
     "UgySm9RWfxiTyDUu0Wh4AaABAg": {
@@ -73,6 +73,13 @@
       "sentiment": "positive",
       "reply": "Haha pack extra sunscreen for that one! Would you actually camp near a lava lake if you got the chance? 🔥",
       "at": "2026-11-24T19:41:48.868554+00:00"
+    },
+    "UgwQCnOUq27K2mgQe4N4AaABAg": {
+      "video_id": "tSwc6Mh0028",
+      "status": "REPLIED",
+      "sentiment": "story_or_debate",
+      "reply": "That's certainly the ultimate gut check! I'd definitely prefer to avoid Giardia if I have charcoal handy though. Ever gotten sick from trail water? 🌲",
+      "at": "2026-12-01T12:00:57.170153+00:00"
     }
   }
 }
