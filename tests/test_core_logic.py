@@ -1205,7 +1205,7 @@ def test_v3_subtitle_queue_reserves_daily_quota_for_english_cc(tmp_path: Path, m
     )
 
     now = datetime(2026, 11, 25, 10, 0, 0, tzinfo=timezone.utc)
-    # Daily budget 1800 with 450 EN reserve -> non-English backfill caps at 1350 (max 3x400 = 1200 units)
+    # Daily budget 1800 with 1250 EN reserve -> non-English backfill caps at 550 (max 1x400 = 400 units)
     stats_backfill = process_subtitle_queue(
         fake_yt,
         store,
@@ -1214,29 +1214,30 @@ def test_v3_subtitle_queue_reserves_daily_quota_for_english_cc(tmp_path: Path, m
         daily_budget=1800,
         now_utc=now,
     )
-    assert stats_backfill["quota_used_today"] == 1200
-    assert len(uploaded) == 3  # Left 600 units unspent for fresh uploads' English CC!
+    assert stats_backfill["quota_used_today"] == 400
+    assert len(uploaded) == 1  # Left 1400 units unspent for 2 daily Shorts + 1 Documentary EN CC + localizations!
 
-    # Later the same day, a brand-new Short is uploaded -> English CC MUST succeed using the reserved quota!
-    enqueue_video_for_post_processing(
-        store,
-        video_id="vid_fresh_today",
-        title="Fresh Short",
-        description="Desc",
-        cues=cues,
-        comment_posted=True,
-    )
-    stats_fresh = process_subtitle_queue(
-        fake_yt,
-        store,
-        ApiCredentials(gemini_api_key=""),
-        tmp_path / "work_fresh",
-        daily_budget=1800,
-        max_captions=1,
-        now_utc=now,
-    )
-    assert ("vid_fresh_today", "en") in uploaded
-    assert stats_fresh["captions_uploaded"] == 1
+    # Later the same day, 2 fresh Shorts + 1 Documentary are uploaded -> ALL THREE get English CC!
+    for vid_id in ("vid_fresh_short_1", "vid_fresh_short_2", "vid_fresh_doc_1"):
+        enqueue_video_for_post_processing(
+            store,
+            video_id=vid_id,
+            title=f"Fresh {vid_id}",
+            description="Desc",
+            cues=cues,
+            comment_posted=True,
+        )
+        stats_fresh = process_subtitle_queue(
+            fake_yt,
+            store,
+            ApiCredentials(gemini_api_key=""),
+            tmp_path / f"work_{vid_id}",
+            daily_budget=1800,
+            max_captions=1,
+            now_utc=now,
+        )
+        assert (vid_id, "en") in uploaded
+        assert stats_fresh["captions_uploaded"] == 1
     assert stats_fresh["quota_used_today"] == 1600
 
 
@@ -1743,7 +1744,9 @@ def test_v4_documentary_bridge_batched_i18n_health_cooldown_and_progress_bar(
     assert ",96,&H003B4DFF," in danger_ass.read_text(encoding="utf-8")
     assert ",96,&H003BD4FF," in safe_ass.read_text(encoding="utf-8")
 
-    # Render a tiny 2-second 360x640 video with red progress bar and verify pixels at t=1.0s
+    from campuncharted.video_engine import compute_progress_bar_geometry
+
+    # Render a tiny 2-second 360x640 video with safe-zone red progress bar and verify pixels at t=1.0s
     stitched = tmp_path / "tiny_in.mp4"
     audio = tmp_path / "tiny_in.m4a"
     subprocess.run(
@@ -1766,18 +1769,26 @@ def test_v4_documentary_bridge_batched_i18n_health_cooldown_and_progress_bar(
         show_progress_bar=True,
         progress_color="0xFF453A",
         width=360,
+        height=640,
     )
     mid_png = tmp_path / "mid_bar.png"
     subprocess.run(
         ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-ss", "1.0", "-i", str(final_mp4), "-frames:v", "1", str(mid_png)],
         check=True,
     )
+    bar_x, bar_y, bar_w, bar_h = compute_progress_bar_geometry(360, 640)
+    assert bar_y >= 40 and bar_x >= 16  # Safely inside notch/status-bar & horizontal safe zone
+    mid_y = bar_y + (bar_h // 2)
     with Image.open(mid_png) as im:
         rgb = im.convert("RGB")
-        r_left, g_left, _ = rgb.getpixel((60, 4))
-        r_right, _, _ = rgb.getpixel((300, 4))
-    assert r_left > 200 and g_left < 110  # Filled coral-red bar on left half at t=50%
-    assert r_right < 60  # Unfilled dark track on right half at t=50%
+        r_left, g_left, _ = rgb.getpixel((bar_x + bar_w // 4, mid_y))
+        r_right, _, _ = rgb.getpixel((bar_x + (3 * bar_w) // 4, mid_y))
+        r_top_notch, _, _ = rgb.getpixel((60, 4))
+        r_left_margin, _, _ = rgb.getpixel((4, mid_y))
+    assert r_left > 200 and g_left < 110  # Filled coral-red bar on left half inside safe zone at t=50%
+    assert r_right < 60  # Unfilled dark track on right half inside safe zone at t=50%
+    assert r_top_notch < 60  # Unsafe top notch zone (y=4) stays untouched!
+    assert r_left_margin < 60  # Left safe margin outside bar stays untouched!
 
 
 def test_short_description_and_youtube_sanitizer_strip_angle_brackets() -> None:
@@ -1813,4 +1824,328 @@ def test_short_description_and_youtube_sanitizer_strip_angle_brackets() -> None:
     assert "<" not in desc and ">" not in desc
     assert "https://youtu.be/AjZ0yI5TIKw" in desc
     assert sanitize_youtube_text("Watch -> https://youtu.be/abc <tag>", max_len=100) == "Watch — https://youtu.be/abc tag"
+
+
+def test_phase1_orphan_repair_fifo_650_limit_and_no_empty_commits(tmp_path: Path) -> None:
+    import json
+    from campuncharted.comment_engine import run_comment_engagement
+    from campuncharted.config import ApiCredentials, DAILY_EN_CAPTION_RESERVE, MAX_USED_MEDIA_IDS
+    from campuncharted.youtube_engine import enqueue_video_for_post_processing, process_subtitle_queue
+
+    # 1. Config constants match Faz 1 specifications
+    assert DAILY_EN_CAPTION_RESERVE == 1250
+    assert MAX_USED_MEDIA_IDS == 650
+
+    # 2. Repo state cleanly repaired orphan video BIrh6btPydk and trimmed used_media_ids to 650 FIFO
+    repo_state = Path(__file__).resolve().parents[1] / "state"
+    topics = json.loads((repo_state / "topic_history.json").read_text(encoding="utf-8"))["topics"]
+    birh_rows = [row for row in topics if row.get("video_id") == "BIrh6btPydk"]
+    assert len(birh_rows) == 1
+    assert birh_rows[0]["topic_id"] == "trend_bear_hang_branch_breakage"
+    assert birh_rows[0]["series"] == "CAMP_MISTAKES"
+    assert birh_rows[0]["duration_seconds"] == 21.6
+
+    sched_slots = json.loads((repo_state / "publish_schedule.json").read_text(encoding="utf-8"))["slots"]
+    assert any(s.get("video_id") == "BIrh6btPydk" for s in sched_slots)
+
+    used_media = json.loads((repo_state / "used_media_ids.json").read_text(encoding="utf-8"))
+    assert used_media["count"] == len(used_media["media_ids"]) <= 650
+
+    # 3. Rolling 650-clip FIFO cap preserves insertion order, evicts oldest first, and refreshes re-used IDs to tail
+    fifo_store = StateStore(tmp_path / "fifo_state")
+    batch1 = [f"pex_{i:04d}" for i in range(600)]
+    fifo_store.record_used_media_ids(batch1)
+    assert len(fifo_store.get_used_media_ids_ordered()) == 600
+    assert fifo_store.get_used_media_ids_ordered()[0] == "pex_0000"
+
+    batch2 = [f"pex_{i:04d}" for i in range(600, 700)]
+    fifo_store.record_used_media_ids(batch2)
+    ordered = fifo_store.get_used_media_ids_ordered()
+    assert len(ordered) == 650
+    assert ordered[0] == "pex_0050"  # Oldest 50 evicted!
+    assert ordered[-1] == "pex_0699"  # Newest preserved at tail!
+    assert "pex_0000" not in ordered and "pex_0049" not in ordered
+
+    # Re-recording an existing ID refreshes it to the newest tail without duplicating
+    fifo_store.record_used_media_ids(["pex_0050"])
+    ordered2 = fifo_store.get_used_media_ids_ordered()
+    assert len(ordered2) == 650
+    assert ordered2[-1] == "pex_0050"
+    assert ordered2[0] == "pex_0051"
+
+    # 4. No-op run_comment_engagement MUST NOT rewrite comment_replies.json (prevents empty commits)
+    com_store = StateStore(tmp_path / "noop_com")
+    com_path = com_store.state_dir / "comment_replies.json"
+    initial_com = {
+        "updated_at": "2026-11-30T00:00:00+00:00",
+        "quota": {"2026-11-30": 50},
+        "processed": {"th_existing": {"video_id": "v1", "status": "REPLIED", "at": "2026-11-30T00:00:00+00:00"}},
+    }
+    com_path.write_text(json.dumps(initial_com, indent=2) + "\n", encoding="utf-8")
+    before_com_raw = com_path.read_text(encoding="utf-8")
+
+    fake_yt_empty_comments = SimpleNamespace(
+        commentThreads=lambda: SimpleNamespace(list=lambda **kw: SimpleNamespace(execute=lambda: {"items": []}))
+    )
+    com_stats = run_comment_engagement(fake_yt_empty_comments, com_store, api_key="dummy", dry_run=False)
+    assert com_stats["replied"] == 0 and com_stats["skipped"] == 0
+    assert com_path.read_text(encoding="utf-8") == before_com_raw  # Byte-for-byte untouched!
+
+    # 5. No-op process_subtitle_queue MUST NOT rewrite subtitle_queue.json (prevents empty commits)
+    sub_store = StateStore(tmp_path / "noop_sub")
+    enqueue_video_for_post_processing(
+        sub_store,
+        video_id="vid_done",
+        title="Done Short",
+        description="Desc",
+        cues=[(0.0, 2.0, "All done.")],
+        comment_posted=True,
+    )
+    q = sub_store.get_subtitle_queue()
+    q["quota"] = {"2026-11-30": 400}
+    q["videos"]["vid_done"]["done_langs"] = ["en", "es", "tr", "de", "fr"]
+    q["videos"]["vid_done"]["localized_langs"] = ["es", "tr", "de", "fr"]
+    sub_store.save_subtitle_queue(q)
+    sub_path = sub_store.state_dir / "subtitle_queue.json"
+    before_sub_raw = sub_path.read_text(encoding="utf-8")
+
+    noop_stats = process_subtitle_queue(
+        SimpleNamespace(),
+        sub_store,
+        ApiCredentials(gemini_api_key="dummy"),
+        tmp_path / "noop_work",
+        now_utc=datetime(2026, 12, 1, 12, 0, 0, tzinfo=timezone.utc),
+    )
+    assert noop_stats["captions_uploaded"] == 0
+    assert noop_stats["localizations_updated"] == 0
+    assert noop_stats["comments_posted"] == 0
+    assert sub_path.read_text(encoding="utf-8") == before_sub_raw  # Byte-for-byte untouched!
+
+
+def test_v5_video_car_city_filter_and_chapter_synced_fetching(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    import campuncharted.media_engine as media_mod
+    from campuncharted.config import ApiCredentials
+    from campuncharted.media_engine import (
+        MediaAsset,
+        fetch_beat_synced_clips,
+        fetch_chapter_synced_clips,
+        is_off_topic_video_clip,
+        search_pexels,
+        search_pixabay,
+        video_wilderness_penalty,
+    )
+
+    # 1. Hard-reject cars, cities, traffic, indoor/office, soap bubbles while preserving wilderness & carabiner/savanna
+    assert is_off_topic_video_clip("cars-driving-on-highway-traffic-12345", query="mountain pine forest") is True
+    assert is_off_topic_video_clip("aerial-city-skyline-buildings-sunset-67890", query="alpine sunset") is True
+    assert is_off_topic_video_clip("vibrant-iridescent-soap-bubble-art-36319023", query="yellowstone hot spring") is True
+    assert is_off_topic_video_clip("man-typing-laptop-office-desk-11111", query="camping gear") is True
+    assert is_off_topic_video_clip("carabiner-rope-knot-lock-outdoor-8726715", query="climbing rope") is False
+    assert is_off_topic_video_clip("savanna-acacia-tree-sunset-22222", query="wilderness sunset") is False
+    assert is_off_topic_video_clip("misty-pine-forest-camping-tent-99999", query="forest tent") is False
+    # Query-aware escape hatch: if query itself explicitly asked for a car, allow it
+    assert is_off_topic_video_clip("car-camping-forest-trail-1234", query="car camping") is False
+    assert video_wilderness_penalty("mountain-forest-road-view", query="mountain forest") == 1
+    assert video_wilderness_penalty("misty-pine-forest-lake", query="mountain forest") == 0
+
+    # 2. Pexels & Pixabay search providers filter out car/city/abstract clips automatically
+    class FakeResp:
+        def __init__(self, payload: dict) -> None:
+            self.status_code = 200
+            self.headers: dict[str, str] = {}
+            self._payload = payload
+
+        def json(self):
+            return self._payload
+
+    class FakeMediaSession:
+        def get(self, url: str, params=None, headers=None, timeout=None):
+            if "api.pexels.com" in url:
+                return FakeResp(
+                    {
+                        "videos": [
+                            {
+                                "id": 1001,
+                                "duration": 12,
+                                "url": "https://www.pexels.com/video/cars-traffic-city-highway-1001/",
+                                "user": {"name": "UrbanShooter"},
+                                "video_files": [{"link": "https://v/1001.mp4", "file_type": "video/mp4", "width": 1920, "height": 1080}],
+                            },
+                            {
+                                "id": 1002,
+                                "duration": 14,
+                                "url": "https://www.pexels.com/video/alpine-glacier-lake-sunrise-1002/",
+                                "user": {"name": "Carson"},  # Author name containing 'Car' must NEVER cause false reject!
+                                "video_files": [{"link": "https://v/1002.mp4", "file_type": "video/mp4", "width": 1920, "height": 1080}],
+                            },
+                        ]
+                    }
+                )
+            return FakeResp(
+                {
+                    "hits": [
+                        {
+                            "id": 2001,
+                            "duration": 11,
+                            "tags": "city, street, car, night traffic",
+                            "pageURL": "https://pixabay.com/videos/city-street-2001/",
+                            "user": "CityCam",
+                            "videos": {"large": {"url": "https://v/2001.mp4", "width": 1920, "height": 1080}},
+                        },
+                        {
+                            "id": 2002,
+                            "duration": 15,
+                            "tags": "forest, pine trees, morning mist, wilderness",
+                            "pageURL": "https://pixabay.com/videos/forest-mist-2002/",
+                            "user": "WildCam",
+                            "videos": {"large": {"url": "https://v/2002.mp4", "width": 1920, "height": 1080}},
+                        },
+                    ]
+                }
+            )
+
+    store = StateStore(tmp_path / "filter_state")
+    sess = FakeMediaSession()
+    pex_res = search_pexels("alpine lake", orientation="landscape", api_key="k", store=store, session=sess)
+    assert [a.asset_key for a in pex_res] == ["pex_1002"]
+    pix_res = search_pixabay("pine forest", orientation="landscape", api_key="k", store=store, session=sess)
+    assert [a.asset_key for a in pix_res] == ["pix_2002"]
+
+    # 3. beat_durations fetches 2 distinct clips for long Shorts beats (>3.0s) & chapter fetcher aligns per chapter
+    def fake_search_pexels(query: str, *, orientation: str, api_key: str, store: StateStore, per_page: int = 10, session=None):
+        slug = query.replace(" ", "_")
+        return [
+            MediaAsset(
+                asset_key=f"pex_{slug}_{idx}",
+                provider="Pexels",
+                asset_id=f"{slug}_{idx}",
+                download_url=f"https://v/{slug}_{idx}.mp4",
+                page_url=f"https://pexels.com/video/{slug}-{idx}/",
+                title=f"{slug}-{idx}",
+                author="Wild",
+                license_name="Pexels",
+                width=1920 if orientation == "landscape" else 1080,
+                height=1080 if orientation == "landscape" else 1920,
+                duration=14.0,
+            )
+            for idx in range(1, 5)
+        ]
+
+    def fake_dl(asset: MediaAsset, dest_path: Path, *, session=None) -> bool:
+        dest_path.write_bytes(b"mp4")
+        asset.local_path = dest_path
+        return True
+
+    monkeypatch.setattr(media_mod, "search_pexels", fake_search_pexels)
+    monkeypatch.setattr(media_mod, "search_pixabay", lambda *a, **kw: [])
+    monkeypatch.setattr(media_mod, "search_wikimedia_commons", lambda *a, **kw: [])
+    monkeypatch.setattr(media_mod, "download_asset", fake_dl)
+
+    beat_buckets = fetch_beat_synced_clips(
+        ["glacier creek", "campfire pot", "frosty tent"],
+        orientation="portrait",
+        work_dir=tmp_path / "beat_dur_work",
+        creds=ApiCredentials(pexels_api_key="k"),
+        store=store,
+        clips_per_beat=1,
+        hook_clips=2,
+        beat_durations=[2.1, 4.2, 2.0],  # Beat 1 > 3.0s -> must fetch 2 distinct clips!
+        brightness_probe=lambda *a: (110.0, 45.0),
+    )
+    assert len(beat_buckets[0]) == 2  # Hook always 2 clips
+    assert len(beat_buckets[1]) == 2  # Long beat (>3.0s) fetches 2 distinct clips to avoid jump-cuts!
+    assert len(beat_buckets[2]) == 1  # Short beat keeps 1 clip
+
+    ch_buckets = fetch_chapter_synced_clips(
+        [["yellowstone geyser steam", "thermal pool"], ["grizzly bear forest", "elk meadow"], ["caldera sunset", "starry sky"]],
+        orientation="landscape",
+        clips_per_chapter=2,
+        work_dir=tmp_path / "doc_ch_work",
+        creds=ApiCredentials(pexels_api_key="k"),
+        store=store,
+        brightness_probe=lambda *a: (115.0, 50.0),
+    )
+    assert len(ch_buckets) == 3
+    assert all(len(b) == 2 for b in ch_buckets)
+    assert all(c.beat_index == 0 and ("geyser" in c.asset_key or "thermal" in c.asset_key) for c in ch_buckets[0])
+    assert all(c.beat_index == 1 and ("bear" in c.asset_key or "elk" in c.asset_key) for c in ch_buckets[1])
+    assert all(c.beat_index == 2 and ("caldera" in c.asset_key or "starry" in c.asset_key) for c in ch_buckets[2])
+
+
+def test_v5_cinematic_sub_bass_strings_and_assets_music_support(tmp_path: Path) -> None:
+    import math
+    import wave
+    import numpy as np
+    from campuncharted.audio_engine import find_music_track, generate_nature_soundscape
+
+    # 1. Procedural V5 cinematic score has strong deep sub-bass (45-100 Hz) + warm bowed-string energy (120-750 Hz)
+    synth_wav = generate_nature_soundscape(
+        tmp_path / "v5_synth.wav",
+        6.5,
+        mood="EPIC_DISCOVERY",
+        include_hook_swell=False,
+        loop_snappy=False,
+    )
+    with wave.open(str(synth_wav), "rb") as wf:
+        sr = wf.getframerate()
+        pcm = np.frombuffer(wf.readframes(wf.getnframes()), dtype=np.int16).astype(np.float32) / 32768.0
+    mono = pcm.reshape(-1, 2).mean(axis=1)
+    spec = np.abs(np.fft.rfft(mono))
+    freqs = np.fft.rfftfreq(len(mono), d=1.0 / sr)
+    sub_bass_energy = float(np.mean(spec[(freqs >= 45.0) & (freqs <= 100.0)]))
+    string_energy = float(np.mean(spec[(freqs >= 120.0) & (freqs <= 750.0)]))
+    assert sub_bass_energy > 5.0, f"Expected deep cinematic sub-bass energy, got {sub_bass_energy}"
+    assert string_energy > 5.0, f"Expected warm bowed-string harmonic energy, got {string_energy}"
+
+    # 2. assets/music/ discovery matches mood/format and seamlessly loops custom track shorter than target duration
+    music_dir = tmp_path / "assets" / "music"
+    (music_dir / "shorts").mkdir(parents=True)
+    (music_dir / "documentary").mkdir(parents=True)
+
+    def _write_tone_wav(path: Path, hz: float, secs: float = 2.0) -> Path:
+        n = int(44100 * secs)
+        t = np.linspace(0.0, secs, n, endpoint=False, dtype=np.float32)
+        sig = (np.sin(2.0 * math.pi * hz * t) * 0.45 * 32767.0).astype(np.int16)
+        stereo = np.stack([sig, sig], axis=1)
+        with wave.open(str(path), "wb") as wf:
+            wf.setnchannels(2)
+            wf.setsampwidth(2)
+            wf.setframerate(44100)
+            wf.writeframes(stereo.tobytes())
+        return path
+
+    campfire_short = _write_tone_wav(music_dir / "shorts" / "campfire_night_pulse.wav", 440.0, secs=2.0)
+    doc_epic = _write_tone_wav(music_dir / "documentary" / "epic_alpine_score.wav", 330.0, secs=2.0)
+    # Tiny/corrupt stub should be ignored by discovery
+    (music_dir / "tiny_stub.wav").write_bytes(b"too-small")
+
+    assert find_music_track(music_dir, mood="CAMPFIRE_NIGHT", format_type="short") == campfire_short
+    assert find_music_track(music_dir, mood="EPIC_DISCOVERY", format_type="documentary") == doc_epic
+    assert find_music_track(tmp_path / "nonexistent", mood="ALPINE_WIND") is None
+
+    # Blend 2.0s custom 440Hz track looped into a 5.0s Shorts bed -> 440Hz custom tone dominates cleanly
+    custom_wav = generate_nature_soundscape(
+        tmp_path / "v5_custom_bed.wav",
+        5.0,
+        mood="CAMPFIRE_NIGHT",
+        include_hook_swell=False,
+        loop_snappy=True,
+        music_dir=music_dir,
+        format_type="short",
+        seed_key="test_short",
+    )
+    with wave.open(str(custom_wav), "rb") as wf:
+        c_sr = wf.getframerate()
+        c_frames = wf.getnframes()
+        c_pcm = np.frombuffer(wf.readframes(c_frames), dtype=np.int16).astype(np.float32) / 32768.0
+    assert c_frames / c_sr >= 5.0
+    c_mono = c_pcm.reshape(-1, 2).mean(axis=1)
+    c_spec = np.abs(np.fft.rfft(c_mono))
+    c_freqs = np.fft.rfftfreq(len(c_mono), d=1.0 / c_sr)
+    peak_hz = float(c_freqs[int(np.argmax(c_spec))])
+    assert abs(peak_hz - 440.0) < 5.0, f"Expected custom 440Hz music bed to dominate, got peak at {peak_hz:.1f}Hz"
+
 

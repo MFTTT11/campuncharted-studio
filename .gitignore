@@ -17,7 +17,10 @@ cache/
 *.srt
 *.jpg
 *.png
+!assets/
 !assets/**
+!assets/music/
+!assets/music/**
 *.youtube.json
 *.lock
 *.tmp
