@@ -100,7 +100,7 @@ def test_short_script_validation_rejects_banned_openings_and_short_scripts() -> 
             ShortBeat(narration="Dead pines lose root strength while looking totally solid from eye level.", visual_query="dead tree trunk"),
             ShortBeat(narration="Even a calm midnight gust can snap a heavy limb cleanly onto nylon.", visual_query="windy pine trees"),
             ShortBeat(narration="Rangers call these hanging branches widowmakers for a very grim reason.", visual_query="fallen tree woods"),
-            ShortBeat(narration="Always inspect a thirty-foot circle overhead before staking a single corner.", visual_query="camper looking up"),
+            ShortBeat(narration="Skip that thirty-foot canopy check overhead and...", visual_query="camper looking up"),
         ],
     )
     with pytest.raises(ValueError, match="banned generic phrasing"):
@@ -984,15 +984,23 @@ def test_ass_hook_banner_hex_and_word_timing_bounds(tmp_path: Path) -> None:
 
 
 def test_v3_short_script_guardrails_enforce_fast_hook_and_seamless_loop() -> None:
-    topic = SHORT_TOPICS[0]
+    from campuncharted.topic_catalog import ShortTopic
+
+    topic = ShortTopic(
+        topic_id="mistake_sleeping_bag_ground_cold_test",
+        series="CAMP_MISTAKES",
+        subject="Compressed Down Sleeping Bag Ground Heat Loss",
+        angle_hook="Why a $500 sleeping bag still freezes you without an insulated pad",
+        visual_queries=("winter tent snow", "sleeping bag tent"),
+    )
 
     def _make_script(first_line: str, last_line: str, extra_beats: int = 0) -> ShortScript:
         beats = [
             ShortBeat(narration=first_line, visual_query="winter tent snow"),
-            ShortBeat(narration="Your body weight crushes down insulation flat against cold earth.", visual_query="sleeping bag tent"),
-            ShortBeat(narration="Frozen soil steals your heat sixty times faster than air.", visual_query="frozen ground frost"),
-            ShortBeat(narration="That heat drain triggers dangerous shivering inside an hour.", visual_query="snowy pine forest"),
-            ShortBeat(narration="Slide an insulated pad or thick pine boughs underneath first.", visual_query="pine tree branches"),
+            ShortBeat(narration="Your body weight crushes lofted down insulation completely flat against cold earth.", visual_query="sleeping bag tent"),
+            ShortBeat(narration="Frozen soil pulls core heat away sixty times faster than still night air.", visual_query="frozen ground frost"),
+            ShortBeat(narration="That silent conductive drain triggers dangerous uncontrollable shivering inside an hour.", visual_query="snowy pine forest"),
+            ShortBeat(narration="Slide an insulated sleeping pad or thick evergreen pine boughs underneath first.", visual_query="pine tree branches"),
         ]
         for i in range(extra_beats):
             beats.append(
@@ -1028,17 +1036,19 @@ def test_v3_short_script_guardrails_enforce_fast_hook_and_seamless_loop() -> Non
     with pytest.raises(ValueError, match="closing question"):
         validate_and_polish_short_script(bad_closer, topic)
 
-    # 3. Valid V3 seamless-loop script trims excess beats, caps thumbnail_hook, and activates punch_zoom
+    # 3. Valid V3/V6 seamless-loop script trims excess beats into 58-78w, caps thumbnail_hook, and activates punch_zoom
     valid_verbose = _make_script(
         "A five-hundred-dollar sleeping bag can still freeze you.",
         "Skip that one thin layer underneath and...",
         extra_beats=3,
     )
-    polished = validate_and_polish_short_script(valid_verbose, topic)
-    assert sum(len(b.narration.split()) for b in polished.beats) <= 88
+    polished = validate_and_polish_short_script(valid_verbose, topic, series_number=7)
+    word_count = sum(len(b.narration.split()) for b in polished.beats)
+    assert 58 <= word_count <= 78
     assert polished.beats[0].punch_zoom is True
     assert polished.beats[-2].punch_zoom is True
     assert len(polished.thumbnail_hook) <= 18
+    assert polished.pill_label == "RULE #07"
     assert polished.beats[-1].narration.startswith("Skip that one thin layer")
 
 
@@ -1623,8 +1633,10 @@ def test_v4_documentary_bridge_batched_i18n_health_cooldown_and_progress_bar(
         ],
     )
     bridge_desc = build_short_description(sample_script, bridge_topic, [], featured_documentary=latest_doc)
-    assert "Watch the Full 4K Documentary" in bridge_desc
-    assert "https://youtu.be/kvyT0KvImr4" in bridge_desc
+    assert "Watch the Full Documentary:" in bridge_desc
+    assert "Related Video" in bridge_desc
+    assert "4K" not in bridge_desc
+    assert "https://youtu.be/" not in bridge_desc
 
     # Once bridge Short is recorded, next pick MUST return to normal viral Shorts (never duplicate the bridge)
     store.record_topic(
@@ -1638,7 +1650,9 @@ def test_v4_documentary_bridge_batched_i18n_health_cooldown_and_progress_bar(
     next_topic = pick_next_short_topic(store)
     assert not next_topic.topic_id.startswith("bridge_doc_")
     regular_desc = build_short_description(sample_script, next_topic, [], featured_documentary=latest_doc)
-    assert "Full 4K Wilderness Documentary:" in regular_desc and "https://youtu.be/kvyT0KvImr4" in regular_desc
+    assert "Full Wilderness Documentary (Related Video):" in regular_desc
+    assert "4K" not in regular_desc
+    assert "https://youtu.be/" not in regular_desc
 
     # 2. Gemini in-process health soft-demotion + single-call batched multi-language translation
     reset_model_cooldowns()
@@ -1822,7 +1836,9 @@ def test_short_description_and_youtube_sanitizer_strip_angle_brackets() -> None:
         featured_documentary={"video_id": "AjZ0yI5TIKw", "title": "Yellowstone Documentary"},
     )
     assert "<" not in desc and ">" not in desc
-    assert "https://youtu.be/AjZ0yI5TIKw" in desc
+    assert "Yellowstone Documentary" in desc
+    assert "https://youtu.be/" not in desc
+    assert "4K" not in desc
     assert sanitize_youtube_text("Watch -> https://youtu.be/abc <tag>", max_len=100) == "Watch — https://youtu.be/abc tag"
 
 
@@ -2149,3 +2165,399 @@ def test_v5_cinematic_sub_bass_strings_and_assets_music_support(tmp_path: Path) 
     assert abs(peak_hz - 440.0) < 5.0, f"Expected custom 440Hz music bed to dominate, got peak at {peak_hz:.1f}Hz"
 
 
+def test_v6_content_engine_word_floor_loop_qa_source_consistency_and_series_badges(tmp_path: Path) -> None:
+    from campuncharted.content_engine import (
+        SHORT_HARD_MAX_WORDS,
+        SHORT_MAX_WORDS,
+        SHORT_MIN_WORDS,
+        build_short_description,
+        format_series_badge,
+        validate_loop_closing,
+        validate_source_consistency,
+    )
+    from campuncharted.subtitle_engine import generate_shorts_karaoke_ass
+    from campuncharted.topic_catalog import ShortTopic
+
+    assert SHORT_MIN_WORDS == 58
+    assert SHORT_MAX_WORDS == 78
+    assert SHORT_HARD_MAX_WORDS == 86
+
+    # 1. Series badge formatting
+    assert format_series_badge("CAMP_MISTAKES", 4) == "RULE #04"
+    assert format_series_badge("EXTREME_WEATHER_NATURE", 12) == "TRAP #12"
+    assert format_series_badge("GEAR_AND_HACKS", 3) == "HACK #03"
+    assert format_series_badge("WILD_STAYS", 9) == "WILD #09"
+    assert format_series_badge("WILD_STAYS", 9, is_bridge=True) == "FULL DOC"
+
+    # 2. Grammatical loop closing QA
+    validate_loop_closing(
+        "Never pitch your tent inside a dry desert canyon.",
+        "Ignore those distant storm clouds upstream and...",
+    )
+    with pytest.raises(ValueError, match="closed sentence"):
+        validate_loop_closing(
+            "Never pitch your tent inside a dry desert canyon.",
+            "Always camp high on the ridge above the wash.",
+        )
+    with pytest.raises(ValueError, match="closing question"):
+        validate_loop_closing(
+            "Never pitch your tent inside a dry desert canyon.",
+            "Would you risk camping down in that canyon?",
+        )
+    with pytest.raises(ValueError, match="Loop seam repeats word"):
+        validate_loop_closing(
+            "Why this silent cloud means danger.",
+            "That sudden pressure drop is exactly why...",
+        )
+
+    # 3. Word floor (<58 rejected) + source consistency gate
+    topic = ShortTopic(
+        topic_id="nature_flash_flood_canyon_test",
+        series="EXTREME_WEATHER_NATURE",
+        subject="Dry Desert Canyon Flash Floods",
+        angle_hook="Storms miles away send walls of water down dry slot canyons",
+        visual_queries=("desert slot canyon", "flash flood canyon"),
+    )
+    sources = [
+        {
+            "title": "Flash Flood Safety",
+            "url": "https://www.weather.gov/safety/flood",
+            "extract": (
+                "Dry desert canyons channel rainfall from storms 20 miles away into sudden walls of water. "
+                "Even clear skies overhead cannot protect campers pitched inside narrow washes."
+            ),
+        }
+    ]
+
+    short_script = ShortScript(
+        title="Never Pitch Your Tent In a Dry Canyon",
+        thumbnail_hook="DRY CANYON TRAP",
+        pill_label="NATURE",
+        description_hook="Blue sky overhead can hide a flash flood miles upstream.",
+        pinned_comment="Have you ever seen a dry wash flood suddenly?",
+        tags=["camping", "flash flood", "canyon"],
+        beats=[
+            ShortBeat(narration="Never pitch your tent inside a dry desert canyon.", visual_query="desert slot canyon"),
+            ShortBeat(narration="Storms twenty miles upstream dump rain fast.", visual_query="dark storm clouds"),
+            ShortBeat(narration="Bare bedrock cannot absorb that sudden water.", visual_query="wet canyon rock"),
+            ShortBeat(narration="A wall of mud arrives without warning.", visual_query="muddy river flood"),
+            ShortBeat(narration="Ignore distant rain clouds upstream and...", visual_query="canyon sunset"),
+        ],
+    )
+    with pytest.raises(ValueError, match="Short script too short"):
+        validate_and_polish_short_script(short_script, topic, sources=sources, series_number=5)
+
+    grounded_script = ShortScript(
+        title="Never Pitch Your Tent In a Dry Canyon 4K",
+        thumbnail_hook="DRY CANYON TRAP",
+        pill_label="NATURE",
+        description_hook="Blue sky overhead can hide a flash flood miles upstream.",
+        pinned_comment="Have you ever checked upstream radar before camping?",
+        tags=["camping", "flash flood", "canyon"],
+        beats=[
+            ShortBeat(narration="Never pitch your tent inside a dry desert canyon.", visual_query="desert slot canyon"),
+            ShortBeat(narration="Clear blue skies directly overhead fool hikers into setting camp on flat sand.", visual_query="camping desert canyon"),
+            ShortBeat(narration="Meanwhile a summer thunderstorm twenty miles upstream dumps rain onto bare bedrock.", visual_query="dark storm clouds mountains"),
+            ShortBeat(narration="Narrow sandstone walls funnel every drop into a roaring wall of mud and boulders.", visual_query="rushing muddy river"),
+            ShortBeat(narration="By the time you hear thunder echoing down the canyon gorge, all exit routes vanish.", visual_query="narrow canyon cliffs"),
+            ShortBeat(narration="Always climb onto high rocky benches before dark, because...", visual_query="camp high mountain ridge"),
+        ],
+    )
+    polished = validate_and_polish_short_script(grounded_script, topic, sources=sources, series_number=5)
+    wc = sum(len(b.narration.split()) for b in polished.beats)
+    assert SHORT_MIN_WORDS <= wc <= SHORT_MAX_WORDS
+    assert polished.pill_label == "TRAP #05"
+    assert "4K" not in polished.title
+
+    # Hallucinated year / casualty / fake free-camping law must be blocked by source consistency gate
+    hallucinated_year = grounded_script.model_copy(
+        update={
+            "beats": [
+                grounded_script.beats[0],
+                ShortBeat(narration="In 1987 rangers recorded a massive surge down this narrow desert wash.", visual_query="desert canyon"),
+                *grounded_script.beats[2:],
+            ]
+        }
+    )
+    with pytest.raises(ValueError, match="unverified historical year"):
+        validate_source_consistency(hallucinated_year, topic, sources)
+
+    hallucinated_deaths = grounded_script.model_copy(
+        update={
+            "beats": [
+                grounded_script.beats[0],
+                ShortBeat(narration="Over 42 hikers died inside this exact dry canyon last summer.", visual_query="desert canyon"),
+                *grounded_script.beats[2:],
+            ]
+        }
+    )
+    with pytest.raises(ValueError, match="unverified casualty"):
+        validate_source_consistency(hallucinated_deaths, topic, sources)
+
+    hallucinated_free_camp = grounded_script.model_copy(
+        update={
+            "beats": [
+                grounded_script.beats[0],
+                ShortBeat(narration="You can wild camp completely free legally anywhere along this canyon rim.", visual_query="desert canyon"),
+                *grounded_script.beats[2:],
+            ]
+        }
+    )
+    with pytest.raises(ValueError, match="free/legal unrestricted camping"):
+        validate_source_consistency(hallucinated_free_camp, topic, sources)
+
+    # 4. Numbered series TopPill renders AFTER HookBanner fades (1.40s-3.60s) with zero t=0 overlap
+    words = build_word_timings("Never pitch your tent inside a canyon.", [], timeline_offset=0.0, clip_duration=4.0)
+    beats = [BeatAudio(index=0, text="Never pitch your tent inside a canyon.", audio_path=tmp_path / "b.wav", start=0.0, duration=4.0, words=words)]
+    ass_path = generate_shorts_karaoke_ass(
+        beats,
+        tmp_path / "v6_series.ass",
+        pill_label="TRAP #05",
+        hook_banner="DRY CANYON TRAP",
+    )
+    ass_text = ass_path.read_text(encoding="utf-8")
+    assert "Dialogue: 2,0:00:00.00,0:00:01.35,HookBanner" in ass_text
+    assert "Dialogue: 1,0:00:01.40,0:00:03.60,TopPill" in ass_text
+    assert "TRAP #05" in ass_text
+
+    # 5. Bridge Short description has Related Video pointer, no 4K, no dead youtu.be URL
+    bridge_topic = ShortTopic(
+        topic_id="bridge_doc_patagonia",
+        series="WILD_STAYS",
+        subject="Patagonia Windstorms",
+        angle_hook="Katabatic gusts flatten tents in seconds",
+        visual_queries=("patagonia wind mountain",),
+        location_name="Torres del Paine, Chile",
+        related_video_id="doc12345678",
+        related_video_title="Patagonia's Deadliest Wind Corridor",
+    )
+    bridge_desc = build_short_description(polished, bridge_topic, sources)
+    assert "Related Video" in bridge_desc
+    assert "Patagonia's Deadliest Wind Corridor" in bridge_desc
+    assert "4K" not in bridge_desc
+    assert "https://youtu.be/" not in bridge_desc
+
+
+def test_v6_trend_radar_clickfarm_dedup_english_and_pexels_shootability(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    import campuncharted.trend_radar as trend_mod
+    from campuncharted.trend_radar import (
+        MIN_COMMENT_VIEW_RATIO,
+        MIN_LIKE_VIEW_RATIO,
+        canonical_outlier_title,
+        is_clickfarm_spam,
+        is_english_title,
+        is_idea_pexels_shootable,
+        scan_youtube_camping_trends,
+    )
+
+    assert MIN_LIKE_VIEW_RATIO == 0.015
+    assert MIN_COMMENT_VIEW_RATIO == 0.0005
+
+    # 1. Clickfarm spam filter catches bought views (low like/view or low comment/view)
+    assert is_clickfarm_spam(views=1_200_000, likes=3_600, comments=120) is True  # 0.30% likes, 0.01% comments
+    assert is_clickfarm_spam(views=500_000, likes=12_000, comments=50) is True   # 2.4% likes, 0.01% comments
+    assert is_clickfarm_spam(views=200_000, likes=2_000, comments=400) is True   # 1.0% likes, 0.20% comments
+    assert is_clickfarm_spam(views=200_000, likes=6_000, comments=300) is False  # 3.0% likes, 0.15% comments
+
+    # 2. English language guard rejects non-English viral spam while keeping real English titles
+    assert is_english_title("Never Pitch Your Tent Under Dead Pine Trees #shorts") is True
+    assert is_english_title("Solo Winter Camping in Montana Snowstorm") is True
+    assert is_english_title("Kış Kampında Çadır Kurarken Yapılan En Büyük Hata") is False
+    assert is_english_title("Cómo acampar en la montaña sin pasar frío en invierno") is False
+    assert is_english_title("Cắm trại một mình trong rừng sâu giữa cơn bão") is False
+    assert is_english_title("Зимний кемпинг в горах при минус 30") is False
+
+    # 3. Canonical title deduplication normalizes hashtags/punctuation/casing
+    assert canonical_outlier_title("Solo Camping In Rain! #shorts #camping") == canonical_outlier_title(
+        "solo camping in rain #fyp"
+    )
+
+    # 4. Pexels shootability check blocks DIY/urban/household concepts offline and probes Pexels when key + store given
+    assert is_idea_pexels_shootable(
+        ["diy plastic bottle jerrycan camp sink", "camping forest"],
+        subject="Plastic Jerrycan Sink DIY",
+        pexels_api_key="",
+    ) is False
+    assert is_idea_pexels_shootable(
+        ["winter camping tent snowstorm", "alpine pine trees blizzard"],
+        subject="Snow Storm Tent Pitch",
+        pexels_api_key="",
+    ) is True
+
+    probe_store = StateStore(tmp_path / "pexels_probe_state")
+
+    def _fake_search_pexels(query: str, *, orientation: str, api_key: str, store: StateStore, per_page: int, session=None):
+        if "lightning" in query.lower():
+            return [{"id": 999, "duration": 8}]
+        return []
+
+    monkeypatch.setattr(trend_mod, "search_pexels", _fake_search_pexels)
+    assert is_idea_pexels_shootable(
+        ["storm lightning mountain tent", "dark clouds ridge"],
+        subject="Lightning Tent Mistake",
+        pexels_api_key="fake_key",
+        store=probe_store,
+    ) is True
+    assert is_idea_pexels_shootable(
+        ["completely nonexistent xyzzy footage"],
+        subject="Obscure Invisible Concept",
+        pexels_api_key="fake_key",
+        store=probe_store,
+    ) is False
+
+    # 5. scan_youtube_camping_trends filters clickfarm spam, non-English, and duplicate titles
+    class _Exec:
+        def __init__(self, payload: dict):
+            self._payload = payload
+
+        def execute(self) -> dict:
+            return self._payload
+
+    class FakeYouTube:
+        def search(self):
+            return self
+
+        def list(self, **kwargs):
+            if "q" in kwargs:
+                return _Exec(
+                    {
+                        "items": [
+                            {"id": {"videoId": "spam_vid"}},
+                            {"id": {"videoId": "tr_vid"}},
+                            {"id": {"videoId": "dup_1"}},
+                            {"id": {"videoId": "dup_2"}},
+                            {"id": {"videoId": "good_2"}},
+                        ]
+                    }
+                )
+            if "id" in kwargs and "contentDetails" in kwargs.get("part", ""):
+                return _Exec(
+                    {
+                        "items": [
+                            {
+                                "id": "spam_vid",
+                                "snippet": {"title": "Crazy Camping Trick #shorts", "channelId": "ch_spam", "channelTitle": "SpamFarm", "publishedAt": "2026-12-01T00:00:00Z"},
+                                "statistics": {"viewCount": "1000000", "likeCount": "3000", "commentCount": "100"},
+                                "contentDetails": {"duration": "PT35S"},
+                            },
+                            {
+                                "id": "tr_vid",
+                                "snippet": {"title": "Ormanda Çadır Kurarken Bunu Asla Yapma", "channelId": "ch_tr", "channelTitle": "KampTR", "publishedAt": "2026-12-01T00:00:00Z"},
+                                "statistics": {"viewCount": "250000", "likeCount": "12000", "commentCount": "400"},
+                                "contentDetails": {"duration": "PT30S"},
+                            },
+                            {
+                                "id": "dup_1",
+                                "snippet": {"title": "Never Pitch Your Tent In a Dry Creek #shorts", "channelId": "ch_a", "channelTitle": "WildA", "publishedAt": "2026-12-01T00:00:00Z"},
+                                "statistics": {"viewCount": "180000", "likeCount": "7200", "commentCount": "320"},
+                                "contentDetails": {"duration": "PT38S"},
+                            },
+                            {
+                                "id": "dup_2",
+                                "snippet": {"title": "Never Pitch Your Tent In a Dry Creek!! #camping", "channelId": "ch_b", "channelTitle": "WildB", "publishedAt": "2026-12-01T00:00:00Z"},
+                                "statistics": {"viewCount": "120000", "likeCount": "4800", "commentCount": "200"},
+                                "contentDetails": {"duration": "PT36S"},
+                            },
+                            {
+                                "id": "good_2",
+                                "snippet": {"title": "Why Cold Ground Freezes Your Sleeping Bag", "channelId": "ch_c", "channelTitle": "AlpineC", "publishedAt": "2026-12-01T00:00:00Z"},
+                                "statistics": {"viewCount": "95000", "likeCount": "3800", "commentCount": "190"},
+                                "contentDetails": {"duration": "PT42S"},
+                            },
+                        ]
+                    }
+                )
+            return _Exec(
+                {
+                    "items": [
+                        {"id": cid, "statistics": {"subscriberCount": "15000"}}
+                        for cid in ("ch_spam", "ch_tr", "ch_a", "ch_b", "ch_c")
+                    ]
+                }
+            )
+
+        def videos(self):
+            return self
+
+        def channels(self):
+            return self
+
+    outliers = scan_youtube_camping_trends(FakeYouTube(), queries=["camping safety"])
+    outlier_ids = [o["video_id"] for o in outliers]
+    assert "spam_vid" not in outlier_ids
+    assert "tr_vid" not in outlier_ids
+    assert outlier_ids == ["dup_1", "good_2"]
+
+
+def test_v6_catalog_dedup_hypothermia_cooldown_and_high_stakes_wild_stays(tmp_path: Path) -> None:
+    from campuncharted.config import HYPOTHERMIA_COOLDOWN_SHORTS, SHORTS_ACTIVE_VIRAL_SERIES
+    from campuncharted.state_store import detect_topic_themes
+    from campuncharted.topic_catalog import SHORT_TOPICS, pick_next_short_topic
+
+    # 1. Duplicate catalog topics removed
+    all_ids = {t.topic_id for t in SHORT_TOPICS}
+    assert "mistake_mylar_blanket_air_gap" not in all_ids
+    assert "nature_lenticular_cloud_ridge_wind" not in all_ids
+
+    # 2. High-stakes WILD_STAYS re-enabled while soft sightseeing WILD_STAYS stay marked high_stakes=False
+    assert "WILD_STAYS" in SHORTS_ACTIVE_VIRAL_SERIES
+    wild_topics = [t for t in SHORT_TOPICS if t.series == "WILD_STAYS"]
+    assert any(t.high_stakes for t in wild_topics)
+    assert any(not t.high_stakes for t in wild_topics)
+
+    store = StateStore(tmp_path / "v6_cat_state")
+    picked_wild = pick_next_short_topic(store, series_override="WILD_STAYS")
+    assert picked_wild.series == "WILD_STAYS"
+    assert picked_wild.high_stakes is True
+
+    # 3. Near-duplicate guard applies to unused_evergreen topics too
+    store_dup = StateStore(tmp_path / "v6_dup_state")
+    store_dup.record_topic(
+        topic_id="trend_custom_widowmaker_dead_standing_trees",
+        series="CAMP_MISTAKES",
+        title="Dead Standing Trees Widowmakers Above Campsites",
+        video_id="vid_dup_widow",
+        format_type="short",
+    )
+    picked_cm = pick_next_short_topic(store_dup, series_override="CAMP_MISTAKES")
+    assert picked_cm.topic_id != "mistake_widowmaker_trees"
+
+    # 4. Hypothermia theme cooldown blocks cold/hypothermia topics for HYPOTHERMIA_COOLDOWN_SHORTS Shorts
+    assert HYPOTHERMIA_COOLDOWN_SHORTS == 4
+    assert "hypothermia" in detect_topic_themes("mistake_cotton_kills", "Cotton Kills Hypothermia in Cold Rain")
+
+    store_hypo = StateStore(tmp_path / "v6_hypo_state")
+    store_hypo.record_topic(
+        topic_id="mistake_cotton_kills_recent",
+        series="CAMP_MISTAKES",
+        title="Why Cotton Kills in Cold Backcountry Rain Hypothermia",
+        video_id="vid_hypo_1",
+        format_type="short",
+    )
+    assert store_hypo.is_theme_in_cooldown("hypothermia", cooldown_shorts=HYPOTHERMIA_COOLDOWN_SHORTS) is True
+
+    picked_during_cooldown = pick_next_short_topic(store_hypo, series_override="CAMP_MISTAKES")
+    assert "hypothermia" not in detect_topic_themes(
+        picked_during_cooldown.topic_id,
+        picked_during_cooldown.subject,
+        picked_during_cooldown.angle_hook,
+    )
+
+    # After 4 non-hypothermia Shorts, cooldown clears
+    for idx in range(HYPOTHERMIA_COOLDOWN_SHORTS):
+        store_hypo.record_topic(
+            topic_id=f"nature_clear_{idx}",
+            series="EXTREME_WEATHER_NATURE",
+            title=f"Desert Slot Canyon Flash Flood Safety Rule {idx}",
+            video_id=f"vid_clear_{idx}",
+            format_type="short",
+        )
+    assert store_hypo.is_theme_in_cooldown("hypothermia", cooldown_shorts=HYPOTHERMIA_COOLDOWN_SHORTS) is False
+
+    # 5. Series episode numbering increments per series cleanly
+    assert store_hypo.next_series_episode_number("CAMP_MISTAKES") == 2
+    assert store_hypo.next_series_episode_number("EXTREME_WEATHER_NATURE") == 5
+    assert store_hypo.next_series_episode_number("WILD_STAYS") == 1

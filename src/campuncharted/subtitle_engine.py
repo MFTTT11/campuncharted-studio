@@ -225,13 +225,22 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     events: list[str] = []
 
     if hook_banner.strip():
-        # Clean, single-focus 0.0-1.35s scroll-stopper (no competing TopPill clutter during the opening hook!)
+        # Clean, single-focus 0.0-1.35s scroll-stopper (zero competing TopPill clutter at t=0!)
         hook_words = hook_banner.strip().upper().split()[:3]
         clean_hook = escape_ass_text(" ".join(hook_words)[:18])
         events.append(
             f"Dialogue: 2,{format_ass_time(0.0)},{format_ass_time(1.35)},HookBanner,,0,0,0,,"
             f"{{\\fscx86\\fscy86\\t(0,95,\\fscx106\\fscy106)\\t(95,165,\\fscx100\\fscy100)\\fad(0,160)}}{clean_hook}"
         )
+        # If pill_label carries a numbered series identity (e.g. RULE #06, TRAP #03, HACK #04, WILD #02) or FULL DOC,
+        # display it softly AFTER HookBanner clears so the screen stays clean while building series recognition!
+        pill_upper = pill_label.strip().upper()
+        if pill_upper and ("#" in pill_upper or pill_upper.startswith("FULL DOC")):
+            clean_pill = escape_ass_text(pill_upper[:24])
+            events.append(
+                f"Dialogue: 1,{format_ass_time(1.40)},{format_ass_time(3.60)},TopPill,,0,0,0,,"
+                f"{{\\fad(140,260)}}{clean_pill}"
+            )
     elif pill_label.strip():
         clean_pill = escape_ass_text(pill_label.strip().upper()[:26])
         events.append(

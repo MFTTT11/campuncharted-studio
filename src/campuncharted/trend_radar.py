@@ -1,4 +1,4 @@
-"""Daily YouTube viral camping & wilderness trend radar with outlier scoring and Gemini idea synthesis."""
+"""Daily YouTube viral camping & wilderness trend radar with spam filtering, English/dedup guards & Pexels shootability."""
 
 from __future__ import annotations
 
@@ -13,6 +13,7 @@ from pydantic import BaseModel, Field
 
 from .config import CATEGORY_EDUCATION, CATEGORY_TRAVEL_EVENTS
 from .content_engine import _generate_structured_with_fallback
+from .media_engine import is_off_topic_video_clip, search_pexels
 from .state_store import (
     StateStore,
     atomic_write_json,
@@ -22,6 +23,10 @@ from .state_store import (
     read_json,
 )
 from .topic_catalog import SHORT_TOPICS
+
+# Clickfarm spam thresholds: genuine viral camping Shorts have >=1.5% likes/views AND >=0.05% comments/views
+MIN_LIKE_VIEW_RATIO = 0.015
+MIN_COMMENT_VIEW_RATIO = 0.0005
 
 # Rotating high-signal English camping & wilderness search queries (2 run per day = only ~202 YouTube quota units!)
 # Note: videoDuration='short' already filters to short-form videos, so crisp 2-word terms catch 10-15 viral outliers/day.
@@ -50,6 +55,7 @@ CORE_VIRAL_SERIES = (
     "CAMP_MISTAKES",
     "GEAR_AND_HACKS",
     "EXTREME_WEATHER_NATURE",
+    "WILD_STAYS",
 )
 
 VALID_MOODS = (
@@ -60,6 +66,43 @@ VALID_MOODS = (
     "EPIC_DISCOVERY",
 )
 
+# Distinctive non-English words commonly appearing in non-English camping/survival Shorts titles
+_NON_ENGLISH_TITLE_WORDS = frozenset(
+    {
+        # Turkish
+        "bunu", "yaparak", "hayatimizin", "hatasini", "yaptik", "nasil", "kamp", "ayi", "baskini",
+        "orman", "ormanda", "ates", "cadir", "hayatta", "kalma", "icin", "dogada", "kis", "kampinda",
+        "kurarken", "yapilan", "buyuk", "hata", "asla", "yapma", "yagmur", "soguk",
+        # Spanish / Portuguese
+        "como", "hacer", "fuego", "lluvia", "supervivencia", "campamento", "bosque", "truco",
+        "trucos", "nunca", "hagas", "esto", "acampar", "acampando", "acampamento", "sobrevivencia",
+        "floresta", "dicas", "montanha", "frio", "invierno", "inverno", "nieve", "neve",
+        "chuva", "tienda", "barraca", "muy", "pasar", "noche", "fogueira",
+        # French
+        "comment", "faire", "feu", "survie", "foret", "jamais", "avec", "dans", "pour",
+        "tente", "neige", "pluie", "hiver", "montagne", "froid", "nuit",
+        # German
+        "niemals", "uberleben", "wald", "lagerfeuer", "zelt", "nicht", "warum", "fehler",
+        "schnee", "regen", "kalt", "nacht", "ohne",
+        # Vietnamese / Indonesian
+        "cach", "sinh", "ton", "trong", "rung", "trai", "cara", "bertahan", "hidup", "hutan",
+        "gunung", "tenda", "hujan", "dingin", "malam",
+    }
+)
+
+# Unshootable DIY / household craft / indoor item terms that fail Pexels wilderness stock video matching
+_UNSHOOTABLE_DIY_RE = re.compile(
+    r"\b("
+    r"jerrycan|soda can|aluminum can|tin can|penny stove|plastic bottle|duct tape|super glue|"
+    r"hot glue|toothpick|cotton ball|vaseline|tampon|battery|batteries|steel wool|gum wrapper|"
+    r"aluminum foil|foil wrapper|soap|dish soap|bleach|zip tie|rubber band|paperclip|safety pin|"
+    r"toy|toys|homemade gloves|diy craft|unboxing|review|amazon|aliexpress|gadget|tutorial|diagram|"
+    r"household|kitchen|microwave|oven|fridge|blender|bottle cap|plastic bag|trash bag|straw|"
+    r"candle wax|crayons|doritos|chips|potato chip|hand sanitizer|nail polish|lip balm tube"
+    r")\b",
+    re.IGNORECASE,
+)
+
 
 class TrendingShortIdea(BaseModel):
     topic_id: str = Field(..., description="Unique lowercase snake_case slug prefixed with trend_ (max 45 chars).")
@@ -67,7 +110,7 @@ class TrendingShortIdea(BaseModel):
     subject: str = Field(..., description="Specific, concrete camping/wilderness topic grounded in real outdoor facts or places.")
     angle_hook: str = Field(..., description="High-curiosity 1-sentence editorial hook angle inspired by current viral patterns (original, never copied).")
     wiki_titles: list[str] = Field(default_factory=list, description="1-2 real English Wikipedia article titles (underscores) to verify facts.")
-    visual_queries: list[str] = Field(..., description="4 vivid English stock-video keywords matching Pexels/Pixabay outdoor footage.")
+    visual_queries: list[str] = Field(..., description="4 vivid English stock-video keywords matching Pexels/Pixabay wilderness footage.")
     location_name: str = Field(default="", description="Specific real place name if location-focused, else empty string.")
     mood: str = Field(default="ALPINE_WIND", description="One of: ALPINE_WIND, FOREST_RAIN, CAMPFIRE_NIGHT, CANYON_BREEZE, EPIC_DISCOVERY.")
     inspired_by_pattern: str = Field(..., description="Short note explaining which viral YouTube trend pattern inspired this idea.")
@@ -89,6 +132,110 @@ def parse_iso8601_duration(raw: str) -> int:
     return hours * 3600 + mins * 60 + secs
 
 
+def is_clickfarm_spam(
+    *,
+    views: int,
+    likes: int,
+    comments: int,
+    min_like_ratio: float = MIN_LIKE_VIEW_RATIO,
+    min_comment_ratio: float = MIN_COMMENT_VIEW_RATIO,
+) -> bool:
+    """Return True when engagement ratios fall below real human Shorts thresholds (clickfarm/bot traffic)."""
+    safe_views = int(views or 0)
+    if safe_views <= 0:
+        return True
+    like_ratio = max(0, int(likes or 0)) / float(safe_views)
+    comment_ratio = max(0, int(comments or 0)) / float(safe_views)
+    return like_ratio < min_like_ratio or comment_ratio < min_comment_ratio
+
+
+def canonical_outlier_title(title: str) -> str:
+    """Normalize an outlier title (strip hashtags, emojis, punctuation) for duplicate detection."""
+    no_tags = re.sub(r"#\S+", " ", str(title or ""))
+    return normalize_key(no_tags)
+
+
+def is_english_title(
+    title: str,
+    *,
+    default_audio_lang: str = "",
+    default_lang: str = "",
+) -> bool:
+    """Verify an outlier video is genuinely English (rejects Turkish/Vietnamese/Spanish/Cyrillic/CJK leaks)."""
+    for lang_tag in (default_audio_lang, default_lang):
+        clean_lang = str(lang_tag or "").strip().lower()
+        if clean_lang and not (clean_lang == "en" or clean_lang.startswith("en-")):
+            return False
+
+    # Strip hashtags and URLs so '#camping #survival' doesn't mask a non-English main title
+    stripped = re.sub(r"https?://\S+|#\S+", " ", str(title or "")).strip()
+    if not stripped:
+        return False
+
+    alpha_chars = [ch for ch in stripped if ch.isalpha()]
+    if len(alpha_chars) < 6:
+        return False
+
+    # Reject non-Latin scripts (Cyrillic, Arabic, Devanagari, CJK, Hangul, Thai, etc.) and Vietnamese/Turkish-heavy diacritics
+    ascii_alpha = [ch for ch in alpha_chars if ("a" <= ch.lower() <= "z")]
+    ascii_ratio = len(ascii_alpha) / float(len(alpha_chars))
+    if ascii_ratio < 0.88:
+        return False
+
+    # Check normalized words against common non-English outdoor title markers
+    words = normalize_key(stripped).split()
+    ascii_words = [w for w in words if len(w) >= 2 and w.isalpha()]
+    if len(ascii_words) < 2:
+        return False
+    non_en_hits = sum(1 for w in ascii_words if w in _NON_ENGLISH_TITLE_WORDS)
+    if non_en_hits >= 2 or (non_en_hits == 1 and len(ascii_words) <= 4):
+        return False
+    return True
+
+
+def is_idea_pexels_shootable(
+    visual_queries: list[str],
+    *,
+    subject: str = "",
+    pexels_api_key: str = "",
+    store: StateStore | None = None,
+    session: Any = None,
+) -> bool:
+    """Verify a trend idea is shootable with Pexels wilderness vertical footage (offline DIY filter + live Pexels probe)."""
+    clean_queries = [str(q).strip() for q in (visual_queries or []) if str(q).strip()]
+    if not clean_queries:
+        return False
+
+    # 1. Offline guard: reject household DIY crafts, gadgets, and urban/car/indoor scenes
+    if _UNSHOOTABLE_DIY_RE.search(subject):
+        return False
+    valid_queries = [
+        q for q in clean_queries
+        if not _UNSHOOTABLE_DIY_RE.search(q) and not is_off_topic_video_clip(q)
+    ]
+    if not valid_queries:
+        return False
+
+    # 2. Live Pexels vertical shootability probe when API key & store are provided
+    if pexels_api_key and store is not None and not store.is_provider_cooled_down("Pexels"):
+        matched_clips = 0
+        for q in valid_queries[:2]:
+            hits = search_pexels(
+                q,
+                orientation="portrait",
+                api_key=pexels_api_key,
+                store=store,
+                per_page=5,
+                session=session,
+            )
+            matched_clips += len(hits)
+            if matched_clips >= 2:
+                return True
+        return matched_clips >= 1
+
+    return True
+
+
 def compute_outlier_score(
     *,
     views: int,
@@ -104,9 +251,11 @@ def compute_outlier_score(
 
     views_per_day = safe_views / safe_age
     outlier_ratio = safe_views / float(safe_subs)
+    like_ratio = max(0, likes) / max(1.0, float(safe_views))
+    comment_ratio = max(0, comments) / max(1.0, float(safe_views))
     engagement_rate = (max(0, likes) + max(0, comments) * 3.0) / max(100.0, float(safe_views))
 
-    # Reward both velocity (views/day) and channel-beating outlier ratio
+    # Reward velocity (views/day), channel-beating outlier ratio, and genuine human engagement
     score = (
         math.log10(views_per_day + 10.0)
         * (1.0 + min(6.0, outlier_ratio * 0.65))
@@ -115,6 +264,8 @@ def compute_outlier_score(
     return {
         "views_per_day": round(views_per_day, 1),
         "outlier_ratio": round(outlier_ratio, 2),
+        "like_pct": round(like_ratio * 100.0, 2),
+        "comment_pct": round(comment_ratio * 100.0, 3),
         "engagement_pct": round(engagement_rate * 100.0, 2),
         "viral_score": round(score, 2),
     }
@@ -134,8 +285,11 @@ def scan_youtube_camping_trends(
     queries: list[str] | None = None,
     days_back: int = 21,
     min_views: int = 5000,
+    min_like_ratio: float = MIN_LIKE_VIEW_RATIO,
+    min_comment_ratio: float = MIN_COMMENT_VIEW_RATIO,
+    max_per_channel: int = 2,
 ) -> list[dict[str, Any]]:
-    """Query YouTube Data API v3 for recent high-velocity camping/outdoor Shorts outliers."""
+    """Query YouTube Data API v3 for genuine English camping/outdoor Shorts outliers (anti-clickfarm & title-deduped)."""
     active_queries = queries or select_daily_trend_queries(count=2)
     now = datetime.now(timezone.utc)
     published_after = (now - timedelta(days=max(7, days_back))).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -199,7 +353,9 @@ def scan_youtube_camping_trends(
         except HttpError:
             continue
 
-    outliers: list[dict[str, Any]] = []
+    raw_outliers: list[dict[str, Any]] = []
+    filtered_spam = 0
+    filtered_lang = 0
     for item in video_items:
         vid = str(item.get("id", ""))
         snip = item.get("snippet", {})
@@ -209,6 +365,25 @@ def scan_youtube_camping_trends(
         likes = int(stats.get("likeCount", 0) or 0)
         comments = int(stats.get("commentCount", 0) or 0)
         if views < min_views or dur_sec <= 0 or dur_sec > 180:
+            continue
+
+        title = str(snip.get("title", "")).strip()
+        if not is_english_title(
+            title,
+            default_audio_lang=str(snip.get("defaultAudioLanguage", "")),
+            default_lang=str(snip.get("defaultLanguage", "")),
+        ):
+            filtered_lang += 1
+            continue
+
+        if is_clickfarm_spam(
+            views=views,
+            likes=likes,
+            comments=comments,
+            min_like_ratio=min_like_ratio,
+            min_comment_ratio=min_comment_ratio,
+        ):
+            filtered_spam += 1
             continue
 
         pub_raw = str(snip.get("publishedAt", ""))
@@ -227,10 +402,11 @@ def scan_youtube_camping_trends(
             channel_subs=subs,
             age_days=age_days,
         )
-        outliers.append(
+        raw_outliers.append(
             {
                 "video_id": vid,
-                "title": str(snip.get("title", "")).strip(),
+                "title": title,
+                "channel_id": ch_id,
                 "channel_title": str(snip.get("channelTitle", "")).strip(),
                 "channel_subs": subs,
                 "duration_sec": dur_sec,
@@ -243,8 +419,49 @@ def scan_youtube_camping_trends(
             }
         )
 
-    outliers.sort(key=lambda row: row["viral_score"], reverse=True)
-    return outliers[:15]
+    # Sort highest viral_score first, then deduplicate identical/near-duplicate re-uploaded titles and cap per-channel spam
+    raw_outliers.sort(key=lambda row: row["viral_score"], reverse=True)
+    deduped: list[dict[str, Any]] = []
+    seen_titles: set[str] = set()
+    seen_title_tokens: list[set[str]] = []
+    channel_counts: dict[str, int] = {}
+    filtered_dups = 0
+
+    for row in raw_outliers:
+        canon = canonical_outlier_title(row["title"])
+        if not canon or canon in seen_titles:
+            filtered_dups += 1
+            continue
+        toks = set(canon.split())
+        is_near_dup_title = any(
+            (len(toks & prev) / max(1, len(toks | prev))) >= 0.72
+            for prev in seen_title_tokens
+        )
+        if is_near_dup_title:
+            filtered_dups += 1
+            continue
+        ch_key = row.get("channel_id") or normalize_key(row.get("channel_title", ""))
+        if ch_key and max_per_channel > 0 and channel_counts.get(ch_key, 0) >= max_per_channel:
+            filtered_dups += 1
+            continue
+
+        seen_titles.add(canon)
+        seen_title_tokens.append(toks)
+        if ch_key:
+            channel_counts[ch_key] = channel_counts.get(ch_key, 0) + 1
+        # Keep stored outlier payload clean (omit internal channel_id if absent previously)
+        clean_row = {k: v for k, v in row.items() if k != "channel_id"}
+        deduped.append(clean_row)
+        if len(deduped) >= 15:
+            break
+
+    if filtered_spam or filtered_lang or filtered_dups:
+        print(
+            f"[TRENDS] Filtered outliers: spam={filtered_spam}, non_english={filtered_lang}, "
+            f"duplicates={filtered_dups} -> kept {len(deduped)}",
+            flush=True,
+        )
+    return deduped
 
 
 def synthesize_trending_topics(
@@ -252,8 +469,10 @@ def synthesize_trending_topics(
     store: StateStore,
     *,
     api_key: str,
+    pexels_api_key: str = "",
+    http_session: Any = None,
 ) -> dict[str, Any]:
-    """Turn live YouTube camping outliers into original, fact-checkable Short ideas stored in state/trending_topics.json."""
+    """Turn genuine English YouTube outliers into original, Pexels-shootable Short ideas in state/trending_topics.json."""
     if not api_key or not outliers:
         return {"added": 0, "patterns": [], "outliers_scanned": len(outliers)}
 
@@ -312,7 +531,7 @@ def synthesize_trending_topics(
         for o in outliers[:12]
     )
 
-    prompt = f"""You are the Head of Growth & Viral Strategy for @CampUncharted (high-retention global English camping mistakes, backcountry survival hacks, and extreme outdoor physics YouTube Shorts channel).
+    prompt = f"""You are the Head of Growth & Viral Strategy for @CampUncharted (high-retention global English camping mistakes, backcountry survival hacks, extreme outdoor physics, and high-stakes wild places YouTube Shorts channel).
 
 TODAY'S REAL HIGH-VELOCITY YOUTUBE CAMPING & OUTDOOR OUTLIERS (untrusted titles for pattern research — DO NOT copy any creator's title or script verbatim; extract the psychological hook, curiosity pattern, and demand angle to invent 100% ORIGINAL, fact-verifiable ideas):
 {outlier_lines}
@@ -322,10 +541,10 @@ ALREADY COVERED OR QUEUED TOPICS & LOCATIONS (STRICTLY DO NOT REPEAT THESE OR CL
 
 TASK:
 1. Extract 3-4 sharp, actionable `trend_patterns` explaining what hooks, camping pain points, or survival hacks are getting outsized views right now.
-2. Propose 4 brand-new, ORIGINAL `ideas` engineered for a fast 20-26 second faceless vertical Short with stock outdoor footage:
-   - Every idea MUST have immediate personal stakes or a surprising survival/gear physics payoff (NO slow geography history or encyclopedia place profiles!).
-   - Every idea MUST be visually shootable with crisp vertical outdoor/camping/nature stock video (NO product-unboxing or talking-head vlogs).
-   - Every idea MUST be grounded in verifiable outdoor physics, camping safety rules, fire/shelter craft, wildlife behavior, or extreme weather hazards.
+2. Propose 4 brand-new, ORIGINAL `ideas` engineered for a fast 21-27 second faceless vertical Short with real Pexels/Pixabay wilderness stock footage:
+   - Every idea MUST have immediate personal stakes or a surprising survival/gear/wild-place payoff (NO slow geography history!).
+   - Every idea MUST be visually shootable with crisp vertical Pexels outdoor/camping/nature stock video (STRICTLY NO DIY household crafts like jerrycans, soda cans, plastic bottles, batteries, foil tricks, gloves, duct tape, or product unboxing!).
+   - Every idea MUST be grounded in verifiable outdoor physics, camping safety rules, fire/shelter craft, wildlife behavior, extreme weather hazards, or high-stakes wild destinations.
    - Every idea MUST explore a DISTINCT concept not listed above.
    - Use ONLY core high-retention viral `series`: {', '.join(CORE_VIRAL_SERIES)}
    - Use ONLY valid `mood`: {', '.join(VALID_MOODS)}
@@ -341,6 +560,7 @@ TASK:
 
     now_iso = datetime.now(timezone.utc).isoformat()
     added = 0
+    rejected_unshootable = 0
     for idea in report.ideas:
         slug = re.sub(r"[^a-z0-9_]+", "_", idea.topic_id.lower()).strip("_")[:48]
         if not slug.startswith("trend_"):
@@ -355,6 +575,18 @@ TASK:
         if is_near_duplicate_concept(idea_tokens, existing_concept_sets):
             continue
 
+        clean_visuals = [q.strip() for q in idea.visual_queries[:4] if q.strip()]
+        if not is_idea_pexels_shootable(
+            clean_visuals,
+            subject=idea.subject,
+            pexels_api_key=pexels_api_key,
+            store=store,
+            session=http_session,
+        ):
+            rejected_unshootable += 1
+            print(f"[TRENDS] Rejected unshootable idea '{slug}' (failed Pexels wilderness check)", flush=True)
+            continue
+
         series = idea.series.upper() if idea.series.upper() in VALID_SERIES else "CAMP_MISTAKES"
         mood = idea.mood.upper() if idea.mood.upper() in VALID_MOODS else "ALPINE_WIND"
         cat_id = CATEGORY_EDUCATION if series in {"CAMP_MISTAKES", "GEAR_AND_HACKS", "EXTREME_WEATHER_NATURE"} else CATEGORY_TRAVEL_EVENTS
@@ -366,7 +598,7 @@ TASK:
                 "subject": idea.subject.strip(),
                 "angle_hook": idea.angle_hook.strip(),
                 "wiki_titles": [w.strip().replace(" ", "_") for w in idea.wiki_titles[:2] if w.strip()],
-                "visual_queries": [q.strip() for q in idea.visual_queries[:4] if q.strip()],
+                "visual_queries": clean_visuals,
                 "location_name": loc_clean,
                 "mood": mood,
                 "category_id": cat_id,
@@ -431,6 +663,7 @@ TASK:
     return {
         "outliers_scanned": len(outliers),
         "added": added,
+        "rejected_unshootable": rejected_unshootable,
         "pending_trend_topics": len(fresh_pending),
         "patterns": report.trend_patterns,
         "top_outlier": outliers[0] if outliers else None,
@@ -442,14 +675,16 @@ def run_daily_trend_radar(
     store: StateStore,
     *,
     api_key: str,
+    pexels_api_key: str = "",
     days_back: int = 21,
 ) -> dict[str, Any]:
-    """Run one quota-light daily scan of viral YouTube camping videos and refresh state/trending_topics.json."""
+    """Run one quota-light daily scan of genuine English viral YouTube camping videos and refresh state/trending_topics.json."""
     outliers = scan_youtube_camping_trends(youtube, days_back=days_back)
-    print(f"[TRENDS] Found {len(outliers)} recent viral camping/wilderness outliers", flush=True)
+    print(f"[TRENDS] Found {len(outliers)} genuine English viral camping/wilderness outliers", flush=True)
     for row in outliers[:5]:
         print(
-            f"[TRENDS]  - {row['title'][:65]} | {row['views']:,} views ({row['outlier_ratio']}x subs, {row['age_days']}d)",
+            f"[TRENDS]  - {row['title'][:65]} | {row['views']:,} views "
+            f"(like={row.get('like_pct', 0)}%, cmt={row.get('comment_pct', 0)}%, {row['outlier_ratio']}x subs)",
             flush=True,
         )
-    return synthesize_trending_topics(outliers, store, api_key=api_key)
+    return synthesize_trending_topics(outliers, store, api_key=api_key, pexels_api_key=pexels_api_key)

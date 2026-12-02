@@ -7,8 +7,20 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Any
 
-from .config import CATEGORY_EDUCATION, CATEGORY_TRAVEL_EVENTS, DEFAULT_SERIES_WEIGHTS, SHORTS_ACTIVE_VIRAL_SERIES
-from .state_store import StateStore, concept_tokens, is_near_duplicate_concept, normalize_key
+from .config import (
+    CATEGORY_EDUCATION,
+    CATEGORY_TRAVEL_EVENTS,
+    DEFAULT_SERIES_WEIGHTS,
+    HYPOTHERMIA_COOLDOWN_SHORTS,
+    SHORTS_ACTIVE_VIRAL_SERIES,
+)
+from .state_store import (
+    StateStore,
+    concept_tokens,
+    detect_topic_themes,
+    is_near_duplicate_concept,
+    normalize_key,
+)
 
 
 @dataclass(frozen=True)
@@ -27,6 +39,7 @@ class ShortTopic:
     extra_tags: tuple[str, ...] = ()
     related_video_id: str = ""
     related_video_title: str = ""
+    high_stakes: bool = True
 
 
 @dataclass(frozen=True)
@@ -236,17 +249,6 @@ SHORT_TOPICS: tuple[ShortTopic, ...] = (
         extra_tags=("camping safety", "camp stove", "survival mistakes"),
     ),
     ShortTopic(
-        topic_id="mistake_mylar_blanket_air_gap",
-        series="GEAR_AND_HACKS",
-        subject="Why Wrapping a Foil Emergency Blanket Tightly Against Your Body Backfires",
-        angle_hook="Wrapping a survival foil blanket skin-tight loses the air pocket that reflects body heat",
-        wiki_titles=("Space_blanket", "Thermal_radiation"),
-        visual_queries=("winter hiker cold mountain", "emergency camp shelter forest", "frosty morning forest camp", "campfire warmth wilderness"),
-        mood="ALPINE_WIND",
-        category_id=CATEGORY_EDUCATION,
-        extra_tags=("survival hacks", "emergency gear", "winter camping"),
-    ),
-    ShortTopic(
         topic_id="hack_deadman_anchor_snow_sand",
         series="GEAR_AND_HACKS",
         subject="The Buried Deadman Anchor Hack When Tent Stakes Pull Out of Snow or Sand",
@@ -268,19 +270,8 @@ SHORT_TOPICS: tuple[ShortTopic, ...] = (
         category_id=CATEGORY_EDUCATION,
         extra_tags=("bushcraft fire", "wet weather camping", "survival hacks"),
     ),
-    ShortTopic(
-        topic_id="nature_lenticular_cloud_ridge_wind",
-        series="EXTREME_WEATHER_NATURE",
-        subject="Why UFO-Shaped Lenticular Clouds Warn Campers of Extreme Ridge Winds",
-        angle_hook="Smooth saucer clouds hovering over a mountain peak signal violent high-altitude winds ahead",
-        wiki_titles=("Lenticular_cloud",),
-        visual_queries=("lenticular clouds mountain peak", "windy mountain ridge clouds", "camping tent alpine mountains", "dramatic mountain sky sunset"),
-        mood="ALPINE_WIND",
-        category_id=CATEGORY_EDUCATION,
-        extra_tags=("mountain weather", "camping safety", "nature warning"),
-    ),
 
-    # --- SERIES 2: WILD_STAYS (Extraordinary Real Places — High-Curiosity Global Landmarks) ---
+    # --- SERIES 2: WILD_STAYS (Extraordinary Real Places — High-Stakes Extreme Landmarks & Wild Camping Laws) ---
     ShortTopic(
         topic_id="wild_svalbard_polar_bear_law",
         series="WILD_STAYS",
@@ -293,6 +284,7 @@ SHORT_TOPICS: tuple[ShortTopic, ...] = (
         mood="ALPINE_WIND",
         category_id=CATEGORY_TRAVEL_EVENTS,
         extra_tags=("svalbard", "norway", "arctic"),
+        high_stakes=True,
     ),
     ShortTopic(
         topic_id="wild_kawah_ijen_blue_fire",
@@ -305,6 +297,7 @@ SHORT_TOPICS: tuple[ShortTopic, ...] = (
         mood="EPIC_DISCOVERY",
         category_id=CATEGORY_TRAVEL_EVENTS,
         extra_tags=("kawah ijen", "volcano", "indonesia"),
+        high_stakes=True,
     ),
     ShortTopic(
         topic_id="wild_mount_roraima_lost_world",
@@ -317,6 +310,7 @@ SHORT_TOPICS: tuple[ShortTopic, ...] = (
         mood="EPIC_DISCOVERY",
         category_id=CATEGORY_TRAVEL_EVENTS,
         extra_tags=("mount roraima", "south america", "tepui"),
+        high_stakes=False,
     ),
     ShortTopic(
         topic_id="wild_waitomo_glowworm_caves",
@@ -329,6 +323,7 @@ SHORT_TOPICS: tuple[ShortTopic, ...] = (
         mood="EPIC_DISCOVERY",
         category_id=CATEGORY_TRAVEL_EVENTS,
         extra_tags=("waitomo", "new zealand", "caves"),
+        high_stakes=False,
     ),
     ShortTopic(
         topic_id="wild_salar_de_uyuni_mirror",
@@ -341,6 +336,7 @@ SHORT_TOPICS: tuple[ShortTopic, ...] = (
         mood="CANYON_BREEZE",
         category_id=CATEGORY_TRAVEL_EVENTS,
         extra_tags=("salar de uyuni", "bolivia", "salt flats"),
+        high_stakes=False,
     ),
     ShortTopic(
         topic_id="wild_wadi_rum_mars_camp",
@@ -353,6 +349,7 @@ SHORT_TOPICS: tuple[ShortTopic, ...] = (
         mood="CANYON_BREEZE",
         category_id=CATEGORY_TRAVEL_EVENTS,
         extra_tags=("wadi rum", "jordan", "desert camping"),
+        high_stakes=False,
     ),
     ShortTopic(
         topic_id="wild_danakil_depression_ethiopia",
@@ -365,6 +362,7 @@ SHORT_TOPICS: tuple[ShortTopic, ...] = (
         mood="CANYON_BREEZE",
         category_id=CATEGORY_TRAVEL_EVENTS,
         extra_tags=("danakil", "ethiopia", "extreme earth"),
+        high_stakes=True,
     ),
     ShortTopic(
         topic_id="wild_socotra_dragon_blood",
@@ -377,6 +375,7 @@ SHORT_TOPICS: tuple[ShortTopic, ...] = (
         mood="EPIC_DISCOVERY",
         category_id=CATEGORY_TRAVEL_EVENTS,
         extra_tags=("socotra", "alien landscapes", "remote island"),
+        high_stakes=False,
     ),
     ShortTopic(
         topic_id="wild_aogashima_volcano_village",
@@ -389,6 +388,7 @@ SHORT_TOPICS: tuple[ShortTopic, ...] = (
         mood="EPIC_DISCOVERY",
         category_id=CATEGORY_TRAVEL_EVENTS,
         extra_tags=("aogashima", "japan", "volcano island"),
+        high_stakes=True,
     ),
     ShortTopic(
         topic_id="wild_zhangjiajie_pillars",
@@ -401,6 +401,7 @@ SHORT_TOPICS: tuple[ShortTopic, ...] = (
         mood="EPIC_DISCOVERY",
         category_id=CATEGORY_TRAVEL_EVENTS,
         extra_tags=("zhangjiajie", "china", "national park"),
+        high_stakes=False,
     ),
     ShortTopic(
         topic_id="wild_lencois_maranhenses_lagoons",
@@ -413,6 +414,7 @@ SHORT_TOPICS: tuple[ShortTopic, ...] = (
         mood="CANYON_BREEZE",
         category_id=CATEGORY_TRAVEL_EVENTS,
         extra_tags=("brazil", "sand dunes", "hidden wonders"),
+        high_stakes=False,
     ),
     ShortTopic(
         topic_id="wild_skeleton_coast_namibia",
@@ -425,6 +427,7 @@ SHORT_TOPICS: tuple[ShortTopic, ...] = (
         mood="CANYON_BREEZE",
         category_id=CATEGORY_TRAVEL_EVENTS,
         extra_tags=("namibia", "skeleton coast", "desert ocean"),
+        high_stakes=True,
     ),
     ShortTopic(
         topic_id="wild_kamchatka_valley_geysers",
@@ -437,6 +440,7 @@ SHORT_TOPICS: tuple[ShortTopic, ...] = (
         mood="ALPINE_WIND",
         category_id=CATEGORY_TRAVEL_EVENTS,
         extra_tags=("kamchatka", "volcanoes", "wilderness"),
+        high_stakes=True,
     ),
     ShortTopic(
         topic_id="wild_fitz_roy_patagonia_wind",
@@ -449,6 +453,7 @@ SHORT_TOPICS: tuple[ShortTopic, ...] = (
         mood="ALPINE_WIND",
         category_id=CATEGORY_TRAVEL_EVENTS,
         extra_tags=("patagonia", "fitz roy", "backpacking"),
+        high_stakes=True,
     ),
     ShortTopic(
         topic_id="wild_faroe_sorvagsvatn_lake",
@@ -461,6 +466,7 @@ SHORT_TOPICS: tuple[ShortTopic, ...] = (
         mood="ALPINE_WIND",
         category_id=CATEGORY_TRAVEL_EVENTS,
         extra_tags=("faroe islands", "optical illusion", "nature"),
+        high_stakes=False,
     ),
 
     # --- SERIES 3: GEAR_AND_HACKS (Backcountry Science, Bushcraft & Outdoor Intelligence) ---
@@ -1254,12 +1260,16 @@ def pick_next_short_topic(
             seen_trend_concepts.append(toks)
         unused_trending.append(t)
 
-    unused_evergreen = [
-        t
-        for t in SHORT_TOPICS
-        if normalize_key(t.topic_id) not in used_topics
-        and (not t.location_name or not store.is_location_uploaded(t.location_name))
-    ]
+    unused_evergreen: list[ShortTopic] = []
+    for t in SHORT_TOPICS:
+        if normalize_key(t.topic_id) in used_topics:
+            continue
+        if t.location_name and store.is_location_uploaded(t.location_name):
+            continue
+        ev_toks = concept_tokens(t.topic_id, t.subject, t.location_name)
+        if is_near_duplicate_concept(ev_toks, history_concepts):
+            continue
+        unused_evergreen.append(t)
 
     # Blend 50% live viral trend radar ideas + 50% evergreen catalog (prefer trend if previous short was evergreen)
     recent_shorts = [r for r in history if r.get("format") == "short"]
@@ -1274,20 +1284,58 @@ def pick_next_short_topic(
         if filtered:
             candidates = filtered
     else:
-        # Laser-focus autonomous Shorts on high-retention survival mistakes, gear hacks & extreme nature
-        # (encyclopedic place profiles remain in 16:9 Documentaries or manual --series overrides)
+        # Focus autonomous Shorts on core viral series (including high-stakes WILD_STAYS; gentle sightseeing stays off autonomous feed)
         active_set = set(SHORTS_ACTIVE_VIRAL_SERIES)
-        core_candidates = [t for t in candidates if t.series in active_set]
+
+        def _is_active_viral(topic: ShortTopic) -> bool:
+            if topic.series not in active_set:
+                return False
+            if topic.series == "WILD_STAYS" and not topic.high_stakes:
+                return False
+            return True
+
+        core_candidates = [t for t in candidates if _is_active_viral(t)]
         if core_candidates:
             candidates = core_candidates
         else:
-            core_fallback = [t for t in (unused_trending + unused_evergreen) if t.series in active_set]
+            core_fallback = [t for t in (unused_trending + unused_evergreen) if _is_active_viral(t)]
             if core_fallback:
                 candidates = core_fallback
 
+    # Hypothermia theme cooldown: prevent consecutive freezing/hypothermia Shorts across a rolling window
+    if not series_override and store.is_theme_in_cooldown("hypothermia", cooldown_shorts=HYPOTHERMIA_COOLDOWN_SHORTS):
+        def _is_hypothermia(topic: ShortTopic) -> bool:
+            return "hypothermia" in detect_topic_themes(
+                topic.topic_id,
+                topic.subject,
+                topic.angle_hook,
+                " ".join(topic.wiki_titles),
+                " ".join(topic.extra_tags),
+            )
+
+        non_hypo = [t for t in candidates if not _is_hypothermia(t)]
+        if non_hypo:
+            candidates = non_hypo
+        else:
+            # Also try the broader active pool before ever allowing a back-to-back hypothermia Short
+            active_set = set(SHORTS_ACTIVE_VIRAL_SERIES)
+            alt_pool = [
+                t
+                for t in (unused_trending + unused_evergreen)
+                if t.series in active_set
+                and (t.series != "WILD_STAYS" or t.high_stakes)
+                and not _is_hypothermia(t)
+            ]
+            if alt_pool:
+                candidates = alt_pool
+
     if not candidates:
         # Never stall: recycle oldest core viral concepts only after exhausting the full catalog
-        candidates = [t for t in SHORT_TOPICS if t.series in set(SHORTS_ACTIVE_VIRAL_SERIES)] or list(SHORT_TOPICS)
+        candidates = [
+            t
+            for t in SHORT_TOPICS
+            if t.series in set(SHORTS_ACTIVE_VIRAL_SERIES) and (t.series != "WILD_STAYS" or t.high_stakes)
+        ] or list(SHORT_TOPICS)
 
     # Load dynamic series weights learned from YouTube Analytics
     insights = store.get_channel_insights()
