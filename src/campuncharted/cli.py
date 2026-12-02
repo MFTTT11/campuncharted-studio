@@ -105,7 +105,14 @@ def cmd_produce_short(args: argparse.Namespace, paths: StudioPaths, creds: ApiCr
 
     insights = store.get_channel_insights()
     known_hashes = store.get_content_hashes()
-    script = generate_short_script(topic, sources, api_key=creds.gemini_api_key, insights=insights)
+    series_number = store.next_series_episode_number(topic.series)
+    script = generate_short_script(
+        topic,
+        sources,
+        api_key=creds.gemini_api_key,
+        insights=insights,
+        series_number=series_number,
+    )
     digest = content_hash([topic.topic_id, script.title] + [b.narration for b in script.beats])
     if digest in known_hashes:
         print(f"[SHORT] Script content hash collided with prior upload; regenerating with fresh angle...", flush=True)
@@ -115,10 +122,11 @@ def cmd_produce_short(args: argparse.Namespace, paths: StudioPaths, creds: ApiCr
             api_key=creds.gemini_api_key,
             insights=insights,
             freshness_note="Use a completely different hook, phrasing, and concrete fact angle than previous scripts.",
+            series_number=series_number,
         )
         digest = content_hash([topic.topic_id, script.title] + [b.narration for b in script.beats])
     print(
-        f"[SHORT] Script ready: '{script.title}' ({len(script.beats)} beats, "
+        f"[SHORT] Script ready: '{script.title}' [{script.pill_label}] ({len(script.beats)} beats, "
         f"{sum(len(b.narration.split()) for b in script.beats)} words)",
         flush=True,
     )
@@ -252,13 +260,18 @@ def cmd_produce_short(args: argparse.Namespace, paths: StudioPaths, creds: ApiCr
     featured_doc = get_latest_uploaded_documentary(store)
     description = build_short_description(script, topic, sources, featured_documentary=featured_doc)
     pinned_comment = script.pinned_comment
-    if topic.related_video_id and topic.related_video_id not in pinned_comment:
-        pinned_comment = f"{pinned_comment} Full 4K documentary: https://youtu.be/{topic.related_video_id}".strip()
+    if topic.related_video_id and "related video" not in pinned_comment.lower():
+        doc_label = topic.related_video_title or topic.location_name or "Full Documentary"
+        pinned_comment = (
+            f'{pinned_comment} Tap the Related Video link below to watch the full documentary: "{doc_label}"!'
+        ).strip()
 
     manifest: dict[str, Any] = {
         "format": "short",
         "topic_id": topic.topic_id,
         "series": topic.series,
+        "series_badge": script.pill_label,
+        "related_video_id": topic.related_video_id,
         "title": script.title,
         "thumbnail_hook": script.thumbnail_hook,
         "thumbnail_source": thumb_source,
@@ -624,7 +637,13 @@ def cmd_scan_trends(args: argparse.Namespace, paths: StudioPaths, creds: ApiCred
     store = StateStore(paths.state_dir)
     youtube, _ = build_youtube_clients(creds, local_token_path=paths.repo_root / "token.json")
     verify_channel_ownership(youtube, creds.expected_channel_id)
-    report = run_daily_trend_radar(youtube, store, api_key=creds.gemini_api_key, days_back=args.days_back)
+    report = run_daily_trend_radar(
+        youtube,
+        store,
+        api_key=creds.gemini_api_key,
+        pexels_api_key=creds.pexels_api_key,
+        days_back=args.days_back,
+    )
     print(f"[TRENDS] Summary: {json.dumps(report, ensure_ascii=False)}", flush=True)
     return 0
 

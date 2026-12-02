@@ -75,12 +75,25 @@ DOC_TTS_RATE = "+0%"
 DOC_TTS_PITCH = "-1Hz"
 DOC_CHAPTER_GAP_SECONDS = 0.65
 
-# Core high-retention Shorts series (encyclopedia/place profiles stay in 16:9 Documentaries or manual overrides)
+# Core high-retention Shorts series (includes high-stakes WILD_STAYS; regional sightseeing stays in Documentaries or manual overrides)
 SHORTS_ACTIVE_VIRAL_SERIES = (
     "CAMP_MISTAKES",
     "GEAR_AND_HACKS",
     "EXTREME_WEATHER_NATURE",
+    "WILD_STAYS",
 )
+
+# Numbered series identity prefixes rendered on Short thumbnails & post-hook series badges (e.g. RULE #06, TRAP #03)
+SERIES_IDENTITY_PREFIX = {
+    "CAMP_MISTAKES": "RULE",
+    "EXTREME_WEATHER_NATURE": "TRAP",
+    "GEAR_AND_HACKS": "HACK",
+    "WILD_STAYS": "WILD",
+    "TURKEY_AND_EURASIA_HIDDEN": "HIDDEN",
+}
+
+# Cooldown window (in recent Shorts) to avoid consecutive hypothermia/freezing topics
+HYPOTHERMIA_COOLDOWN_SHORTS = 4
 
 # Initial series rotation weights (dynamically updated by analytics_engine)
 DEFAULT_SERIES_WEIGHTS = {

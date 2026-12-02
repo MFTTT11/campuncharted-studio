@@ -77,6 +77,51 @@ def is_near_duplicate_concept(candidate: set[str], existing_sets: list[set[str]]
     return False
 
 
+THEME_KEYWORDS: dict[str, frozenset[str]] = {
+    "hypothermia": frozenset(
+        {
+            "hypothermia",
+            "freeze",
+            "freezes",
+            "freezing",
+            "frozen",
+            "frostbite",
+            "shivering",
+            "subzero",
+            "sleeping bag",
+            "sleeping pad",
+            "space blanket",
+            "mylar",
+            "cold ground",
+            "ground insulation",
+            "winter camp",
+            "winter camping",
+            "unmelted snow",
+            "eating snow",
+            "cotton kills",
+            "heat loss",
+            "body heat",
+            "thermal conduction",
+            "wind chill",
+            "cold air drainage",
+        }
+    ),
+}
+
+
+def detect_topic_themes(*parts: str) -> set[str]:
+    """Detect recurring high-level themes (e.g. 'hypothermia') across normalized topic text."""
+    combined = " ".join(normalize_key(p) for p in parts if str(p or "").strip())
+    if not combined:
+        return set()
+    padded = f" {combined} "
+    matched: set[str] = set()
+    for theme, keywords in THEME_KEYWORDS.items():
+        if any(f" {kw} " in padded for kw in keywords):
+            matched.add(theme)
+    return matched
+
+
 def atomic_write_json(path: Path, data: Any) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     fd, tmp_name = tempfile.mkstemp(prefix=path.name + ".", suffix=".tmp", dir=path.parent)
@@ -173,6 +218,30 @@ class StateStore:
     def recent_series(self, limit: int = 6) -> list[str]:
         shorts = [r.get("series", "") for r in self.get_topic_history() if r.get("format") == "short"]
         return [s for s in shorts[-limit:] if s]
+
+    def is_theme_in_cooldown(self, theme: str, *, cooldown_shorts: int = 4) -> bool:
+        """Return True if any of the most recent `cooldown_shorts` Shorts touched `theme`."""
+        target = str(theme or "").strip().lower()
+        if not target or cooldown_shorts <= 0:
+            return False
+        shorts = [r for r in self.get_topic_history() if r.get("format") == "short"]
+        for row in shorts[-cooldown_shorts:]:
+            themes = detect_topic_themes(str(row.get("topic_id", "")), str(row.get("title", "")))
+            if target in themes:
+                return True
+        return False
+
+    def next_series_episode_number(self, series: str) -> int:
+        """Return the next 1-based episode index for numbered series identity (e.g. RULE #06, TRAP #03)."""
+        target = str(series or "").strip().upper()
+        count = sum(
+            1
+            for row in self.get_topic_history()
+            if row.get("format") == "short"
+            and str(row.get("series", "")).strip().upper() == target
+            and not str(row.get("topic_id", "")).startswith("bridge_doc_")
+        )
+        return count + 1
 
     # --- Used media IDs (rolling FIFO cap so top wilderness stock clips recycle cleanly) ---
     def get_used_media_ids_ordered(self) -> list[str]:
