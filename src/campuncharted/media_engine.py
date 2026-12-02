@@ -38,6 +38,77 @@ class MediaAsset:
         return self.height > self.width
 
 
+# Hard-reject cars, vehicles, traffic, cities, buildings, indoor/office scenes, and off-topic abstract clips
+VIDEO_URBAN_VEHICLE_REJECT_RE = re.compile(
+    r"\b("
+    r"car|cars|automobile|automobiles|vehicle|vehicles|sedan|suv|jeep|truck|trucks|pickup|"
+    r"van|vans|campervan|motorhome|rv|bus|buses|taxi|cab|motorcycle|motorbike|scooter|"
+    r"traffic|highway|freeway|motorway|expressway|autobahn|asphalt|intersection|crosswalk|"
+    r"parking|garage|gas station|petrol|dashboard|windshield|headlight|headlights|taillight|"
+    r"driving|driver|commute|commuter|train|subway|metro|tram|railway|airplane|aircraft|"
+    r"airport|runway|helicopter|jet|yacht|cruise|"
+    r"city|cities|cityscape|downtown|urban|metropolis|skyline|skyscraper|skyscrapers|"
+    r"street|streets|avenue|boulevard|sidewalk|alley|alleyway|building|buildings|tower|"
+    r"apartment|apartments|condo|hotel|resort|mall|shop|store|supermarket|restaurant|"
+    r"cafe|coffee shop|nightclub|stadium|factory|warehouse|industrial|construction|crane|"
+    r"suburb|suburban|neighborhood|billboard|neon|"
+    r"indoor|interior|office|desk|cubicle|classroom|hospital|gym|kitchen|bedroom|bathroom|"
+    r"living room|studio|greenscreen|abstract|animation|animated|cartoon|3d render|cgi|"
+    r"soap bubble|bubble art|confetti|glitter|fireworks|party|wedding|fashion|runway|"
+    r"makeup|cosmetics|smartphone|laptop|computer|keyboard|tablet|coding|business|meeting|"
+    r"corporate|finance|crypto|money|bank|shopping|selfie|tiktok|podcast|microphone"
+    r")\b",
+    re.IGNORECASE,
+)
+
+# Soft-demote semi-developed/crowded outdoor shots behind pure untouched wilderness
+VIDEO_SOFT_DEMOTE_RE = re.compile(
+    r"\b(road|roads|village|town|house|houses|crowd|crowded|tourist|tourists|boat|boats|ship|ferry)\b",
+    re.IGNORECASE,
+)
+
+
+def _normalize_clip_metadata(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", " ", str(text or "").lower()).strip()
+
+
+def find_rejected_video_terms(metadata_text: str, *, query: str = "") -> list[str]:
+    """Return any car/city/urban/indoor/off-topic terms found in clip metadata unless explicitly requested in query."""
+    norm_meta = _normalize_clip_metadata(metadata_text)
+    if not norm_meta:
+        return []
+    norm_query = _normalize_clip_metadata(query)
+    query_words = set(norm_query.split())
+    rejected: list[str] = []
+    for match in VIDEO_URBAN_VEHICLE_REJECT_RE.finditer(norm_meta):
+        term = match.group(0).strip()
+        if norm_query and (term in norm_query or all(w in query_words for w in term.split())):
+            continue
+        if term not in rejected:
+            rejected.append(term)
+    return rejected
+
+
+def is_off_topic_video_clip(metadata_text: str, *, query: str = "") -> bool:
+    """Return True if a stock video clip depicts cars, cities, traffic, indoor/office, or off-topic scenes."""
+    return bool(find_rejected_video_terms(metadata_text, query=query))
+
+
+def video_wilderness_penalty(metadata_text: str, *, query: str = "") -> int:
+    """Return 0 for pure wilderness metadata, 1 when soft-demoted terms (road/village/crowd/boat) appear."""
+    norm_meta = _normalize_clip_metadata(metadata_text)
+    if not norm_meta:
+        return 0
+    norm_query = _normalize_clip_metadata(query)
+    query_words = set(norm_query.split())
+    for match in VIDEO_SOFT_DEMOTE_RE.finditer(norm_meta):
+        term = match.group(0).strip()
+        if norm_query and term in query_words:
+            continue
+        return 1
+    return 0
+
+
 def sanitize_query(query: str, max_len: int = 85) -> str:
     """Clean query strings so Pixabay (100-char limit) never returns HTTP 400."""
     cleaned = re.sub(r"[^A-Za-z0-9\s-]", " ", str(query or ""))
@@ -159,6 +230,11 @@ def search_pexels(
         best = min(files, key=file_rank)
         vid_id = str(video["id"])
         page = str(video.get("url", ""))
+        slug_title = page.rstrip("/").split("/")[-1]
+        tags_raw = video.get("tags")
+        tags_text = " ".join(str(t) for t in tags_raw) if isinstance(tags_raw, list) else str(tags_raw or "")
+        if is_off_topic_video_clip(f"{slug_title} {tags_text}", query=clean_q):
+            continue
         assets.append(
             MediaAsset(
                 asset_key=f"pex_{vid_id}",
@@ -166,7 +242,7 @@ def search_pexels(
                 asset_id=vid_id,
                 download_url=best["link"],
                 page_url=page,
-                title=page.rstrip("/").split("/")[-1],
+                title=slug_title,
                 author=str(video.get("user", {}).get("name", "Pexels contributor")),
                 license_name="Pexels License",
                 width=int(best.get("width") or 0),
@@ -226,14 +302,19 @@ def search_pixabay(
             continue
         best = max(variants, key=lambda v: (int(v.get("width") or 0) <= 1920, int(v.get("width") or 0) * int(v.get("height") or 0)))
         vid_id = str(hit["id"])
+        tags_str = str(hit.get("tags", ""))
+        page_url = str(hit.get("pageURL", ""))
+        url_slug = page_url.rstrip("/").split("/")[-1]
+        if is_off_topic_video_clip(f"{tags_str} {url_slug}", query=clean_q):
+            continue
         assets.append(
             MediaAsset(
                 asset_key=f"pix_{vid_id}",
                 provider="Pixabay",
                 asset_id=vid_id,
                 download_url=best["url"],
-                page_url=str(hit.get("pageURL", "")),
-                title=str(hit.get("tags", "")),
+                page_url=page_url,
+                title=tags_str,
                 author=str(hit.get("user", "Pixabay contributor")),
                 license_name="Pixabay Content License",
                 width=int(best.get("width") or 0),
@@ -306,6 +387,9 @@ def search_wikimedia_commons(
             if width < 1280 or height < 720 or size <= 0 or size > 120_000_000:
                 continue
             meta = info.get("extmetadata", {})
+            desc_text = re.sub(r"<[^>]+>", " ", str(meta.get("ImageDescription", {}).get("value", "")))
+            if is_off_topic_video_clip(f"{title} {desc_text}", query=clean_q):
+                continue
             lic = re.sub(r"<[^>]+>", "", str(meta.get("LicenseShortName", {}).get("value", ""))).strip()
             if lic not in allowed_licenses:
                 continue
@@ -418,16 +502,18 @@ def fetch_beat_synced_clips(
     fallback_queries: tuple[str, ...] = (),
     clips_per_beat: int = 1,
     hook_clips: int = 2,
+    beat_durations: list[float] | None = None,
+    split_beat_threshold: float = 3.0,
     min_brightness: float = 20.0,
     hook_min_brightness: float = 42.0,
     session: requests.Session | None = None,
     brightness_probe: Any = None,
 ) -> list[list[MediaAsset]]:
-    """Fetch bright, native-orientation stock clips matched 1-to-1 to EVERY spoken beat query.
+    """Fetch bright, wilderness-filtered, native-orientation stock clips matched 1-to-1 to EVERY spoken beat query.
 
-    Fixes the v2 bug where searching stopped after Beat 2 and brightness-sorting scrambled clip order
-    relative to narration. Beat 0 (the 0-2s hook) enforces higher brightness and fetches 2 shots for
-    an immediate rapid scroll-stopping cut.
+    Beat 0 (the 0-2s hook) enforces higher brightness and fetches 2 shots for an immediate rapid scroll-stopping cut.
+    When `beat_durations` is supplied, any spoken beat longer than `split_beat_threshold` also fetches 2 distinct
+    clips so the Shorts editor cuts between genuinely different shots instead of jump-cutting the same clip.
     """
     used_ids = set(store.get_used_media_ids())
     seen_in_video: set[str] = set()
@@ -446,12 +532,13 @@ def fetch_beat_synced_clips(
     )
     clean_fallbacks = [sanitize_query(q) for q in (*fallback_queries, *generic_fallbacks) if q]
 
-    def _priority(a: MediaAsset) -> tuple[int, int, float]:
+    def _priority(a: MediaAsset, q: str) -> tuple[int, int, int, float]:
         orient_ok = 0 if ((orientation == "portrait" and a.is_portrait) or (orientation == "landscape" and not a.is_portrait)) else 1
+        wilderness_pen = video_wilderness_penalty(f"{a.title} {a.page_url}", query=q)
         hd_ok = 0 if max(a.width, a.height) >= 1080 else 1
         # Prefer punchy 6-22s shots over 90s slow drone clips
         dur_penalty = abs(min(40.0, a.duration) - 14.0)
-        return (orient_ok, hd_ok, dur_penalty)
+        return (orient_ok, wilderness_pen, hd_ok, dur_penalty)
 
     query_cache: dict[str, list[MediaAsset]] = {}
 
@@ -467,7 +554,8 @@ def fetch_beat_synced_clips(
             batch.extend(
                 search_pixabay(cq, orientation=orientation, api_key=creds.pixabay_api_key, store=store, per_page=10, session=client)
             )
-        batch.sort(key=_priority)
+        batch = [a for a in batch if not is_off_topic_video_clip(f"{a.title} {a.page_url}", query=cq)]
+        batch.sort(key=lambda a: _priority(a, cq))
         query_cache[cq] = batch
         return batch
 
@@ -475,7 +563,12 @@ def fetch_beat_synced_clips(
     all_selected: list[MediaAsset] = []
 
     for b_idx, raw_q in enumerate(beat_queries):
-        wanted = max(1, hook_clips if b_idx == 0 else clips_per_beat)
+        if b_idx == 0:
+            wanted = max(1, hook_clips)
+        elif beat_durations and b_idx < len(beat_durations) and float(beat_durations[b_idx]) > split_beat_threshold:
+            wanted = max(2, clips_per_beat)
+        else:
+            wanted = max(1, clips_per_beat)
         min_lum = hook_min_brightness if b_idx == 0 else min_brightness
         selected_for_beat: list[MediaAsset] = []
         fallback_dark: list[tuple[float, MediaAsset]] = []
@@ -539,6 +632,149 @@ def fetch_beat_synced_clips(
     return beat_results
 
 
+def fetch_chapter_synced_clips(
+    chapter_queries: list[list[str]],
+    *,
+    orientation: str = "landscape",
+    clips_per_chapter: int = 4,
+    work_dir: Path,
+    creds: ApiCredentials,
+    store: StateStore,
+    fallback_queries: tuple[str, ...] = (),
+    commons_category: str = "",
+    min_brightness: float = 18.0,
+    session: requests.Session | None = None,
+    brightness_probe: Any = None,
+) -> list[list[MediaAsset]]:
+    """Fetch wilderness-filtered, brightness-verified landscape clips strictly aligned per Documentary chapter."""
+    used_ids = set(store.get_used_media_ids())
+    seen_in_video: set[str] = set()
+    client = session or requests.Session()
+    probe_fn = brightness_probe or _probe_clip_brightness
+
+    clips_dir = work_dir / "clips_chapters"
+    probe_dir = work_dir / "clips_chapter_probe"
+    clips_dir.mkdir(parents=True, exist_ok=True)
+    probe_dir.mkdir(parents=True, exist_ok=True)
+
+    generic_fallbacks = (
+        ("camping tent mountains sunrise", "wilderness forest hiking", "mountain river landscape")
+        if orientation == "portrait"
+        else ("mountain wilderness aerial landscape", "forest river nature sunrise", "national park scenic vista")
+    )
+    clean_fallbacks = [sanitize_query(q) for q in (*fallback_queries, *generic_fallbacks) if q]
+
+    def _priority(a: MediaAsset, q: str) -> tuple[int, int, int, float]:
+        orient_ok = 0 if ((orientation == "portrait" and a.is_portrait) or (orientation == "landscape" and not a.is_portrait)) else 1
+        wilderness_pen = video_wilderness_penalty(f"{a.title} {a.page_url}", query=q)
+        hd_ok = 0 if max(a.width, a.height) >= 1280 else 1
+        return (orient_ok, wilderness_pen, hd_ok, -min(35.0, a.duration))
+
+    query_cache: dict[str, list[MediaAsset]] = {}
+
+    def _search_for(q: str, *, include_commons: bool = False) -> list[MediaAsset]:
+        cq = sanitize_query(q)
+        cache_key = f"{cq}|wmc={int(include_commons)}"
+        if cache_key in query_cache:
+            return query_cache[cache_key]
+        batch: list[MediaAsset] = []
+        batch.extend(
+            search_pexels(cq, orientation=orientation, api_key=creds.pexels_api_key, store=store, per_page=10, session=client)
+        )
+        if len(batch) < 4:
+            batch.extend(
+                search_pixabay(cq, orientation=orientation, api_key=creds.pixabay_api_key, store=store, per_page=10, session=client)
+            )
+        if orientation == "landscape" and (include_commons or len(batch) < 3):
+            batch.extend(
+                search_wikimedia_commons(
+                    cq,
+                    category=commons_category if include_commons else "",
+                    limit=10,
+                    session=client,
+                )
+            )
+        batch = [a for a in batch if not is_off_topic_video_clip(f"{a.title} {a.page_url}", query=cq)]
+        batch.sort(key=lambda a: _priority(a, cq))
+        query_cache[cache_key] = batch
+        return batch
+
+    chapter_results: list[list[MediaAsset]] = []
+    all_selected: list[MediaAsset] = []
+    wanted = max(1, int(clips_per_chapter))
+
+    for ch_idx, raw_queries in enumerate(chapter_queries):
+        selected_for_ch: list[MediaAsset] = []
+        fallback_dark: list[tuple[float, MediaAsset]] = []
+
+        # Try THIS chapter's own visual queries first (1 clip per distinct chapter query for visual variety, then second pass)
+        own_queries = [sanitize_query(q) for q in raw_queries if str(q or "").strip()]
+        ch_fallbacks = []
+        if clean_fallbacks:
+            ch_fallbacks = [
+                clean_fallbacks[(ch_idx + offset) % len(clean_fallbacks)]
+                for offset in range(min(3, len(clean_fallbacks)))
+            ]
+        ordered_queries = list(dict.fromkeys([*own_queries, *ch_fallbacks]))
+
+        # Pass A: take up to 1 distinct bright clip per query so a chapter spans all its visual motifs
+        # Pass B: if still short of `wanted`, pull additional clips from those same chapter queries
+        for pass_cap in (1, wanted):
+            if len(selected_for_ch) >= wanted:
+                break
+            for q_idx, q_try in enumerate(ordered_queries):
+                if len(selected_for_ch) >= wanted:
+                    break
+                candidates = _search_for(q_try, include_commons=(ch_idx == 0 and q_idx == 0))
+                taken_from_query = 0
+                for cand_idx, candidate in enumerate(candidates):
+                    if len(selected_for_ch) >= wanted or taken_from_query >= pass_cap:
+                        break
+                    if candidate.asset_key in used_ids or candidate.asset_key in seen_in_video:
+                        continue
+                    seen_in_video.add(candidate.asset_key)
+                    ext = ".webm" if candidate.download_url.lower().endswith(".webm") else ".mp4"
+                    dest = clips_dir / f"ch{ch_idx:02d}_q{q_idx:02d}_{cand_idx:02d}_{candidate.asset_key}{ext}"
+                    if not download_asset(candidate, dest, session=client):
+                        continue
+                    candidate.beat_index = ch_idx
+                    metrics = probe_fn(dest, candidate.duration, probe_dir, f"ch{ch_idx:02d}_q{q_idx:02d}_{cand_idx:02d}")
+                    if metrics is not None:
+                        lum, contrast = metrics
+                        if lum < min_brightness or contrast < 6.5:
+                            print(
+                                f"[MEDIA] Chapter {ch_idx + 1} skipped dark/flat clip {candidate.asset_key} "
+                                f"(lum={lum:.1f}<{min_brightness:.0f}, std={contrast:.1f})",
+                                flush=True,
+                            )
+                            fallback_dark.append((lum + contrast, candidate))
+                            continue
+                    selected_for_ch.append(candidate)
+                    all_selected.append(candidate)
+                    taken_from_query += 1
+                    print(
+                        f"[MEDIA] Chapter {ch_idx + 1} ({len(selected_for_ch)}/{wanted}) matched '{q_try}' -> "
+                        f"{candidate.provider} {candidate.asset_id} ({candidate.width}x{candidate.height}, {candidate.duration:.1f}s)",
+                        flush=True,
+                    )
+
+        if not selected_for_ch and fallback_dark:
+            fallback_dark.sort(key=lambda pair: pair[0], reverse=True)
+            best_fb = fallback_dark[0][1]
+            selected_for_ch.append(best_fb)
+            all_selected.append(best_fb)
+
+        chapter_results.append(selected_for_ch)
+
+    if all_selected:
+        for ch_idx, bucket in enumerate(chapter_results):
+            if not bucket:
+                donor = all_selected[(ch_idx + 2) % len(all_selected)]
+                chapter_results[ch_idx] = [donor]
+
+    return chapter_results
+
+
 def fetch_clips_for_queries(
     queries: list[str],
     *,
@@ -550,7 +786,7 @@ def fetch_clips_for_queries(
     fallback_queries: tuple[str, ...] = (),
     commons_category: str = "",
 ) -> list[MediaAsset]:
-    """Fetch a diverse, deduplicated set of playable clips across ALL queries (round-robin)."""
+    """Fetch a diverse, wilderness-filtered, deduplicated set of playable clips across ALL queries (round-robin)."""
     used_ids = store.get_used_media_ids()
     selected: list[MediaAsset] = []
     seen_keys: set[str] = set()
@@ -564,7 +800,7 @@ def fetch_clips_for_queries(
 
     # Gather diverse candidates across EVERY query (cap per query so later chapters/beats aren't starved!)
     per_query_cap = max(3, (target_clips * 2) // max(1, min(len(all_queries), target_clips)))
-    buckets: list[list[MediaAsset]] = []
+    buckets: list[tuple[str, list[MediaAsset]]] = []
     total_found = 0
     for idx, query in enumerate(all_queries):
         if total_found >= target_clips * 3 and idx >= min(len(queries), target_clips):
@@ -586,27 +822,32 @@ def fetch_clips_for_queries(
         for item in batch:
             if item.asset_key in seen_keys or item.asset_key in used_ids:
                 continue
+            if is_off_topic_video_clip(f"{item.title} {item.page_url}", query=query):
+                continue
             seen_keys.add(item.asset_key)
             deduped.append(item)
             if len(deduped) >= per_query_cap:
                 break
         if deduped:
-            buckets.append(deduped)
+            buckets.append((query, deduped))
             total_found += len(deduped)
 
-    # Prefer native orientation first within each query bucket, then interleave round-robin across queries
-    def asset_priority(a: MediaAsset) -> tuple[int, int, float]:
+    # Prefer native orientation & pure wilderness first within each query bucket, then interleave round-robin
+    def asset_priority(a: MediaAsset, q: str) -> tuple[int, int, int, float]:
         orient_ok = 0 if ((orientation == "portrait" and a.is_portrait) or (orientation == "landscape" and not a.is_portrait)) else 1
+        wilderness_pen = video_wilderness_penalty(f"{a.title} {a.page_url}", query=q)
         hd_ok = 0 if max(a.width, a.height) >= 1280 else 1
-        return (orient_ok, hd_ok, -min(30.0, a.duration))
+        return (orient_ok, wilderness_pen, hd_ok, -min(30.0, a.duration))
 
-    for bucket in buckets:
-        bucket.sort(key=asset_priority)
+    sorted_buckets: list[list[MediaAsset]] = []
+    for q, bucket in buckets:
+        bucket.sort(key=lambda a, qq=q: asset_priority(a, qq))
+        sorted_buckets.append(bucket)
 
     pool: list[MediaAsset] = []
-    max_depth = max((len(b) for b in buckets), default=0)
+    max_depth = max((len(b) for b in sorted_buckets), default=0)
     for depth in range(max_depth):
-        for bucket in buckets:
+        for bucket in sorted_buckets:
             if depth < len(bucket):
                 pool.append(bucket[depth])
 

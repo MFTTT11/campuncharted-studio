@@ -272,6 +272,263 @@ def _write_silence_wav(path: Path, seconds: float, sample_rate: int = 44100) -> 
         wf.writeframes(data.tobytes())
 
 
+SUPPORTED_MUSIC_EXTENSIONS = (".mp3", ".wav", ".m4a", ".ogg", ".flac", ".aac")
+
+MOOD_MUSIC_KEYWORDS: dict[str, tuple[str, ...]] = {
+    "ALPINE_WIND": ("alpine", "mountain", "wind", "peak", "snow", "winter"),
+    "FOREST_RAIN": ("forest", "rain", "wood", "mist", "storm", "river"),
+    "CAMPFIRE_NIGHT": ("campfire", "night", "fire", "cozy", "dark", "stars"),
+    "CANYON_BREEZE": ("canyon", "desert", "breeze", "dune", "sand", "coast"),
+    "EPIC_DISCOVERY": ("epic", "discovery", "cinematic", "doc", "documentary", "orchestral", "nature", "adventure"),
+}
+
+# Cinematic 4-chord progressions: (sub_bass_hz, (cello_hz, viola_hz, high_str1_hz, high_str2_hz))
+# Warm, inspiring documentary voicings (never horror/dissonant) with 49-88 Hz sub-bass foundation.
+CINEMATIC_PROGRESSIONS: dict[str, tuple[tuple[float, tuple[float, float, float, float]], ...]] = {
+    "ALPINE_WIND": (
+        (73.42, (146.83, 220.00, 293.66, 369.99)),   # Dmaj
+        (61.74, (123.47, 185.00, 246.94, 293.66)),   # Bm7
+        (49.00, (146.83, 196.00, 246.94, 293.66)),   # Gmaj
+        (55.00, (110.00, 164.81, 220.00, 293.66)),   # Asus4
+    ),
+    "FOREST_RAIN": (
+        (65.41, (130.81, 196.00, 261.63, 329.63)),   # Cmaj
+        (55.00, (110.00, 164.81, 220.00, 261.63)),   # Am7
+        (87.31, (130.81, 174.61, 220.00, 261.63)),   # Fmaj7
+        (49.00, (146.83, 196.00, 261.63, 293.66)),   # Gsus4
+    ),
+    "CAMPFIRE_NIGHT": (
+        (55.00, (110.00, 164.81, 220.00, 277.18)),   # Amaj
+        (61.74, (123.47, 185.00, 220.00, 277.18)),   # F#m7/B
+        (73.42, (146.83, 220.00, 277.18, 329.63)),   # Dmaj9
+        (82.41, (164.81, 220.00, 246.94, 329.63)),   # Esus4
+    ),
+    "CANYON_BREEZE": (
+        (73.42, (146.83, 220.00, 329.63, 440.00)),   # Dsus2
+        (58.27, (116.54, 174.61, 233.08, 293.66)),   # Bbmaj
+        (65.41, (130.81, 196.00, 261.63, 329.63)),   # Cmaj
+        (55.00, (110.00, 164.81, 220.00, 293.66)),   # Asus4
+    ),
+    "EPIC_DISCOVERY": (
+        (65.41, (130.81, 196.00, 293.66, 392.00)),   # Csus2
+        (49.00, (146.83, 196.00, 246.94, 392.00)),   # Gmaj
+        (55.00, (110.00, 164.81, 220.00, 329.63)),   # Am
+        (87.31, (130.81, 174.61, 261.63, 329.63)),   # Fmaj7
+    ),
+}
+
+
+def find_music_track(
+    music_dir: Path | None,
+    *,
+    mood: str = "ALPINE_WIND",
+    format_type: str = "short",
+    seed_key: str = "",
+) -> Path | None:
+    """Discover a custom royalty-free audio bed inside assets/music/ matched by mood & format."""
+    if music_dir is None or not music_dir.is_dir():
+        return None
+    candidates: list[Path] = []
+    for path in sorted(music_dir.rglob("*")):
+        if not path.is_file():
+            continue
+        if any(part.startswith(".") for part in path.relative_to(music_dir).parts):
+            continue
+        if path.suffix.lower() not in SUPPORTED_MUSIC_EXTENSIONS:
+            continue
+        try:
+            if path.stat().st_size < 4096:
+                continue
+        except OSError:
+            continue
+        candidates.append(path)
+    if not candidates:
+        return None
+
+    mood_keywords = MOOD_MUSIC_KEYWORDS.get(mood.upper(), ())
+    is_doc = format_type.lower().startswith("doc")
+
+    def _score(p: Path) -> tuple[int, int]:
+        rel = p.relative_to(music_dir).as_posix().lower()
+        mood_hits = sum(1 for kw in mood_keywords if kw in rel)
+        has_short = "short" in rel
+        has_doc = "documentary" in rel or "/doc" in f"/{rel}" or rel.startswith("doc_") or rel.startswith("doc-")
+        if is_doc:
+            fmt_score = 2 if has_doc else (-1 if has_short else 1)
+        else:
+            fmt_score = 2 if has_short else (-1 if has_doc else 1)
+        return (1 if mood_hits > 0 else 0, fmt_score)
+
+    scored = [(_score(p), p) for p in candidates]
+    best_score = max(s for s, _ in scored)
+    best_pool = [p for s, p in scored if s == best_score]
+    digest = hashlib.sha256(f"{seed_key}:{mood}:{format_type}".encode("utf-8")).hexdigest()
+    return best_pool[int(digest[:8], 16) % len(best_pool)]
+
+
+def prepare_music_bed(
+    music_track: Path,
+    out_wav: Path,
+    duration_seconds: float,
+    *,
+    loop_snappy: bool = False,
+    sample_rate: int = 44100,
+) -> Path | None:
+    """Decode, seamlessly loop, EQ-shape, and fade a custom assets/music/ track into stereo 44.1kHz WAV."""
+    out_wav.parent.mkdir(parents=True, exist_ok=True)
+    dur = max(1.0, float(duration_seconds))
+    fade_in = 0.05 if loop_snappy else 1.20
+    fade_out = 0.08 if loop_snappy else 2.20
+    fade_out_start = max(0.0, dur - fade_out)
+    af = (
+        f"highpass=f=32,lowpass=f=13500,"
+        f"afade=t=in:st=0:d={fade_in:.3f},"
+        f"afade=t=out:st={fade_out_start:.3f}:d={fade_out:.3f}"
+    )
+    try:
+        subprocess.run(
+            [
+                "ffmpeg",
+                "-y",
+                "-hide_banner",
+                "-loglevel",
+                "error",
+                "-stream_loop",
+                "-1",
+                "-i",
+                str(music_track),
+                "-t",
+                f"{dur:.3f}",
+                "-af",
+                af,
+                "-c:a",
+                "pcm_s16le",
+                "-ar",
+                str(sample_rate),
+                "-ac",
+                "2",
+                str(out_wav),
+            ],
+            check=True,
+            timeout=120,
+        )
+        return out_wav if out_wav.is_file() and out_wav.stat().st_size > 1024 else None
+    except (OSError, subprocess.SubprocessError) as err:
+        print(f"[AUDIO] Custom music bed '{music_track.name}' failed to decode ({err}); falling back to cinematic synth.", flush=True)
+        return None
+
+
+def _synthesize_cinematic_score(
+    n_samples: int,
+    *,
+    mood: str,
+    loop_snappy: bool,
+    sample_rate: int,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Synthesize a deep cinematic sub-bass (49-88 Hz) + warm bowed-string ensemble in low-RAM chunks."""
+    progression = CINEMATIC_PROGRESSIONS.get(mood.upper(), CINEMATIC_PROGRESSIONS["ALPINE_WIND"])
+    bar_sec = 5.5 if loop_snappy else 12.0
+    xfade_sec = min(1.8, bar_sec * 0.30)
+
+    score_l = np.zeros(n_samples, dtype=np.float32)
+    score_r = np.zeros(n_samples, dtype=np.float32)
+
+    chunk_size = sample_rate * 16
+    num_chords = len(progression)
+
+    def _chord_pair(
+        t_seg: np.ndarray,
+        sub_hz: float,
+        str_hzs: tuple[float, float, float, float],
+    ) -> tuple[np.ndarray, np.ndarray]:
+        two_pi = np.float32(2.0 * math.pi)
+
+        def _wrapped_phase(freq: float) -> np.ndarray:
+            return (two_pi * ((t_seg * float(freq)) % 1.0).astype(np.float32)).astype(np.float32)
+
+        # 1. Deep cinematic sub-bass (centered mono sub fundamental + warm 2nd/3rd cello-body harmonics)
+        sub_swell = (np.float32(0.72) + np.float32(0.28) * np.sin(_wrapped_phase(0.055))).astype(np.float32)
+        sub_ph = _wrapped_phase(sub_hz)
+        sub_core = (
+            np.sin(sub_ph) * np.float32(0.19)
+            + np.sin(sub_ph * np.float32(2.0)) * np.float32(0.075)
+            + np.sin(sub_ph * np.float32(3.0)) * np.float32(0.022)
+        ) * sub_swell
+        ch_l = sub_core.copy()
+        ch_r = sub_core.copy()
+
+        # 2. Lush bowed-string ensemble (filtered warm overtones + organic subtle vibrato + stereo detune)
+        for idx_v, hz in enumerate(str_hzs):
+            amp = np.float32(0.068 / (1.0 + 0.28 * idx_v))
+            swell = (
+                np.float32(0.58)
+                + np.float32(0.42) * np.sin(_wrapped_phase(0.042 + 0.013 * idx_v) + np.float32(idx_v * 1.15))
+            ).astype(np.float32)
+            vib = np.sin(_wrapped_phase(4.6 + 0.22 * idx_v) + np.float32(idx_v * 0.9)) * np.float32(0.011)
+
+            detune_l = 0.9982 if idx_v % 2 == 0 else 1.0018
+            detune_r = 1.0024 if idx_v % 2 == 0 else 0.9976
+            ph_l = _wrapped_phase(hz * detune_l) + vib
+            ph_r = _wrapped_phase(hz * detune_r) + vib + np.float32(0.45)
+
+            voice_l = (
+                np.sin(ph_l)
+                + np.float32(0.40) * np.sin(ph_l * np.float32(2.0) + np.float32(0.25))
+                + np.float32(0.16) * np.sin(ph_l * np.float32(3.0) + np.float32(0.65))
+                + np.float32(0.06) * np.sin(ph_l * np.float32(4.0) + np.float32(1.05))
+            ) * (swell * amp)
+            voice_r = (
+                np.sin(ph_r)
+                + np.float32(0.40) * np.sin(ph_r * np.float32(2.0) + np.float32(0.35))
+                + np.float32(0.16) * np.sin(ph_r * np.float32(3.0) + np.float32(0.75))
+                + np.float32(0.06) * np.sin(ph_r * np.float32(4.0) + np.float32(1.15))
+            ) * (swell * amp)
+
+            ch_l += voice_l
+            ch_r += voice_r
+        return ch_l, ch_r
+
+    for start in range(0, n_samples, chunk_size):
+        end = min(n_samples, start + chunk_size)
+        t_chunk = np.arange(start, end, dtype=np.float64) / float(sample_rate)
+        bar_pos = t_chunk / float(bar_sec)
+        bar_idx = np.floor(bar_pos).astype(np.int32)
+        in_bar_sec = (t_chunk - (bar_idx.astype(np.float64) * float(bar_sec))).astype(np.float32)
+        chord_idx = bar_idx % num_chords
+
+        # Compute raised-cosine blend weight into the next chord during the final xfade_sec of each bar
+        fade_start = np.float32(bar_sec - xfade_sec)
+        blend = np.clip((in_bar_sec - fade_start) / np.float32(max(0.05, xfade_sec)), 0.0, 1.0)
+        w_next = (np.float32(0.5) * (np.float32(1.0) - np.cos(np.float32(math.pi) * blend))).astype(np.float32)
+        w_curr = (np.float32(1.0) - w_next).astype(np.float32)
+
+        out_l = np.zeros(end - start, dtype=np.float32)
+        out_r = np.zeros(end - start, dtype=np.float32)
+        # Only synthesize chords that actually appear in this chunk
+        active_chords = set(int(c) for c in np.unique(chord_idx))
+        next_chord_idx = (chord_idx + 1) % num_chords
+        active_chords.update(int(c) for c in np.unique(next_chord_idx[w_next > 0.0]))
+
+        for c_id in sorted(active_chords):
+            mask_curr = (chord_idx == c_id) & (w_curr > 0.0)
+            mask_next = (next_chord_idx == c_id) & (w_next > 0.0)
+            mask_any = mask_curr | mask_next
+            if not np.any(mask_any):
+                continue
+            sub_hz, str_hzs = progression[c_id]
+            cl, cr = _chord_pair(t_chunk[mask_any], sub_hz, str_hzs)
+            weight = np.where(mask_curr[mask_any], w_curr[mask_any], np.float32(0.0)) + np.where(
+                mask_next[mask_any], w_next[mask_any], np.float32(0.0)
+            )
+            out_l[mask_any] += cl * weight
+            out_r[mask_any] += cr * weight
+
+        score_l[start:end] = out_l
+        score_r[start:end] = out_r
+
+    return score_l, score_r
+
+
 def generate_nature_soundscape(
     out_wav: Path,
     duration_seconds: float,
@@ -281,19 +538,23 @@ def generate_nature_soundscape(
     loop_snappy: bool = False,
     beat_timestamps: list[float] | None = None,
     sample_rate: int = 44100,
+    music_dir: Path | None = None,
+    music_track: Path | None = None,
+    format_type: str = "short",
+    seed_key: str = "",
 ) -> Path:
-    """Generate a clean, pleasant, zero-dependency stereo nature soundscape bed with optional beat-synced SFX.
+    """Generate a cinematic stereo nature + deep sub-bass/bowed-string score (or blend a custom assets/music/ track).
 
     Moods:
-    - ALPINE_WIND: soft stereo mountain breeze + warm open fifth ambient pad
-    - FOREST_RAIN: gentle stereo rain patter + warm woody low-end
-    - CAMPFIRE_NIGHT: cozy soft night breeze + subtle organic wood crackles + warm drone
-    - CANYON_BREEZE: airy desert wind + warm resonant pad
-    - EPIC_DISCOVERY: lush cinematic warm harmonic bed + gentle nature breeze
+    - ALPINE_WIND: soft stereo mountain breeze + deep D-major sub-bass & warm bowed strings
+    - FOREST_RAIN: gentle stereo rain patter + reflective C-major sub-bass & cello/viola ensemble
+    - CAMPFIRE_NIGHT: cozy night breeze + subtle wood crackles + warm A-major nocturnal score
+    - CANYON_BREEZE: airy desert wind + expansive Dsus2 sub-bass & strings
+    - EPIC_DISCOVERY: National Geographic style cinematic chord progression + gentle nature breeze
     """
     out_wav.parent.mkdir(parents=True, exist_ok=True)
     n = max(sample_rate, int(sample_rate * (duration_seconds + 0.5)))
-    seed_hex = hashlib.sha256(f"{mood}:{int(duration_seconds)}".encode("utf-8")).hexdigest()[:8]
+    seed_hex = hashlib.sha256(f"{mood}:{int(duration_seconds)}:{seed_key}".encode("utf-8")).hexdigest()[:8]
     rng = np.random.default_rng(int(seed_hex, 16))
     t = np.linspace(0.0, n / sample_rate, n, endpoint=False, dtype=np.float32)
 
@@ -314,31 +575,67 @@ def generate_nature_soundscape(
     left_noise = colored_noise(1.55 if mood != "FOREST_RAIN" else 1.05)
     right_noise = colored_noise(1.55 if mood != "FOREST_RAIN" else 1.05)
 
+    # Check for optional custom royalty-free track in assets/music/
+    chosen_music = music_track if (music_track and music_track.is_file()) else find_music_track(
+        music_dir,
+        mood=mood,
+        format_type=format_type,
+        seed_key=seed_key,
+    )
+    custom_music_stereo: tuple[np.ndarray, np.ndarray] | None = None
+    if chosen_music is not None:
+        prepared = prepare_music_bed(
+            chosen_music,
+            out_wav.with_name(f"{out_wav.stem}_music_bed.wav"),
+            n / sample_rate,
+            loop_snappy=loop_snappy,
+            sample_rate=sample_rate,
+        )
+        if prepared is not None:
+            try:
+                with wave.open(str(prepared), "rb") as wf:
+                    raw_frames = wf.readframes(wf.getnframes())
+                    n_ch = wf.getnchannels()
+                arr = np.frombuffer(raw_frames, dtype=np.int16).astype(np.float32) / np.float32(32768.0)
+                if n_ch >= 2:
+                    arr = arr.reshape(-1, n_ch)
+                    ml, mr = arr[:, 0], arr[:, 1]
+                else:
+                    ml = mr = arr
+                m_peak = float(max(np.max(np.abs(ml)), np.max(np.abs(mr)), 1e-6))
+                ml = (ml / m_peak) * np.float32(0.42)
+                mr = (mr / m_peak) * np.float32(0.42)
+                buf_l = np.zeros(n, dtype=np.float32)
+                buf_r = np.zeros(n, dtype=np.float32)
+                copy_len = min(n, len(ml))
+                buf_l[:copy_len] = ml[:copy_len]
+                buf_r[:copy_len] = mr[:copy_len]
+                custom_music_stereo = (buf_l, buf_r)
+                print(f"[AUDIO] Using custom music bed from assets/music/: {chosen_music.name}", flush=True)
+            except (OSError, ValueError, wave.Error) as err:
+                print(f"[AUDIO] Could not read prepared music bed ({err}); falling back to cinematic synth.", flush=True)
+
     # Slow organic stereo wind/rain breathing envelope
     mod_l = 0.65 + 0.35 * np.sin(2.0 * math.pi * 0.11 * t + 0.4)
     mod_r = 0.65 + 0.35 * np.sin(2.0 * math.pi * 0.09 * t + 2.1)
-    left = left_noise * mod_l * (0.28 if mood == "FOREST_RAIN" else 0.18)
-    right = right_noise * mod_r * (0.28 if mood == "FOREST_RAIN" else 0.18)
+    noise_gain = 0.14 if custom_music_stereo is not None else (0.26 if mood == "FOREST_RAIN" else 0.17)
+    left = (left_noise * mod_l * np.float32(noise_gain)).astype(np.float32)
+    right = (right_noise * mod_r * np.float32(noise_gain)).astype(np.float32)
 
-    # Warm, restful harmonic ambient pad (D major / A major cinema chord — NEVER horror!)
-    chord_hz = {
-        "ALPINE_WIND": (146.83, 220.00, 293.66, 369.99),     # D3, A3, D4, F#4
-        "FOREST_RAIN": (130.81, 196.00, 261.63, 329.63),     # C3, G3, C4, E4
-        "CAMPFIRE_NIGHT": (110.00, 164.81, 220.00, 277.18),  # A2, E3, A3, C#4
-        "CANYON_BREEZE": (146.83, 220.00, 329.63, 440.00),   # D3, A3, E4, A4 (open sus2)
-        "EPIC_DISCOVERY": (130.81, 196.00, 293.66, 392.00),  # C3, G3, D4, G4 (cinematic open)
-    }.get(mood, (146.83, 220.00, 293.66, 369.99))
-
-    pad_l = np.zeros(n, dtype=np.float32)
-    pad_r = np.zeros(n, dtype=np.float32)
-    for i, hz in enumerate(chord_hz):
-        swell = 0.55 + 0.45 * np.sin(2.0 * math.pi * (0.045 + 0.015 * i) * t + i * 1.1)
-        amp = 0.085 / (1.0 + 0.35 * i)
-        pad_l += (np.sin(2.0 * math.pi * hz * t) * swell * amp).astype(np.float32)
-        pad_r += (np.sin(2.0 * math.pi * (hz * 1.002) * t + 0.5) * swell * amp).astype(np.float32)
-
-    left += pad_l
-    right += pad_r
+    if custom_music_stereo is not None:
+        # Skip synthetic chords when custom music is present so keys NEVER clash!
+        left += custom_music_stereo[0]
+        right += custom_music_stereo[1]
+    else:
+        # Deep cinematic sub-bass + warm bowed-string ensemble progression
+        score_l, score_r = _synthesize_cinematic_score(
+            n,
+            mood=mood,
+            loop_snappy=loop_snappy,
+            sample_rate=sample_rate,
+        )
+        left += score_l
+        right += score_r
 
     # Subtle cozy campfire crackles for CAMPFIRE_NIGHT
     if mood == "CAMPFIRE_NIGHT":
@@ -352,8 +649,8 @@ def generate_nature_soundscape(
             left[pos : pos + length] += burst * pan
             right[pos : pos + length] += burst * (1.0 - pan)
 
-    # Subtle cinematic momentum pulse (~108 BPM muted low pulse) exclusively for viral Shorts
-    if loop_snappy and duration_seconds >= 5.0:
+    # Subtle cinematic momentum pulse (~108 BPM muted low pulse) exclusively for viral Shorts without custom music
+    if loop_snappy and custom_music_stereo is None and duration_seconds >= 5.0:
         step_sec = 60.0 / 108.0
         pulse_t = step_sec
         pulse_idx = 0
@@ -423,8 +720,8 @@ def generate_nature_soundscape(
                 right[tw_pos : tw_pos + tw_len] += accent
 
     # Seamless loop-friendly micro-fade for Shorts vs long cinematic fade for Documentaries
-    fade_in = min(n, int(sample_rate * (0.04 if loop_snappy else 0.30)))
-    fade_out = min(n, int(sample_rate * (0.03 if loop_snappy else 1.20)))
+    fade_in = min(n, int(sample_rate * (0.04 if loop_snappy else 0.35)))
+    fade_out = min(n, int(sample_rate * (0.03 if loop_snappy else 1.40)))
     left[:fade_in] *= np.linspace(0.0, 1.0, fade_in, dtype=np.float32)
     right[:fade_in] *= np.linspace(0.0, 1.0, fade_in, dtype=np.float32)
     left[-fade_out:] *= np.linspace(1.0, 0.0, fade_out, dtype=np.float32)
@@ -432,7 +729,7 @@ def generate_nature_soundscape(
 
     stereo = np.nan_to_num(np.stack([left, right], axis=1), nan=0.0, posinf=0.0, neginf=0.0)
     peak = float(np.max(np.abs(stereo))) or 1.0
-    stereo = (stereo / peak) * 0.45
+    stereo = (stereo / peak) * 0.48
     pcm = np.clip(stereo * 32767.0, -32768, 32767).astype(np.int16)
 
     with wave.open(str(out_wav), "wb") as wf:

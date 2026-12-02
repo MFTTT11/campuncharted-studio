@@ -42,7 +42,7 @@ from .content_engine import (
     generate_short_script,
 )
 from .fact_researcher import research_topic
-from .media_engine import fetch_beat_synced_clips, fetch_clips_for_queries
+from .media_engine import fetch_beat_synced_clips, fetch_chapter_synced_clips, fetch_clips_for_queries
 from .state_store import StateStore, atomic_write_json, content_hash, normalize_key, read_json
 from .subtitle_engine import (
     beats_to_srt_cues,
@@ -139,7 +139,7 @@ def cmd_produce_short(args: argparse.Namespace, paths: StudioPaths, creds: ApiCr
     )
     print(f"[SHORT] Narration synthesized: {audio_duration:.2f}s across {len(beats)} beats", flush=True)
 
-    # 2. Procedural stereo nature bed + beat-synced whoosh/riser SFX + subtle momentum pulse + -14 LUFS loudness
+    # 2. Procedural deep cinematic sub-bass/string score (or assets/music/ bed) + beat-synced whoosh/riser SFX + -14 LUFS
     beat_timestamps = [b.start for b in beats]
     ambience_wav = generate_nature_soundscape(
         run_work / "audio" / "ambience.wav",
@@ -148,6 +148,9 @@ def cmd_produce_short(args: argparse.Namespace, paths: StudioPaths, creds: ApiCr
         include_hook_swell=True,
         loop_snappy=True,
         beat_timestamps=beat_timestamps,
+        music_dir=paths.music_dir,
+        format_type="short",
+        seed_key=topic.topic_id,
     )
     mixed_audio = mix_narration_and_ambience(
         narration_wav,
@@ -169,7 +172,7 @@ def cmd_produce_short(args: argparse.Namespace, paths: StudioPaths, creds: ApiCr
     srt_cues = beats_to_srt_cues(beats)
     write_srt(srt_cues, paths.output_dir / f"{stamp}_{slug}.en.srt")
 
-    # 4. Beat-synced, brightness-verified portrait stock footage (every spoken beat gets matching visuals!)
+    # 4. Beat-synced, urban/car-filtered, brightness-verified portrait stock footage (2 distinct clips on hook & long beats -> zero jump-cuts)
     beat_clips = fetch_beat_synced_clips(
         [b.visual_query for b in script.beats],
         orientation="portrait",
@@ -179,6 +182,7 @@ def cmd_produce_short(args: argparse.Namespace, paths: StudioPaths, creds: ApiCr
         fallback_queries=topic.visual_queries,
         clips_per_beat=1,
         hook_clips=2,
+        beat_durations=[b.duration for b in beats],
     )
     clips = list({c.asset_key: c for bucket in beat_clips for c in bucket}.values())
     if len(clips) < 2:
@@ -387,12 +391,15 @@ def cmd_produce_doc(args: argparse.Namespace, paths: StudioPaths, creds: ApiCred
     )
     print(f"[DOC] Narration synthesized: {audio_duration / 60.0:.2f} min across {len(beats)} chapters", flush=True)
 
-    # 2. Nature ambience bed + ducking + -14 LUFS loudness
+    # 2. Deep cinematic sub-bass/string score (or assets/music/ bed) + ducking + -14 LUFS loudness
     ambience_wav = generate_nature_soundscape(
         run_work / "audio" / "doc_ambience.wav",
         audio_duration + 1.0,
         mood=topic.mood,
         include_hook_swell=False,
+        music_dir=paths.music_dir,
+        format_type="documentary",
+        seed_key=topic.slug,
     )
     mixed_audio = mix_narration_and_ambience(
         narration_wav,
@@ -405,9 +412,11 @@ def cmd_produce_doc(args: argparse.Namespace, paths: StudioPaths, creds: ApiCred
     # 3. Chapter timestamps, lower-third ASS, and full English SRT
     chapter_timestamps: list[tuple[float, str]] = []
     ass_chapters: list[tuple[float, float, int, str]] = []
+    chapter_specs: list[tuple[float, float]] = []
     for idx, (ch, beat) in enumerate(zip(script.chapters, beats), start=1):
         chapter_timestamps.append((beat.start, ch.chapter_title))
         ass_chapters.append((beat.start, beat.duration, idx, ch.chapter_title))
+        chapter_specs.append((beat.start, beat.duration + (DOC_CHAPTER_GAP_SECONDS if idx < len(beats) else 0.0)))
 
     chapters_ass = generate_documentary_chapters_ass(
         ass_chapters,
@@ -418,18 +427,18 @@ def cmd_produce_doc(args: argparse.Namespace, paths: StudioPaths, creds: ApiCred
     srt_cues = beats_to_srt_cues(beats, max_words_per_cue=14)
     write_srt(srt_cues, paths.output_dir / f"{stamp}_{slug}_doc.en.srt")
 
-    # 4. Landscape footage across Pexels, Pixabay, and Wikimedia Commons
-    chapter_queries = [q for ch in script.chapters for q in ch.visual_queries]
-    clips = fetch_clips_for_queries(
-        chapter_queries,
+    # 4. Chapter-synced, car/city-filtered landscape footage across Pexels, Pixabay, and Wikimedia Commons
+    chapter_clips = fetch_chapter_synced_clips(
+        [ch.visual_queries for ch in script.chapters],
         orientation="landscape",
-        target_clips=20,
+        clips_per_chapter=4,
         work_dir=run_work,
         creds=creds,
         store=store,
         fallback_queries=topic.visual_queries,
         commons_category=topic.commons_category,
     )
+    clips = list({c.asset_key: c for bucket in chapter_clips for c in bucket}.values())
     if len(clips) < 4:
         raise RuntimeError(f"Insufficient landscape clips fetched ({len(clips)}).")
 
@@ -439,7 +448,7 @@ def cmd_produce_doc(args: argparse.Namespace, paths: StudioPaths, creds: ApiCred
         if c.provider == "Wikimedia Commons" or c.author
     ]
 
-    # 5. Pure-FFmpeg 1920x1080 Documentary render + automated QC
+    # 5. Pure-FFmpeg 1920x1080 Chapter-Synced Documentary render (0.5s xfade dissolves) + automated QC
     out_mp4 = paths.output_dir / f"{stamp}_{slug}_doc.mp4"
     render_documentary(
         clips,
@@ -450,6 +459,9 @@ def cmd_produce_doc(args: argparse.Namespace, paths: StudioPaths, creds: ApiCred
         total_duration=audio_duration,
         width=DOC_WIDTH,
         height=DOC_HEIGHT,
+        chapter_clips=chapter_clips,
+        chapter_specs=chapter_specs,
+        xfade_seconds=0.5,
     )
     qc = verify_rendered_video(
         out_mp4,

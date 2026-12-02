@@ -218,18 +218,21 @@ def plan_beat_synced_cuts(
     work_dir: Path | None = None,
     max_shot_seconds: float = 2.15,
 ) -> list[VisualCut]:
-    """Plan visual cuts strictly synced to each spoken beat's exact narration timeline and matched footage.
+    """Plan visual cuts strictly synced to each spoken beat's exact narration timeline with ZERO jump-cuts.
 
     Each tuple in `beat_specs` is `(start_sec, duration_sec, punch_zoom)`.
-    Long beats (>max_shot_seconds) and Beat 0 (when 2 hook clips exist) split into crisp rapid
-    sub-cuts so the viewer never sees a static shot >2.15s while every frame matches the spoken beat.
+    A beat splits into multiple sub-cuts ONLY across genuinely distinct clips in that beat's bucket
+    (never chopping the exact same clip back-to-back with a jarring jump-cut), and cross-beat
+    transitions avoid repeating the immediately preceding clip whenever another clip exists.
     """
-    flat_fallback = [
-        c
-        for bucket in beat_clips
-        for c in bucket
-        if c.local_path and c.local_path.is_file() and c.duration > 0.5
-    ]
+    flat_fallback = list(
+        {
+            c.asset_key: c
+            for bucket in beat_clips
+            for c in bucket
+            if c.local_path and c.local_path.is_file() and c.duration > 0.5
+        }.values()
+    )
     if not flat_fallback:
         raise ValueError("No playable beat-synced local video clips available for rendering.")
 
@@ -248,21 +251,36 @@ def plan_beat_synced_cuts(
             window_dur = max(0.7, total_duration - elapsed_so_far)
 
         raw_bucket = beat_clips[b_idx] if b_idx < len(beat_clips) else []
-        bucket = [c for c in raw_bucket if c.local_path and c.local_path.is_file() and c.duration > 0.5]
-        if not bucket:
-            bucket = [flat_fallback[b_idx % len(flat_fallback)]]
+        unique_bucket = list(
+            {
+                c.asset_key: c
+                for c in raw_bucket
+                if c.local_path and c.local_path.is_file() and c.duration > 0.5
+            }.values()
+        )
+        if not unique_bucket:
+            unique_bucket = [flat_fallback[b_idx % len(flat_fallback)]]
 
-        # Split long beats (or opening hook with 2 clips) into brisk 1.2-2.1s rapid cuts
-        if b_idx == 0 and len(bucket) >= 2 and window_dur >= 1.6:
-            sub_count = 2
-        elif window_dur > max_shot_seconds:
-            sub_count = max(2, int(math.ceil(window_dur / max_shot_seconds)))
+        # Cross-beat adjacency guard: never open a beat on the exact same clip that just ended
+        if cuts and unique_bucket[0].asset_key == cuts[-1].asset.asset_key:
+            if len(unique_bucket) >= 2:
+                unique_bucket = unique_bucket[1:] + unique_bucket[:1]
+            elif len(flat_fallback) >= 2:
+                alt = next((c for c in flat_fallback if c.asset_key != cuts[-1].asset.asset_key), unique_bucket[0])
+                unique_bucket = [alt]
+
+        # Split ONLY across genuinely distinct clips — NEVER self-jump-cut a single clip!
+        if len(unique_bucket) >= 2 and (
+            (b_idx == 0 and window_dur >= 1.5) or window_dur > max_shot_seconds
+        ):
+            desired = 2 if b_idx == 0 else max(2, int(math.ceil(window_dur / max_shot_seconds)))
+            sub_count = min(len(unique_bucket), desired)
         else:
             sub_count = 1
 
         sub_dur = window_dur / sub_count
         for sub_idx in range(sub_count):
-            asset = bucket[sub_idx % len(bucket)]
+            asset = unique_bucket[sub_idx]
             dur = round(window_dur - sub_dur * (sub_count - 1), 3) if sub_idx == sub_count - 1 else round(sub_dur, 3)
             dur = max(0.55, dur)
 
@@ -300,6 +318,117 @@ def plan_beat_synced_cuts(
                 motion_mode=last.motion_mode,
                 punch_zoom=last.punch_zoom,
             )
+    return cuts
+
+
+def plan_chapter_synced_cuts(
+    chapter_clips: list[list[MediaAsset]],
+    chapter_specs: list[tuple[float, float]],
+    total_duration: float,
+    *,
+    work_dir: Path | None = None,
+    target_cut_seconds: float = 8.5,
+    min_cut_seconds: float = 5.5,
+    xfade_seconds: float = 0.5,
+) -> list[VisualCut]:
+    """Plan Documentary scenic cuts strictly aligned to each chapter's narration timeline with xfade overlap compensation.
+
+    Each tuple in `chapter_specs` is `(chapter_start_sec, chapter_duration_sec)`.
+    Non-final cuts receive `+xfade_seconds` overlap padding so after `(N - 1)` crossfades,
+    every chapter's visuals transition in at the exact chapter narration start timestamp and
+    the final stitched duration matches `total_duration`.
+    """
+    flat_fallback = list(
+        {
+            c.asset_key: c
+            for bucket in chapter_clips
+            for c in bucket
+            if c.local_path and c.local_path.is_file() and c.duration > 0.5
+        }.values()
+    )
+    if not flat_fallback:
+        raise ValueError("No playable chapter-synced local video clips available for Documentary rendering.")
+
+    visible_plan: list[tuple[int, MediaAsset, float]] = []
+    num_chapters = len(chapter_specs)
+    elapsed_visible = 0.0
+
+    for ch_idx, (ch_start, ch_dur) in enumerate(chapter_specs):
+        if ch_idx + 1 < num_chapters:
+            next_start = max(ch_start + 1.5, chapter_specs[ch_idx + 1][0])
+            window_dur = max(1.5, next_start - ch_start)
+        else:
+            window_dur = max(1.5, total_duration - elapsed_visible)
+
+        raw_bucket = chapter_clips[ch_idx] if ch_idx < len(chapter_clips) else []
+        bucket = list(
+            {
+                c.asset_key: c
+                for c in raw_bucket
+                if c.local_path and c.local_path.is_file() and c.duration > 0.5
+            }.values()
+        )
+        if not bucket:
+            bucket = [flat_fallback[ch_idx % len(flat_fallback)]]
+
+        # Ensure Chapter ch_idx does not open on the exact same clip that closed Chapter ch_idx - 1
+        if visible_plan and bucket[0].asset_key == visible_plan[-1][1].asset_key:
+            if len(bucket) >= 2:
+                bucket = bucket[1:] + bucket[:1]
+            elif len(flat_fallback) >= 2:
+                alt = next((c for c in flat_fallback if c.asset_key != visible_plan[-1][1].asset_key), bucket[0])
+                bucket = [alt]
+
+        cut_count = max(1, int(round(window_dur / max(1.0, target_cut_seconds))))
+        base_dur = window_dur / cut_count
+        if base_dur < min_cut_seconds and cut_count > 1:
+            cut_count = max(1, int(math.floor(window_dur / max(1.0, min_cut_seconds))))
+            base_dur = window_dur / cut_count
+
+        remaining = window_dur
+        for s_idx in range(cut_count):
+            vis_dur = remaining if s_idx == cut_count - 1 else round(base_dur, 3)
+            vis_dur = max(1.2, vis_dur)
+            remaining = max(0.0, remaining - vis_dur)
+            asset = bucket[s_idx % len(bucket)]
+            # If chapter bucket has only 1 clip and we have multiple cuts, keep distinct visual cursor offsets
+            visible_plan.append((ch_idx, asset, vis_dur))
+        elapsed_visible += window_dur
+
+    # Absorb any tiny float rounding drift on the final cut's visible duration
+    if visible_plan:
+        drift = total_duration - sum(v for _, _, v in visible_plan)
+        if abs(drift) > 0.01:
+            ch_i, a_last, v_last = visible_plan[-1]
+            visible_plan[-1] = (ch_i, a_last, max(1.2, round(v_last + drift, 3)))
+
+    fade_pad = max(0.0, float(xfade_seconds))
+    clip_cursors: dict[str, float] = {}
+    cuts: list[VisualCut] = []
+    total_cuts = len(visible_plan)
+
+    for cut_idx, (ch_idx, asset, vis_dur) in enumerate(visible_plan):
+        # Add +xfade_seconds overlap pad to every cut except the final cut so xfade total duration stays exact!
+        seg_dur = round(vis_dur + (fade_pad if cut_idx < total_cuts - 1 else 0.0), 3)
+        if asset.asset_key not in clip_cursors:
+            cursor = _find_bright_start_offset(asset, seg_dur, work_dir, f"ch{ch_idx:02d}_c{cut_idx:03d}")
+        else:
+            cursor = clip_cursors[asset.asset_key]
+        max_start = max(0.0, asset.duration - seg_dur - 0.15)
+        if cursor > max_start:
+            cursor = (cursor * 0.41) % max(0.05, max_start) if max_start > 0.2 else 0.0
+        clip_cursors[asset.asset_key] = cursor + seg_dur + 0.85
+
+        cuts.append(
+            VisualCut(
+                index=cut_idx,
+                asset=asset,
+                source_start=round(max(0.0, cursor), 3),
+                duration=seg_dur,
+                motion_mode=cut_idx % 4,
+                punch_zoom=False,
+            )
+        )
     return cuts
 
 
@@ -507,6 +636,141 @@ def _concat_segments(segments: list[Path], out_mp4: Path, work_dir: Path) -> Pat
     return out_mp4
 
 
+def _probe_segment_duration(path: Path) -> float:
+    """Return actual encoded duration of a video segment via ffprobe for exact xfade offsets."""
+    proc = subprocess.run(
+        [
+            "ffprobe",
+            "-v",
+            "error",
+            "-show_entries",
+            "format=duration",
+            "-of",
+            "default=noprint_wrappers=1:nokey=1",
+            str(path),
+        ],
+        capture_output=True,
+        text=True,
+        timeout=20,
+        check=True,
+    )
+    return max(0.25, float(proc.stdout.strip()))
+
+
+def _xfade_batch(
+    seg_paths: list[Path],
+    out_mp4: Path,
+    *,
+    xfade_seconds: float = 0.5,
+    fps: int = VIDEO_FPS,
+) -> Path:
+    """Join up to ~8 normalized video segments with smooth FFmpeg xfade dissolves using probed exact durations."""
+    if len(seg_paths) == 1:
+        subprocess.run(
+            ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", str(seg_paths[0]), "-c", "copy", str(out_mp4)],
+            check=True,
+            timeout=120,
+        )
+        return out_mp4
+
+    durations = [_probe_segment_duration(p) for p in seg_paths]
+    tb = int(fps) * 1000
+    cmd: list[str] = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error"]
+    for p in seg_paths:
+        cmd.extend(["-i", str(p)])
+
+    filter_parts: list[str] = []
+    for idx in range(len(seg_paths)):
+        filter_parts.append(f"[{idx}:v]fps={fps},settb=1/{tb},setpts=PTS-STARTPTS,format=yuv420p[v{idx}]")
+
+    running_dur = durations[0]
+    prev_label = "[v0]"
+    for idx in range(1, len(seg_paths)):
+        fade = min(float(xfade_seconds), max(0.05, durations[idx - 1] * 0.4), max(0.05, durations[idx] * 0.4))
+        offset = max(0.0, running_dur - fade)
+        next_label = f"[x{idx}]"
+        filter_parts.append(
+            f"{prev_label}[v{idx}]xfade=transition=fade:duration={fade:.3f}:offset={offset:.3f}{next_label}"
+        )
+        running_dur = offset + durations[idx]
+        prev_label = next_label
+
+    cmd.extend(
+        [
+            "-filter_complex",
+            ";".join(filter_parts),
+            "-map",
+            prev_label,
+            "-an",
+            "-c:v",
+            "libx264",
+            "-preset",
+            "ultrafast",
+            "-crf",
+            "17",
+            "-r",
+            str(fps),
+            "-video_track_timescale",
+            str(tb),
+            "-pix_fmt",
+            "yuv420p",
+            str(out_mp4),
+        ]
+    )
+    subprocess.run(cmd, check=True, timeout=600)
+    return out_mp4
+
+
+def _concat_segments_xfade(
+    segments: list[Path],
+    out_mp4: Path,
+    work_dir: Path,
+    *,
+    xfade_seconds: float = 0.5,
+    fps: int = VIDEO_FPS,
+    batch_size: int = 8,
+) -> Path:
+    """Join arbitrarily many Documentary segments with 0.5s cinematic crossfades in RAM-safe batches (<=8 decoders)."""
+    if not segments:
+        raise ValueError("No video segments provided for xfade stitching.")
+    if len(segments) == 1 or xfade_seconds <= 0.01:
+        return _concat_segments(segments, out_mp4, work_dir)
+
+    xfade_dir = work_dir / "xfade_batches"
+    xfade_dir.mkdir(parents=True, exist_ok=True)
+    current = list(segments)
+    level = 0
+    step = max(2, int(batch_size))
+
+    while len(current) > step:
+        next_level: list[Path] = []
+        for b_idx in range(0, len(current), step):
+            chunk = current[b_idx : b_idx + step]
+            if len(chunk) == 1:
+                next_level.append(chunk[0])
+            else:
+                batch_out = xfade_dir / f"xf_l{level}_b{b_idx // step:02d}.mp4"
+                _xfade_batch(chunk, batch_out, xfade_seconds=xfade_seconds, fps=fps)
+                next_level.append(batch_out)
+        current = next_level
+        level += 1
+
+    return _xfade_batch(current, out_mp4, xfade_seconds=xfade_seconds, fps=fps)
+
+
+def compute_progress_bar_geometry(width: int, height: int) -> tuple[int, int, int, int]:
+    """Return YouTube Shorts safe-zone progress bar rectangle `(x, y, bar_w, bar_h)`.
+
+    Placed at y=7.5% of frame height (144px on 1080x1920) with 6% horizontal safe margins so
+    mobile phone notches, Dynamic Island, rounded corners, and Shorts top UI chrome never clip it.
+    """
+    bar_w = max(40, int(round(int(width) * 0.88)) & ~1)
+    bar_h = max(6, int(round(int(height) * 0.0052)) & ~1)
+    bar_x = (int(width) - bar_w) // 2
+    bar_y = max(12, int(round(int(height) * 0.075)))
+    return bar_x, bar_y, bar_w, bar_h
+
+
 def _finalize_master(
     stitched_video: Path,
     mixed_audio_m4a: Path,
@@ -520,8 +784,9 @@ def _finalize_master(
     show_progress_bar: bool = False,
     progress_color: str = "0xFFD43B",
     width: int = SHORTS_WIDTH,
+    height: int | None = None,
 ) -> Path:
-    """Apply smooth readability scrim, burn ASS captions/titles, optional top progress bar, and mux final AAC audio."""
+    """Apply smooth readability scrim, burn ASS captions/titles, optional safe-zone progress bar, and mux AAC audio."""
     out_mp4.parent.mkdir(parents=True, exist_ok=True)
     base_chain = "[0:v][1:v]overlay=0:0:shortest=1"
     if ass_path and ass_path.is_file():
@@ -546,17 +811,24 @@ def _finalize_master(
 
     if show_progress_bar and total_duration > 0.5:
         bar_dur = max(0.5, float(total_duration))
+        eff_height = int(height) if height is not None else int(round(int(width) * 16.0 / 9.0))
+        bar_x, bar_y, bar_w, bar_h = compute_progress_bar_geometry(int(width), eff_height)
         cmd.extend(
             [
                 "-f",
                 "lavfi",
                 "-i",
-                f"color=c={progress_color}:s={int(width)}x8:d={bar_dur + 0.5:.3f}:r={VIDEO_FPS}",
+                f"color=c=black@0.48:s={bar_w}x{bar_h}:d={bar_dur + 0.5:.3f}:r={VIDEO_FPS},format=rgba",
+                "-f",
+                "lavfi",
+                "-i",
+                f"color=c={progress_color}:s={bar_w}x{bar_h}:d={bar_dur + 0.5:.3f}:r={VIDEO_FPS},format=rgba",
             ]
         )
         filter_complex = (
-            f"{base_chain},drawbox=x=0:y=0:w=iw:h=8:color=black@0.42:t=fill[vpre];"
-            f"[vpre][3:v]overlay=x=-W+W*min(1\\,t/{bar_dur:.3f}):y=0:shortest=1,format=yuv420p[vout]"
+            f"{base_chain}[vpre];"
+            f"[3:v][4:v]overlay=x=-W+W*min(1\\,t/{bar_dur:.3f}):y=0:shortest=1:format=rgb[pbar];"
+            f"[vpre][pbar]overlay=x={bar_x}:y={bar_y}:shortest=1,format=yuv420p[vout]"
         )
     else:
         filter_complex = f"{base_chain},format=yuv420p[vout]"
@@ -604,7 +876,7 @@ def render_short(
     beat_specs: list[tuple[float, float, bool]] | None = None,
     progress_color: str = "0xFFD43B",
 ) -> Path:
-    """Render a crisp, fast-paced 9:16 viral Short with beat-synced visuals, punch-zoom, progress bar, and karaoke ASS."""
+    """Render a crisp, jump-cut-free 9:16 viral Short with beat-synced visuals, punch-zoom, safe-zone progress bar, and karaoke ASS."""
     seg_dir = work_dir / "segments_short"
     seg_dir.mkdir(parents=True, exist_ok=True)
 
@@ -655,6 +927,7 @@ def render_short(
         show_progress_bar=True,
         progress_color=progress_color,
         width=width,
+        height=height,
     )
 
 
@@ -668,13 +941,43 @@ def render_documentary(
     total_duration: float,
     width: int = DOC_WIDTH,
     height: int = DOC_HEIGHT,
+    chapter_clips: list[list[MediaAsset]] | None = None,
+    chapter_specs: list[tuple[float, float]] | None = None,
+    xfade_seconds: float = 0.5,
 ) -> Path:
-    """Render a cinematic 16:9 1080p Documentary (7.5-10s shots + lower-third chapter titles)."""
+    """Render a cinematic 16:9 1080p Documentary with chapter-synced visuals, 0.5s xfade transitions, and chapter cards."""
     seg_dir = work_dir / "segments_doc"
     seg_dir.mkdir(parents=True, exist_ok=True)
 
-    ranked_clips = rank_clips_for_hook(clips, work_dir, prefer_portrait=False)
-    cuts = plan_visual_cuts(ranked_clips, total_duration + 0.25, target_cut_seconds=8.5, min_cut_seconds=5.5)
+    fade_sec = max(0.0, float(xfade_seconds))
+    if chapter_clips and chapter_specs:
+        cuts = plan_chapter_synced_cuts(
+            chapter_clips,
+            chapter_specs,
+            total_duration + 0.25,
+            work_dir=work_dir,
+            target_cut_seconds=8.5,
+            min_cut_seconds=5.5,
+            xfade_seconds=fade_sec,
+        )
+    else:
+        ranked_clips = rank_clips_for_hook(clips, work_dir, prefer_portrait=False)
+        raw_cuts = plan_visual_cuts(ranked_clips, total_duration + 0.25, target_cut_seconds=8.5, min_cut_seconds=5.5)
+        if fade_sec > 0.01 and len(raw_cuts) > 1:
+            cuts = [
+                VisualCut(
+                    index=c.index,
+                    asset=c.asset,
+                    source_start=c.source_start,
+                    duration=round(c.duration + (fade_sec if idx < len(raw_cuts) - 1 else 0.0), 3),
+                    motion_mode=c.motion_mode,
+                    punch_zoom=c.punch_zoom,
+                )
+                for idx, c in enumerate(raw_cuts)
+            ]
+        else:
+            cuts = raw_cuts
+
     segments: list[Path] = []
     for cut in cuts:
         seg_path = seg_dir / f"doc_seg_{cut.index:03d}.mp4"
@@ -682,7 +985,7 @@ def render_documentary(
         segments.append(seg_path)
 
     stitched = work_dir / "doc_stitched.mp4"
-    _concat_segments(segments, stitched, work_dir)
+    _concat_segments_xfade(segments, stitched, work_dir, xfade_seconds=fade_sec)
 
     scrim = create_gradient_scrim(
         work_dir / "doc_scrim.png",
@@ -702,6 +1005,8 @@ def render_documentary(
         total_duration=total_duration,
         crf=21,
         preset="superfast",
+        width=width,
+        height=height,
     )
 
 

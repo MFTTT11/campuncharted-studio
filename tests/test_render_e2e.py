@@ -495,3 +495,174 @@ def test_e2e_v3_beat_synced_short_with_punch_zoom_and_beat_sfx(tmp_path: Path) -
     assert qc["video_codec"] == "h264"
     assert qc["audio_codec"] == "aac"
     assert qc["mean_volume_db"] > -30.0
+
+
+def test_e2e_v5_shorts_no_jump_cuts_and_safe_zone_bar(tmp_path: Path) -> None:
+    from PIL import Image
+    from campuncharted.video_engine import compute_progress_bar_geometry, plan_beat_synced_cuts
+
+    clip_a = _make_synthetic_clip(tmp_path / "a.mp4", width=720, height=1280, duration=6.0, filter_src="testsrc2")
+    clip_b = _make_synthetic_clip(tmp_path / "b.mp4", width=720, height=1280, duration=6.0, filter_src="smptehdbars")
+    clip_c = _make_synthetic_clip(tmp_path / "c.mp4", width=720, height=1280, duration=6.0, filter_src="rgbtestsrc")
+    clip_d = _make_synthetic_clip(tmp_path / "d.mp4", width=720, height=1280, duration=6.0, filter_src="testsrc2")
+
+    # Beat 0 has 2 distinct hook clips; Beat 1 is a LONG 4.2s beat with ONLY 1 clip (MUST NOT self-jump-cut!);
+    # Beat 2 is a 3.6s beat with 2 distinct clips (MUST split cleanly across distinct clips!)
+    beat_clips = [[clip_a, clip_b], [clip_c], [clip_b, clip_d]]
+    beat_specs = [(0.0, 2.2, True), (2.2, 4.2, False), (6.4, 3.6, True)]
+    cuts = plan_beat_synced_cuts(beat_clips, beat_specs, total_duration=10.0, work_dir=tmp_path / "plan")
+
+    # Zero consecutive identical-clip jump-cuts anywhere in the timeline!
+    for i in range(1, len(cuts)):
+        assert cuts[i].asset.asset_key != cuts[i - 1].asset.asset_key, (
+            f"Jump-cut detected between cut {i-1} and {i}: both used {cuts[i].asset.asset_key}"
+        )
+    # Beat 1 (4.2s, single clip_c) stays a single smooth continuous shot instead of jumping forward inside clip_c
+    c_cuts = [c for c in cuts if c.asset.asset_key == clip_c.asset_key]
+    assert len(c_cuts) == 1 and c_cuts[0].duration >= 4.0
+    # Beat 2 (3.6s, 2 distinct clips) splits cleanly across clip_b and clip_d
+    assert cuts[-2].asset.asset_key == clip_b.asset_key
+    assert cuts[-1].asset.asset_key == clip_d.asset_key
+
+    # Also verify cross-beat guard when Beat 1's only clip accidentally matches the end of Beat 0
+    dup_boundary = plan_beat_synced_cuts(
+        [[clip_a, clip_b], [clip_b], [clip_c]],
+        [(0.0, 2.0, True), (2.0, 2.5, False), (4.5, 2.0, False)],
+        total_duration=6.5,
+    )
+    for i in range(1, len(dup_boundary)):
+        assert dup_boundary[i].asset.asset_key != dup_boundary[i - 1].asset.asset_key
+
+    # Verify safe-zone geometry on full 1080x1920 Shorts spec
+    bx, by, bw, bh = compute_progress_bar_geometry(1080, 1920)
+    assert by == 144 and bx >= 60 and bw <= 960 and bh >= 8
+    # Verify rendered pixels at 50% progress inside safe zone
+    total_dur = 4.0
+    narr = _make_synthetic_narration(tmp_path / "n.wav", total_dur)
+    amb = generate_nature_soundscape(tmp_path / "amb.wav", total_dur + 0.2, mood="ALPINE_WIND", loop_snappy=True)
+    mix = mix_narration_and_ambience(narr, amb, tmp_path / "mix.m4a", duration_seconds=total_dur)
+    words = build_word_timings("Never camp in dry creek beds.", [], timeline_offset=0.0, clip_duration=total_dur - 0.1)
+    beats = [BeatAudio(index=0, text="Never camp in dry creek beds.", audio_path=narr, start=0.0, duration=total_dur, words=words)]
+    ass = generate_shorts_karaoke_ass(beats, tmp_path / "s.ass", hook_banner="FLASH FLOOD")
+    out_mp4 = tmp_path / "safe_short.mp4"
+    render_short(
+        [clip_a, clip_b],
+        mix,
+        ass,
+        out_mp4,
+        tmp_path / "render_w",
+        total_duration=total_dur,
+        width=540,
+        height=960,
+        beat_clips=[[clip_a, clip_b]],
+        beat_specs=[(0.0, total_dur, True)],
+        progress_color="0xFF453A",
+    )
+    mid_png = tmp_path / "safe_mid.png"
+    subprocess.run(
+        ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-ss", "2.0", "-i", str(out_mp4), "-frames:v", "1", str(mid_png)],
+        check=True,
+    )
+    sx, sy, sw, sh = compute_progress_bar_geometry(540, 960)
+    with Image.open(mid_png) as im:
+        rgb = im.convert("RGB")
+        r_fill, g_fill, _ = rgb.getpixel((sx + sw // 4, sy + sh // 2))
+    assert r_fill > 200 and g_fill < 110
+
+
+def test_e2e_v5_documentary_chapter_sync_and_05s_xfade(tmp_path: Path) -> None:
+    from campuncharted.video_engine import (
+        _concat_segments_xfade,
+        _probe_segment_duration,
+        plan_chapter_synced_cuts,
+    )
+
+    ch1_a = _make_synthetic_clip(tmp_path / "ch1_a.mp4", width=960, height=540, duration=6.0, filter_src="testsrc2")
+    ch1_b = _make_synthetic_clip(tmp_path / "ch1_b.mp4", width=960, height=540, duration=6.0, filter_src="smptehdbars")
+    ch2_a = _make_synthetic_clip(tmp_path / "ch2_a.mp4", width=960, height=540, duration=6.0, filter_src="rgbtestsrc")
+    ch3_a = _make_synthetic_clip(tmp_path / "ch3_a.mp4", width=960, height=540, duration=6.0, filter_src="testsrc2")
+
+    chapter_clips = [[ch1_a, ch1_b], [ch2_a], [ch3_a]]
+    chapter_specs = [(0.0, 4.0), (4.0, 3.0), (7.0, 3.0)]
+    total_dur = 10.0
+
+    # 1. Verify chapter alignment & exact +0.5s xfade overlap compensation
+    planned = plan_chapter_synced_cuts(
+        chapter_clips,
+        chapter_specs,
+        total_dur,
+        work_dir=tmp_path / "ch_plan",
+        target_cut_seconds=2.5,
+        min_cut_seconds=1.8,
+        xfade_seconds=0.5,
+    )
+    assert len(planned) >= 4
+    # First 2 cuts belong to Chapter 1 clips; Chapter 2 uses ch2_a; final cut uses ch3_a
+    assert planned[0].asset.asset_key == ch1_a.asset_key
+    assert planned[1].asset.asset_key == ch1_b.asset_key
+    assert any(c.asset.asset_key == ch2_a.asset_key for c in planned)
+    assert planned[-1].asset.asset_key == ch3_a.asset_key
+    # Effective duration after (N - 1) * 0.5s crossfades matches total_dur precisely!
+    net_dur = sum(c.duration for c in planned) - (len(planned) - 1) * 0.5
+    assert abs(net_dur - total_dur) < 0.05
+
+    # 2. Verify recursive batched xfade stitching (force batch_size=2 across 5 segments!) preserves exact duration
+    segs = [ch1_a.local_path, ch1_b.local_path, ch2_a.local_path, ch3_a.local_path, ch1_b.local_path]
+    assert all(p is not None for p in segs)
+    batched_out = _concat_segments_xfade(
+        [p for p in segs if p is not None],
+        tmp_path / "batched_xfade.mp4",
+        tmp_path / "batch_work",
+        xfade_seconds=0.5,
+        batch_size=2,
+    )
+    expected_batched = (5 * 6.0) - (4 * 0.5)  # 30.0 - 2.0 = 28.0s
+    actual_batched = _probe_segment_duration(batched_out)
+    assert abs(actual_batched - expected_batched) < 0.35, f"Expected ~{expected_batched}s, got {actual_batched}s"
+
+    # 3. Full end-to-end Documentary render with chapter_clips + chapter_specs + 0.5s xfade passes QC
+    narration_wav = _make_synthetic_narration(tmp_path / "v5_doc_narr.wav", total_dur)
+    ambience_wav = generate_nature_soundscape(
+        tmp_path / "v5_doc_amb.wav",
+        total_dur + 0.5,
+        mood="EPIC_DISCOVERY",
+        include_hook_swell=False,
+        format_type="documentary",
+    )
+    mixed_m4a = mix_narration_and_ambience(
+        narration_wav,
+        ambience_wav,
+        tmp_path / "v5_doc_mixed.m4a",
+        duration_seconds=total_dur,
+    )
+    chapters_ass = generate_documentary_chapters_ass(
+        [(0.0, 4.0, 1, "Awakening"), (4.0, 3.0, 2, "Thermal Realm"), (7.0, 3.0, 3, "Caldera Dusk")],
+        tmp_path / "v5_chapters.ass",
+        width=960,
+        height=540,
+    )
+    out_doc = tmp_path / "v5_rendered_doc.mp4"
+    render_documentary(
+        [ch1_a, ch1_b, ch2_a, ch3_a],
+        mixed_m4a,
+        chapters_ass,
+        out_doc,
+        tmp_path / "v5_doc_work",
+        total_duration=total_dur,
+        width=960,
+        height=540,
+        chapter_clips=chapter_clips,
+        chapter_specs=chapter_specs,
+        xfade_seconds=0.5,
+    )
+    qc = verify_rendered_video(
+        out_doc,
+        expected_width=960,
+        expected_height=540,
+        min_duration=9.5,
+        work_dir=tmp_path / "v5_doc_work",
+    )
+    assert qc["video_codec"] == "h264"
+    assert qc["audio_codec"] == "aac"
+    assert abs(qc["duration"] - total_dur) < 0.5
+
