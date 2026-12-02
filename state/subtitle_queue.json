@@ -1,6 +1,6 @@
 {
   "quota": {
-    "2026-12-01": 1250
+    "2026-12-02": 450
   },
   "videos": {
     "KNkAeiRp3so": {
@@ -1723,7 +1723,71 @@
       "comment_posted": true,
       "publish_at": "",
       "queued_at": "2026-12-01T07:24:01.986126+00:00"
+    },
+    "7XfHDtyCUgI": {
+      "title": "Yellowstone Supervolcano Hidden Power Explained",
+      "description": "What is truly powering more than half of the planet's geysers beneath Yellowstone National Park? Watch how this massive subterranean engine operates.\n\nWatch the Full Documentary: Tap the Related Video link on this Short — Inside the Supervolcano: The Hidden Power Beneath Yellowstone\n\nKey Takeaway: Yellowstone National Park sits atop a massive supervolcano that powers more than half of Earth's geothermal geysers.\n\nQ: What powers the geysers in Yellowstone National Park?\nA: An immense underground volcanic heat source powers the hydrothermal features and geysers throughout Yellowstone.\n\nSubscribe to @CampUncharted for real outdoor stories, backcountry safety, and Earth's wildest places.\n\nReferences:\n- https://www.nps.gov/yell/index.htm\n- https://en.wikipedia.org/wiki/Yellowstone_National_Park\n\n#YellowstoneNationalPark #Supervolcano #Geysers #YellowstoneGeology #Shorts",
+      "cues": [
+        [
+          0.0,
+          3.069,
+          "Yellowstone hides an unstoppable monster beneath your boots."
+        ],
+        [
+          3.109,
+          8.591,
+          "This colossal supervolcano single handedly powers more than half of all"
+        ],
+        [
+          8.602,
+          9.358,
+          "Earth geysers"
+        ],
+        [
+          9.398,
+          15.195,
+          "Superheated magma chambers cook massive underground water reservoirs beneath the subalpine forest."
+        ],
+        [
+          15.235,
+          19.013,
+          "Extreme pressure builds inside narrow rock fractures until boiling water"
+        ],
+        [
+          19.024,
+          20.37,
+          "blasts violently skyward"
+        ],
+        [
+          20.41,
+          24.006,
+          "Over eleven thousand years of human history trace back to this volatile"
+        ],
+        [
+          24.017,
+          24.799,
+          "volcanic ground"
+        ],
+        [
+          24.839,
+          27.788,
+          "Explore the hidden power driving this wilderness before..."
+        ]
+      ],
+      "done_langs": [
+        "en"
+      ],
+      "localized_langs": [
+        "de",
+        "es",
+        "fr",
+        "tr"
+      ],
+      "pinned_comment": "Would you camp overnight directly on top of an active supervolcano? Tap the Related Video link below to watch the full documentary: \"Inside the Supervolcano: The Hidden Power Beneath Yellowstone\"!",
+      "comment_posted": false,
+      "publish_at": "2026-12-02T13:15:00Z",
+      "queued_at": "2026-12-02T09:13:18.445041+00:00"
     }
   },
-  "updated_at": "2026-12-01T23:55:52.100240+00:00"
+  "updated_at": "2026-12-02T09:13:23.159902+00:00"
 }

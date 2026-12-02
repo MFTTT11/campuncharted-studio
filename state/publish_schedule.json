@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-28T17:13:08.649425+00:00",
+  "updated_at": "2026-12-02T09:13:18.439736+00:00",
   "slots": [
     {
       "publish_at": "2026-11-23T13:15:00Z",
@@ -63,6 +63,13 @@
       "video_id": "AjZ0yI5TIKw",
       "title": "Inside the Supervolcano: The Hidden Power Beneath Yellowstone",
       "recorded_at": "2026-11-28T17:13:08.649391+00:00"
+    },
+    {
+      "publish_at": "2026-12-02T13:15:00Z",
+      "format": "short",
+      "video_id": "7XfHDtyCUgI",
+      "title": "Yellowstone Supervolcano Hidden Power Explained",
+      "recorded_at": "2026-12-02T09:13:18.439709+00:00"
     }
   ]
 }

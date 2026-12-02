@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-01T07:24:01.981700+00:00",
+  "updated_at": "2026-12-02T09:13:18.440925+00:00",
   "topics": [
     {
       "topic_id": "mistake_cotton_kills_trail",
@@ -117,6 +117,15 @@
       "duration_seconds": 27.9,
       "format": "short",
       "created_at": "2026-12-01T07:24:01.981671+00:00"
+    },
+    {
+      "topic_id": "bridge_doc_yellowstone_national_park",
+      "series": "EXTREME_WEATHER_NATURE",
+      "title": "Yellowstone Supervolcano Hidden Power Explained",
+      "video_id": "7XfHDtyCUgI",
+      "duration_seconds": 27.8,
+      "format": "short",
+      "created_at": "2026-12-02T09:13:18.440916+00:00"
     }
   ]
 }
