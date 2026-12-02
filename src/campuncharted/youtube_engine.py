@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import base64
+import copy
 import json
 import time
 from datetime import datetime, timedelta, timezone
@@ -478,6 +479,7 @@ def process_subtitle_queue(
     work_dir: Path,
     *,
     daily_budget: int = DAILY_LANGUAGE_QUOTA_BUDGET,
+    en_reserve: int = DAILY_EN_CAPTION_RESERVE,
     max_captions: int | None = None,
     now_utc: datetime | None = None,
 ) -> dict[str, int]:
@@ -487,11 +489,10 @@ def process_subtitle_queue(
     today = now.date().isoformat()
     quota_map = queue.setdefault("quota", {})
     used_today = int(quota_map.get(today, 0) or 0)
-    # Prune old dates from quota ledger
-    for old_day in [d for d in list(quota_map.keys()) if d != today]:
-        quota_map.pop(old_day, None)
+    before_used = used_today
 
     videos = queue.setdefault("videos", {})
+    before_videos = copy.deepcopy(videos)
     captions_uploaded = 0
     localizations_updated = 0
     comments_posted = 0
@@ -523,8 +524,8 @@ def process_subtitle_queue(
     for lang_code, lang_name in SUBTITLE_LANGUAGES.items():
         if caption_quota_blocked:
             break
-        # Keep DAILY_EN_CAPTION_RESERVE unspent during non-English backfill so fresh Shorts uploaded later today always get English CC!
-        lang_cap = daily_budget if lang_code == "en" else max(0, daily_budget - DAILY_EN_CAPTION_RESERVE)
+        # Keep DAILY_EN_CAPTION_RESERVE unspent during non-English backfill so fresh Shorts/Docs uploaded later today always get English CC!
+        lang_cap = daily_budget if lang_code == "en" else max(0, daily_budget - en_reserve)
         if used_today + CAPTION_INSERT_QUOTA_COST > lang_cap:
             continue
         if max_captions is not None and captions_uploaded >= max_captions:
@@ -682,8 +683,15 @@ def process_subtitle_queue(
             if status in {403, 429}:
                 break
 
-    quota_map[today] = used_today
-    store.save_subtitle_queue(queue)
+    state_changed = (videos != before_videos) or (used_today != before_used)
+    if state_changed:
+        # Prune old dates from quota ledger only when persisting a real state change
+        for old_day in [d for d in list(quota_map.keys()) if d != today]:
+            quota_map.pop(old_day, None)
+        quota_map[today] = used_today
+        store.save_subtitle_queue(queue)
+    else:
+        print("[I18N] No captions, localizations, or comments changed; leaving subtitle_queue.json untouched.", flush=True)
     return {
         "captions_uploaded": captions_uploaded,
         "localizations_updated": localizations_updated,

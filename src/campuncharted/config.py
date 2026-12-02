@@ -36,8 +36,11 @@ SUBTITLE_LANGUAGES = {
 # Daily quota cap for caption/localization operations (out of 10,000 YouTube units/day)
 # Keeps 8,200+ units always reserved for Shorts + Documentary + thumbnails.
 DAILY_LANGUAGE_QUOTA_BUDGET = 1800
-# Reserve quota during non-English backfill so fresh daily uploads always get English CC + localizations
-DAILY_EN_CAPTION_RESERVE = 450
+# Reserve quota during non-English backfill so 2 daily Shorts + Wed/Sat Documentary always get English CC + localizations
+DAILY_EN_CAPTION_RESERVE = 1250
+
+# Rolling FIFO limit for used stock media IDs so top wilderness search results recycle cleanly after ~650 clips
+MAX_USED_MEDIA_IDS = 650
 
 # High-quality Gemini model preference (active 3.x models first; 2.5 is retired for new keys!)
 GEMINI_PREFERRED_MODELS = (
@@ -113,6 +116,10 @@ class StudioPaths:
             output_dir=base / "build_output",
             cache_dir=base / "cache",
         )
+
+    @property
+    def music_dir(self) -> Path:
+        return self.repo_root / "assets" / "music"
 
     def ensure_dirs(self) -> None:
         for directory in (self.state_dir, self.work_dir, self.output_dir, self.cache_dir):

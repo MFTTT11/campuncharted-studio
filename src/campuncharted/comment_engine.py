@@ -8,6 +8,7 @@ comments (those actions are restricted to YouTube Studio UI).
 
 from __future__ import annotations
 
+import copy
 import re
 from datetime import datetime, timezone
 from typing import Any
@@ -215,11 +216,13 @@ def run_comment_engagement(
     state_path = store.state_dir / "comment_replies.json"
     state = read_json(state_path, {"quota": {}, "processed": {}})
     processed: dict[str, Any] = dict(state.get("processed") or {})
+    orig_processed = copy.deepcopy(processed)
     quota_map: dict[str, int] = dict(state.get("quota") or {})
 
     today = datetime.now(timezone.utc).date().isoformat()
     used_today = int(quota_map.get(today, 0) or 0)
-    # Keep only today's quota key
+    orig_used_today = used_today
+    # Keep only today's quota key (persisted only if real state changes occur)
     quota_map = {today: used_today}
 
     if used_today + COMMENT_REPLY_QUOTA_COST > daily_budget:
@@ -341,15 +344,27 @@ def run_comment_engagement(
 
     if not dry_run:
         # Keep the latest 400 processed thread IDs so Git state stays compact
+        pruned = False
         if len(processed) > 400:
             oldest = sorted(processed.items(), key=lambda kv: kv[1].get("at", ""))[: len(processed) - 400]
             for old_id, _ in oldest:
                 processed.pop(old_id, None)
-        quota_map[today] = used_today
-        atomic_write_json(
-            state_path,
-            {"updated_at": now_iso, "quota": quota_map, "processed": processed},
+            pruned = True
+        state_changed = (
+            replied > 0
+            or skipped > 0
+            or pruned
+            or processed != orig_processed
+            or used_today != orig_used_today
         )
+        if state_changed:
+            quota_map[today] = used_today
+            atomic_write_json(
+                state_path,
+                {"updated_at": now_iso, "quota": quota_map, "processed": processed},
+            )
+        else:
+            print("[COMMENTS] No new replies or state changes; leaving comment_replies.json untouched.", flush=True)
 
     return {
         "scanned": len(threads),

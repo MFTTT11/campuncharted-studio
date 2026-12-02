@@ -174,16 +174,36 @@ class StateStore:
         shorts = [r.get("series", "") for r in self.get_topic_history() if r.get("format") == "short"]
         return [s for s in shorts[-limit:] if s]
 
-    # --- Used media IDs ---
-    def get_used_media_ids(self) -> set[str]:
+    # --- Used media IDs (rolling FIFO cap so top wilderness stock clips recycle cleanly) ---
+    def get_used_media_ids_ordered(self) -> list[str]:
         data = read_json(self._path("used_media_ids.json"), {"media_ids": []})
-        return set(str(x) for x in data.get("media_ids", []) if x)
+        return list(dict.fromkeys(str(x).strip() for x in data.get("media_ids", []) if str(x).strip()))
 
-    def record_used_media_ids(self, new_ids: set[str] | list[str]) -> None:
-        merged = sorted(self.get_used_media_ids() | {str(x) for x in new_ids if x})
+    def get_used_media_ids(self) -> set[str]:
+        return set(self.get_used_media_ids_ordered())
+
+    def record_used_media_ids(
+        self,
+        new_ids: set[str] | list[str],
+        *,
+        max_items: int | None = None,
+    ) -> None:
+        from .config import MAX_USED_MEDIA_IDS
+
+        limit = MAX_USED_MEDIA_IDS if max_items is None else int(max_items)
+        existing = self.get_used_media_ids_ordered()
+        raw_incoming = sorted(new_ids) if isinstance(new_ids, set) else list(new_ids)
+        incoming = list(dict.fromkeys(str(x).strip() for x in raw_incoming if str(x).strip()))
+        incoming_set = set(incoming)
+
+        # Preserve oldest-first FIFO order; refresh re-recorded IDs to the newest tail
+        ordered = [mid for mid in existing if mid not in incoming_set]
+        ordered.extend(incoming)
+        if limit > 0 and len(ordered) > limit:
+            ordered = ordered[-limit:]
         atomic_write_json(
             self._path("used_media_ids.json"),
-            {"updated_at": datetime.now(timezone.utc).isoformat(), "count": len(merged), "media_ids": merged},
+            {"updated_at": datetime.now(timezone.utc).isoformat(), "count": len(ordered), "media_ids": ordered},
         )
 
     # --- Content hashes ---
