@@ -241,10 +241,10 @@ def test_youtube_channel_lock_and_http_308_fix(tmp_path: Path) -> None:
     store = StateStore(tmp_path / "sched")
     now = datetime(2026, 11, 20, 10, 0, 0, tzinfo=timezone.utc)
     slot1 = reserve_publish_slot(store, format_type="short", publish_now=False, now_utc=now)
-    assert slot1 == "2026-11-20T13:15:00Z"
+    assert slot1 == "2026-11-20T11:30:00Z"
     record_reserved_slot(store, publish_at=slot1, format_type="short", video_id="v1", title="First")
     slot2 = reserve_publish_slot(store, format_type="short", publish_now=False, now_utc=now)
-    assert slot2 == "2026-11-20T18:15:00Z"
+    assert slot2 == "2026-11-20T17:15:00Z"
     assert reserve_publish_slot(store, format_type="short", publish_now=True, now_utc=now) is None
 
 
@@ -2561,3 +2561,248 @@ def test_v6_catalog_dedup_hypothermia_cooldown_and_high_stakes_wild_stays(tmp_pa
     assert store_hypo.next_series_episode_number("CAMP_MISTAKES") == 2
     assert store_hypo.next_series_episode_number("EXTREME_WEATHER_NATURE") == 5
     assert store_hypo.next_series_episode_number("WILD_STAYS") == 1
+
+
+def test_v7_documentary_catalog_26_topics_10_13min_story_prompt_and_compilation_themes(tmp_path: Path) -> None:
+    from campuncharted.cli import build_parser
+    from campuncharted.content_engine import (
+        DOC_MIN_CHAPTERS_V7,
+        DOC_MIN_WORDS_V7,
+        DOC_TARGET_MAX_WORDS,
+        DOC_TARGET_MIN_WORDS,
+        build_compilation_description,
+        validate_and_polish_documentary_script,
+    )
+    from campuncharted.topic_catalog import (
+        COMPILATION_THEMES,
+        DOCUMENTARY_TOPICS,
+        pick_next_compilation_theme,
+    )
+
+    # 1. Documentary catalog has 24+ unique destinations with valid metadata
+    assert len(DOCUMENTARY_TOPICS) >= 24
+    slugs = [d.slug for d in DOCUMENTARY_TOPICS]
+    assert len(slugs) == len(set(slugs))
+    assert all(len(d.visual_queries) >= 4 and d.hook_angle for d in DOCUMENTARY_TOPICS)
+
+    # 2. V7 10-13 min Story/Mystery validation enforces >=6 chapters & >=1150 words when V7 thresholds passed
+    assert DOC_MIN_CHAPTERS_V7 == 6
+    assert DOC_MIN_WORDS_V7 == 1150
+    assert DOC_TARGET_MIN_WORDS == 1450 and DOC_TARGET_MAX_WORDS == 1950
+
+    topic = DOCUMENTARY_TOPICS[12]  # Yosemite
+    short_doc = DocumentaryScript(
+        title="Why Yosemite Granite Traps Storms 4K",
+        thumbnail_hook="GRANITE STORM TRAP",
+        description_intro="Granite cliffs create violent afternoon lightning storms.",
+        pinned_comment="Have you hiked Yosemite backcountry?",
+        tags=["yosemite", "wilderness", "camping"],
+        chapters=[
+            DocumentaryChapter(chapter_title=f"Part {i}", narration="granite " * 110, visual_queries=["yosemite cliff"])
+            for i in range(5)
+        ],
+    )
+    with pytest.raises(ValueError, match="too few valid chapters"):
+        validate_and_polish_documentary_script(
+            short_doc,
+            topic,
+            min_chapters=DOC_MIN_CHAPTERS_V7,
+            min_words=DOC_MIN_WORDS_V7,
+        )
+
+    long_story_doc = short_doc.model_copy(
+        update={
+            "chapters": [
+                DocumentaryChapter(
+                    chapter_title=f"Chapter {i}: Storm Tension",
+                    narration="granite " * 205,
+                    visual_queries=["yosemite valley granite", "sierra storm clouds"],
+                )
+                for i in range(1, 9)
+            ]
+        }
+    )
+    polished = validate_and_polish_documentary_script(
+        long_story_doc,
+        topic,
+        min_chapters=DOC_MIN_CHAPTERS_V7,
+        min_words=DOC_MIN_WORDS_V7,
+    )
+    assert len(polished.chapters) == 8
+    assert sum(len(c.narration.split()) for c in polished.chapters) == 8 * 205
+    assert "4K" not in polished.title
+
+    # 3. Compilation themes rotate without duplicates and format descriptions cleanly
+    assert len(COMPILATION_THEMES) >= 6
+    store = StateStore(tmp_path / "v7_comp_state")
+    t1 = pick_next_compilation_theme(store)
+    store.record_compilation(t1.slug, t1.title, "vid_comp_1", 2520.0)
+    assert store.is_compilation_done(t1.slug) is True
+    t2 = pick_next_compilation_theme(store)
+    assert t2.slug != t1.slug
+
+    desc = build_compilation_description(
+        t1,
+        [(0.0, t1.chapter_titles[0]), (420.0, t1.chapter_titles[1]), (2100.0, t1.chapter_titles[-1])],
+        42,
+        ["Pexels: Jane Doe (Free License)"],
+    )
+    assert "00:00 " in desc and "07:00 " in desc and "35:00 " in desc
+    assert "Full HD (1080p)" in desc
+    assert "4K" not in desc
+
+    # 4. CLI parser supports produce-compilation
+    parser = build_parser()
+    parsed = parser.parse_args(["produce-compilation", "--duration-minutes", "45", "--dry-run"])
+    assert parsed.command == "produce-compilation"
+    assert parsed.duration_minutes == 45
+    assert parsed.dry_run is True
+
+
+def test_v8_separate_avp_analytics_underperforming_thumbnails_earlier_slots_and_persistent_gemini_cooldown(
+    tmp_path: Path,
+) -> None:
+    import json
+    from campuncharted.analytics_engine import run_analytics_optimization
+    from campuncharted.cli import build_parser, select_underperforming_thumbnail_targets
+    from campuncharted.config import SHORTS_UTC_SLOTS
+    from campuncharted.content_engine import (
+        MetadataTranslation,
+        _generate_structured_with_fallback,
+        configure_model_cooldown_store,
+        reset_model_cooldowns,
+    )
+
+    # 1. Earlier Shorts slots + workflow cron verification
+    assert SHORTS_UTC_SLOTS == ((11, 30), (17, 15), (21, 30))
+    repo_root = Path(__file__).resolve().parents[1]
+    assert "19 9,15 * * *" in (repo_root / ".github" / "workflows" / "shorts-factory.yml").read_text(encoding="utf-8")
+    assert "37 13 * * 1" in (repo_root / ".github" / "workflows" / "thumbnail-studio.yml").read_text(encoding="utf-8")
+    assert "19 6 1 * *" in (repo_root / ".github" / "workflows" / "compilation-factory.yml").read_text(encoding="utf-8")
+
+    # 2. Separate Shorts vs Documentary AVP + Shorts-only weight rebalancing + underperforming cover flagging
+    store = StateStore(tmp_path / "v8_state")
+    store.record_topic(topic_id="s1", series="CAMP_MISTAKES", title="Short Mistake High", video_id="sh_hi", format_type="short")
+    store.record_topic(topic_id="s2", series="CAMP_MISTAKES", title="Short Mistake Low", video_id="sh_lo", format_type="short")
+    store.record_topic(topic_id="s3", series="WILD_STAYS", title="Short Wild Fresh", video_id="sh_new", format_type="short")
+    store.record_documentary("Banff National Park", "doc_1", "Why Banff Lakes Glow", 680.0)
+    store.record_topic(topic_id="doc_banff", series="DOCUMENTARY", title="Why Banff Lakes Glow", video_id="doc_1", format_type="documentary")
+
+    old_iso = "2026-11-20T12:00:00Z"
+    fresh_iso = "2099-01-01T00:00:00Z"  # <48h old -> must NOT be flagged for thumbnail refresh
+
+    class FakeReports:
+        def query(self, **kwargs):
+            if "dimensions" in kwargs:
+                return SimpleNamespace(
+                    execute=lambda: {
+                        "columnHeaders": [
+                            {"name": "video"},
+                            {"name": "views"},
+                            {"name": "estimatedMinutesWatched"},
+                            {"name": "averageViewDuration"},
+                            {"name": "averageViewPercentage"},
+                            {"name": "subscribersGained"},
+                            {"name": "subscribersLost"},
+                            {"name": "likes"},
+                            {"name": "comments"},
+                        ],
+                        "rows": [
+                            ["sh_hi", 1500, 420.0, 22.0, 88.0, 8, 0, 70, 5],
+                            ["sh_lo", 140, 35.0, 15.0, 52.0, 0, 0, 4, 0],
+                            ["sh_new", 60, 12.0, 14.0, 50.0, 0, 0, 2, 0],
+                            ["doc_1", 90, 360.0, 240.0, 36.0, 3, 0, 9, 2],
+                        ],
+                    }
+                )
+            return SimpleNamespace(
+                execute=lambda: {
+                    "columnHeaders": [
+                        {"name": "views"},
+                        {"name": "estimatedMinutesWatched"},
+                        {"name": "averageViewDuration"},
+                        {"name": "averageViewPercentage"},
+                        {"name": "subscribersGained"},
+                        {"name": "subscribersLost"},
+                        {"name": "likes"},
+                        {"name": "comments"},
+                    ],
+                    "rows": [[1790, 827.0, 28.0, 56.5, 11, 0, 85, 7]],
+                }
+            )
+
+    class FakeVideosApi:
+        def list(self, **kwargs):
+            return SimpleNamespace(
+                execute=lambda: {
+                    "items": [
+                        {"id": "sh_hi", "snippet": {"title": "Short Mistake High", "publishedAt": old_iso}, "contentDetails": {"duration": "PT25S"}},
+                        {"id": "sh_lo", "snippet": {"title": "Short Mistake Low", "publishedAt": old_iso}, "contentDetails": {"duration": "PT26S"}},
+                        {"id": "sh_new", "snippet": {"title": "Short Wild Fresh", "publishedAt": fresh_iso}, "contentDetails": {"duration": "PT24S"}},
+                        {"id": "doc_1", "snippet": {"title": "Why Banff Lakes Glow", "publishedAt": old_iso}, "contentDetails": {"duration": "PT11M20S"}},
+                    ]
+                }
+            )
+
+    fake_yt = SimpleNamespace(videos=lambda: FakeVideosApi())
+    fake_ana = SimpleNamespace(reports=lambda: FakeReports())
+    insights = run_analytics_optimization(fake_yt, fake_ana, store, {"subscribers": 45, "views": 50000, "video_count": 250})
+
+    assert insights["format_metrics"]["shorts"]["count"] == 3
+    assert insights["format_metrics"]["shorts"]["avg_avp"] == round((88.0 + 52.0 + 50.0) / 3.0, 1)
+    assert insights["format_metrics"]["documentary"]["count"] == 1
+    assert insights["format_metrics"]["documentary"]["avg_avp"] == 36.0
+    assert insights["format_metrics"]["documentary"]["watch_hours"] == 6.0
+    assert "DOCUMENTARY" not in insights["series_metrics"]
+    assert insights["rolling_30d"]["shorts_avg_avp"] == insights["format_metrics"]["shorts"]["avg_avp"]
+    assert insights["rolling_30d"]["documentary_avg_avp"] == 36.0
+
+    # Underperforming videos: doc_1 (prioritized first) + sh_lo flagged; fresh sh_new skipped!
+    under_ids = [u["video_id"] for u in insights["underperforming_videos"]]
+    assert under_ids == ["doc_1", "sh_lo"]
+    assert "sh_new" not in under_ids
+
+    # 3. Weekly thumbnail refresh selector respects 14-day cooldown
+    picked1 = select_underperforming_thumbnail_targets(store, limit=2, cooldown_days=14)
+    assert [p["video_id"] for p in picked1] == ["doc_1", "sh_lo"]
+    store.record_thumbnail_refresh("doc_1", title="Why Banff Lakes Glow", hook="NEON GLACIER", source_kind="stock_photo", views_before=90)
+    assert store.was_thumbnail_refreshed_recently("doc_1", cooldown_days=14) is True
+    picked2 = select_underperforming_thumbnail_targets(store, limit=2, cooldown_days=14)
+    assert [p["video_id"] for p in picked2] == ["sh_lo"]
+
+    parser = build_parser()
+    parsed = parser.parse_args(["refresh-thumbnail", "--underperforming", "--recent", "2", "--cooldown-days", "14"])
+    assert parsed.underperforming is True and parsed.cooldown_days == 14
+
+    # 4. Persistent Gemini model cooldown survives a simulated fresh process restart
+    reset_model_cooldowns()
+    configure_model_cooldown_store(store)
+    calls_made: list[str] = []
+
+    class FakePersistentFlakyModels:
+        def list(self):
+            return [
+                SimpleNamespace(name="models/gemini-3.5-flash", supported_actions=["generateContent"]),
+                SimpleNamespace(name="models/gemini-3.8-flash", supported_actions=["generateContent"]),
+            ]
+
+        def generate_content(self, *, model: str, contents: str, config: dict):
+            calls_made.append(model)
+            if model == "gemini-3.5-flash":
+                raise RuntimeError("503 UNAVAILABLE")
+            return SimpleNamespace(text=json.dumps({"localized_title": "T", "localized_description": "D"}))
+
+    client1 = SimpleNamespace(models=FakePersistentFlakyModels())
+    used1, _ = _generate_structured_with_fallback(client1, prompt="p", schema=MetadataTranslation, temperature=0.1)
+    assert used1 == "gemini-3.8-flash"
+    assert calls_made == ["gemini-3.5-flash", "gemini-3.8-flash"]
+    assert "gemini-3.5-flash" in store.get_gemini_model_cooldowns()
+
+    # Clear ONLY in-process memory (simulating a brand-new GitHub Actions run reading state/gemini_cooldowns.json)
+    reset_model_cooldowns(keep_store=True)
+    calls_made.clear()
+    client2 = SimpleNamespace(models=FakePersistentFlakyModels())
+    used2, _ = _generate_structured_with_fallback(client2, prompt="p", schema=MetadataTranslation, temperature=0.1)
+    assert used2 == "gemini-3.8-flash"
+    assert calls_made == ["gemini-3.8-flash"]  # Skipped cooled-down 3.5-flash immediately!
+    reset_model_cooldowns()

@@ -13,6 +13,7 @@ from typing import Any
 
 from .analytics_engine import run_analytics_optimization
 from .audio_engine import (
+    generate_ambient_marathon_audio,
     generate_nature_soundscape,
     mix_narration_and_ambience,
     synthesize_narration_beats,
@@ -20,6 +21,9 @@ from .audio_engine import (
 from .config import (
     ApiCredentials,
     CATEGORY_TRAVEL_EVENTS,
+    COMPILATION_DEFAULT_MINUTES,
+    COMPILATION_MAX_MINUTES,
+    COMPILATION_MIN_MINUTES,
     DEFAULT_SERIES_WEIGHTS,
     DOC_CHAPTER_GAP_SECONDS,
     DOC_HEIGHT,
@@ -34,10 +38,13 @@ from .config import (
     SHORTS_VOICES_EN,
     SHORTS_WIDTH,
     StudioPaths,
+    THUMBNAIL_REFRESH_COOLDOWN_DAYS,
 )
 from .content_engine import (
+    build_compilation_description,
     build_documentary_description,
     build_short_description,
+    configure_model_cooldown_store,
     generate_documentary_script,
     generate_short_script,
 )
@@ -58,13 +65,15 @@ from .thumbnail_engine import (
     resolve_thumbnail_background,
 )
 from .topic_catalog import (
+    COMPILATION_THEMES,
     DOCUMENTARY_TOPICS,
     SHORT_TOPICS,
     get_latest_uploaded_documentary,
+    pick_next_compilation_theme,
     pick_next_documentary_topic,
     pick_next_short_topic,
 )
-from .video_engine import render_documentary, render_short, verify_rendered_video
+from .video_engine import render_ambient_compilation, render_documentary, render_short, verify_rendered_video
 from .youtube_engine import (
     add_to_documentary_playlist,
     build_youtube_clients,
@@ -87,6 +96,7 @@ def _slugify(value: str) -> str:
 def cmd_produce_short(args: argparse.Namespace, paths: StudioPaths, creds: ApiCredentials) -> int:
     paths.ensure_dirs()
     store = StateStore(paths.state_dir)
+    configure_model_cooldown_store(store)
 
     topic = pick_next_short_topic(
         store,
@@ -360,6 +370,7 @@ def cmd_produce_short(args: argparse.Namespace, paths: StudioPaths, creds: ApiCr
 def cmd_produce_doc(args: argparse.Namespace, paths: StudioPaths, creds: ApiCredentials) -> int:
     paths.ensure_dirs()
     store = StateStore(paths.state_dir)
+    configure_model_cooldown_store(store)
 
     topic = pick_next_documentary_topic(store, place_override=args.place or "")
     print(f"[DOC] Selected documentary: {topic.place} ({topic.region})", flush=True)
@@ -597,6 +608,176 @@ def cmd_produce_doc(args: argparse.Namespace, paths: StudioPaths, creds: ApiCred
     return 0
 
 
+def cmd_produce_compilation(args: argparse.Namespace, paths: StudioPaths, creds: ApiCredentials) -> int:
+    """Produce & publish a monthly 35-50 minute 1080p Ambient Wilderness Marathon for watch-hours growth."""
+    paths.ensure_dirs()
+    store = StateStore(paths.state_dir)
+    configure_model_cooldown_store(store)
+
+    theme = pick_next_compilation_theme(store, theme_override=args.theme or "")
+    raw_minutes = int(getattr(args, "duration_minutes", COMPILATION_DEFAULT_MINUTES) or COMPILATION_DEFAULT_MINUTES)
+    if args.dry_run:
+        target_minutes = max(1, min(COMPILATION_MAX_MINUTES, raw_minutes))
+    else:
+        target_minutes = max(COMPILATION_MIN_MINUTES, min(COMPILATION_MAX_MINUTES, raw_minutes))
+    target_seconds = float(target_minutes * 60)
+
+    title = re.sub(r"^\d+\s+Minutes", f"{target_minutes} Minutes", theme.title)
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
+    slug = _slugify(theme.slug)
+    run_work = paths.work_dir / f"comp_{stamp}_{slug}"
+    run_work.mkdir(parents=True, exist_ok=True)
+    print(f"[COMPILATION] Selected theme: {theme.slug} | target={target_minutes} min | title='{title}'", flush=True)
+
+    # 1. Fetch scenic, car/city-filtered landscape clips across theme queries
+    clips = fetch_clips_for_queries(
+        theme.visual_queries,
+        orientation="landscape",
+        target_clips=12,
+        work_dir=run_work,
+        creds=creds,
+        store=store,
+    )
+    if len(clips) < 3:
+        raise RuntimeError(f"Insufficient landscape clips fetched for ambient compilation ({len(clips)}).")
+
+    media_credits = [
+        f"{c.provider}: {c.author} ({c.license_name}) {c.page_url}".strip()
+        for c in clips
+        if c.provider == "Wikimedia Commons" or c.author
+    ]
+
+    # 2. Generate seamless long-form ambient stereo audio (crossfaded loop tiling)
+    marathon_audio = generate_ambient_marathon_audio(
+        run_work / "audio" / "marathon_ambience.m4a",
+        target_seconds,
+        mood=theme.mood,
+        music_dir=paths.music_dir,
+        seed_key=f"{theme.slug}_{stamp}",
+    )
+
+    # 3. Render 1080p Full HD Ambient Marathon fast via crossfaded visual cycle + stream-copy loop
+    out_mp4 = paths.output_dir / f"{stamp}_{slug}_marathon.mp4"
+    render_ambient_compilation(
+        clips,
+        marathon_audio,
+        out_mp4,
+        run_work,
+        total_duration=target_seconds,
+        width=DOC_WIDTH,
+        height=DOC_HEIGHT,
+        cycle_seconds=min(target_seconds, 240.0),
+        xfade_seconds=0.8,
+    )
+    qc = verify_rendered_video(
+        out_mp4,
+        expected_width=DOC_WIDTH,
+        expected_height=DOC_HEIGHT,
+        min_duration=max(10.0, target_seconds * 0.95),
+        work_dir=run_work,
+    )
+    print(f"[COMPILATION] QC PASSED: {qc}", flush=True)
+
+    # 4. High-CTR 1280x720 Ambient Marathon Thumbnail
+    clean_source = run_work / "comp_cycle_graded.mp4"
+    thumb_bg, thumb_source = resolve_thumbnail_background(
+        work_dir=run_work,
+        title=title,
+        subject=f"{title} — {theme.description_intro}",
+        hook_text=theme.thumbnail_hook,
+        format_type="documentary",
+        mood=theme.mood,
+        api_key=creds.gemini_api_key,
+        pexels_api_key=creds.pexels_api_key,
+        pixabay_api_key=creds.pixabay_api_key,
+        place_label=theme.pill_label,
+        visual_queries=theme.visual_queries,
+        fallback_video=clean_source if clean_source.is_file() else out_mp4,
+        sample_count=7,
+    )
+    thumb_jpg = paths.output_dir / f"{stamp}_{slug}_marathon.jpg"
+    generate_thumbnail(
+        thumb_bg,
+        thumb_jpg,
+        hook_text=theme.thumbnail_hook,
+        sub_label=f"{target_minutes} MIN • {theme.pill_label}",
+        format_type="documentary",
+    )
+
+    # Evenly spaced chapter timestamps across the full marathon runtime
+    n_ch = max(1, len(theme.chapter_titles))
+    chapter_timestamps = [
+        (round((idx * target_seconds) / n_ch, 1), ch_title)
+        for idx, ch_title in enumerate(theme.chapter_titles)
+    ]
+    description = build_compilation_description(theme, chapter_timestamps, target_minutes, media_credits)
+    tags = list(dict.fromkeys([*theme.tags, "ambient wilderness", "nature sounds", "camping ambience", "relaxing nature"]))[:12]
+
+    manifest: dict[str, Any] = {
+        "format": "compilation",
+        "theme_slug": theme.slug,
+        "title": title,
+        "duration_minutes": target_minutes,
+        "thumbnail_hook": theme.thumbnail_hook,
+        "thumbnail_source": thumb_source,
+        "chapters": [{"start": s, "title": t} for s, t in chapter_timestamps],
+        "qc": qc,
+        "video_file": out_mp4.name,
+        "thumbnail_file": thumb_jpg.name,
+        "dry_run": bool(args.dry_run),
+    }
+
+    if args.dry_run:
+        atomic_write_json(paths.output_dir / f"{stamp}_{slug}_marathon_meta.json", manifest)
+        print(f"[COMPILATION] Dry-run complete. Artifacts saved in {paths.output_dir}", flush=True)
+        return 0
+
+    youtube, _ = build_youtube_clients(creds, local_token_path=paths.repo_root / "token.json")
+    channel_info = verify_channel_ownership(youtube, creds.expected_channel_id)
+    print(f"[YOUTUBE] Channel lock verified: {channel_info['title']} ({channel_info['channel_id']})", flush=True)
+
+    dup_id = check_remote_duplicate(youtube, channel_info["uploads_playlist"], title)
+    if dup_id:
+        print(f"[YOUTUBE] Duplicate compilation already uploaded ({dup_id}); preserving existing state.", flush=True)
+        video_id = dup_id
+        publish_at = None
+    else:
+        publish_at = reserve_publish_slot(store, format_type="documentary", publish_now=args.publish_now)
+        video_id = upload_video_resumable(
+            youtube,
+            out_mp4,
+            title=title,
+            description=description,
+            tags=tags,
+            category_id=CATEGORY_TRAVEL_EVENTS,
+            publish_at=publish_at,
+        )
+        print(f"[YOUTUBE] Uploaded Compilation: https://youtube.com/watch?v={video_id} (publishAt={publish_at or 'PUBLIC'})", flush=True)
+        set_custom_thumbnail(youtube, video_id, thumb_jpg)
+        add_to_documentary_playlist(youtube, video_id)
+        if not publish_at:
+            post_engagement_comment(youtube, video_id, theme.pinned_comment)
+        record_reserved_slot(store, publish_at=publish_at, format_type="documentary", video_id=video_id, title=title)
+
+    store.record_compilation(theme.slug, title, video_id, qc["duration"])
+    already_recorded = any(str(row.get("video_id", "")) == video_id for row in store.get_topic_history())
+    if not already_recorded:
+        store.record_topic(
+            topic_id=f"comp_{theme.slug}",
+            series="AMBIENT_MARATHON",
+            title=title,
+            video_id=video_id,
+            duration_seconds=qc["duration"],
+            format_type="compilation",
+        )
+    store.record_used_media_ids([c.asset_key for c in clips])
+    manifest["video_id"] = video_id
+    manifest["publish_at"] = publish_at
+    atomic_write_json(paths.output_dir / f"{stamp}_{slug}_marathon_meta.json", manifest)
+    shutil.rmtree(run_work, ignore_errors=True)
+    return 0
+
+
 def cmd_optimize_analytics(args: argparse.Namespace, paths: StudioPaths, creds: ApiCredentials) -> int:
     paths.ensure_dirs()
     store = StateStore(paths.state_dir)
@@ -610,6 +791,8 @@ def cmd_optimize_analytics(args: argparse.Namespace, paths: StudioPaths, creds: 
         lookback_days=args.lookback_days,
     )
     print(json.dumps(insights["rolling_30d"], indent=2), flush=True)
+    print(f"[ANALYTICS] Format split: {json.dumps(insights.get('format_metrics', {}))}", flush=True)
+    print(f"[ANALYTICS] Underperforming cover candidates: {len(insights.get('underperforming_videos', []))}", flush=True)
     print(f"[ANALYTICS] Updated series weights: {insights['series_weights']}", flush=True)
     return 0
 
@@ -617,6 +800,7 @@ def cmd_optimize_analytics(args: argparse.Namespace, paths: StudioPaths, creds: 
 def cmd_backfill_subtitles(args: argparse.Namespace, paths: StudioPaths, creds: ApiCredentials) -> int:
     paths.ensure_dirs()
     store = StateStore(paths.state_dir)
+    configure_model_cooldown_store(store)
     youtube, _ = build_youtube_clients(creds, local_token_path=paths.repo_root / "token.json")
     verify_channel_ownership(youtube, creds.expected_channel_id)
     stats = process_subtitle_queue(
@@ -635,6 +819,7 @@ def cmd_scan_trends(args: argparse.Namespace, paths: StudioPaths, creds: ApiCred
 
     paths.ensure_dirs()
     store = StateStore(paths.state_dir)
+    configure_model_cooldown_store(store)
     youtube, _ = build_youtube_clients(creds, local_token_path=paths.repo_root / "token.json")
     verify_channel_ownership(youtube, creds.expected_channel_id)
     report = run_daily_trend_radar(
@@ -653,6 +838,7 @@ def cmd_engage_comments(args: argparse.Namespace, paths: StudioPaths, creds: Api
 
     paths.ensure_dirs()
     store = StateStore(paths.state_dir)
+    configure_model_cooldown_store(store)
     youtube, _ = build_youtube_clients(creds, local_token_path=paths.repo_root / "token.json")
     info = verify_channel_ownership(youtube, creds.expected_channel_id)
     stats = run_comment_engagement(
@@ -680,9 +866,45 @@ def _derive_hook_from_title(title: str) -> str:
     return " ".join(picked) or "WILDERNESS TRUTH"
 
 
+def select_underperforming_thumbnail_targets(
+    store: StateStore,
+    *,
+    limit: int = 2,
+    format_filter: str = "auto",
+    cooldown_days: int = THUMBNAIL_REFRESH_COOLDOWN_DAYS,
+) -> list[dict[str, Any]]:
+    """Pick eligible low-performing videos from channel_insights.json skipping videos refreshed within cooldown_days."""
+    insights = store.get_channel_insights()
+    raw_candidates = list(insights.get("underperforming_videos") or [])
+    selected: list[dict[str, Any]] = []
+    for row in raw_candidates:
+        vid = str(row.get("video_id", "")).strip()
+        if not vid:
+            continue
+        fmt = str(row.get("format", "short")).strip() or "short"
+        thumb_fmt = "documentary" if fmt != "short" else "short"
+        if format_filter and format_filter != "auto" and thumb_fmt != format_filter:
+            continue
+        if store.was_thumbnail_refreshed_recently(vid, cooldown_days=cooldown_days):
+            continue
+        selected.append(
+            {
+                "video_id": vid,
+                "title": str(row.get("title", vid)),
+                "format": thumb_fmt,
+                "series": str(row.get("series", "CAMPUNCHARTED")),
+                "views": int(row.get("views", 0) or 0),
+            }
+        )
+        if len(selected) >= max(1, int(limit)):
+            break
+    return selected
+
+
 def cmd_refresh_thumbnail(args: argparse.Namespace, paths: StudioPaths, creds: ApiCredentials) -> int:
     paths.ensure_dirs()
     store = StateStore(paths.state_dir)
+    configure_model_cooldown_store(store)
     history = store.get_topic_history()
     by_vid = {str(row.get("video_id", "")): row for row in history if row.get("video_id")}
     doc_archive = store.get_documentary_archive()
@@ -694,26 +916,41 @@ def cmd_refresh_thumbnail(args: argparse.Namespace, paths: StudioPaths, creds: A
     doc_topic_by_id = {f"doc_{t.slug}": t for t in DOCUMENTARY_TOPICS}
     doc_topic_by_place = {normalize_key(t.place): t for t in DOCUMENTARY_TOPICS}
     short_topic_by_id = {t.topic_id: t for t in SHORT_TOPICS}
+    comp_topic_by_id = {f"comp_{t.slug}": t for t in COMPILATION_THEMES}
 
-    def _enrich_target(vid: str, row: dict[str, Any], *, title: str, fmt: str, series: str) -> dict[str, Any]:
+    def _enrich_target(
+        vid: str,
+        row: dict[str, Any],
+        *,
+        title: str,
+        fmt: str,
+        series: str,
+        views_before: int = 0,
+    ) -> dict[str, Any]:
         topic_id = str(row.get("topic_id", "")).strip()
         place = doc_place_by_vid.get(vid, "")
         visual_queries: tuple[str, ...] = ()
         doc_t = doc_topic_by_id.get(topic_id) or (doc_topic_by_place.get(normalize_key(place)) if place else None)
         short_t = short_topic_by_id.get(topic_id)
+        comp_t = comp_topic_by_id.get(topic_id)
         if doc_t is not None:
             place = place or doc_t.place
             visual_queries = tuple(doc_t.visual_queries)
+        elif comp_t is not None:
+            place = place or comp_t.pill_label
+            visual_queries = tuple(comp_t.visual_queries)
         elif short_t is not None:
             place = place or short_t.location_name
             visual_queries = tuple(short_t.visual_queries)
+        thumb_fmt = "documentary" if fmt != "short" else "short"
         return {
             "video_id": vid,
             "title": title or vid,
-            "format": fmt or "documentary",
+            "format": thumb_fmt,
             "series": series or "CAMPUNCHARTED",
             "place": place,
             "visual_queries": visual_queries,
+            "views_before": int(views_before),
         }
 
     youtube = None
@@ -740,6 +977,28 @@ def cmd_refresh_thumbnail(args: argparse.Namespace, paths: StudioPaths, creds: A
         if args.format and args.format != "auto":
             fmt = args.format
         targets.append(_enrich_target(vid, row, title=title, fmt=fmt, series=series))
+    elif getattr(args, "underperforming", False):
+        limit = max(1, min(8, int(args.recent or 2)))
+        cooldown_days = max(1, int(getattr(args, "cooldown_days", THUMBNAIL_REFRESH_COOLDOWN_DAYS) or THUMBNAIL_REFRESH_COOLDOWN_DAYS))
+        picked = select_underperforming_thumbnail_targets(
+            store,
+            limit=limit,
+            format_filter=args.format or "auto",
+            cooldown_days=cooldown_days,
+        )
+        for cand in picked:
+            vid = cand["video_id"]
+            row = by_vid.get(vid, {})
+            targets.append(
+                _enrich_target(
+                    vid,
+                    row,
+                    title=cand["title"],
+                    fmt=cand["format"],
+                    series=cand["series"],
+                    views_before=cand["views"],
+                )
+            )
     else:
         limit = max(1, min(8, int(args.recent or 1)))
         for row in reversed(history):
@@ -747,14 +1006,15 @@ def cmd_refresh_thumbnail(args: argparse.Namespace, paths: StudioPaths, creds: A
             if not vid:
                 continue
             fmt = str(row.get("format", "short")).strip() or "short"
-            if args.format and args.format != "auto" and fmt != args.format:
+            thumb_fmt = "documentary" if fmt != "short" else "short"
+            if args.format and args.format != "auto" and thumb_fmt != args.format:
                 continue
             targets.append(
                 _enrich_target(
                     vid,
                     row,
                     title=str(row.get("title", vid)),
-                    fmt=fmt,
+                    fmt=thumb_fmt,
                     series=str(row.get("series", "CAMPUNCHARTED")),
                 )
             )
@@ -833,6 +1093,13 @@ def cmd_refresh_thumbnail(args: argparse.Namespace, paths: StudioPaths, creds: A
         )
         if not args.dry_run and youtube is not None:
             if set_custom_thumbnail(youtube, vid, out_jpg):
+                store.record_thumbnail_refresh(
+                    vid,
+                    title=title,
+                    hook=hook,
+                    source_kind=source_kind,
+                    views_before=int(item.get("views_before", 0) or 0),
+                )
                 updated += 1
         else:
             updated += 1
@@ -959,12 +1226,24 @@ def build_parser() -> argparse.ArgumentParser:
     p_short.add_argument("--skip-i18n", action="store_true", help="Skip immediate multi-language subtitle pass")
     p_short.set_defaults(func=cmd_produce_short)
 
-    p_doc = sub.add_parser("produce-doc", help="Generate and publish one 6-10 min 16:9 Documentary")
+    p_doc = sub.add_parser("produce-doc", help="Generate and publish one 10-13 min 16:9 Story/Mystery Documentary")
     p_doc.add_argument("--dry-run", action="store_true", help="Render & QC documentary without uploading")
     p_doc.add_argument("--place", default="", help="Override documentary destination slug or name")
     p_doc.add_argument("--publish-now", action="store_true", help="Publish immediately instead of 16:00 UTC slot")
     p_doc.add_argument("--skip-i18n", action="store_true", help="Skip immediate subtitle pass")
     p_doc.set_defaults(func=cmd_produce_doc)
+
+    p_comp = sub.add_parser("produce-compilation", help="Generate and publish a monthly 35-50 min 16:9 Ambient Marathon")
+    p_comp.add_argument("--dry-run", action="store_true", help="Render & QC ambient marathon without uploading")
+    p_comp.add_argument("--theme", default="", help="Override ambient theme slug or custom theme name")
+    p_comp.add_argument(
+        "--duration-minutes",
+        type=int,
+        default=COMPILATION_DEFAULT_MINUTES,
+        help="Target duration in minutes (35-50 in live mode; 1-50 in dry-run)",
+    )
+    p_comp.add_argument("--publish-now", action="store_true", help="Publish immediately instead of 16:00 UTC slot")
+    p_comp.set_defaults(func=cmd_produce_compilation)
 
     p_ana = sub.add_parser("optimize-analytics", help="Fetch YouTube Analytics & rebalance series weights")
     p_ana.add_argument("--lookback-days", type=int, default=30)
@@ -983,9 +1262,11 @@ def build_parser() -> argparse.ArgumentParser:
     p_com.add_argument("--max-replies", type=int, default=8, help="Maximum replies to post in one run")
     p_com.set_defaults(func=cmd_engage_comments)
 
-    p_th = sub.add_parser("refresh-thumbnail", help="Generate and upload upgraded AI High-CTR thumbnails for existing videos")
+    p_th = sub.add_parser("refresh-thumbnail", help="Generate and upload upgraded High-CTR thumbnails for existing videos")
     p_th.add_argument("--video-id", default="", help="Specific YouTube video ID to refresh")
-    p_th.add_argument("--recent", type=int, default=1, help="Number of recent topic_history videos to refresh (1-8)")
+    p_th.add_argument("--recent", type=int, default=1, help="Number of videos to refresh (1-8)")
+    p_th.add_argument("--underperforming", action="store_true", help="Auto-pick lowest-performing videos from channel_insights.json")
+    p_th.add_argument("--cooldown-days", type=int, default=THUMBNAIL_REFRESH_COOLDOWN_DAYS, help="Skip videos refreshed within N days")
     p_th.add_argument("--format", default="auto", choices=("auto", "documentary", "short"), help="Thumbnail format")
     p_th.add_argument("--hook", default="", help="Optional 2-3 word ALL-CAPS hook text override")
     p_th.add_argument("--label", default="", help="Optional kicker pill label override")
