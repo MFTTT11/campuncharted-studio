@@ -55,6 +55,20 @@ class DocumentaryTopic:
     hook_angle: str = ""
 
 
+@dataclass(frozen=True)
+class CompilationTheme:
+    slug: str
+    title: str
+    thumbnail_hook: str
+    pill_label: str
+    mood: str
+    description_intro: str
+    pinned_comment: str
+    chapter_titles: tuple[str, ...]
+    visual_queries: tuple[str, ...]
+    tags: tuple[str, ...] = ()
+
+
 # =============================================================================
 # 1. VIRAL SHORTS CATALOG (5 ROTATING SERIES)
 # =============================================================================
@@ -1070,6 +1084,425 @@ DOCUMENTARY_TOPICS: tuple[DocumentaryTopic, ...] = (
         ),
         hook_angle="The science of sailing stones, 130-degree heat, and hidden pupfish thriving in North America's driest basin",
     ),
+    DocumentaryTopic(
+        slug="yosemite_national_park",
+        place="Yosemite National Park",
+        region="California, United States",
+        wiki_title="Yosemite_National_Park",
+        official_url="https://www.nps.gov/yose/index.htm",
+        mood="ALPINE_WIND",
+        visual_queries=(
+            "yosemite valley granite cliffs waterfall",
+            "el capitan half dome sunrise mist",
+            "sierra nevada alpine lake pine forest",
+            "high sierra backcountry camping tent",
+            "giant granite rock wall clouds",
+            "mountain river forest golden hour",
+        ),
+        hook_angle="Why Yosemite's 3,000-foot granite monoliths create sudden afternoon lightning traps—and the mystery of frazil ice floods",
+    ),
+    DocumentaryTopic(
+        slug="denali_national_park",
+        place="Denali & The Alaskan Interior",
+        region="Alaska, United States",
+        wiki_title="Denali_National_Park_and_Preserve",
+        official_url="https://www.nps.gov/dena/index.htm",
+        mood="ALPINE_WIND",
+        visual_queries=(
+            "denali mountain alaska snow peak",
+            "alaska tundra river wilderness autumn",
+            "grizzly bear moose alaska wilderness",
+            "glacier icefield snowstorm mountain",
+            "northern lights night camping tent",
+            "remote boreal forest river valley",
+        ),
+        hook_angle="How North America's highest peak manufactures its own hurricane-force weather—and what it takes to cross six million acres of trackless tundra",
+    ),
+    DocumentaryTopic(
+        slug="grand_canyon_national_park",
+        place="Grand Canyon National Park",
+        region="Arizona, United States",
+        wiki_title="Grand_Canyon_National_Park",
+        official_url="https://www.nps.gov/grca/index.htm",
+        mood="CANYON_BREEZE",
+        visual_queries=(
+            "grand canyon sunrise mist red cliffs",
+            "colorado river canyon walls aerial",
+            "desert canyon steep hiking trail",
+            "red sandstone layers sunset shadows",
+            "milky way stars desert canyon night",
+            "canyon storm clouds dramatic light",
+        ),
+        hook_angle="The Reverse Mountain Trap: why descending into the Grand Canyon claims more unprepared hikers than climbing up",
+    ),
+    DocumentaryTopic(
+        slug="glacier_national_park",
+        place="Glacier National Park",
+        region="Montana, United States",
+        wiki_title="Glacier_National_Park_(U.S.)",
+        official_url="https://www.nps.gov/glac/index.htm",
+        mood="ALPINE_WIND",
+        visual_queries=(
+            "glacier national park montana lake",
+            "rocky mountains snow peaks mirror lake",
+            "mountain goat grizzly alpine meadow",
+            "turquoise glacier lake sunrise clouds",
+            "wilderness trail pine valley waterfall",
+            "dramatic alpine ridge storm mist",
+        ),
+        hook_angle="Inside the Crown of the Continent: vanishing Ice Age glaciers, avalanche chutes, and one of North America's densest grizzly corridors",
+    ),
+    DocumentaryTopic(
+        slug="iceland_highlands_landmannalaugar",
+        place="Iceland's Highlands & Landmannalaugar",
+        region="Fjallabak, Iceland",
+        wiki_title="Landmannalaugar",
+        official_url="https://en.wikipedia.org/wiki/Landmannalaugar",
+        mood="EPIC_DISCOVERY",
+        visual_queries=(
+            "iceland highlands rhyolite colorful mountains",
+            "iceland volcanic black sand desert river",
+            "geothermal hot spring steam mountains",
+            "glacier canyon waterfall iceland fog",
+            "camping tent volcanic valley iceland",
+            "arctic wind clouds mossy lava field",
+        ),
+        hook_angle="Where fire meets ice in Europe's emptiest interior: steaming obsidian valleys, glacial river crossings, and zero-visibility volcanic storms",
+    ),
+    DocumentaryTopic(
+        slug="lofoten_islands_norway",
+        place="Lofoten Islands & Arctic Norway",
+        region="Nordland, Norway",
+        wiki_title="Lofoten",
+        official_url="https://en.wikipedia.org/wiki/Lofoten",
+        mood="ALPINE_WIND",
+        visual_queries=(
+            "lofoten islands norway sharp peaks ocean",
+            "arctic fjord midnight sun mountains",
+            "wild camping tent norway ridge beach",
+            "dramatic sea cliffs storm waves norway",
+            "aurora borealis snowy mountains fjord",
+            "nordic alpine lake granite ridge",
+        ),
+        hook_angle="Why the Gulf Stream keeps this Arctic granite archipelago surprisingly green—and how sudden Norwegian Sea squalls test wild campers",
+    ),
+    DocumentaryTopic(
+        slug="dolomites_italy",
+        place="The Italian Dolomites",
+        region="South Tyrol & Veneto, Italy",
+        wiki_title="Dolomites",
+        official_url="https://en.wikipedia.org/wiki/Dolomites",
+        mood="EPIC_DISCOVERY",
+        visual_queries=(
+            "dolomites italy jagged limestone peaks",
+            "lago di braies secada alpine sunrise",
+            "dramatic mountain ridge clouds fog italy",
+            "alpine meadow wildflowers steep cliffs",
+            "mountain pass hiking trail rocky spires",
+            "sunset alpenglow pink mountain peaks",
+        ),
+        hook_angle="Ancient coral reefs thrust 10,000 feet into the sky: WWI mountain tunnels, glowing alpenglow, and sudden Dolomite lightning ridges",
+    ),
+    DocumentaryTopic(
+        slug="atacama_desert_chile",
+        place="The Atacama Desert & Altiplano",
+        region="Antofagasta, Chile",
+        wiki_title="Atacama_Desert",
+        official_url="https://en.wikipedia.org/wiki/Atacama_Desert",
+        mood="CANYON_BREEZE",
+        visual_queries=(
+            "atacama desert chile salt flats volcano",
+            "high altitude desert lagoon flamingos",
+            "mars like red desert valley rocks",
+            "atacama night sky milky way stars",
+            "geyser steam sunrise andes altiplano",
+            "barren desert ridge sunset shadows",
+        ),
+        hook_angle="Inside Earth's driest non-polar desert: where NASA tests Mars rovers and high-altitude nights drop below freezing under razor-clear stars",
+    ),
+    DocumentaryTopic(
+        slug="kamchatka_volcanoes_russia",
+        place="Kamchatka's Ring of Fire Wilderness",
+        region="Kamchatka Peninsula, Russia",
+        wiki_title="Volcanoes_of_Kamchatka",
+        official_url="https://en.wikipedia.org/wiki/Volcanoes_of_Kamchatka",
+        mood="EPIC_DISCOVERY",
+        visual_queries=(
+            "snowy volcano cone smoking clouds",
+            "geothermal valley geysers steam wilderness",
+            "brown bear fishing salmon wild river",
+            "black volcanic beach pacific ocean cliffs",
+            "remote mountain tundra fog mist",
+            "volcanic crater alpine snow ridge",
+        ),
+        hook_angle="Over 160 volcanoes, steaming geyser valleys, and Eurasia's wildest salmon rivers where brown bears rule without roads",
+    ),
+    DocumentaryTopic(
+        slug="mount_washington_white_mountains",
+        place="Mount Washington & The White Mountains",
+        region="New Hampshire, United States",
+        wiki_title="Mount_Washington",
+        official_url="https://en.wikipedia.org/wiki/Mount_Washington",
+        mood="ALPINE_WIND",
+        visual_queries=(
+            "windy mountain summit fog snow rocks",
+            "new england autumn mountains dense forest",
+            "freezing alpine ridge ice rime storm",
+            "rocky mountain trail clouds mist",
+            "pine forest mountain valley sunrise",
+            "winter storm snow blowing alpine ridge",
+        ),
+        hook_angle="Home of the World's Worst Weather: why a 6,288-foot peak has recorded 231 mph winds and catches experienced hikers in July blizzards",
+    ),
+    DocumentaryTopic(
+        slug="lycian_way_taurus_canyons_turkey",
+        place="The Lycian Way & Taurus Canyons",
+        region="Antalya & Muğla, Turkey",
+        wiki_title="Lycian_Way",
+        official_url="https://en.wikipedia.org/wiki/Lycian_Way",
+        mood="CANYON_BREEZE",
+        visual_queries=(
+            "mediterranean limestone cliffs turquoise sea",
+            "deep canyon gorge river pine forest",
+            "ancient stone ruins mountain trail forest",
+            "coastal mountain ridge sunset clouds",
+            "pine trees rocky trail hiking hills",
+            "starry night campsite rocky mountains",
+        ),
+        hook_angle="500 kilometers of sunken ruins, eternal flames of Yanartaş, and dry karst canyons along Turkey's untamed Mediterranean ridge",
+    ),
+    DocumentaryTopic(
+        slug="namib_desert_sossusvlei",
+        place="The Namib Desert & Skeleton Coast",
+        region="Namib-Naukluft, Namibia",
+        wiki_title="Namib",
+        official_url="https://en.wikipedia.org/wiki/Namib",
+        mood="CANYON_BREEZE",
+        visual_queries=(
+            "namib desert towering red sand dunes",
+            "deadvlei ancient dead trees white clay pan",
+            "desert ocean coast fog waves dunes",
+            "golden hour sand dune ridge wind",
+            "starry desert night dunes silhouettes",
+            "arid canyon dry riverbed wildlife",
+        ),
+        hook_angle="Earth's oldest desert: 1,000-foot crimson dunes, 900-year-old petrified trees, and the strange coastal fog that keeps wildlife alive",
+    ),
+    DocumentaryTopic(
+        slug="amazon_rainforest_yasuni",
+        place="Yasuní & The Deep Amazon Canopy",
+        region="Amazon Basin, Ecuador",
+        wiki_title="Yasuni_National_Park",
+        official_url="https://en.wikipedia.org/wiki/Yasuni_National_Park",
+        mood="FOREST_RAIN",
+        visual_queries=(
+            "amazon rainforest misty canopy sunrise",
+            "winding jungle river tropical rainforest",
+            "heavy rain tropical forest green leaves",
+            "jungle waterfall dense mossy trees",
+            "dark rainforest twilight fog mist",
+            "wild river reflection dense green jungle",
+        ),
+        hook_angle="Inside the most biodiverse square kilometer on Earth—where sudden flood pulses drown entire forest floors and nocturnal survival rules everything",
+    ),
+    DocumentaryTopic(
+        slug="svalbard_arctic_wilderness",
+        place="Svalbard & The High Arctic Frontier",
+        region="Svalbard Archipelago, Norway",
+        wiki_title="Svalbard",
+        official_url="https://en.wikipedia.org/wiki/Svalbard",
+        mood="ALPINE_WIND",
+        visual_queries=(
+            "arctic glacier calving sea icebergs",
+            "svalbard snowy mountains frozen fjord",
+            "polar bear arctic snow sea ice",
+            "polar twilight blue mountains snow",
+            "frozen tundra valley wind snowdrift",
+            "northern lights snowy arctic peaks",
+        ),
+        hook_angle="Halfway between Norway and the North Pole: four months of polar night, permafrost valleys, and the strict survival laws of polar bear country",
+    ),
+)
+
+
+# =============================================================================
+# 3. MONTHLY AMBIENT MARATHON COMPILATION CATALOG (35-50 MIN WATCH-HOURS ENGINE)
+# =============================================================================
+COMPILATION_THEMES: tuple[CompilationTheme, ...] = (
+    CompilationTheme(
+        slug="deep_forest_campfire_night",
+        title="42 Minutes of Deep Forest Campfire & Night Wilderness Ambience (No Ads Break)",
+        thumbnail_hook="FOREST CAMPFIRE",
+        pill_label="AMBIENT MARATHON",
+        mood="CAMPFIRE_NIGHT",
+        description_intro=(
+            "Unwind, sleep, study, or focus beside a crackling backcountry campfire deep in an ancient pine forest. "
+            "Filmed in Full HD (1080p) with warm cinema grading and deeply layered campfire crackle, gentle night breeze, and subtle ambient warmth."
+        ),
+        pinned_comment="Where are you listening from tonight — sleeping, studying, or planning your next camping trip?",
+        chapter_titles=(
+            "Twilight Arrival at Pine Camp",
+            "First Embers & Dusk Breeze",
+            "Deep Night Campfire Crackle",
+            "Starlight Over the Timberline",
+            "Midnight Stillness & Warm Glow",
+            "Quiet Pre-Dawn Forest Air",
+        ),
+        visual_queries=(
+            "campfire burning forest night",
+            "glowing tent pine forest dusk",
+            "campfire sparks dark woods",
+            "night sky stars pine trees",
+            "cozy camp lantern forest evening",
+            "morning mist pine trees sunrise",
+        ),
+        tags=("campfire ambience", "forest sounds", "camping sleep", "nature ambience", "wilderness relaxation"),
+    ),
+    CompilationTheme(
+        slug="pacific_rainforest_tent_rain",
+        title="42 Minutes of Heavy Rainforest Rain & Misty Mossy Woods for Deep Sleep",
+        thumbnail_hook="RAINFOREST RAIN",
+        pill_label="AMBIENT MARATHON",
+        mood="FOREST_RAIN",
+        description_intro=(
+            "Step inside a sheltered backcountry camp as steady Pacific Northwest rain falls across giant evergreens, mossy ferns, and mist-draped mountain rivers. "
+            "Continuous Full HD (1080p) wilderness visuals with soothing natural rain soundscapes."
+        ),
+        pinned_comment="Does heavy forest rain help you sleep faster or focus better while working?",
+        chapter_titles=(
+            "Clouds Gathering Over the Canopy",
+            "Steady Rain on Mossy Ferns",
+            "Misty Rainforest River Flow",
+            "Deep Green Fog & Wet Pines",
+            "Distant Cascades in the Mist",
+            "Calm After the Forest Downpour",
+        ),
+        visual_queries=(
+            "rain falling green forest trees",
+            "misty mossy rainforest fog",
+            "raindrops pine branches dark woods",
+            "forest stream waterfall mist",
+            "camping tent rainy forest",
+            "foggy evergreen mountain valley",
+        ),
+        tags=("rainforest rain", "rain sounds sleep", "camping in rain", "forest ambience", "nature sounds"),
+    ),
+    CompilationTheme(
+        slug="alpine_snowstorm_winter_wind",
+        title="42 Minutes of Arctic Alpine Wind & Winter Mountain Snowfall Ambience",
+        thumbnail_hook="ALPINE SNOWFALL",
+        pill_label="AMBIENT MARATHON",
+        mood="ALPINE_WIND",
+        description_intro=(
+            "Drift into deep focus or peaceful sleep with 42 minutes of sweeping winter ridges, drifting alpine snow, and low atmospheric mountain wind. "
+            "Full HD (1080p) slow-moving mountain cinematography with gentle, uninterrupted backcountry winter audio."
+        ),
+        pinned_comment="Winter snowstorm camping or warm summer forest — which wilderness vibe calms you most?",
+        chapter_titles=(
+            "First Snow Across the High Ridge",
+            "Drifting Flurries Through Pine Trees",
+            "Frozen Alpine Lake Stillness",
+            "Low Mountain Wind & Deep Cold",
+            "Blue Hour Over Snow Peaks",
+            "Silent Winter Horizon",
+        ),
+        visual_queries=(
+            "snow falling pine forest winter",
+            "snowy mountain peaks wind clouds",
+            "frozen alpine lake winter snow",
+            "winter camping tent snow forest",
+            "glacier peaks blue hour mist",
+            "snowy mountain valley sunrise",
+        ),
+        tags=("snowstorm ambience", "winter wind sounds", "alpine mountains", "sleep ambience", "study music nature"),
+    ),
+    CompilationTheme(
+        slug="glacial_river_mountain_dawn",
+        title="42 Minutes of Glacial Mountain River & Sunrise Valley Ambience",
+        thumbnail_hook="GLACIAL RIVER",
+        pill_label="AMBIENT MARATHON",
+        mood="EPIC_DISCOVERY",
+        description_intro=(
+            "Experience the serene rhythm of turquoise glacial rivers, misty alpine valleys, and golden sunrise over untouched mountain peaks. "
+            "Designed for deep work, reading, meditation, and restorative rest in Full HD (1080p)."
+        ),
+        pinned_comment="Which mountain range on Earth is at the very top of your bucket list?",
+        chapter_titles=(
+            "First Light Over Glacier Peaks",
+            "Turquoise Meltwater Rapids",
+            "Morning Fog Lifting From the Valley",
+            "Sunbeams Through Alpine Pines",
+            "Quiet High-Country Reflection",
+            "Golden Horizon Across the Range",
+        ),
+        visual_queries=(
+            "turquoise glacier lake mountain sunrise",
+            "mountain river flowing forest rocks",
+            "misty alpine valley morning light",
+            "waterfall rocky mountain stream",
+            "canadian rockies peaks clouds",
+            "alpine meadow sunrise golden hour",
+        ),
+        tags=("mountain river sounds", "glacier lake ambience", "nature relaxation", "focus ambience", "wilderness"),
+    ),
+    CompilationTheme(
+        slug="canyon_starlight_desert_breeze",
+        title="42 Minutes of Desert Canyon Sunset, Starlight & Warm Breeze Ambience",
+        thumbnail_hook="DESERT CANYON",
+        pill_label="AMBIENT MARATHON",
+        mood="CANYON_BREEZE",
+        description_intro=(
+            "Lose yourself in vast sandstone canyons, warm golden-hour cliffs, and endless desert night skies. "
+            "Full HD (1080p) cinematic desert wilderness visuals paired with gentle canyon wind for reading, studying, and unwinding."
+        ),
+        pinned_comment="Have you ever slept under a true zero-light-pollution desert Milky Way sky?",
+        chapter_titles=(
+            "Golden Hour on Red Sandstone Walls",
+            "Warm Breeze Through the Gorge",
+            "Dusk Shadows Over Desert Mesas",
+            "First Stars Above the Canyon Rim",
+            "Deep Desert Night Stillness",
+            "Amber Dawn Across the Cliffs",
+        ),
+        visual_queries=(
+            "red rock desert canyon sunset",
+            "utah sandstone cliffs golden hour",
+            "desert night sky milky way stars",
+            "sand dunes wind golden light",
+            "slot canyon warm sunlight rocks",
+            "desert sunrise mountain silhouettes",
+        ),
+        tags=("desert ambience", "canyon wind sounds", "stargazing ambience", "relaxing nature", "deep focus"),
+    ),
+    CompilationTheme(
+        slug="midnight_pine_wilderness_sanctuary",
+        title="42 Minutes of Untamed Wilderness Landscapes & Peaceful Forest Ambience",
+        thumbnail_hook="WILD SANCTUARY",
+        pill_label="AMBIENT MARATHON",
+        mood="FOREST_RAIN",
+        description_intro=(
+            "A restorative 42-minute journey through Earth's quietest forests, misty fjords, and secluded backcountry trails. "
+            "Zero talking, zero jarring cuts — just continuous Full HD (1080p) wilderness serenity."
+        ),
+        pinned_comment="Are you using this marathon for sleep, studying, work, or background calm?",
+        chapter_titles=(
+            "Entering the Quiet Backcountry",
+            "Misty Fjord Cliffs & Still Water",
+            "Ancient Evergreen Trail in Fog",
+            "Soft Mountain Stream & Pine Wind",
+            "Twilight Over the Remote Ridge",
+            "Peaceful Wilderness Horizon",
+        ),
+        visual_queries=(
+            "misty mountain fjord still water",
+            "dense pine forest morning fog",
+            "wilderness lake mirror reflection",
+            "mountain creek mossy stones",
+            "scenic forest valley clouds",
+            "peaceful sunset mountain lake",
+        ),
+        tags=("wilderness ambience", "forest relaxation", "nature marathon", "calming landscapes", "background video"),
+    ),
 )
 
 
@@ -1405,3 +1838,51 @@ def pick_next_documentary_topic(
 
     # Fallback if all curated documentaries are already published
     return DOCUMENTARY_TOPICS[0]
+
+
+def pick_next_compilation_theme(
+    store: StateStore,
+    *,
+    theme_override: str = "",
+) -> CompilationTheme:
+    """Choose the next unproduced monthly 35-50 min ambient marathon theme."""
+    if theme_override:
+        key = normalize_key(theme_override)
+        for theme in COMPILATION_THEMES:
+            if key == normalize_key(theme.slug) or key in normalize_key(theme.title):
+                return theme
+        slug = key.replace(" ", "_") or "custom_ambient_marathon"
+        clean_name = theme_override.strip()
+        return CompilationTheme(
+            slug=slug,
+            title=f"42 Minutes of {clean_name} Wilderness Ambience",
+            thumbnail_hook=clean_name.upper()[:16] or "WILD AMBIENCE",
+            pill_label="AMBIENT MARATHON",
+            mood="FOREST_RAIN",
+            description_intro=f"Relax, focus, or sleep with 42 minutes of continuous {clean_name} Full HD (1080p) wilderness visuals and natural ambient soundscapes.",
+            pinned_comment="Are you watching this to sleep, study, or relax tonight?",
+            chapter_titles=(
+                "Arrival in the Wilderness",
+                "Deep Forest Stillness",
+                "Evening Atmosphere",
+                "Night Horizon",
+                "Quiet Backcountry Calm",
+                "Dawn Light",
+            ),
+            visual_queries=(
+                f"{clean_name} wilderness nature",
+                "misty pine forest mountains",
+                "mountain river flowing forest",
+                "campfire night forest",
+                "alpine lake sunrise clouds",
+            ),
+            tags=("wilderness ambience", "nature sounds", "relaxation", "sleep", "camping"),
+        )
+
+    for theme in COMPILATION_THEMES:
+        if not store.is_compilation_done(theme.slug):
+            return theme
+
+    # Rotate by month if all 6 themes have been published once
+    idx = (datetime.now(timezone.utc).month - 1) % len(COMPILATION_THEMES)
+    return COMPILATION_THEMES[idx]

@@ -370,3 +370,110 @@ class StateStore:
         history["snapshots"] = snapshots[-90:]
         history["updated_at"] = datetime.now(timezone.utc).isoformat()
         atomic_write_json(self._path("analytics_history.json"), history)
+
+    # --- Ambient marathon compilation archive (V7) ---
+    def get_compilation_archive(self) -> dict[str, Any]:
+        return dict(read_json(self._path("compilation_archive.json"), {}))
+
+    def is_compilation_done(self, theme_slug: str) -> bool:
+        archive = self.get_compilation_archive()
+        key = normalize_key(theme_slug).replace(" ", "_")
+        return key in archive or any(normalize_key(k) == normalize_key(theme_slug) for k in archive)
+
+    def record_compilation(
+        self,
+        theme_slug: str,
+        title: str,
+        video_id: str,
+        duration_seconds: float,
+    ) -> None:
+        archive = self.get_compilation_archive()
+        key = normalize_key(theme_slug).replace(" ", "_")
+        archive[key] = {
+            "theme_slug": theme_slug,
+            "title": title,
+            "video_id": video_id,
+            "duration_seconds": round(float(duration_seconds), 1),
+            "published_at": datetime.now(timezone.utc).isoformat(),
+            "status": "UPLOADED" if video_id else "DRY_RUN",
+        }
+        atomic_write_json(self._path("compilation_archive.json"), archive)
+
+    # --- Weekly low-performing thumbnail refresh log (V8) ---
+    def get_thumbnail_refreshes(self) -> dict[str, Any]:
+        return dict(read_json(self._path("thumbnail_refreshes.json"), {}))
+
+    def was_thumbnail_refreshed_recently(self, video_id: str, *, cooldown_days: int = 14) -> bool:
+        row = self.get_thumbnail_refreshes().get(str(video_id).strip(), {})
+        ts = float(row.get("refreshed_epoch", 0) or 0)
+        if ts <= 0:
+            return False
+        return (time.time() - ts) < (max(1, int(cooldown_days)) * 86400.0)
+
+    def record_thumbnail_refresh(
+        self,
+        video_id: str,
+        *,
+        title: str = "",
+        hook: str = "",
+        source_kind: str = "",
+        views_before: int = 0,
+    ) -> None:
+        data = self.get_thumbnail_refreshes()
+        vid = str(video_id).strip()
+        if not vid:
+            return
+        prev_count = int(data.get(vid, {}).get("refresh_count", 0) or 0)
+        data[vid] = {
+            "title": title,
+            "hook": hook,
+            "source_kind": source_kind,
+            "views_before": int(views_before),
+            "refresh_count": prev_count + 1,
+            "refreshed_epoch": round(time.time(), 1),
+            "refreshed_at": datetime.now(timezone.utc).isoformat(),
+        }
+        atomic_write_json(self._path("thumbnail_refreshes.json"), data)
+
+    # --- Persistent Gemini model cooldowns across workflow runs (V8) ---
+    def get_gemini_model_cooldowns(self, *, now_epoch: float | None = None) -> dict[str, float]:
+        now_ts = time.time() if now_epoch is None else float(now_epoch)
+        raw = read_json(self._path("gemini_cooldowns.json"), {})
+        if not isinstance(raw, dict):
+            return {}
+        active: dict[str, float] = {}
+        for model_name, row in raw.items():
+            if not isinstance(row, dict):
+                continue
+            retry_at = float(row.get("retry_at", 0) or 0)
+            if retry_at > now_ts:
+                active[str(model_name)] = retry_at
+        return active
+
+    def set_gemini_model_cooldown(
+        self,
+        model_name: str,
+        retry_seconds: float = 900.0,
+        *,
+        reason: str = "",
+    ) -> None:
+        now_ts = time.time()
+        raw = read_json(self._path("gemini_cooldowns.json"), {})
+        data: dict[str, Any] = {}
+        if isinstance(raw, dict):
+            for k, v in raw.items():
+                if isinstance(v, dict) and float(v.get("retry_at", 0) or 0) > now_ts:
+                    data[str(k)] = v
+        data[str(model_name)] = {
+            "retry_at": round(now_ts + max(60.0, min(86400.0, float(retry_seconds))), 1),
+            "reason": str(reason)[:160],
+            "updated_at": datetime.now(timezone.utc).isoformat(),
+        }
+        atomic_write_json(self._path("gemini_cooldowns.json"), data)
+
+    def clear_gemini_model_cooldown(self, model_name: str) -> None:
+        raw = read_json(self._path("gemini_cooldowns.json"), {})
+        if not isinstance(raw, dict) or model_name not in raw:
+            return
+        raw.pop(model_name, None)
+        atomic_write_json(self._path("gemini_cooldowns.json"), raw)

@@ -2,7 +2,7 @@ name: Documentary Factory (2x Weekly)
 
 on:
   schedule:
-    # 2x/week (Wed & Sat 08:17 UTC off-minute, clear of 11:23 UTC Shorts Factory -> feeds 16:00 UTC global peak slot)
+    # 2x/week (Wed & Sat 08:17 UTC off-minute, clear of 09:19 UTC Shorts Factory -> feeds 16:00 UTC global peak slot)
     - cron: '17 8 * * 3,6'
   workflow_dispatch:
     inputs:
@@ -29,7 +29,7 @@ concurrency:
 jobs:
   produce-documentary:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 55
 
     steps:
       - name: Checkout repository

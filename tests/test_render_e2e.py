@@ -666,3 +666,43 @@ def test_e2e_v5_documentary_chapter_sync_and_05s_xfade(tmp_path: Path) -> None:
     assert qc["audio_codec"] == "aac"
     assert abs(qc["duration"] - total_dur) < 0.5
 
+
+def test_e2e_v7_ambient_compilation_render_and_qc(tmp_path: Path) -> None:
+    from campuncharted.audio_engine import generate_ambient_marathon_audio
+    from campuncharted.video_engine import render_ambient_compilation
+
+    clip_a = _make_synthetic_clip(tmp_path / "comp_a.mp4", width=960, height=540, duration=7.0, filter_src="testsrc2")
+    clip_b = _make_synthetic_clip(tmp_path / "comp_b.mp4", width=960, height=540, duration=7.0, filter_src="smptehdbars")
+
+    marathon_audio = generate_ambient_marathon_audio(
+        tmp_path / "v7_comp_audio.m4a",
+        18.0,
+        mood="CAMPFIRE_NIGHT",
+        seed_key="e2e_comp",
+        tile_seconds=12.0,
+    )
+    assert marathon_audio.is_file() and marathon_audio.stat().st_size > 10_000
+
+    out_mp4 = tmp_path / "v7_ambient_marathon.mp4"
+    render_ambient_compilation(
+        [clip_a, clip_b],
+        marathon_audio,
+        out_mp4,
+        tmp_path / "v7_comp_work",
+        total_duration=18.0,
+        width=960,
+        height=540,
+        cycle_seconds=12.0,
+        xfade_seconds=0.6,
+    )
+    qc = verify_rendered_video(
+        out_mp4,
+        expected_width=960,
+        expected_height=540,
+        min_duration=17.0,
+        work_dir=tmp_path / "v7_comp_work",
+    )
+    assert qc["video_codec"] == "h264"
+    assert qc["audio_codec"] == "aac"
+    assert abs(qc["duration"] - 18.0) < 0.6
+

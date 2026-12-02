@@ -1,18 +1,25 @@
-name: Thumbnail Studio (Manual Refresh & Preview)
+name: Thumbnail Studio (Weekly Auto-Refresh & Manual)
 
 on:
+  schedule:
+    # Weekly Mondays 13:37 UTC (clear of all other crons) -> refreshes up to 2 lowest-performing covers (>48h old, 14d cooldown)
+    - cron: '37 13 * * 1'
   workflow_dispatch:
     inputs:
       video_id:
-        description: 'Specific YouTube video ID to upgrade (leave blank to refresh latest videos from history)'
+        description: 'Specific YouTube video ID to upgrade (leave blank for recent or underperforming mode)'
         type: string
         default: ''
+      underperforming:
+        description: 'Auto-pick lowest-performing videos from channel_insights.json (14d cooldown)'
+        type: boolean
+        default: false
       recent:
-        description: 'Number of most recent channel videos to refresh when video_id is blank (1-8)'
+        description: 'Number of videos to refresh when video_id is blank (1-8)'
         type: string
-        default: '1'
+        default: '2'
       format_type:
-        description: 'Thumbnail format override when video_id is specified (auto, documentary, short)'
+        description: 'Thumbnail format override (auto, documentary, short)'
         type: choice
         default: auto
         options:
@@ -33,16 +40,22 @@ on:
         default: false
 
 permissions:
-  contents: read
+  contents: write
+
+concurrency:
+  group: campuncharted-state
+  cancel-in-progress: false
 
 jobs:
   refresh-thumbnails:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Install FFmpeg & Bold TrueType Fonts
         run: |
@@ -72,18 +85,35 @@ jobs:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CHANNEL_ID: UCwzbmfB6P-s7RrZqHA1JCqw
         run: |
-          ARGS=(--recent "${{ inputs.recent || '1' }}" --format "${{ inputs.format_type || 'auto' }}")
-          if [ -n "${{ inputs.video_id }}" ]; then ARGS+=(--video-id "${{ inputs.video_id }}"); fi
-          if [ -n "${{ inputs.hook }}" ]; then ARGS+=(--hook "${{ inputs.hook }}"); fi
-          if [ -n "${{ inputs.label }}" ]; then ARGS+=(--label "${{ inputs.label }}"); fi
-          if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS+=(--dry-run); fi
-          campuncharted refresh-thumbnail "${ARGS[@]}"
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            campuncharted refresh-thumbnail --underperforming --recent 2 --format auto
+          else
+            ARGS=(--recent "${{ inputs.recent || '2' }}" --format "${{ inputs.format_type || 'auto' }}")
+            if [ -n "${{ inputs.video_id }}" ]; then ARGS+=(--video-id "${{ inputs.video_id }}"); fi
+            if [ "${{ inputs.underperforming }}" = "true" ]; then ARGS+=(--underperforming); fi
+            if [ -n "${{ inputs.hook }}" ]; then ARGS+=(--hook "${{ inputs.hook }}"); fi
+            if [ -n "${{ inputs.label }}" ]; then ARGS+=(--label "${{ inputs.label }}"); fi
+            if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS+=(--dry-run); fi
+            campuncharted refresh-thumbnail "${ARGS[@]}"
+          fi
 
       - name: Upload generated thumbnail previews (1-day retention)
-        if: always()
+        if: always() && github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@v4
         with:
           name: thumbnails-${{ github.run_id }}
           path: build_output/*_thumb*.jpg
           retention-days: 1
           if-no-files-found: ignore
+
+      - name: Commit updated thumbnail refresh state
+        if: success() && inputs.dry_run != true
+        run: |
+          git config user.name "CampUncharted Studio Bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add state/
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(state): record weekly thumbnail refresh $(date -u +'%Y-%m-%d %H:%M UTC')"
+            git pull --rebase --autostash origin main
+            git push origin HEAD:main
+          fi

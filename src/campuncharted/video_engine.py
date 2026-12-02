@@ -1010,6 +1010,142 @@ def render_documentary(
     )
 
 
+def render_ambient_compilation(
+    clips: list[MediaAsset],
+    ambient_audio_m4a: Path,
+    out_mp4: Path,
+    work_dir: Path,
+    *,
+    total_duration: float,
+    width: int = DOC_WIDTH,
+    height: int = DOC_HEIGHT,
+    cycle_seconds: float = 240.0,
+    xfade_seconds: float = 0.8,
+) -> Path:
+    """Render a 35-50 min 1080p Ambient Wilderness Marathon fast via a lush crossfaded visual cycle + stream copy."""
+    seg_dir = work_dir / "segments_compilation"
+    seg_dir.mkdir(parents=True, exist_ok=True)
+    out_mp4.parent.mkdir(parents=True, exist_ok=True)
+
+    target_dur = max(6.0, float(total_duration))
+    eff_cycle = min(target_dur, max(12.0, float(cycle_seconds)))
+    fade_sec = max(0.0, min(1.0, float(xfade_seconds)))
+
+    ranked_clips = rank_clips_for_hook(clips, work_dir, prefer_portrait=False)
+    target_cut = min(16.0, max(5.0, eff_cycle / max(2, min(len(ranked_clips), 12))))
+    min_cut = max(3.5, target_cut * 0.65)
+    raw_cuts = plan_visual_cuts(
+        ranked_clips,
+        eff_cycle + 0.25,
+        target_cut_seconds=target_cut,
+        min_cut_seconds=min_cut,
+    )
+    if fade_sec > 0.01 and len(raw_cuts) > 1:
+        cuts = [
+            VisualCut(
+                index=c.index,
+                asset=c.asset,
+                source_start=c.source_start,
+                duration=round(c.duration + (fade_sec if idx < len(raw_cuts) - 1 else 0.0), 3),
+                motion_mode=c.motion_mode,
+                punch_zoom=False,
+            )
+            for idx, c in enumerate(raw_cuts)
+        ]
+    else:
+        cuts = raw_cuts
+
+    segments: list[Path] = []
+    for cut in cuts:
+        seg_path = seg_dir / f"comp_seg_{cut.index:03d}.mp4"
+        _render_single_cut(cut, seg_path, width=width, height=height)
+        segments.append(seg_path)
+
+    stitched = work_dir / "comp_stitched.mp4"
+    _concat_segments_xfade(segments, stitched, work_dir, xfade_seconds=fade_sec)
+
+    scrim = create_gradient_scrim(
+        work_dir / "comp_scrim.png",
+        width=width,
+        height=height,
+        top_ratio=0.06,
+        top_alpha=35,
+        bottom_ratio=0.14,
+        bottom_alpha=65,
+    )
+    cycle_mp4 = work_dir / "comp_cycle_graded.mp4"
+    subprocess.run(
+        [
+            "ffmpeg",
+            "-y",
+            "-hide_banner",
+            "-loglevel",
+            "error",
+            "-i",
+            str(stitched),
+            "-loop",
+            "1",
+            "-i",
+            str(scrim),
+            "-filter_complex",
+            "[0:v][1:v]overlay=0:0:shortest=1,format=yuv420p[vout]",
+            "-map",
+            "[vout]",
+            "-t",
+            f"{eff_cycle:.3f}",
+            "-an",
+            "-c:v",
+            "libx264",
+            "-preset",
+            "superfast",
+            "-crf",
+            "22",
+            "-r",
+            str(VIDEO_FPS),
+            "-g",
+            str(VIDEO_FPS * 2),
+            "-movflags",
+            "+faststart",
+            str(cycle_mp4),
+        ],
+        check=True,
+        timeout=1200,
+    )
+
+    # Stream-loop the encoded cinematic cycle over the continuous ambient audio in seconds (zero video re-encode)
+    subprocess.run(
+        [
+            "ffmpeg",
+            "-y",
+            "-hide_banner",
+            "-loglevel",
+            "error",
+            "-stream_loop",
+            "-1",
+            "-i",
+            str(cycle_mp4),
+            "-i",
+            str(ambient_audio_m4a),
+            "-map",
+            "0:v:0",
+            "-map",
+            "1:a:0",
+            "-t",
+            f"{target_dur:.3f}",
+            "-c:v",
+            "copy",
+            "-c:a",
+            "copy",
+            "-movflags",
+            "+faststart",
+            str(out_mp4),
+        ],
+        check=True,
+        timeout=600,
+    )
+    return out_mp4
+
+
 def verify_rendered_video(
     mp4_path: Path,
     *,
@@ -1099,23 +1235,21 @@ def verify_rendered_video(
             flush=True,
         )
 
-    # Audio loudness verification via volumedetect
+    # Audio loudness verification via volumedetect (sample first 300s on ultra-long marathons for fast QC)
+    vol_cmd = [
+        "ffmpeg",
+        "-hide_banner",
+        "-i",
+        str(mp4_path),
+    ]
+    if duration > 360.0:
+        vol_cmd.extend(["-t", "300"])
+    vol_cmd.extend(["-af", "volumedetect", "-vn", "-f", "null", "-"])
     vol_proc = subprocess.run(
-        [
-            "ffmpeg",
-            "-hide_banner",
-            "-i",
-            str(mp4_path),
-            "-af",
-            "volumedetect",
-            "-vn",
-            "-f",
-            "null",
-            "-",
-        ],
+        vol_cmd,
         capture_output=True,
         text=True,
-        timeout=60,
+        timeout=120,
         check=False,
     )
     match = re.search(r"mean_volume:\s*(-?[0-9.]+)\s*dB", vol_proc.stderr)

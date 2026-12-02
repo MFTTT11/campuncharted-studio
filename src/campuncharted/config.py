@@ -20,9 +20,21 @@ VIDEO_FPS = 30
 SHORTS_DAILY_LIMIT = 2
 DOC_WEEKLY_LIMIT = 2
 
-# Peak global UTC publishing slots (US morning/lunch/evening + EU afternoon/evening)
-SHORTS_UTC_SLOTS = ((13, 15), (18, 15), (23, 15))
+# Peak global UTC publishing slots (earlier EU midday + US morning/lunch/evening peak windows)
+SHORTS_UTC_SLOTS = ((11, 30), (17, 15), (21, 30))
 DOC_UTC_SLOTS = ((16, 0),)
+
+# Monthly ambient marathon compilation targets (35-50 min watch-hours engine)
+COMPILATION_DEFAULT_MINUTES = 42
+COMPILATION_MIN_MINUTES = 35
+COMPILATION_MAX_MINUTES = 50
+
+# Weekly low-performing thumbnail refresh guardrails
+THUMBNAIL_REFRESH_COOLDOWN_DAYS = 14
+THUMBNAIL_MIN_AGE_HOURS = 48
+
+# Persistent cross-run cooldown for transiently overloaded Gemini models (429/503/504)
+GEMINI_MODEL_COOLDOWN_SECONDS = 900.0
 
 # Multi-language subtitles & localized titles (priority order)
 SUBTITLE_LANGUAGES = {

@@ -786,3 +786,90 @@ def mix_narration_and_ambience(
         timeout=180,
     )
     return out_m4a
+
+
+def generate_ambient_marathon_audio(
+    out_m4a: Path,
+    duration_seconds: float,
+    *,
+    mood: str = "CAMPFIRE_NIGHT",
+    music_dir: Path | None = None,
+    seed_key: str = "",
+    tile_seconds: float = 48.0,
+) -> Path:
+    """Build a seamless long-form (35-50 min) ambient stereo M4A track fast via crossfaded loop tiling."""
+    out_m4a.parent.mkdir(parents=True, exist_ok=True)
+    target_dur = max(6.0, float(duration_seconds))
+    base_tile = min(max(12.0, float(tile_seconds)), max(12.0, target_dur))
+    xfade_sec = min(3.0, base_tile * 0.15)
+    raw_tile_wav = out_m4a.parent / f"{out_m4a.stem}_raw_tile.wav"
+    seamless_tile_wav = out_m4a.parent / f"{out_m4a.stem}_loop_tile.wav"
+
+    generate_nature_soundscape(
+        raw_tile_wav,
+        base_tile + xfade_sec,
+        mood=mood,
+        include_hook_swell=False,
+        loop_snappy=False,
+        music_dir=music_dir,
+        format_type="documentary",
+        seed_key=seed_key,
+    )
+
+    # Crossfade the tail overlap back into the head so looping produces zero clicks or audible seams
+    with wave.open(str(raw_tile_wav), "rb") as wf:
+        sr = wf.getframerate()
+        n_ch = wf.getnchannels()
+        pcm = np.frombuffer(wf.readframes(wf.getnframes()), dtype=np.int16).astype(np.float32) / 32768.0
+    frames = pcm.reshape(-1, n_ch)
+    xf_n = min(int(sr * xfade_sec), max(1, len(frames) // 4))
+    body_n = max(xf_n + 1, len(frames) - xf_n)
+    body = frames[:body_n].copy()
+    tail = frames[body_n : body_n + xf_n]
+    if len(tail) == xf_n:
+        ramp = np.linspace(0.0, 1.0, xf_n, dtype=np.float32)[:, None]
+        body[:xf_n] = (body[:xf_n] * ramp) + (tail * (1.0 - ramp))
+
+    # Normalize gently for comfortable sleep/study playback (~-16 LUFS equivalent RMS)
+    peak = float(np.max(np.abs(body))) or 1.0
+    body = np.clip((body / peak) * 0.56, -1.0, 1.0)
+    out_pcm = (body * 32767.0).astype(np.int16)
+    with wave.open(str(seamless_tile_wav), "wb") as wf:
+        wf.setnchannels(n_ch)
+        wf.setsampwidth(2)
+        wf.setframerate(sr)
+        wf.writeframes(out_pcm.tobytes())
+
+    fade_in = min(3.0, target_dur * 0.12)
+    fade_out = min(4.0, target_dur * 0.15)
+    fade_out_start = max(0.0, target_dur - fade_out)
+
+    subprocess.run(
+        [
+            "ffmpeg",
+            "-y",
+            "-hide_banner",
+            "-loglevel",
+            "error",
+            "-stream_loop",
+            "-1",
+            "-i",
+            str(seamless_tile_wav),
+            "-t",
+            f"{target_dur:.3f}",
+            "-af",
+            f"afade=t=in:st=0:d={fade_in:.2f},afade=t=out:st={fade_out_start:.2f}:d={fade_out:.2f},alimiter=limit=0.92",
+            "-c:a",
+            "aac",
+            "-b:a",
+            "192k",
+            "-ar",
+            "44100",
+            "-ac",
+            "2",
+            str(out_m4a),
+        ],
+        check=True,
+        timeout=300,
+    )
+    return out_m4a
