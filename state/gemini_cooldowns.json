@@ -1,27 +1,17 @@
 {
   "gemini-3.5-flash": {
-    "retry_at": 1796274941.5,
+    "retry_at": 1796295627.2,
     "reason": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporar",
-    "updated_at": "2026-12-03T05:00:41.468196+00:00"
+    "updated_at": "2026-12-03T10:45:27.207829+00:00"
   },
   "gemini-3.7-flash": {
-    "retry_at": 1796274943.0,
+    "retry_at": 1796295628.2,
     "reason": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporar",
-    "updated_at": "2026-12-03T05:00:42.990501+00:00"
+    "updated_at": "2026-12-03T10:45:28.193831+00:00"
   },
   "gemini-3.8-flash": {
-    "retry_at": 1796274943.7,
+    "retry_at": 1796295629.7,
     "reason": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporar",
-    "updated_at": "2026-12-03T05:00:43.745655+00:00"
-  },
-  "gemini-3.5-flash-lite": {
-    "retry_at": 1796274951.0,
-    "reason": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporar",
-    "updated_at": "2026-12-03T05:00:51.007421+00:00"
-  },
-  "gemini-3.6-flash": {
-    "retry_at": 1796274952.3,
-    "reason": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporar",
-    "updated_at": "2026-12-03T05:00:52.264607+00:00"
+    "updated_at": "2026-12-03T10:45:29.679338+00:00"
   }
 }
