@@ -1,6 +1,6 @@
 {
   "quota": {
-    "2026-12-03": 850
+    "2026-12-03": 1300
   },
   "videos": {
     "KNkAeiRp3so": {
@@ -2592,7 +2592,56 @@
       "comment_posted": false,
       "publish_at": "2026-12-03T16:00:00Z",
       "queued_at": "2026-12-03T10:45:23.900392+00:00"
+    },
+    "3Tgj-m5EQag": {
+      "title": "You Are Packing Your Backpack Wrong",
+      "description": "Are you struggling to fit all your gear inside your backpack before a trek? Discover how this simple compression trick instantly saves thirty percent more space.\n\nKey Takeaway: Using a hydrostatic pressure rolling method to force dead air out of a compression sack maximizes internal backpack capacity.\n\nQ: How do you pack a compression sack to save space?\nA: Stuff your gear loosely into the sack instead of folding it, then roll the bag downward while applying steady pressure to force out trapped air before cinching the straps.\n\nFull Wilderness Documentary (Related Video): Why Zion's Desert River Carved 2,000-Foot Vertical Walls — tap the Related Video link or visit @CampUncharted\n\nSubscribe to @CampUncharted for real outdoor stories, backcountry safety, and Earth's wildest places.\n\nReferences:\n- https://en.wikipedia.org/wiki/Stuff_sack\n- https://en.wikipedia.org/wiki/Hydrostatic_pressure\n\n#BackpackingHacks #CampingTips #GearOrganization #CompressionSack #Shorts",
+      "cues": [
+        [
+          0.0,
+          3.971,
+          "You are packing your backpack completely wrong and wasting crucial space."
+        ],
+        [
+          4.011,
+          8.526,
+          "Trapped dead air inside your compression sack steals valuable room instantly."
+        ],
+        [
+          8.566,
+          12.057,
+          "Instead of folding your gear, stuff it loosely inside the bag."
+        ],
+        [
+          12.097,
+          16.596,
+          "Apply steady downward pressure utilizing fluid dynamics to force out air."
+        ],
+        [
+          16.636,
+          19.862,
+          "Roll the top tightly downward while the straps lock the volume."
+        ],
+        [
+          19.902,
+          23.722,
+          "This simple rolling trick saves thirty percent more space so..."
+        ]
+      ],
+      "done_langs": [
+        "en"
+      ],
+      "localized_langs": [
+        "de",
+        "es",
+        "fr",
+        "tr"
+      ],
+      "pinned_comment": "Do you roll your sleeping bag or just shove it straight into the sack?",
+      "comment_posted": false,
+      "publish_at": "2026-12-03T17:15:00Z",
+      "queued_at": "2026-12-03T11:48:40.125119+00:00"
     }
   },
-  "updated_at": "2026-12-03T10:45:42.692837+00:00"
+  "updated_at": "2026-12-03T11:48:46.012440+00:00"
 }

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03T10:45:23.894833+00:00",
+  "updated_at": "2026-12-03T11:48:40.121170+00:00",
   "slots": [
     {
       "publish_at": "2026-11-23T13:15:00Z",
@@ -77,6 +77,13 @@
       "video_id": "lU84VAdD12U",
       "title": "Why Zion's Desert River Carved 2,000-Foot Vertical Walls",
       "recorded_at": "2026-12-03T10:45:23.894807+00:00"
+    },
+    {
+      "publish_at": "2026-12-03T17:15:00Z",
+      "format": "short",
+      "video_id": "3Tgj-m5EQag",
+      "title": "You Are Packing Your Backpack Wrong",
+      "recorded_at": "2026-12-03T11:48:40.121139+00:00"
     }
   ]
 }
