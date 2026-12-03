@@ -1,47 +1,70 @@
 {
   "period": {
-    "start": "2026-10-30",
-    "end": "2026-11-29"
+    "start": "2026-11-01",
+    "end": "2026-12-01"
   },
   "channel_stats": {
-    "subscribers": 29,
-    "total_views": 42509,
-    "video_count": 254
+    "subscribers": 31,
+    "total_views": 43217,
+    "video_count": 256
   },
   "rolling_30d": {
-    "views": 11120,
-    "watch_minutes": 1760.0,
-    "avg_view_duration_sec": 19.0,
-    "avg_view_percentage": 59.4,
-    "subscribers_gained": 27,
-    "subscribers_lost": 22,
+    "views": 11279,
+    "watch_minutes": 1811.0,
+    "watch_hours": 30.18,
+    "avg_view_duration_sec": 20.0,
+    "avg_view_percentage": 60.2,
+    "shorts_avg_avp": 60.4,
+    "documentary_avg_avp": 33.9,
+    "subscribers_gained": 28,
+    "subscribers_lost": 23,
     "net_subscribers": 5,
-    "likes": 116,
-    "comments": 10
+    "likes": 119,
+    "comments": 12
+  },
+  "format_metrics": {
+    "shorts": {
+      "count": 44,
+      "views": 10568,
+      "watch_hours": 27.93,
+      "avg_views": 240.2,
+      "avg_avp": 60.4,
+      "avg_avd_sec": 21.5,
+      "net_subs": 3
+    },
+    "documentary": {
+      "count": 6,
+      "views": 198,
+      "watch_hours": 0.9,
+      "avg_views": 33.0,
+      "avg_avp": 33.9,
+      "avg_avd_sec": 38.3,
+      "net_subs": 1
+    }
   },
   "series_metrics": {
     "EXTREME_WEATHER_NATURE": {
       "count": 2,
-      "avg_views": 938.5,
-      "avg_avp": 69.8,
+      "avg_views": 937.0,
+      "avg_avp": 69.7,
       "net_subs": 0
     },
     "CAMP_MISTAKES": {
-      "count": 3,
-      "avg_views": 995.7,
-      "avg_avp": 64.3,
+      "count": 4,
+      "avg_views": 1071.8,
+      "avg_avp": 63.9,
       "net_subs": 3
     },
     "WILD_STAYS": {
       "count": 1,
-      "avg_views": 1280.0,
-      "avg_avp": 64.1,
+      "avg_views": 1284.0,
+      "avg_avp": 64.2,
       "net_subs": 0
     },
     "GEAR_AND_HACKS": {
-      "count": 2,
-      "avg_views": 743.5,
-      "avg_avp": 76.3,
+      "count": 3,
+      "avg_views": 571.3,
+      "avg_avp": 77.9,
       "net_subs": 0
     },
     "TURKEY_AND_EURASIA_HIDDEN": {
@@ -52,25 +75,27 @@
     }
   },
   "series_weights": {
-    "CAMP_MISTAKES": 0.2681,
+    "CAMP_MISTAKES": 0.2655,
     "WILD_STAYS": 0.25,
-    "GEAR_AND_HACKS": 0.2108,
-    "EXTREME_WEATHER_NATURE": 0.1711,
+    "GEAR_AND_HACKS": 0.2072,
+    "EXTREME_WEATHER_NATURE": 0.1772,
     "TURKEY_AND_EURASIA_HIDDEN": 0.1
   },
   "top_videos": [
     {
       "video_id": "hfkim-MEKVM",
       "title": "Why Banff's Lakes Turn Neon Turquoise",
+      "format": "short",
       "series": "EXTREME_WEATHER_NATURE",
-      "views": 1423,
-      "avp": 76.0,
+      "views": 1420,
+      "avp": 75.8,
       "avd": 15.0,
       "net_subs": 0
     },
     {
       "video_id": "BIrh6btPydk",
       "title": "Why Your 10-Foot Bear Bag Is Failing You",
+      "format": "short",
       "series": "CAMP_MISTAKES",
       "views": 1297,
       "avp": 63.3,
@@ -80,6 +105,7 @@
     {
       "video_id": "kVjPP4e1Pkk",
       "title": "Why Placing Hot Cast Iron on Cold Ground Destroys It",
+      "format": "short",
       "series": "CAMP_MISTAKES",
       "views": 1292,
       "avp": 74.4,
@@ -89,17 +115,19 @@
     {
       "video_id": "TH7tpGQNVfQ",
       "title": "Why Sailors Feared Namibia's Skeleton Coast",
+      "format": "short",
       "series": "WILD_STAYS",
-      "views": 1280,
-      "avp": 64.1,
+      "views": 1284,
+      "avp": 64.2,
       "avd": 23.0,
       "net_subs": 0
     },
     {
       "video_id": "4Mkitwsv_uE",
       "title": "Your Sleeping Bag Is Useless Without Ground Insulation",
+      "format": "short",
       "series": "CAMP_MISTAKES",
-      "views": 1146,
+      "views": 1147,
       "avp": 78.4,
       "avd": 27.0,
       "net_subs": 2
@@ -107,8 +135,9 @@
     {
       "video_id": "K2wRMQHo-XQ",
       "title": "Why Tight Space Blankets Can Still Freeze You",
+      "format": "short",
       "series": "GEAR_AND_HACKS",
-      "views": 1014,
+      "views": 1015,
       "avp": 77.7,
       "avd": 19.0,
       "net_subs": 0
@@ -116,6 +145,7 @@
     {
       "video_id": "eM9KEwi1S1M",
       "title": "The Mountain Lake Born From a Catastrophic Earthquake",
+      "format": "short",
       "series": "TURKEY_AND_EURASIA_HIDDEN",
       "views": 646,
       "avp": 71.1,
@@ -125,18 +155,130 @@
     {
       "video_id": "KNkAeiRp3so",
       "title": "Why Outdoor Guides Call Cotton the Silent Killer",
+      "format": "short",
       "series": "CAMP_MISTAKES",
-      "views": 549,
-      "avp": 40.1,
+      "views": 551,
+      "avp": 39.7,
       "avd": 17.0,
       "net_subs": 0
     }
   ],
-  "summary_guidance": "Last 30d channel performance: 11120 views, 59.4% average view percentage, +5 net subscribers. Top-performing series right now: GEAR_AND_HACKS (76% avg AVP, 744 avg views). Keep Shorts ultra-tight (20-26s, 55-78 words), hit with a <=10-word danger/curiosity hook in Beat 1, deliver a save-worthy survival or gear fix, and end on a seamless loop lead-in with ZERO closing questions. Live YouTube trends: Micro-gear salvage hacks: Rapid repair videos fixing leaks or damaged essentials with improvised thermal or natural sealants gain massive viral velocity. | Improvised physical barriers: Visual short-form demonstrations using raw flora/fauna materials to solve acute weather or bushcraft problems under 25 seconds.",
-  "live_youtube_trends": [
-    "Micro-gear salvage hacks: Rapid repair videos fixing leaks or damaged essentials with improvised thermal or natural sealants gain massive viral velocity.",
-    "Improvised physical barriers: Visual short-form demonstrations using raw flora/fauna materials to solve acute weather or bushcraft problems under 25 seconds.",
-    "Micro-physics warnings: Eye-opening explanations of unexpected natural phenomena (wind currents, thermal draft errors) that destroy outdoor setups."
+  "underperforming_videos": [
+    {
+      "video_id": "saB8Zs-cZYo",
+      "title": "Mount Olympus: Exploring Greece's Highest Massif | Thessaly and... #Shorts #Camp",
+      "format": "documentary",
+      "series": "DOCUMENTARY",
+      "views": 15,
+      "avp": 46.9,
+      "published_at": "2026-10-03T20:03:22Z"
+    },
+    {
+      "video_id": "fX9GuxPm6lM",
+      "title": "Blue Mountains National Park: Australia's Uplifted Plateau | Blue... #Shorts #Camp",
+      "format": "documentary",
+      "series": "DOCUMENTARY",
+      "views": 25,
+      "avp": 52.9,
+      "published_at": "2026-10-03T14:03:31Z"
+    },
+    {
+      "video_id": "UtZcEC_9wVQ",
+      "title": "Green River Park: Inside Egypt's Capital Oasis | New... #Shorts #Camp",
+      "format": "documentary",
+      "series": "DOCUMENTARY",
+      "views": 27,
+      "avp": 41.9,
+      "published_at": "2026-10-30T20:03:20Z"
+    },
+    {
+      "video_id": "wNERNF4pEf0",
+      "title": "The Dolomites: A Factual Documentary",
+      "format": "documentary",
+      "series": "DOCUMENTARY",
+      "views": 29,
+      "avp": 14.2,
+      "published_at": "2026-10-14T16:30:17Z"
+    },
+    {
+      "video_id": "T1h6_olKTxo",
+      "title": "Joshua Tree National Park: A Calm Documentary",
+      "format": "documentary",
+      "series": "DOCUMENTARY",
+      "views": 47,
+      "avp": 10.3,
+      "published_at": "2026-09-28T09:30:11Z"
+    },
+    {
+      "video_id": "Gdz0SchEX7s",
+      "title": "Konya: Exploring Central Anatolian Plateau History | Konya... #Shorts #Camp",
+      "format": "documentary",
+      "series": "DOCUMENTARY",
+      "views": 55,
+      "avp": 37.1,
+      "published_at": "2026-10-02T10:27:38Z"
+    },
+    {
+      "video_id": "AhEPBFnFfBw",
+      "title": "[Antofagasta Region, Chile] The Most Extreme Camp in Atacama Desert, Chile — Would You #Shorts #Camp",
+      "format": "short",
+      "series": "LEGACY",
+      "views": 10,
+      "avp": 43.7,
+      "published_at": "2026-09-18T18:17:15Z"
+    },
+    {
+      "video_id": "DizauPaZJdk",
+      "title": "Lake Bohinj: Slovenia's Glacial Alpine Wonder | Upper Carniola... #Shorts #Camp",
+      "format": "short",
+      "series": "LEGACY",
+      "views": 10,
+      "avp": 0.0,
+      "published_at": "2026-10-11T14:03:33Z"
+    },
+    {
+      "video_id": "QB0KJy5C-PY",
+      "title": "Senja, Norway: The Island of Splited Peaks | Troms county, Norway #Shorts #Camp",
+      "format": "short",
+      "series": "LEGACY",
+      "views": 10,
+      "avp": 108.3,
+      "published_at": "2026-10-10T08:03:27Z"
+    },
+    {
+      "video_id": "eolo2RKm-Zk",
+      "title": "Edirne: The Most Contested Frontier City on Earth | Edirne... #Shorts #Camp",
+      "format": "short",
+      "series": "LEGACY",
+      "views": 10,
+      "avp": 117.7,
+      "published_at": "2026-10-23T22:27:19Z"
+    },
+    {
+      "video_id": "8jp-DCBwxuo",
+      "title": "Zermatt: Inside the Car-Free Alpine Town | Valais, Switzerland #Shorts #Camp",
+      "format": "short",
+      "series": "LEGACY",
+      "views": 11,
+      "avp": 14.4,
+      "published_at": "2026-10-11T05:39:28Z"
+    },
+    {
+      "video_id": "g3WcC1f7hEU",
+      "title": "Etosha National Park: Exploring the Great White Place | Kunene... #Shorts #Camp",
+      "format": "short",
+      "series": "LEGACY",
+      "views": 11,
+      "avp": 57.1,
+      "published_at": "2026-10-11T09:15:18Z"
+    }
   ],
-  "updated_at": "2026-12-01T23:53:31.785256+00:00"
+  "summary_guidance": "Last 30d channel performance: 11279 views, 30.2h watch time, 60.2% blended AVP, +5 net subscribers. Split AVP — Shorts: 60.4% (44 vids) | Documentaries: 33.9% (6 vids, 0.9h watch time). Top Shorts series: GEAR_AND_HACKS (78% avg AVP, 571 avg views). Keep Shorts ultra-tight (21-27s, 58-78 words), hit with a <=10-word danger/curiosity hook in Beat 1, deliver a save-worthy survival or gear fix, and end on a seamless loop lead-in with ZERO closing questions. Live YouTube trends: High-speed survival trade-offs where choosing the wrong natural material triggers immediate thermal or structural failure. | Counterintuitive weather-defensive tactics that challenge standard beginner camping habits in extreme environments.",
+  "live_youtube_trends": [
+    "High-speed survival trade-offs where choosing the wrong natural material triggers immediate thermal or structural failure.",
+    "Counterintuitive weather-defensive tactics that challenge standard beginner camping habits in extreme environments.",
+    "High-stakes geological and geographic anomaly warnings that expose hidden dangers in seemingly serene wilderness destinations.",
+    "Precision gear physics breakdowns revealing why standard lightweight backcountry setups fail under sudden atmospheric shifts."
+  ],
+  "updated_at": "2026-12-03T05:00:47.983824+00:00"
 }

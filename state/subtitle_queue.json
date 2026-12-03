@@ -1,6 +1,6 @@
 {
   "quota": {
-    "2026-12-02": 450
+    "2026-12-03": 400
   },
   "videos": {
     "KNkAeiRp3so": {
@@ -1775,7 +1775,8 @@
         ]
       ],
       "done_langs": [
-        "en"
+        "en",
+        "es"
       ],
       "localized_langs": [
         "de",
@@ -1784,10 +1785,10 @@
         "tr"
       ],
       "pinned_comment": "Would you camp overnight directly on top of an active supervolcano? Tap the Related Video link below to watch the full documentary: \"Inside the Supervolcano: The Hidden Power Beneath Yellowstone\"!",
-      "comment_posted": false,
+      "comment_posted": true,
       "publish_at": "2026-12-02T13:15:00Z",
       "queued_at": "2026-12-02T09:13:18.445041+00:00"
     }
   },
-  "updated_at": "2026-12-02T09:13:23.159902+00:00"
+  "updated_at": "2026-12-03T05:00:55.542692+00:00"
 }
