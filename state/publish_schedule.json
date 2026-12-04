@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T08:48:20.671516+00:00",
+  "updated_at": "2026-12-04T18:12:54.104806+00:00",
   "slots": [
     {
       "publish_at": "2026-11-23T13:15:00Z",
@@ -91,6 +91,13 @@
       "video_id": "4E0g94xSsMw",
       "title": "Why Zion's Desert Canyon Can Trap You in Minutes",
       "recorded_at": "2026-12-04T08:48:20.671489+00:00"
+    },
+    {
+      "publish_at": "2026-12-04T21:30:00Z",
+      "format": "short",
+      "video_id": "2GHsgoDFmvM",
+      "title": "Why Closing Tent Vents Causes Hypothermia",
+      "recorded_at": "2026-12-04T18:12:54.104775+00:00"
     }
   ]
 }

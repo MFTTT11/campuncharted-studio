@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T08:48:20.672658+00:00",
+  "updated_at": "2026-12-04T18:12:54.106225+00:00",
   "topics": [
     {
       "topic_id": "mistake_cotton_kills_trail",
@@ -162,6 +162,15 @@
       "duration_seconds": 24.1,
       "format": "short",
       "created_at": "2026-12-04T08:48:20.672649+00:00"
+    },
+    {
+      "topic_id": "trend_tent_condensation_science",
+      "series": "CAMP_MISTAKES",
+      "title": "Why Closing Tent Vents Causes Hypothermia",
+      "video_id": "2GHsgoDFmvM",
+      "duration_seconds": 27.7,
+      "format": "short",
+      "created_at": "2026-12-04T18:12:54.106213+00:00"
     }
   ]
 }

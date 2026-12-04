@@ -1,6 +1,6 @@
 {
   "quota": {
-    "2026-12-04": 850
+    "2026-12-04": 1300
   },
   "videos": {
     "KNkAeiRp3so": {
@@ -2693,10 +2693,64 @@
         "tr"
       ],
       "pinned_comment": "Would you turn back if you saw dark clouds ten miles away from the canyon entrance? Tap the Related Video link below to watch the full documentary: \"Why Zion's Desert River Carved 2,000-Foot Vertical Walls\"!",
-      "comment_posted": false,
+      "comment_posted": true,
       "publish_at": "2026-12-04T11:30:00Z",
       "queued_at": "2026-12-04T08:48:20.676173+00:00"
+    },
+    "2GHsgoDFmvM": {
+      "title": "Why Closing Tent Vents Causes Hypothermia",
+      "description": "Closing tent vents in sub-zero weather traps exhaled moisture and destroys your sleeping bag's insulating warmth. Do you leave your tent vents cracked during winter camping?\n\nKey Takeaway: Sealing tent vents traps exhaled breath, forming condensation that soaks gear and causes rapid hypothermia in cold weather.\n\nQ: Should you open tent vents in freezing weather?\nA: Yes, keeping tent vents open allows exhaled water vapor to escape, preventing dangerous frost buildup and condensation inside your winter shelter.\n\nFull Wilderness Documentary (Related Video): Why Zion's Desert River Carved 2,000-Foot Vertical Walls — tap the Related Video link or visit @CampUncharted\n\nSubscribe to @CampUncharted for real outdoor stories, backcountry safety, and Earth's wildest places.\n\nReferences:\n- https://en.wikipedia.org/wiki/Tent\n- https://en.wikipedia.org/wiki/Condensation\n\n#WinterCamping #TentCondensation #HypothermiaRisk #CampingMistakes #Shorts",
+      "cues": [
+        [
+          0.0,
+          3.446,
+          "Zipping your cold weather tent completely shut can freeze you"
+        ],
+        [
+          3.486,
+          8.205,
+          "Every breath you exhale releases warm water vapor into your freezing shelter."
+        ],
+        [
+          8.245,
+          13.055,
+          "Without airflow, that moisture hits cold fabric and instantly turns to frost."
+        ],
+        [
+          13.095,
+          16.732,
+          "As your body heat melts the frost, your sleeping bag soaks through."
+        ],
+        [
+          16.772,
+          22.0,
+          "Wet down insulation loses all thermal protection, triggering rapid hypothermia risks."
+        ],
+        [
+          22.04,
+          25.596,
+          "Always keep roof vents open to flush moisture out before nightfall"
+        ],
+        [
+          25.636,
+          27.638,
+          "or trapped body humidity proves why..."
+        ]
+      ],
+      "done_langs": [
+        "en"
+      ],
+      "localized_langs": [
+        "de",
+        "es",
+        "fr",
+        "tr"
+      ],
+      "pinned_comment": "Do you leave your tent vents open in sub-zero weather, or do you seal them tight?",
+      "comment_posted": false,
+      "publish_at": "2026-12-04T21:30:00Z",
+      "queued_at": "2026-12-04T18:12:54.109780+00:00"
     }
   },
-  "updated_at": "2026-12-04T08:48:36.727330+00:00"
+  "updated_at": "2026-12-04T18:13:29.104699+00:00"
 }
