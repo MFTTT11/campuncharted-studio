@@ -1,9 +1,4 @@
 {
-  "gemini-3.5-flash": {
-    "retry_at": 1796364875.9,
-    "reason": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporar",
-    "updated_at": "2026-12-04T05:59:35.899808+00:00"
-  },
   "gemini-3.7-flash": {
     "retry_at": 1796364934.0,
     "reason": "504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'",

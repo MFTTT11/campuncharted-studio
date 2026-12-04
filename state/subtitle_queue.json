@@ -1,6 +1,6 @@
 {
   "quota": {
-    "2026-12-04": 400
+    "2026-12-04": 850
   },
   "videos": {
     "KNkAeiRp3so": {
@@ -2642,7 +2642,61 @@
       "comment_posted": true,
       "publish_at": "2026-12-03T17:15:00Z",
       "queued_at": "2026-12-03T11:48:40.125119+00:00"
+    },
+    "4E0g94xSsMw": {
+      "title": "Why Zion's Desert Canyon Can Trap You in Minutes",
+      "description": "A single desert river carved Zion's 2,000-foot sandstone walls, but sudden flash floods make the Narrows extremely dangerous. Would you hike into a slot canyon when distant storm clouds gather?\n\nWatch the Full Documentary: Tap the Related Video link on this Short — Why Zion's Desert River Carved 2,000-Foot Vertical Walls\n\nKey Takeaway: Zion's Navajo sandstone canyon walls cause fast, concentrated runoff that can surge water levels ten feet in minutes during flash floods.\n\nQ: Why are flash floods so dangerous in Zion National Park?\nA: Flash floods in Zion are extremely dangerous because impenetrable sandstone bedrock directs rainfall into narrow slot canyons, rapidly raising water levels several feet within minutes.\n\nSubscribe to @CampUncharted for real outdoor stories, backcountry safety, and Earth's wildest places.\n\nReferences:\n- https://www.nps.gov/zion/index.htm\n- https://en.wikipedia.org/wiki/Zion_National_Park\n\n#ZionNationalPark #FlashFlood #TheNarrowsZion #HikingSafety #Shorts",
+      "cues": [
+        [
+          0.0,
+          2.624,
+          "A tiny desert stream can instantly trap you"
+        ],
+        [
+          2.664,
+          6.08,
+          "The Virgin River carved these towering sandstone cliffs."
+        ],
+        [
+          6.12,
+          10.616,
+          "Because solid rock cannot absorb rainfall, runoff surges instantly."
+        ],
+        [
+          10.656,
+          15.19,
+          "Distant storms send heavy torrents roaring into narrow slot canyons."
+        ],
+        [
+          15.23,
+          18.056,
+          "Water levels can jump ten feet in minutes without warning."
+        ],
+        [
+          18.096,
+          21.27,
+          "You are suddenly trapped without any escape routes or ledges..."
+        ],
+        [
+          21.31,
+          24.065,
+          "...inside these two-thousand-foot vertical walls where"
+        ]
+      ],
+      "done_langs": [
+        "en"
+      ],
+      "localized_langs": [
+        "de",
+        "es",
+        "fr",
+        "tr"
+      ],
+      "pinned_comment": "Would you turn back if you saw dark clouds ten miles away from the canyon entrance? Tap the Related Video link below to watch the full documentary: \"Why Zion's Desert River Carved 2,000-Foot Vertical Walls\"!",
+      "comment_posted": false,
+      "publish_at": "2026-12-04T11:30:00Z",
+      "queued_at": "2026-12-04T08:48:20.676173+00:00"
     }
   },
-  "updated_at": "2026-12-04T06:01:36.596699+00:00"
+  "updated_at": "2026-12-04T08:48:36.727330+00:00"
 }

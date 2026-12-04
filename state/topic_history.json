@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03T11:48:40.122429+00:00",
+  "updated_at": "2026-12-04T08:48:20.672658+00:00",
   "topics": [
     {
       "topic_id": "mistake_cotton_kills_trail",
@@ -153,6 +153,15 @@
       "duration_seconds": 23.7,
       "format": "short",
       "created_at": "2026-12-03T11:48:40.122420+00:00"
+    },
+    {
+      "topic_id": "bridge_doc_zion_national_park",
+      "series": "EXTREME_WEATHER_NATURE",
+      "title": "Why Zion's Desert Canyon Can Trap You in Minutes",
+      "video_id": "4E0g94xSsMw",
+      "duration_seconds": 24.1,
+      "format": "short",
+      "created_at": "2026-12-04T08:48:20.672649+00:00"
     }
   ]
 }
