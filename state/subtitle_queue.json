@@ -1,6 +1,6 @@
 {
   "quota": {
-    "2026-12-03": 1300
+    "2026-12-04": 400
   },
   "videos": {
     "KNkAeiRp3so": {
@@ -2580,7 +2580,8 @@
         ]
       ],
       "done_langs": [
-        "en"
+        "en",
+        "es"
       ],
       "localized_langs": [
         "de",
@@ -2589,7 +2590,7 @@
         "tr"
       ],
       "pinned_comment": "Have you ever experienced a sudden flash flood in a slot canyon, or are you planning your first trek through the Narrows? Let us know below!",
-      "comment_posted": false,
+      "comment_posted": true,
       "publish_at": "2026-12-03T16:00:00Z",
       "queued_at": "2026-12-03T10:45:23.900392+00:00"
     },
@@ -2638,10 +2639,10 @@
         "tr"
       ],
       "pinned_comment": "Do you roll your sleeping bag or just shove it straight into the sack?",
-      "comment_posted": false,
+      "comment_posted": true,
       "publish_at": "2026-12-03T17:15:00Z",
       "queued_at": "2026-12-03T11:48:40.125119+00:00"
     }
   },
-  "updated_at": "2026-12-03T11:48:46.012440+00:00"
+  "updated_at": "2026-12-04T06:01:36.596699+00:00"
 }
