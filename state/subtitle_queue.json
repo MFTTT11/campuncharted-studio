@@ -1,6 +1,6 @@
 {
   "quota": {
-    "2026-12-04": 1300
+    "2026-12-05": 400
   },
   "videos": {
     "KNkAeiRp3so": {
@@ -2630,7 +2630,8 @@
         ]
       ],
       "done_langs": [
-        "en"
+        "en",
+        "es"
       ],
       "localized_langs": [
         "de",
@@ -2747,10 +2748,10 @@
         "tr"
       ],
       "pinned_comment": "Do you leave your tent vents open in sub-zero weather, or do you seal them tight?",
-      "comment_posted": false,
+      "comment_posted": true,
       "publish_at": "2026-12-04T21:30:00Z",
       "queued_at": "2026-12-04T18:12:54.109780+00:00"
     }
   },
-  "updated_at": "2026-12-04T18:13:29.104699+00:00"
+  "updated_at": "2026-12-05T04:38:59.104227+00:00"
 }
