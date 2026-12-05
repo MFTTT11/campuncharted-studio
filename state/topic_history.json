@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T18:12:54.106225+00:00",
+  "updated_at": "2026-12-05T17:40:52.403600+00:00",
   "topics": [
     {
       "topic_id": "mistake_cotton_kills_trail",
@@ -171,6 +171,15 @@
       "duration_seconds": 27.7,
       "format": "short",
       "created_at": "2026-12-04T18:12:54.106213+00:00"
+    },
+    {
+      "topic_id": "doc_olympic_national_park",
+      "series": "DOCUMENTARY",
+      "title": "The Hidden Hazards Inside Olympic National Park's Biomes",
+      "video_id": "khXATCjda4w",
+      "duration_seconds": 637.7,
+      "format": "documentary",
+      "created_at": "2026-12-05T17:40:52.403591+00:00"
     }
   ]
 }
