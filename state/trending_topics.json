@@ -1,29 +1,28 @@
 {
-  "updated_at": "2026-12-03T05:00:47.484261+00:00",
+  "updated_at": "2026-12-05T14:21:42.064684+00:00",
   "patterns": [
-    "High-speed survival trade-offs where choosing the wrong natural material triggers immediate thermal or structural failure.",
-    "Counterintuitive weather-defensive tactics that challenge standard beginner camping habits in extreme environments.",
-    "High-stakes geological and geographic anomaly warnings that expose hidden dangers in seemingly serene wilderness destinations.",
-    "Precision gear physics breakdowns revealing why standard lightweight backcountry setups fail under sudden atmospheric shifts."
+    "Silent physics hazards: High retention is driven by revealing invisible atmospheric and acoustic forces that turn seemingly peaceful campsites into night hazards.",
+    "Micro-setup mistakes: Deep comment engagement stems from showing how minor errors in tent orientation or slope positioning ruin sleep and body thermal balance.",
+    "Pure timber firecraft: Audiences favor clean, non-DIY survival skills that extract dry heartwood from soaked forest timber without relying on artificial starters."
   ],
   "recent_outliers": [
     {
-      "video_id": "zFZD5Z5v3Jk",
-      "title": "Bushcraft Shelter in Alaska's Brutal Cold..#Alaska #Bushcraft #WinterCamping #Survival #Shorts",
-      "channel_title": "Alaskas Adventure",
-      "channel_subs": 31700,
-      "duration_sec": 60,
-      "views": 9193,
-      "likes": 338,
-      "comments": 5,
-      "age_days": 3.5,
-      "query": "winter camping tips",
-      "views_per_day": 2650.0,
-      "outlier_ratio": 0.29,
-      "like_pct": 3.68,
-      "comment_pct": 0.054,
-      "engagement_pct": 3.84,
-      "viral_score": 6.88
+      "video_id": "1wws2GlklL8",
+      "title": "Busier week for me #outdoors #camping #solocamping",
+      "channel_title": "Jova",
+      "channel_subs": 14300,
+      "duration_sec": 15,
+      "views": 17332,
+      "likes": 1249,
+      "comments": 19,
+      "age_days": 15.8,
+      "query": "solo camping tips",
+      "views_per_day": 1093.8,
+      "outlier_ratio": 1.21,
+      "like_pct": 7.21,
+      "comment_pct": 0.11,
+      "engagement_pct": 7.54,
+      "viral_score": 12.82
     }
   ],
   "topics": [
@@ -131,27 +130,6 @@
       "category_id": "27",
       "inspired_by_pattern": "Fast visual bushcraft shelter tips designed for survival under stress.",
       "discovered_at": "2026-11-21T13:11:17.582793+00:00"
-    },
-    {
-      "topic_id": "trend_tent_condensation_science",
-      "series": "CAMP_MISTAKES",
-      "subject": "Tent Condensation and Cold Weather Hypothermia Risk",
-      "angle_hook": "Zipping your tent vents completely shut in sub-zero weather will not keep you warmer—it actually drenches your gear from your own exhaled moisture.",
-      "wiki_titles": [
-        "Tent",
-        "Condensation"
-      ],
-      "visual_queries": [
-        "camping tent frosted morning",
-        "person breathing vapor cold air",
-        "wet sleeping bag inside tent",
-        "tent ventilation rainfly open"
-      ],
-      "location_name": "",
-      "mood": "ALPINE_WIND",
-      "category_id": "27",
-      "inspired_by_pattern": "Focus on simple, counter-intuitive outdoor physics that prevents a dangerous winter camping mistake.",
-      "discovered_at": "2026-11-22T10:35:34.153242+00:00"
     },
     {
       "topic_id": "trend_rain_tarp_ventilation_hack",
@@ -448,27 +426,6 @@
       "discovered_at": "2026-11-30T16:55:41.267924+00:00"
     },
     {
-      "topic_id": "trend_pack_volume_physics",
-      "series": "GEAR_AND_HACKS",
-      "subject": "The hydrostatic pressure rolling method to eliminate dead air inside backpack compression sacks",
-      "angle_hook": "You are packing your backpack completely wrong—this simple rolling physics trick saves 30 percent more space instantly.",
-      "wiki_titles": [
-        "Compression_sack",
-        "Hydrostatic_pressure"
-      ],
-      "visual_queries": [
-        "packing hiking backpack outdoors",
-        "compressing sleeping bag sack",
-        "organizing gear in wilderness tent",
-        "adjusting backpack straps trail"
-      ],
-      "location_name": "",
-      "mood": "EPIC_DISCOVERY",
-      "category_id": "27",
-      "inspired_by_pattern": "Backpack packing space-saving hacks and solo gear optimization.",
-      "discovered_at": "2026-11-30T16:55:41.267924+00:00"
-    },
-    {
       "topic_id": "trend_plastic_canteen_stone_weld",
       "series": "GEAR_AND_HACKS",
       "subject": "Repairing a cracked polyethylene water canteen in the backcountry using a smooth, heated river pebble to plastic-weld the seam.",
@@ -530,6 +487,48 @@
       "category_id": "27",
       "inspired_by_pattern": "High-speed survival trade-offs focusing on natural material mistakes.",
       "discovered_at": "2026-12-03T05:00:47.484261+00:00"
+    },
+    {
+      "topic_id": "trend_tilted_campsite_elevation_mistake",
+      "series": "CAMP_MISTAKES",
+      "subject": "Pitching shelter on slight downhill slopes causing blood pooling and impaired sleep recovery",
+      "angle_hook": "Pitching your tent on even a slight downhill incline forces blood to pool in your head and ruins your recovery overnight.",
+      "wiki_titles": [
+        "Campsite",
+        "Sleep_deprivation"
+      ],
+      "visual_queries": [
+        "tent pitch slope mountain",
+        "camper sleeping bag tent",
+        "alpine campsite sunset",
+        "camper waking up tent"
+      ],
+      "location_name": "",
+      "mood": "FOREST_RAIN",
+      "category_id": "27",
+      "inspired_by_pattern": "Micro-setup mistakes that ruin physical performance.",
+      "discovered_at": "2026-12-05T14:21:42.064684+00:00"
+    },
+    {
+      "topic_id": "trend_feather_stick_fire_wet_wood_hack",
+      "series": "GEAR_AND_HACKS",
+      "subject": "Carving fine wood curls to reach dry inner heartwood during heavy rain conditions",
+      "angle_hook": "Shaving down to the inner heartwood into razor-thin wood curls is the only way to light wet forest timber.",
+      "wiki_titles": [
+        "Feather_stick",
+        "Fire_making"
+      ],
+      "visual_queries": [
+        "bushcraft feather stick knife",
+        "lighting campfire wet wood",
+        "survivalist knife wood carving",
+        "campfire rain forest"
+      ],
+      "location_name": "",
+      "mood": "CAMPFIRE_NIGHT",
+      "category_id": "27",
+      "inspired_by_pattern": "Pure timber firecraft under extreme weather pressure.",
+      "discovered_at": "2026-12-05T14:21:42.064684+00:00"
     }
   ]
 }

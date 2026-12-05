@@ -1,84 +1,84 @@
 {
   "period": {
-    "start": "2026-11-02",
-    "end": "2026-12-02"
+    "start": "2026-11-03",
+    "end": "2026-12-03"
   },
   "channel_stats": {
-    "subscribers": 32,
-    "total_views": 44217,
-    "video_count": 258
+    "subscribers": 31,
+    "total_views": 45627,
+    "video_count": 260
   },
   "rolling_30d": {
-    "views": 12071,
-    "watch_minutes": 1933.0,
-    "watch_hours": 32.22,
-    "avg_view_duration_sec": 19.0,
-    "avg_view_percentage": 60.7,
-    "shorts_avg_avp": 61.1,
-    "documentary_avg_avp": 33.4,
-    "subscribers_gained": 28,
+    "views": 12651,
+    "watch_minutes": 2034.0,
+    "watch_hours": 33.9,
+    "avg_view_duration_sec": 20.0,
+    "avg_view_percentage": 59.9,
+    "shorts_avg_avp": 58.9,
+    "documentary_avg_avp": 33.8,
+    "subscribers_gained": 30,
     "subscribers_lost": 23,
-    "net_subscribers": 5,
-    "likes": 128,
-    "comments": 13
+    "net_subscribers": 7,
+    "likes": 138,
+    "comments": 15
   },
   "format_metrics": {
     "shorts": {
       "count": 44,
-      "views": 11370,
-      "watch_hours": 30.0,
-      "avg_views": 258.4,
-      "avg_avp": 61.1,
-      "avg_avd_sec": 22.0,
-      "net_subs": 3
+      "views": 11931,
+      "watch_hours": 31.56,
+      "avg_views": 271.2,
+      "avg_avp": 58.9,
+      "avg_avd_sec": 21.3,
+      "net_subs": 4
     },
     "documentary": {
       "count": 6,
-      "views": 195,
-      "watch_hours": 0.92,
-      "avg_views": 32.5,
-      "avg_avp": 33.4,
-      "avg_avd_sec": 39.5,
+      "views": 217,
+      "watch_hours": 0.95,
+      "avg_views": 36.2,
+      "avg_avp": 33.8,
+      "avg_avd_sec": 39.8,
       "net_subs": 1
     }
   },
   "series_metrics": {
     "EXTREME_WEATHER_NATURE": {
-      "count": 2,
-      "avg_views": 936.5,
-      "avg_avp": 69.7,
-      "net_subs": 0
+      "count": 3,
+      "avg_views": 799.0,
+      "avg_avp": 72.6,
+      "net_subs": 1
     },
     "CAMP_MISTAKES": {
       "count": 4,
-      "avg_views": 1072.8,
+      "avg_views": 1074.0,
       "avg_avp": 64.0,
       "net_subs": 3
     },
     "WILD_STAYS": {
       "count": 1,
-      "avg_views": 1285.0,
+      "avg_views": 1287.0,
       "avg_avp": 64.1,
       "net_subs": 0
     },
     "GEAR_AND_HACKS": {
       "count": 3,
-      "avg_views": 848.3,
-      "avg_avp": 72.9,
+      "avg_views": 866.3,
+      "avg_avp": 75.0,
       "net_subs": 0
     },
     "TURKEY_AND_EURASIA_HIDDEN": {
       "count": 1,
-      "avg_views": 646.0,
+      "avg_views": 648.0,
       "avg_avp": 71.1,
       "net_subs": 0
     }
   },
   "series_weights": {
-    "CAMP_MISTAKES": 0.264,
+    "CAMP_MISTAKES": 0.2585,
     "WILD_STAYS": 0.25,
-    "GEAR_AND_HACKS": 0.2044,
-    "EXTREME_WEATHER_NATURE": 0.1816,
+    "GEAR_AND_HACKS": 0.2008,
+    "EXTREME_WEATHER_NATURE": 0.1907,
     "TURKEY_AND_EURASIA_HIDDEN": 0.1
   },
   "top_videos": [
@@ -117,7 +117,7 @@
       "title": "Why Sailors Feared Namibia's Skeleton Coast",
       "format": "short",
       "series": "WILD_STAYS",
-      "views": 1285,
+      "views": 1287,
       "avp": 64.1,
       "avd": 23.0,
       "net_subs": 0
@@ -127,8 +127,8 @@
       "title": "Your Sleeping Bag Is Useless Without Ground Insulation",
       "format": "short",
       "series": "CAMP_MISTAKES",
-      "views": 1149,
-      "avp": 78.4,
+      "views": 1154,
+      "avp": 78.5,
       "avd": 27.0,
       "net_subs": 2
     },
@@ -137,9 +137,9 @@
       "title": "Why Survivalists Pack Charcoal in Emergency Water Kits",
       "format": "short",
       "series": "GEAR_AND_HACKS",
-      "views": 1056,
-      "avp": 66.1,
-      "avd": 18.0,
+      "views": 1110,
+      "avp": 72.3,
+      "avd": 20.0,
       "net_subs": 0
     },
     {
@@ -157,7 +157,7 @@
       "title": "The Mountain Lake Born From a Catastrophic Earthquake",
       "format": "short",
       "series": "TURKEY_AND_EURASIA_HIDDEN",
-      "views": 646,
+      "views": 648,
       "avp": 71.1,
       "avd": 23.0,
       "net_subs": 0
@@ -169,27 +169,27 @@
       "title": "Mount Olympus: Exploring Greece's Highest Massif | Thessaly and... #Shorts #Camp",
       "format": "documentary",
       "series": "DOCUMENTARY",
-      "views": 15,
+      "views": 14,
       "avp": 46.9,
       "published_at": "2026-10-03T20:03:22Z"
-    },
-    {
-      "video_id": "fX9GuxPm6lM",
-      "title": "Blue Mountains National Park: Australia's Uplifted Plateau | Blue... #Shorts #Camp",
-      "format": "documentary",
-      "series": "DOCUMENTARY",
-      "views": 21,
-      "avp": 38.1,
-      "published_at": "2026-10-03T14:03:31Z"
     },
     {
       "video_id": "UtZcEC_9wVQ",
       "title": "Green River Park: Inside Egypt's Capital Oasis | New... #Shorts #Camp",
       "format": "documentary",
       "series": "DOCUMENTARY",
-      "views": 23,
+      "views": 22,
       "avp": 47.3,
       "published_at": "2026-10-30T20:03:20Z"
+    },
+    {
+      "video_id": "fX9GuxPm6lM",
+      "title": "Blue Mountains National Park: Australia's Uplifted Plateau | Blue... #Shorts #Camp",
+      "format": "documentary",
+      "series": "DOCUMENTARY",
+      "views": 22,
+      "avp": 39.6,
+      "published_at": "2026-10-03T14:03:31Z"
     },
     {
       "video_id": "wNERNF4pEf0",
@@ -205,7 +205,7 @@
       "title": "Joshua Tree National Park: A Calm Documentary",
       "format": "documentary",
       "series": "DOCUMENTARY",
-      "views": 51,
+      "views": 65,
       "avp": 10.3,
       "published_at": "2026-09-28T09:30:11Z"
     },
@@ -214,9 +214,18 @@
       "title": "Konya: Exploring Central Anatolian Plateau History | Konya... #Shorts #Camp",
       "format": "documentary",
       "series": "DOCUMENTARY",
-      "views": 61,
-      "avp": 41.5,
+      "views": 70,
+      "avp": 42.1,
       "published_at": "2026-10-02T10:27:38Z"
+    },
+    {
+      "video_id": "8jp-DCBwxuo",
+      "title": "Zermatt: Inside the Car-Free Alpine Town | Valais, Switzerland #Shorts #Camp",
+      "format": "short",
+      "series": "LEGACY",
+      "views": 10,
+      "avp": 14.4,
+      "published_at": "2026-10-11T05:39:28Z"
     },
     {
       "video_id": "DizauPaZJdk",
@@ -228,31 +237,13 @@
       "published_at": "2026-10-11T14:03:33Z"
     },
     {
-      "video_id": "J4h6myWqUCM",
-      "title": "Meteora: Monasteries atop giant sandstone pillars | Thessaly, Greece #Shorts #Camp",
+      "video_id": "f0QWb0G5_ek",
+      "title": "Bursa: Exploring the Green City of the Ottoman Empire | Bursa... #Shorts #Camp",
       "format": "short",
       "series": "LEGACY",
       "views": 10,
-      "avp": 91.5,
-      "published_at": "2026-10-22T12:51:27Z"
-    },
-    {
-      "video_id": "eolo2RKm-Zk",
-      "title": "Edirne: The Most Contested Frontier City on Earth | Edirne... #Shorts #Camp",
-      "format": "short",
-      "series": "LEGACY",
-      "views": 10,
-      "avp": 117.7,
-      "published_at": "2026-10-23T22:27:19Z"
-    },
-    {
-      "video_id": "8jp-DCBwxuo",
-      "title": "Zermatt: Inside the Car-Free Alpine Town | Valais, Switzerland #Shorts #Camp",
-      "format": "short",
-      "series": "LEGACY",
-      "views": 11,
-      "avp": 14.4,
-      "published_at": "2026-10-11T05:39:28Z"
+      "avp": 29.8,
+      "published_at": "2026-10-11T06:51:18Z"
     },
     {
       "video_id": "QB0KJy5C-PY",
@@ -264,6 +255,15 @@
       "published_at": "2026-10-10T08:03:27Z"
     },
     {
+      "video_id": "gZ-ZK3UGux4",
+      "title": "Durmitor National Park: Exploring Europe's Deepest Gorge |... #Shorts #Camp",
+      "format": "short",
+      "series": "LEGACY",
+      "views": 11,
+      "avp": 132.5,
+      "published_at": "2026-10-10T11:39:10Z"
+    },
+    {
       "video_id": "o3SZ1zjd24M",
       "title": "Oymyakon, Russia | Sakha Republic, Russia: Would You Camp Here? #Shorts #Camp",
       "format": "short",
@@ -273,12 +273,11 @@
       "published_at": "2026-09-19T15:03:45Z"
     }
   ],
-  "summary_guidance": "Last 30d channel performance: 12071 views, 32.2h watch time, 60.7% blended AVP, +5 net subscribers. Split AVP — Shorts: 61.1% (44 vids) | Documentaries: 33.4% (6 vids, 0.9h watch time). Top Shorts series: GEAR_AND_HACKS (73% avg AVP, 848 avg views). Keep Shorts ultra-tight (21-27s, 58-78 words), hit with a <=10-word danger/curiosity hook in Beat 1, deliver a save-worthy survival or gear fix, and end on a seamless loop lead-in with ZERO closing questions. Live YouTube trends: High-speed survival trade-offs where choosing the wrong natural material triggers immediate thermal or structural failure. | Counterintuitive weather-defensive tactics that challenge standard beginner camping habits in extreme environments.",
+  "summary_guidance": "Last 30d channel performance: 12651 views, 33.9h watch time, 59.9% blended AVP, +7 net subscribers. Split AVP — Shorts: 58.9% (44 vids) | Documentaries: 33.8% (6 vids, 0.9h watch time). Top Shorts series: GEAR_AND_HACKS (75% avg AVP, 866 avg views). Keep Shorts ultra-tight (21-27s, 58-78 words), hit with a <=10-word danger/curiosity hook in Beat 1, deliver a save-worthy survival or gear fix, and end on a seamless loop lead-in with ZERO closing questions. Live YouTube trends: Silent physics hazards: High retention is driven by revealing invisible atmospheric and acoustic forces that turn seemingly peaceful campsites into night hazards. | Micro-setup mistakes: Deep comment engagement stems from showing how minor errors in tent orientation or slope positioning ruin sleep and body thermal balance.",
   "live_youtube_trends": [
-    "High-speed survival trade-offs where choosing the wrong natural material triggers immediate thermal or structural failure.",
-    "Counterintuitive weather-defensive tactics that challenge standard beginner camping habits in extreme environments.",
-    "High-stakes geological and geographic anomaly warnings that expose hidden dangers in seemingly serene wilderness destinations.",
-    "Precision gear physics breakdowns revealing why standard lightweight backcountry setups fail under sudden atmospheric shifts."
+    "Silent physics hazards: High retention is driven by revealing invisible atmospheric and acoustic forces that turn seemingly peaceful campsites into night hazards.",
+    "Micro-setup mistakes: Deep comment engagement stems from showing how minor errors in tent orientation or slope positioning ruin sleep and body thermal balance.",
+    "Pure timber firecraft: Audiences favor clean, non-DIY survival skills that extract dry heartwood from soaked forest timber without relying on artificial starters."
   ],
-  "updated_at": "2026-12-04T05:57:20.922123+00:00"
+  "updated_at": "2026-12-05T14:21:43.248831+00:00"
 }
