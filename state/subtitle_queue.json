@@ -1,6 +1,6 @@
 {
   "quota": {
-    "2026-12-05": 850
+    "2026-12-05": 1300
   },
   "videos": {
     "KNkAeiRp3so": {
@@ -3490,7 +3490,56 @@
       "comment_posted": false,
       "publish_at": "2026-12-06T16:00:00Z",
       "queued_at": "2026-12-05T17:40:52.406566+00:00"
+    },
+    "y5OePjbDx8E": {
+      "title": "Hidden Hazards Inside Olympic National Park",
+      "description": "Olympic National Park spans three completely different biomes, each holding its own silent environmental hazards. Which ecosystem do you think presents the biggest danger to backcountry hikers?\n\nWatch the Full Documentary: Tap the Related Video link on this Short — The Hidden Hazards Inside Olympic National Park's Biomes\n\nKey Takeaway: Olympic National Park combines glaciated subalpine peaks, tidal ocean coastal stacks, and temperate rainforests that create rapid, localized hazard shifts for wilderness visitors.\n\nQ: What makes Olympic National Park unique and dangerous for hikers?\nA: Olympic National Park contains three distinct ecosystems—glaciated mountains, Pacific coastline, and temperate rainforest—which subject visitors to sudden tidal traps, falling moss-heavy branches, and subalpine weather swings.\n\nSubscribe to @CampUncharted for real outdoor stories, backcountry safety, and Earth's wildest places.\n\nReferences:\n- https://www.nps.gov/olym/index.htm\n- https://en.wikipedia.org/wiki/Olympic_National_Park\n\n#OlympicNationalPark #WashingtonWilderness #CampingSafety #TemperateRainforest #Shorts",
+      "cues": [
+        [
+          0.0,
+          3.232,
+          "Your life is threatened by three distinct biomes inside..."
+        ],
+        [
+          3.272,
+          9.126,
+          "Olympic National Park packs glaciated peaks, ocean stacks, and dense mossy rainforests."
+        ],
+        [
+          9.166,
+          13.284,
+          "On the coast, rising tides lock hikers against sheer rock ocean walls."
+        ],
+        [
+          13.324,
+          17.547,
+          "In the rainforest, heavy mossy tree limbs snap and fall without warning."
+        ],
+        [
+          17.587,
+          21.446,
+          "High subalpine mountain ridges bring sudden hypothermia risks in mid-summer."
+        ],
+        [
+          21.486,
+          25.705,
+          "Surviving all three distinct environments demands careful planning before..."
+        ]
+      ],
+      "done_langs": [
+        "en"
+      ],
+      "localized_langs": [
+        "de",
+        "es",
+        "fr",
+        "tr"
+      ],
+      "pinned_comment": "Which biome would you find hardest to navigate: the ocean tides, dense rainforest, or glaciated peaks? Tap the Related Video link below to watch the full documentary: \"The Hidden Hazards Inside Olympic National Park's Biomes\"!",
+      "comment_posted": false,
+      "publish_at": "2026-12-05T21:30:00Z",
+      "queued_at": "2026-12-05T18:14:25.029095+00:00"
     }
   },
-  "updated_at": "2026-12-05T17:43:01.838384+00:00"
+  "updated_at": "2026-12-05T18:14:37.737954+00:00"
 }

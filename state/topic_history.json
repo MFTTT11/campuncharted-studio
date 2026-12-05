@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-05T17:40:52.403600+00:00",
+  "updated_at": "2026-12-05T18:14:25.022615+00:00",
   "topics": [
     {
       "topic_id": "mistake_cotton_kills_trail",
@@ -180,6 +180,15 @@
       "duration_seconds": 637.7,
       "format": "documentary",
       "created_at": "2026-12-05T17:40:52.403591+00:00"
+    },
+    {
+      "topic_id": "bridge_doc_olympic_national_park",
+      "series": "EXTREME_WEATHER_NATURE",
+      "title": "Hidden Hazards Inside Olympic National Park",
+      "video_id": "y5OePjbDx8E",
+      "duration_seconds": 25.7,
+      "format": "short",
+      "created_at": "2026-12-05T18:14:25.022600+00:00"
     }
   ]
 }
