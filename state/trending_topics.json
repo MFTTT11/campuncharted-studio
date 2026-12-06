@@ -1,73 +1,31 @@
 {
-  "updated_at": "2026-12-05T14:21:42.064684+00:00",
+  "updated_at": "2026-12-06T14:25:20.531407+00:00",
   "patterns": [
-    "Silent physics hazards: High retention is driven by revealing invisible atmospheric and acoustic forces that turn seemingly peaceful campsites into night hazards.",
-    "Micro-setup mistakes: Deep comment engagement stems from showing how minor errors in tent orientation or slope positioning ruin sleep and body thermal balance.",
-    "Pure timber firecraft: Audiences favor clean, non-DIY survival skills that extract dry heartwood from soaked forest timber without relying on artificial starters."
+    "High-performing outdoor Shorts leverage 'invisible physics mistakes' where campers follow intuition but accidentally trigger rapid heat loss or equipment failure.",
+    "Microclimate weather traps (such as sudden canyon wind shifts or valley cold pools) generate high click-through rates by exposing subtle hazards in scenic campsites.",
+    "Bushcraft tool technique clips perform exceptionally well when contrasting destructive gear habits with efficient, high-yield survival mechanics."
   ],
   "recent_outliers": [
     {
-      "video_id": "1wws2GlklL8",
-      "title": "Busier week for me #outdoors #camping #solocamping",
-      "channel_title": "Jova",
-      "channel_subs": 14300,
-      "duration_sec": 15,
-      "views": 17332,
-      "likes": 1249,
-      "comments": 19,
-      "age_days": 15.8,
-      "query": "solo camping tips",
-      "views_per_day": 1093.8,
-      "outlier_ratio": 1.21,
-      "like_pct": 7.21,
-      "comment_pct": 0.11,
-      "engagement_pct": 7.54,
-      "viral_score": 12.82
+      "video_id": "5SVB6-IBdq0",
+      "title": "They Kept Camping Me… BIG MISTAKE",
+      "channel_title": "Souz2z",
+      "channel_subs": 8180,
+      "duration_sec": 73,
+      "views": 33375,
+      "likes": 699,
+      "comments": 23,
+      "age_days": 15.6,
+      "query": "camping mistakes",
+      "views_per_day": 2133.7,
+      "outlier_ratio": 4.08,
+      "like_pct": 2.09,
+      "comment_pct": 0.069,
+      "engagement_pct": 2.3,
+      "viral_score": 17.2
     }
   ],
   "topics": [
-    {
-      "topic_id": "trend_pitching_tent_high_wind_mistake",
-      "series": "CAMP_MISTAKES",
-      "subject": "Why pitching a tent broadside to prevailing mountain winds causes pole failure and hypothermia risk.",
-      "angle_hook": "Pitching your tent facing the wrong direction in high alpine winds isn't just noisy—it can snap your poles in seconds.",
-      "wiki_titles": [
-        "Tent",
-        "Wind_chill"
-      ],
-      "visual_queries": [
-        "camping tent high wind night",
-        "alpine storm tent mountain",
-        "tent guy lines stake ground",
-        "camper storm survival forest"
-      ],
-      "location_name": "",
-      "mood": "ALPINE_WIND",
-      "category_id": "27",
-      "inspired_by_pattern": "Short high-utility survival mistakes that save gear from catastrophic weather failure.",
-      "discovered_at": "2026-11-20T20:23:18.675286+00:00"
-    },
-    {
-      "topic_id": "trend_kackar_mountains_lake_wild_stay",
-      "series": "TURKEY_AND_EURASIA_HIDDEN",
-      "subject": "Wild camping beside glacial tarns in the Kaçkar Mountains of Northeastern Turkey.",
-      "angle_hook": "Tucked away in the Pontic Alps, these glacial turquoise lakes offer Eurasia's most dramatic backcountry wild-camping spots.",
-      "wiki_titles": [
-        "Kaçkar_Mountains",
-        "Glacial_lake"
-      ],
-      "visual_queries": [
-        "kackar mountains turkey alpine",
-        "glacial lake camping tent",
-        "misty pontic alps hiking",
-        "turquoise mountain lake drone"
-      ],
-      "location_name": "Kaçkar Mountains National Park, Turkey",
-      "mood": "EPIC_DISCOVERY",
-      "category_id": "19",
-      "inspired_by_pattern": "Showcasing ultra-scenic, little-known wild camping spots in Eastern Europe and Eurasia.",
-      "discovered_at": "2026-11-20T20:23:18.675286+00:00"
-    },
     {
       "topic_id": "trend_hypothermia_sweat_trap_layering",
       "series": "EXTREME_WEATHER_NATURE",
@@ -529,6 +487,48 @@
       "category_id": "27",
       "inspired_by_pattern": "Pure timber firecraft under extreme weather pressure.",
       "discovered_at": "2026-12-05T14:21:42.064684+00:00"
+    },
+    {
+      "topic_id": "trend_flint_striker_back_of_knife",
+      "series": "GEAR_AND_HACKS",
+      "subject": "Using the 90-degree unsharpened spine of a fixed blade knife on a ferro rod to protect the cutting edge",
+      "angle_hook": "Stop dulling your knife edge on a ferro rod when the 90-degree spine throws twice as many high-heat sparks without damaging your blade.",
+      "wiki_titles": [
+        "Ferrocerium",
+        "Bushcraft"
+      ],
+      "visual_queries": [
+        "ferro rod fire starter sparks",
+        "bushcraft knife preparing tinder",
+        "campfire igniting dry tinder",
+        "hands lighting fire wilderness"
+      ],
+      "location_name": "",
+      "mood": "CAMPFIRE_NIGHT",
+      "category_id": "27",
+      "inspired_by_pattern": "Demonstrating high-efficiency tool mechanics that protect gear while maximizing survival performance.",
+      "discovered_at": "2026-12-06T14:25:20.531407+00:00"
+    },
+    {
+      "topic_id": "trend_torres_del_paine_w_trek_gusts",
+      "series": "WILD_STAYS",
+      "subject": "Extreme Patagonian winds snapping shelter poles in Torres del Paine without boulder guylines",
+      "angle_hook": "Pitching a shelter in Patagonia's granite valleys requires rock-anchor guylines, or 80-mph wind gusts will collapse your frame by midnight.",
+      "wiki_titles": [
+        "Torres_del_Paine_National_Park",
+        "Patagonian_Ice_Sheet"
+      ],
+      "visual_queries": [
+        "torres del PAINE patagonia peaks",
+        "extreme wind hiking patagonia",
+        "tent pitched high alpine wind",
+        "turquoise glacial lake wind waves"
+      ],
+      "location_name": "Torres del Paine National Park",
+      "mood": "EPIC_DISCOVERY",
+      "category_id": "19",
+      "inspired_by_pattern": "Combining high-stakes severe weather realities with iconic, bucket-list backcountry trekking destinations.",
+      "discovered_at": "2026-12-06T14:25:20.531407+00:00"
     }
   ]
 }

@@ -1,57 +1,57 @@
 {
   "period": {
-    "start": "2026-11-03",
-    "end": "2026-12-03"
+    "start": "2026-11-04",
+    "end": "2026-12-04"
   },
   "channel_stats": {
-    "subscribers": 31,
-    "total_views": 45627,
-    "video_count": 260
+    "subscribers": 32,
+    "total_views": 47122,
+    "video_count": 261
   },
   "rolling_30d": {
-    "views": 12651,
-    "watch_minutes": 2034.0,
-    "watch_hours": 33.9,
+    "views": 13307,
+    "watch_minutes": 2089.0,
+    "watch_hours": 34.82,
     "avg_view_duration_sec": 20.0,
-    "avg_view_percentage": 59.9,
-    "shorts_avg_avp": 58.9,
-    "documentary_avg_avp": 33.8,
-    "subscribers_gained": 30,
+    "avg_view_percentage": 60.2,
+    "shorts_avg_avp": 58.7,
+    "documentary_avg_avp": 34.1,
+    "subscribers_gained": 31,
     "subscribers_lost": 23,
-    "net_subscribers": 7,
-    "likes": 138,
-    "comments": 15
+    "net_subscribers": 8,
+    "likes": 146,
+    "comments": 17
   },
   "format_metrics": {
     "shorts": {
       "count": 44,
-      "views": 11931,
-      "watch_hours": 31.56,
-      "avg_views": 271.2,
-      "avg_avp": 58.9,
-      "avg_avd_sec": 21.3,
+      "views": 12593,
+      "watch_hours": 32.52,
+      "avg_views": 286.2,
+      "avg_avp": 58.7,
+      "avg_avd_sec": 21.1,
       "net_subs": 4
     },
     "documentary": {
       "count": 6,
-      "views": 217,
-      "watch_hours": 0.95,
-      "avg_views": 36.2,
-      "avg_avp": 33.8,
-      "avg_avd_sec": 39.8,
+      "views": 211,
+      "watch_hours": 0.92,
+      "avg_views": 35.2,
+      "avg_avp": 34.1,
+      "avg_avd_sec": 40.0,
       "net_subs": 1
     }
   },
   "series_metrics": {
     "EXTREME_WEATHER_NATURE": {
       "count": 3,
-      "avg_views": 799.0,
-      "avg_avp": 72.6,
+      "avg_views": 817.7,
+      "avg_avp": 74.0,
       "net_subs": 1
     },
     "CAMP_MISTAKES": {
       "count": 4,
-      "avg_views": 1074.0,
+      "avg_views": 1074.5,
       "avg_avp": 64.0,
       "net_subs": 3
     },
@@ -62,23 +62,23 @@
       "net_subs": 0
     },
     "GEAR_AND_HACKS": {
-      "count": 3,
-      "avg_views": 866.3,
-      "avg_avp": 75.0,
+      "count": 4,
+      "avg_views": 828.8,
+      "avg_avp": 70.4,
       "net_subs": 0
     },
     "TURKEY_AND_EURASIA_HIDDEN": {
       "count": 1,
-      "avg_views": 648.0,
-      "avg_avp": 71.1,
+      "avg_views": 649.0,
+      "avg_avp": 71.0,
       "net_subs": 0
     }
   },
   "series_weights": {
-    "CAMP_MISTAKES": 0.2585,
+    "CAMP_MISTAKES": 0.2556,
     "WILD_STAYS": 0.25,
-    "GEAR_AND_HACKS": 0.2008,
-    "EXTREME_WEATHER_NATURE": 0.1907,
+    "GEAR_AND_HACKS": 0.1951,
+    "EXTREME_WEATHER_NATURE": 0.1993,
     "TURKEY_AND_EURASIA_HIDDEN": 0.1
   },
   "top_videos": [
@@ -87,8 +87,8 @@
       "title": "Why Banff's Lakes Turn Neon Turquoise",
       "format": "short",
       "series": "EXTREME_WEATHER_NATURE",
-      "views": 1419,
-      "avp": 75.8,
+      "views": 1420,
+      "avp": 75.7,
       "avd": 15.0,
       "net_subs": 0
     },
@@ -107,7 +107,7 @@
       "title": "Why Placing Hot Cast Iron on Cold Ground Destroys It",
       "format": "short",
       "series": "CAMP_MISTAKES",
-      "views": 1294,
+      "views": 1296,
       "avp": 74.4,
       "avd": 14.0,
       "net_subs": 1
@@ -137,8 +137,8 @@
       "title": "Why Survivalists Pack Charcoal in Emergency Water Kits",
       "format": "short",
       "series": "GEAR_AND_HACKS",
-      "views": 1110,
-      "avp": 72.3,
+      "views": 1132,
+      "avp": 72.2,
       "avd": 20.0,
       "net_subs": 0
     },
@@ -153,13 +153,13 @@
       "net_subs": 0
     },
     {
-      "video_id": "eM9KEwi1S1M",
-      "title": "The Mountain Lake Born From a Catastrophic Earthquake",
+      "video_id": "3Tgj-m5EQag",
+      "title": "You Are Packing Your Backpack Wrong",
       "format": "short",
-      "series": "TURKEY_AND_EURASIA_HIDDEN",
-      "views": 648,
-      "avp": 71.1,
-      "avd": 23.0,
+      "series": "GEAR_AND_HACKS",
+      "views": 694,
+      "avp": 56.7,
+      "avd": 13.0,
       "net_subs": 0
     }
   ],
@@ -169,7 +169,7 @@
       "title": "Mount Olympus: Exploring Greece's Highest Massif | Thessaly and... #Shorts #Camp",
       "format": "documentary",
       "series": "DOCUMENTARY",
-      "views": 14,
+      "views": 13,
       "avp": 46.9,
       "published_at": "2026-10-03T20:03:22Z"
     },
@@ -178,8 +178,8 @@
       "title": "Green River Park: Inside Egypt's Capital Oasis | New... #Shorts #Camp",
       "format": "documentary",
       "series": "DOCUMENTARY",
-      "views": 22,
-      "avp": 47.3,
+      "views": 20,
+      "avp": 54.9,
       "published_at": "2026-10-30T20:03:20Z"
     },
     {
@@ -188,7 +188,7 @@
       "format": "documentary",
       "series": "DOCUMENTARY",
       "views": 22,
-      "avp": 39.6,
+      "avp": 32.8,
       "published_at": "2026-10-03T14:03:31Z"
     },
     {
@@ -196,27 +196,27 @@
       "title": "The Dolomites: A Factual Documentary",
       "format": "documentary",
       "series": "DOCUMENTARY",
-      "views": 24,
+      "views": 23,
       "avp": 16.4,
       "published_at": "2026-10-14T16:30:17Z"
-    },
-    {
-      "video_id": "T1h6_olKTxo",
-      "title": "Joshua Tree National Park: A Calm Documentary",
-      "format": "documentary",
-      "series": "DOCUMENTARY",
-      "views": 65,
-      "avp": 10.3,
-      "published_at": "2026-09-28T09:30:11Z"
     },
     {
       "video_id": "Gdz0SchEX7s",
       "title": "Konya: Exploring Central Anatolian Plateau History | Konya... #Shorts #Camp",
       "format": "documentary",
       "series": "DOCUMENTARY",
-      "views": 70,
-      "avp": 42.1,
+      "views": 65,
+      "avp": 43.5,
       "published_at": "2026-10-02T10:27:38Z"
+    },
+    {
+      "video_id": "T1h6_olKTxo",
+      "title": "Joshua Tree National Park: A Calm Documentary",
+      "format": "documentary",
+      "series": "DOCUMENTARY",
+      "views": 68,
+      "avp": 10.3,
+      "published_at": "2026-09-28T09:30:11Z"
     },
     {
       "video_id": "8jp-DCBwxuo",
@@ -237,15 +237,6 @@
       "published_at": "2026-10-11T14:03:33Z"
     },
     {
-      "video_id": "f0QWb0G5_ek",
-      "title": "Bursa: Exploring the Green City of the Ottoman Empire | Bursa... #Shorts #Camp",
-      "format": "short",
-      "series": "LEGACY",
-      "views": 10,
-      "avp": 29.8,
-      "published_at": "2026-10-11T06:51:18Z"
-    },
-    {
       "video_id": "QB0KJy5C-PY",
       "title": "Senja, Norway: The Island of Splited Peaks | Troms county, Norway #Shorts #Camp",
       "format": "short",
@@ -253,6 +244,15 @@
       "views": 11,
       "avp": 104.1,
       "published_at": "2026-10-10T08:03:27Z"
+    },
+    {
+      "video_id": "_Zrfu6MtiQw",
+      "title": "Camping 7,000 Ft Underground: Veryovkina Cave #shorts #shortvideo #abkhazia",
+      "format": "short",
+      "series": "LEGACY",
+      "views": 11,
+      "avp": 13.3,
+      "published_at": "2026-09-17T10:06:09Z"
     },
     {
       "video_id": "gZ-ZK3UGux4",
@@ -273,11 +273,11 @@
       "published_at": "2026-09-19T15:03:45Z"
     }
   ],
-  "summary_guidance": "Last 30d channel performance: 12651 views, 33.9h watch time, 59.9% blended AVP, +7 net subscribers. Split AVP — Shorts: 58.9% (44 vids) | Documentaries: 33.8% (6 vids, 0.9h watch time). Top Shorts series: GEAR_AND_HACKS (75% avg AVP, 866 avg views). Keep Shorts ultra-tight (21-27s, 58-78 words), hit with a <=10-word danger/curiosity hook in Beat 1, deliver a save-worthy survival or gear fix, and end on a seamless loop lead-in with ZERO closing questions. Live YouTube trends: Silent physics hazards: High retention is driven by revealing invisible atmospheric and acoustic forces that turn seemingly peaceful campsites into night hazards. | Micro-setup mistakes: Deep comment engagement stems from showing how minor errors in tent orientation or slope positioning ruin sleep and body thermal balance.",
+  "summary_guidance": "Last 30d channel performance: 13307 views, 34.8h watch time, 60.2% blended AVP, +8 net subscribers. Split AVP — Shorts: 58.7% (44 vids) | Documentaries: 34.1% (6 vids, 0.9h watch time). Top Shorts series: EXTREME_WEATHER_NATURE (74% avg AVP, 818 avg views). Keep Shorts ultra-tight (21-27s, 58-78 words), hit with a <=10-word danger/curiosity hook in Beat 1, deliver a save-worthy survival or gear fix, and end on a seamless loop lead-in with ZERO closing questions. Live YouTube trends: High-performing outdoor Shorts leverage 'invisible physics mistakes' where campers follow intuition but accidentally trigger rapid heat loss or equipment failure. | Microclimate weather traps (such as sudden canyon wind shifts or valley cold pools) generate high click-through rates by exposing subtle hazards in scenic campsites.",
   "live_youtube_trends": [
-    "Silent physics hazards: High retention is driven by revealing invisible atmospheric and acoustic forces that turn seemingly peaceful campsites into night hazards.",
-    "Micro-setup mistakes: Deep comment engagement stems from showing how minor errors in tent orientation or slope positioning ruin sleep and body thermal balance.",
-    "Pure timber firecraft: Audiences favor clean, non-DIY survival skills that extract dry heartwood from soaked forest timber without relying on artificial starters."
+    "High-performing outdoor Shorts leverage 'invisible physics mistakes' where campers follow intuition but accidentally trigger rapid heat loss or equipment failure.",
+    "Microclimate weather traps (such as sudden canyon wind shifts or valley cold pools) generate high click-through rates by exposing subtle hazards in scenic campsites.",
+    "Bushcraft tool technique clips perform exceptionally well when contrasting destructive gear habits with efficient, high-yield survival mechanics."
   ],
-  "updated_at": "2026-12-05T14:21:43.248831+00:00"
+  "updated_at": "2026-12-06T14:25:21.536516+00:00"
 }
