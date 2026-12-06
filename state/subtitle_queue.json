@@ -1,6 +1,6 @@
 {
   "quota": {
-    "2026-12-05": 1300
+    "2026-12-06": 400
   },
   "videos": {
     "KNkAeiRp3so": {
@@ -2685,7 +2685,8 @@
         ]
       ],
       "done_langs": [
-        "en"
+        "en",
+        "es"
       ],
       "localized_langs": [
         "de",
@@ -3536,10 +3537,10 @@
         "tr"
       ],
       "pinned_comment": "Which biome would you find hardest to navigate: the ocean tides, dense rainforest, or glaciated peaks? Tap the Related Video link below to watch the full documentary: \"The Hidden Hazards Inside Olympic National Park's Biomes\"!",
-      "comment_posted": false,
+      "comment_posted": true,
       "publish_at": "2026-12-05T21:30:00Z",
       "queued_at": "2026-12-05T18:14:25.029095+00:00"
     }
   },
-  "updated_at": "2026-12-05T18:14:37.737954+00:00"
+  "updated_at": "2026-12-06T00:27:18.980371+00:00"
 }
