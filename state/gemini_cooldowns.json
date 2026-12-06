@@ -1,12 +1,17 @@
 {
+  "gemini-3.5-flash": {
+    "retry_at": 1796580923.7,
+    "reason": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporar",
+    "updated_at": "2026-12-06T18:00:23.724065+00:00"
+  },
   "gemini-3.7-flash": {
-    "retry_at": 1796493412.3,
+    "retry_at": 1796580982.0,
     "reason": "504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'",
-    "updated_at": "2026-12-05T17:41:52.279607+00:00"
+    "updated_at": "2026-12-06T18:01:22.041191+00:00"
   },
   "gemini-3.8-flash": {
-    "retry_at": 1796493470.4,
+    "retry_at": 1796581040.1,
     "reason": "504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'",
-    "updated_at": "2026-12-05T17:42:50.373244+00:00"
+    "updated_at": "2026-12-06T18:02:20.068590+00:00"
   }
 }

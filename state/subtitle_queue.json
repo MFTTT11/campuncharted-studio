@@ -1,6 +1,6 @@
 {
   "quota": {
-    "2026-12-06": 400
+    "2026-12-06": 850
   },
   "videos": {
     "KNkAeiRp3so": {
@@ -3488,7 +3488,7 @@
         "tr"
       ],
       "pinned_comment": "Which of Olympic's three biomes would you find most challenging to navigate: the dense temperate rainforest, the tidal ocean coastline, or the subalpine glaciers?",
-      "comment_posted": false,
+      "comment_posted": true,
       "publish_at": "2026-12-06T16:00:00Z",
       "queued_at": "2026-12-05T17:40:52.406566+00:00"
     },
@@ -3540,7 +3540,61 @@
       "comment_posted": true,
       "publish_at": "2026-12-05T21:30:00Z",
       "queued_at": "2026-12-05T18:14:25.029095+00:00"
+    },
+    "SW1X5fRj054": {
+      "title": "Why Torres del Paine Winds Will Snap Your Tent Poles",
+      "description": "Pitching your tent in Patagonia without heavy rock anchors invites disaster. Can your shelter withstand eighty mile per hour gusts?\n\nKey Takeaway: Pitching a shelter in Patagonia's granite valleys requires rock-anchor guylines, or 80-mph wind gusts will collapse your frame by midnight.\n\nQ: How do you anchor a tent in high winds in Torres del Paine?\nA: You must secure your shelter with heavy granite boulder guylines instead of standard stakes to prevent frame collapse from intense Patagonian valley wind gusts.\n\nFull Wilderness Documentary (Related Video): The Hidden Hazards Inside Olympic National Park's Biomes — tap the Related Video link or visit @CampUncharted\n\nSubscribe to @CampUncharted for real outdoor stories, backcountry safety, and Earth's wildest places.\n\nReferences:\n- https://en.wikipedia.org/wiki/Torres_del_Paine_National_Park\n- https://en.wikipedia.org/wiki/Patagonian_Ice_Sheet\n\n#TorresDelPaine #PatagoniaCamping #TentWindSurvival #BackcountryShelter #Shorts",
+      "cues": [
+        [
+          0.0,
+          3.101,
+          "Eighty mile per hour winds will snap your tent poles instantly."
+        ],
+        [
+          3.141,
+          6.453,
+          "In Torres del Paine standard aluminum stakes pull straight out of the"
+        ],
+        [
+          6.464,
+          7.022,
+          "loose soil"
+        ],
+        [
+          7.062,
+          10.551,
+          "The granite valleys funnel brutal gusts straight through your campsite by midnight."
+        ],
+        [
+          10.591,
+          14.551,
+          "Without massive boulder guylines anchoring every corner your shelter frame"
+        ],
+        [
+          14.562,
+          15.62,
+          "simply folds in half"
+        ],
+        [
+          15.66,
+          18.907,
+          "Always wrap your guy lines around heavy granite stones before..."
+        ]
+      ],
+      "done_langs": [
+        "en"
+      ],
+      "localized_langs": [
+        "de",
+        "es",
+        "fr",
+        "tr"
+      ],
+      "pinned_comment": "Would you trust ultra-light aluminum stakes in Patagonia, or are heavy rocks the only real option?",
+      "comment_posted": false,
+      "publish_at": "2026-12-06T21:30:00Z",
+      "queued_at": "2026-12-06T18:05:57.286881+00:00"
     }
   },
-  "updated_at": "2026-12-06T00:27:18.980371+00:00"
+  "updated_at": "2026-12-06T18:06:02.252382+00:00"
 }
