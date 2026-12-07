@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-06T18:05:57.276308+00:00",
+  "updated_at": "2026-12-07T23:09:14.042788+00:00",
   "slots": [
     {
       "publish_at": "2026-11-23T13:15:00Z",
@@ -119,6 +119,13 @@
       "video_id": "SW1X5fRj054",
       "title": "Why Torres del Paine Winds Will Snap Your Tent Poles",
       "recorded_at": "2026-12-06T18:05:57.276280+00:00"
+    },
+    {
+      "publish_at": "2026-12-08T11:30:00Z",
+      "format": "short",
+      "video_id": "gdV4AP5G4s8",
+      "title": "Why Your Toothpaste Attracts Bears to Your Tent",
+      "recorded_at": "2026-12-07T23:09:14.042760+00:00"
     }
   ]
 }

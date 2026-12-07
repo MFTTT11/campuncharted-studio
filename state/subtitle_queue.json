@@ -1,6 +1,6 @@
 {
   "quota": {
-    "2026-12-07": 400
+    "2026-12-07": 850
   },
   "videos": {
     "KNkAeiRp3so": {
@@ -3595,7 +3595,56 @@
       "comment_posted": true,
       "publish_at": "2026-12-06T21:30:00Z",
       "queued_at": "2026-12-06T18:05:57.286881+00:00"
+    },
+    "gdV4AP5G4s8": {
+      "title": "Why Your Toothpaste Attracts Bears to Your Tent",
+      "description": "Think brushing your teeth in your tent is harmless? Scented toiletries like toothpaste and lip balm can attract wild bears directly to your campsite.\n\nKey Takeaway: All scented personal items including toothpaste and lip balm must be locked inside bear-resistant containers at least 300 feet away from your tent.\n\nQ: Does toothpaste attract bears while camping?\nA: Yes, toothpaste, lip balm, and scented toiletries smell like food to bears. They must be stored in bear canisters or hung in caches 300 feet away from your sleeping area.\n\nFull Wilderness Documentary (Related Video): The Hidden Hazards Inside Olympic National Park's Biomes — tap the Related Video link or visit @CampUncharted\n\nSubscribe to @CampUncharted for real outdoor stories, backcountry safety, and Earth's wildest places.\n\nReferences:\n- https://www.nps.gov/subjects/bears/storingfood.htm\n- https://en.wikipedia.org/wiki/Bear_cache\n\n#CampingMistakes #BearSafety #BearCanister #WildlifeSafety #Shorts",
+      "cues": [
+        [
+          0.0,
+          3.084,
+          "Bringing minty toothpaste into your tent attracts wild bears."
+        ],
+        [
+          3.124,
+          7.311,
+          "Bears possess an insanely powerful sense of smell across miles."
+        ],
+        [
+          7.351,
+          10.895,
+          "Sweet toiletries like lip balm, lotion, and gum smell like food."
+        ],
+        [
+          10.935,
+          15.007,
+          "Black bears learn fast that these artificial scents mean easy calories."
+        ],
+        [
+          15.047,
+          19.311,
+          "Store every scented item inside a bear canister three hundred feet away."
+        ],
+        [
+          19.351,
+          22.402,
+          "Never sleep near your toilet kit or fruity lip balm because..."
+        ]
+      ],
+      "done_langs": [
+        "en"
+      ],
+      "localized_langs": [
+        "de",
+        "es",
+        "fr",
+        "tr"
+      ],
+      "pinned_comment": "Do you leave your lip balm inside your tent at night, or cache it 300 feet away?",
+      "comment_posted": false,
+      "publish_at": "2026-12-08T11:30:00Z",
+      "queued_at": "2026-12-07T23:09:14.047038+00:00"
     }
   },
-  "updated_at": "2026-12-07T04:27:22.755366+00:00"
+  "updated_at": "2026-12-07T23:09:19.900025+00:00"
 }
