@@ -1037,6 +1037,199 @@ def compute_progress_bar_geometry(width: int, height: int) -> tuple[int, int, in
     return bar_x, bar_y, bar_w, bar_h
 
 
+def inject_editorial_cuts_into_documentary(
+    cuts: list[VisualCut],
+    *,
+    map_asset: MediaAsset | None = None,
+    archival_assets: dict[int, MediaAsset] | None = None,
+    target_map_time: float = 52.0,
+) -> list[VisualCut]:
+    """Inject a 4.5-5.5s GPS map zoom-in (0:45-1:05 band) and up to 3 archival Ken Burns clips while preserving exact timing."""
+    if not cuts:
+        return cuts
+
+    working = list(cuts)
+    has_xfade = any(item.transition_duration > 0.01 for item in working)
+
+    def _replace_or_split(cut_pos: int, asset: MediaAsset, target_vis: float) -> None:
+        c = working[cut_pos]
+        vis = max(1.2, c.duration - c.transition_duration)
+        # If cut is substantially longer than target_vis, split cleanly within the same chapter
+        if vis >= target_vis + 2.5:
+            intra_fade = 0.5 if has_xfade else 0.0
+            first_cut = VisualCut(
+                index=0,
+                asset=asset,
+                source_start=0.0,
+                duration=round(target_vis + intra_fade, 3),
+                motion_mode=c.motion_mode,
+                punch_zoom=False,
+                chapter_index=c.chapter_index,
+                transition_after="fade",
+                transition_duration=intra_fade,
+                mean_luminance=None,
+                prebuilt=True,
+            )
+            rem_vis = max(1.2, vis - target_vis)
+            second_cut = VisualCut(
+                index=0,
+                asset=c.asset,
+                source_start=c.source_start,
+                duration=round(rem_vis + c.transition_duration, 3),
+                motion_mode=(c.motion_mode + 1) % 6,
+                punch_zoom=False,
+                chapter_index=c.chapter_index,
+                transition_after=c.transition_after,
+                transition_duration=c.transition_duration,
+                mean_luminance=c.mean_luminance,
+                prebuilt=c.prebuilt,
+            )
+            working[cut_pos : cut_pos + 1] = [first_cut, second_cut]
+        else:
+            working[cut_pos] = VisualCut(
+                index=0,
+                asset=asset,
+                source_start=0.0,
+                duration=c.duration,
+                motion_mode=c.motion_mode,
+                punch_zoom=False,
+                chapter_index=c.chapter_index,
+                transition_after=c.transition_after,
+                transition_duration=c.transition_duration,
+                mean_luminance=None,
+                prebuilt=True,
+            )
+
+    # 1. Place GPS map zoom-in clip right in the 0:45-1:05 band (end of Ch 1 / start of Ch 2)
+    if map_asset is not None and map_asset.local_path and map_asset.local_path.is_file():
+        t_cursor = 0.0
+        best_idx = 0
+        best_dist = float("inf")
+        for idx, c in enumerate(working):
+            vis = max(0.5, c.duration - c.transition_duration)
+            mid = t_cursor + vis * 0.5
+            # Slight preference for cuts opening inside [45s, 65s]
+            in_band_bonus = -8.0 if (44.0 <= t_cursor <= 66.0) else 0.0
+            dist = abs(mid - float(target_map_time)) + in_band_bonus
+            if dist < best_dist:
+                best_dist = dist
+                best_idx = idx
+            t_cursor += vis
+        target_map_vis = max(4.5, min(5.5, map_asset.duration - 0.5)) if map_asset.duration >= 5.0 else 5.0
+        _replace_or_split(best_idx, map_asset, target_map_vis)
+
+    # 2. Sprinkle archival Ken Burns photographs across strategic chapters (never overwriting map cut or chapter opener)
+    for ch_idx, photo_asset in sorted((archival_assets or {}).items()):
+        if photo_asset is None or not photo_asset.local_path or not photo_asset.local_path.is_file():
+            continue
+        ch_positions = [i for i, c in enumerate(working) if c.chapter_index == ch_idx and not c.prebuilt]
+        if not ch_positions:
+            continue
+        # Prefer middle cut of the chapter so it clears the opening 0.35-4.75s lower-third chapter card
+        pick_pos = ch_positions[min(len(ch_positions) - 1, max(1 if len(ch_positions) >= 2 else 0, len(ch_positions) // 2))]
+        target_photo_vis = max(5.5, min(6.5, photo_asset.duration - 0.5)) if photo_asset.duration >= 6.0 else 6.0
+        _replace_or_split(pick_pos, photo_asset, target_photo_vis)
+
+    # Re-index sequentially
+    return [
+        VisualCut(
+            index=new_idx,
+            asset=c.asset,
+            source_start=c.source_start,
+            duration=c.duration,
+            motion_mode=c.motion_mode,
+            punch_zoom=c.punch_zoom,
+            chapter_index=c.chapter_index,
+            transition_after=c.transition_after,
+            transition_duration=c.transition_duration,
+            mean_luminance=c.mean_luminance,
+            prebuilt=c.prebuilt,
+        )
+        for new_idx, c in enumerate(working)
+    ]
+
+
+def inject_map_anchor_into_short_cuts(
+    cuts: list[VisualCut],
+    beat_specs: list[tuple[float, float, bool]] | None,
+    *,
+    target_beat: int,
+    map_asset: MediaAsset,
+    anchor_duration: float = 2.0,
+) -> list[VisualCut]:
+    """Insert a 1.8-2.2s prebuilt vertical map anchor on the beat mentioning the location in a Short."""
+    if not cuts or not map_asset.local_path or not map_asset.local_path.is_file():
+        return cuts
+
+    working = list(cuts)
+    clamped_anchor = max(1.8, min(2.2, float(anchor_duration)))
+
+    target_time = 0.0
+    if beat_specs:
+        safe_beat = max(0, min(len(beat_specs) - 1, int(target_beat)))
+        target_time = float(beat_specs[safe_beat][0])
+    elif len(working) >= 2:
+        target_time = working[0].duration
+
+    t_cursor = 0.0
+    pick_idx = min(1, len(working) - 1)
+    for idx, c in enumerate(working):
+        if t_cursor <= target_time < (t_cursor + c.duration) or abs(t_cursor - target_time) < 0.15:
+            pick_idx = idx
+            break
+        t_cursor += c.duration
+
+    c = working[pick_idx]
+    if c.duration >= clamped_anchor + 0.75:
+        map_cut = VisualCut(
+            index=0,
+            asset=map_asset,
+            source_start=0.0,
+            duration=round(clamped_anchor, 3),
+            motion_mode=c.motion_mode,
+            punch_zoom=False,
+            prebuilt=True,
+        )
+        rem_cut = VisualCut(
+            index=0,
+            asset=c.asset,
+            source_start=c.source_start,
+            duration=round(c.duration - clamped_anchor, 3),
+            motion_mode=(c.motion_mode + 1) % 6,
+            punch_zoom=False,
+            mean_luminance=c.mean_luminance,
+            prebuilt=c.prebuilt,
+        )
+        working[pick_idx : pick_idx + 1] = [map_cut, rem_cut]
+    else:
+        working[pick_idx] = VisualCut(
+            index=0,
+            asset=map_asset,
+            source_start=0.0,
+            duration=c.duration,
+            motion_mode=c.motion_mode,
+            punch_zoom=False,
+            prebuilt=True,
+        )
+
+    return [
+        VisualCut(
+            index=new_idx,
+            asset=item.asset,
+            source_start=item.source_start,
+            duration=item.duration,
+            motion_mode=item.motion_mode,
+            punch_zoom=item.punch_zoom,
+            chapter_index=item.chapter_index,
+            transition_after=item.transition_after,
+            transition_duration=item.transition_duration,
+            mean_luminance=item.mean_luminance,
+            prebuilt=item.prebuilt,
+        )
+        for new_idx, item in enumerate(working)
+    ]
+
+
 def _finalize_master(
     stitched_video: Path,
     mixed_audio_m4a: Path,
@@ -1052,8 +1245,9 @@ def _finalize_master(
     width: int = SHORTS_WIDTH,
     height: int | None = None,
     fonts_dir: Path | None = None,
+    callout_overlays: list[tuple[Path, float, float, int, int]] | None = None,
 ) -> Path:
-    """Apply smooth readability scrim, burn ASS captions/titles (with bundled fontsdir), optional safe-zone progress bar, and mux AAC audio."""
+    """Apply scrim, burn ASS (with bundled fontsdir), optional timed callout cards with fade-in/out, progress bar & AAC audio."""
     out_mp4.parent.mkdir(parents=True, exist_ok=True)
     base_chain = "[0:v][1:v]overlay=0:0:shortest=1"
     if ass_path and ass_path.is_file():
@@ -1081,10 +1275,39 @@ def _finalize_master(
         str(mixed_audio_m4a),
     ]
 
+    valid_overlays = [
+        (Path(p), max(0.0, float(s)), min(float(total_duration), float(e)), int(x), int(y))
+        for p, s, e, x, y in (callout_overlays or [])
+        if p and Path(p).is_file() and float(e) > float(s) + 0.35
+    ]
+
+    filter_parts: list[str] = [f"{base_chain}[vbase]"]
+    cur_label = "[vbase]"
+    next_in_idx = 3
+
+    for ov_idx, (ov_png, ov_start, ov_end, ov_x, ov_y) in enumerate(valid_overlays):
+        cmd.extend(["-loop", "1", "-t", f"{total_duration + 0.5:.3f}", "-i", str(ov_png)])
+        fd = min(0.28, max(0.10, (ov_end - ov_start) * 0.22))
+        fade_out_st = max(ov_start + fd, ov_end - fd)
+        filter_parts.append(
+            f"[{next_in_idx}:v]format=rgba,"
+            f"fade=t=in:st={ov_start:.3f}:d={fd:.3f}:alpha=1,"
+            f"fade=t=out:st={fade_out_st:.3f}:d={fd:.3f}:alpha=1[ov{ov_idx}]"
+        )
+        next_label = f"[vov{ov_idx}]"
+        filter_parts.append(
+            f"{cur_label}[ov{ov_idx}]overlay=x={ov_x}:y={ov_y}:"
+            f"enable='between(t,{ov_start:.3f},{ov_end:.3f})':eof_action=pass{next_label}"
+        )
+        cur_label = next_label
+        next_in_idx += 1
+
     if show_progress_bar and total_duration > 0.5:
         bar_dur = max(0.5, float(total_duration))
         eff_height = int(height) if height is not None else int(round(int(width) * 16.0 / 9.0))
         bar_x, bar_y, bar_w, bar_h = compute_progress_bar_geometry(int(width), eff_height)
+        track_idx = next_in_idx
+        fill_idx = next_in_idx + 1
         cmd.extend(
             [
                 "-f",
@@ -1097,13 +1320,14 @@ def _finalize_master(
                 f"color=c={progress_color}:s={bar_w}x{bar_h}:d={bar_dur + 0.5:.3f}:r={VIDEO_FPS},format=rgba",
             ]
         )
-        filter_complex = (
-            f"{base_chain}[vpre];"
-            f"[3:v][4:v]overlay=x=-W+W*min(1\\,t/{bar_dur:.3f}):y=0:shortest=1:format=rgb[pbar];"
-            f"[vpre][pbar]overlay=x={bar_x}:y={bar_y}:shortest=1,format=yuv420p[vout]"
+        filter_parts.append(
+            f"[{track_idx}:v][{fill_idx}:v]overlay=x=-W+W*min(1\\,t/{bar_dur:.3f}):y=0:shortest=1:format=rgb[pbar]"
         )
+        filter_parts.append(f"{cur_label}[pbar]overlay=x={bar_x}:y={bar_y}:shortest=1,format=yuv420p[vout]")
     else:
-        filter_complex = f"{base_chain},format=yuv420p[vout]"
+        filter_parts.append(f"{cur_label}format=yuv420p[vout]")
+
+    filter_complex = ";".join(filter_parts)
 
     cmd.extend(
         [
@@ -1148,8 +1372,10 @@ def render_short(
     beat_specs: list[tuple[float, float, bool]] | None = None,
     progress_color: str = "0xFFD43B",
     mood: str = "ALPINE_WIND",
+    map_anchor: tuple[int, MediaAsset] | None = None,
+    callout_overlays: list[tuple[Path, float, float, int, int]] | None = None,
 ) -> Path:
-    """Render a crisp, jump-cut-free 9:16 viral Short with mood grading, sinusoidal motion, safe-zone progress bar, and karaoke ASS."""
+    """Render a crisp, jump-cut-free 9:16 viral Short with mood grading, optional map anchor, callout cards, and karaoke ASS."""
     seg_dir = work_dir / "segments_short"
     seg_dir.mkdir(parents=True, exist_ok=True)
 
@@ -1170,6 +1396,17 @@ def render_short(
             min_cut_seconds=1.65,
             front_loaded_hook=True,
         )
+
+    if map_anchor is not None:
+        anchor_beat, anchor_asset = map_anchor
+        cuts = inject_map_anchor_into_short_cuts(
+            cuts,
+            beat_specs,
+            target_beat=anchor_beat,
+            map_asset=anchor_asset,
+            anchor_duration=min(2.2, max(1.8, anchor_asset.duration)),
+        )
+
     segments: list[Path] = []
     for cut in cuts:
         seg_path = seg_dir / f"seg_{cut.index:03d}.mp4"
@@ -1201,6 +1438,7 @@ def render_short(
         progress_color=progress_color,
         width=width,
         height=height,
+        callout_overlays=callout_overlays,
     )
 
 
@@ -1219,8 +1457,11 @@ def render_documentary(
     xfade_seconds: float = 0.5,
     chapter_xfade_seconds: float = 0.6,
     mood: str = "EPIC_DISCOVERY",
+    map_asset: MediaAsset | None = None,
+    archival_assets: dict[int, MediaAsset] | None = None,
+    callout_overlays: list[tuple[Path, float, float, int, int]] | None = None,
 ) -> Path:
-    """Render a cinematic 16:9 1080p Documentary with cold-open acceleration, mood grading, boundary fadeblack, and editorial chapter cards."""
+    """Render a cinematic 16:9 1080p Documentary with cold-open acceleration, GPS map, archival photos, stat cards, and fadeblack chapter seams."""
     seg_dir = work_dir / "segments_doc"
     seg_dir.mkdir(parents=True, exist_ok=True)
 
@@ -1257,6 +1498,13 @@ def render_documentary(
         else:
             cuts = raw_cuts
 
+    if map_asset is not None or archival_assets:
+        cuts = inject_editorial_cuts_into_documentary(
+            cuts,
+            map_asset=map_asset,
+            archival_assets=archival_assets,
+        )
+
     segments: list[Path] = []
     for cut in cuts:
         seg_path = seg_dir / f"doc_seg_{cut.index:03d}.mp4"
@@ -1287,6 +1535,7 @@ def render_documentary(
         preset="superfast",
         width=width,
         height=height,
+        callout_overlays=callout_overlays,
     )
 
 

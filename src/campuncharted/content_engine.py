@@ -106,6 +106,20 @@ LOOP_CONNECTOR_ENDINGS = frozenset(
 )
 
 
+class StatCallout(BaseModel):
+    value: str = Field(..., description="Short high-impact grounded stat/metric headline (max 14 chars, e.g. '231 MPH', '200 FT', '-40°C').")
+    label: str = Field(..., description="Concise 2-5 word descriptor (e.g. 'RECORD SUMMIT WIND GUST').")
+
+
+class ShortVisualCallout(BaseModel):
+    mode: str = Field(default="stat", description="'vs' for wrong/right survival comparison card, or 'stat' for numeric telemetry card.")
+    wrong: str = Field(default="", description="When mode='vs': short 2-4 word mistake shown with red ✗.")
+    right: str = Field(default="", description="When mode='vs': short 2-4 word safe fix shown with green ✓.")
+    value: str = Field(default="", description="When mode='stat': short numeric/metric headline (max 14 chars).")
+    label: str = Field(default="", description="When mode='stat': concise 2-5 word descriptor.")
+    target_beat: int = Field(default=3, description="0-based beat index (1..len(beats)-2) where the callout appears.")
+
+
 class ShortBeat(BaseModel):
     narration: str = Field(..., description="One razor-sharp spoken sentence (Beat 1: 5-10 words; others: 8-13 words). Zero filler.")
     visual_query: str = Field(
@@ -135,6 +149,10 @@ class ShortScript(BaseModel):
     pinned_comment: str = Field(..., description="Polarizing 1-sentence debate question to spark viewer comments while the Short loops.")
     tags: list[str] = Field(..., description="6-10 clean, relevant lowercase search tags (no # symbol).")
     beats: list[ShortBeat] = Field(..., description="6-7 escalating spoken beats totaling 58-78 words (~21-27 seconds) ending in a seamless grammatical loop lead-in.")
+    visual_callout: ShortVisualCallout | None = Field(
+        default=None,
+        description="Optional high-contrast editorial overlay card ('vs' wrong/right survival rule OR 'stat' verified telemetry metric) pinned to one middle/payoff beat.",
+    )
 
 
 class DocumentaryChapter(BaseModel):
@@ -143,6 +161,10 @@ class DocumentaryChapter(BaseModel):
     visual_queries: list[str] = Field(
         ...,
         description="4-5 distinct 3-6 word English landscape/nature search queries matching this chapter's imagery.",
+    )
+    stat_callout: StatCallout | None = Field(
+        default=None,
+        description="Optional single grounded numeric/telemetry callout card (value + 2-5 word label) for this chapter (max 1 per chapter; omit if no strong verified metric).",
     )
 
 
@@ -686,6 +708,7 @@ V6 VIRAL BREAKOUT RETENTION ARCHITECTURE (STRICT — ENGINEERED FOR >78% VIEWED 
    - pill_label: Use '{series_badge}' (2-3 crisp words max).
    - visual_query per beat: 2-4 LITERAL, CONCRETE, BRIGHTLY-LIT English wilderness keywords matching real vertical Pexels/Pixabay outdoor shots of that EXACT beat (NO cars, cities, indoor kitchens, or household DIY items!).
    - punch_zoom: Set True on Beat 1 (hook) and the biggest twist/payoff beat.
+   - visual_callout (optional): Add ONE high-contrast survival card pinned to a middle/payoff beat (target_beat 2..4): either `mode="vs"` with 2-4 word `wrong` + `right` (e.g. wrong="Wet River Stones", right="Dry Hillside Rocks") OR `mode="stat"` with a VERIFIED `value` (<=14 chars) + 2-5 word `label` (NEVER invent unverified numbers; omit if unsure).
    - pinned_comment: Put your polarizing 1-sentence debate question HERE (never in the video audio!) so viewers argue in comments while the Short loops.
    - Never claim a scenic landscape legally permits free camping unless explicitly confirmed in the reference data.
 """
@@ -717,11 +740,51 @@ V6 VIRAL BREAKOUT RETENTION ARCHITECTURE (STRICT — ENGINEERED FOR >78% VIEWED 
     raise last_err or ValueError("Failed to generate a valid Short script.")
 
 
+def _sanitize_stat_callout(raw: StatCallout | None) -> StatCallout | None:
+    """Clean and clamp an optional Documentary chapter telemetry stat card (max 1 per chapter, 2-5 word label)."""
+    if raw is None:
+        return None
+    val = " ".join(str(raw.value or "").split()).strip()[:14]
+    lbl_words = " ".join(str(raw.label or "").split()).strip().split()[:5]
+    if not val or len(lbl_words) < 2:
+        return None
+    return StatCallout(value=val, label=" ".join(lbl_words))
+
+
+def _sanitize_short_visual_callout(raw: ShortVisualCallout | None, *, num_beats: int) -> ShortVisualCallout | None:
+    """Clean and clamp an optional Short ✗/✓ survival card or telemetry stat card without ever failing validation."""
+    if raw is None or num_beats < 3:
+        return None
+    mode = "vs" if str(raw.mode or "").strip().lower() == "vs" else "stat"
+    beat_idx = max(1, min(num_beats - 2, int(raw.target_beat or 2)))
+    if mode == "vs":
+        wrong = " ".join(str(raw.wrong or "").split()).strip().split()[:4]
+        right = " ".join(str(raw.right or "").split()).strip().split()[:4]
+        if not wrong or not right:
+            return None
+        return ShortVisualCallout(
+            mode="vs",
+            wrong=" ".join(wrong),
+            right=" ".join(right),
+            target_beat=beat_idx,
+        )
+    val = " ".join(str(raw.value or "").split()).strip()[:14]
+    lbl_words = " ".join(str(raw.label or "").split()).strip().split()[:5]
+    if not val or len(lbl_words) < 2:
+        return None
+    return ShortVisualCallout(
+        mode="stat",
+        value=val,
+        label=" ".join(lbl_words),
+        target_beat=beat_idx,
+    )
+
+
 def validate_and_polish_short_script(
     script: ShortScript,
     topic: ShortTopic,
     *,
-    sources: list[dict[str, str]] | None = None,
+    sources: list[dict[str, Any]] | None = None,
     series_number: int | None = None,
 ) -> ShortScript:
     """Enforce V6 retention guardrails: 58-78 word floor, fast hook, grammatical loop QA, source gate & series badge."""
@@ -796,6 +859,7 @@ def validate_and_polish_short_script(
         fallbacks=list(topic.extra_tags) + ["camping", "outdoors", "wilderness", "nature"],
         max_tags=10,
     )
+    clean_callout = _sanitize_short_visual_callout(script.visual_callout, num_beats=len(cleaned_beats))
 
     polished = ShortScript(
         title=clean_title,
@@ -808,6 +872,7 @@ def validate_and_polish_short_script(
         pinned_comment=" ".join(script.pinned_comment.split()).strip(),
         tags=clean_tags,
         beats=cleaned_beats,
+        visual_callout=clean_callout,
     )
 
     # Source consistency & topic-drift gate
@@ -818,7 +883,7 @@ def validate_and_polish_short_script(
 def build_short_description(
     script: ShortScript,
     topic: ShortTopic,
-    sources: list[dict[str, str]],
+    sources: list[dict[str, Any]],
     *,
     featured_documentary: dict[str, str] | None = None,
 ) -> str:
@@ -874,7 +939,7 @@ def validate_and_polish_documentary_script(
     min_chapters: int = 4,
     min_words: int = 450,
 ) -> DocumentaryScript:
-    """Validate chapter narrations, visual queries, and YouTube-safe tags for 16:9 Documentaries."""
+    """Validate chapter narrations, visual queries, optional stat callouts, and YouTube-safe tags for 16:9 Documentaries."""
     cleaned_chapters: list[DocumentaryChapter] = []
     fallback_queries = list(topic.visual_queries or (f"{topic.place} landscape", "mountain wilderness nature"))
     for idx, ch in enumerate(doc.chapters):
@@ -894,6 +959,7 @@ def validate_and_polish_documentary_script(
                 chapter_title=title[:64] or f"Part {idx + 1}",
                 narration=narration,
                 visual_queries=queries[:5],
+                stat_callout=_sanitize_stat_callout(ch.stat_callout),
             )
         )
 
@@ -931,7 +997,7 @@ def validate_and_polish_documentary_script(
 
 def generate_documentary_script(
     topic: DocumentaryTopic,
-    sources: list[dict[str, str]],
+    sources: list[dict[str, Any]],
     *,
     api_key: str,
     insights: dict[str, Any] | None = None,
@@ -970,6 +1036,7 @@ STRICT WRITING & RETENTION STANDARDS:
 - Write for the EAR: BBC Earth / National Geographic / Lemmino mystery-documentary cadence — atmospheric, precise, cinematic, zero fluff or textbook filler.
 - NEVER say "Chapter 1", camera directions, "4K", hashtags, or "don't forget to smash subscribe".
 - Every chapter MUST include 4-5 distinct English stock-video `visual_queries` (3-6 literal nature/wilderness words each — NEVER cars, cities, highways, or indoor offices).
+- Optional `stat_callout` per chapter (max 1 per chapter, 2-5 word `label` + short `value` <=14 chars): attach ONLY when the chapter highlights a striking VERIFIED number/metric from the reference data (e.g. `value="231 MPH", label="RECORD SUMMIT WIND GUST"`); leave null otherwise.
 - Title must be 45-68 characters, high-curiosity story/mystery framing (e.g., "Why Mount Washington's Weather Kills Experienced Hikers" — NEVER generic "{topic.place} Documentary").
 """
 

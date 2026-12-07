@@ -3066,3 +3066,359 @@ def test_v9a_cinema_grading_vignette_fonts_kinetic_subs_semantic_author_and_thum
     assert img_calls == ["gemini-2.5-flash-image"]
     reset_image_cooldowns()
 
+
+def test_v9b_wiki_coords_map_tiles_archival_search_callouts_and_editorial_injection(
+    tmp_path: Path,
+) -> None:
+    import io
+    import numpy as np
+    from PIL import Image
+    from campuncharted.cli import _find_location_beat_index, _select_archival_chapter_indices
+    from campuncharted.content_engine import (
+        DocumentaryChapter,
+        ShortScript,
+        ShortVisualCallout,
+        StatCallout,
+        _sanitize_short_visual_callout,
+        _sanitize_stat_callout,
+    )
+    from campuncharted.fact_researcher import extract_coordinates_from_sources, fetch_wikipedia_extract
+    from campuncharted.graphics_engine import (
+        _derive_photo_category,
+        _format_archival_attribution,
+        _is_allowed_archival_license,
+        compute_callout_safe_position,
+        fetch_map_tile_canvas,
+        format_gps_coords,
+        generate_procedural_topo_map_canvas,
+        lat_lon_to_tile_xy,
+        render_callout_overlay_png,
+        search_wikimedia_photos,
+    )
+    from campuncharted.media_engine import MediaAsset
+    from campuncharted.video_engine import (
+        inject_editorial_cuts_into_documentary,
+        inject_map_anchor_into_short_cuts,
+        plan_beat_synced_cuts,
+        plan_chapter_synced_cuts,
+    )
+
+    # 1. Wikipedia single-request extracts|coordinates extraction
+    wiki_calls: list[dict[str, Any]] = []
+
+    class FakeResp:
+        def __init__(self, status_code: int = 200, payload: dict | None = None, content: bytes = b"") -> None:
+            self.status_code = status_code
+            self._payload = payload or {}
+            self.content = content
+
+        def json(self):
+            return self._payload
+
+    class FakeWikiSession:
+        def get(self, url: str, params=None, headers=None, timeout=None):
+            wiki_calls.append(dict(params or {}))
+            return FakeResp(
+                payload={
+                    "query": {
+                        "pages": [
+                            {
+                                "title": "Banff National Park",
+                                "extract": "Banff National Park is Canada's oldest national park, established in 1885 in the Rocky Mountains. "
+                                * 6,
+                                "coordinates": [{"lat": 51.4968, "lon": -115.9281, "primary": True}],
+                            }
+                        ]
+                    }
+                }
+            )
+
+    wiki_src = fetch_wikipedia_extract("Banff_National_Park", session=FakeWikiSession())
+    assert wiki_src is not None
+    assert len(wiki_calls) == 1, "Coordinates MUST come from the single existing Wikipedia API call"
+    assert wiki_calls[0].get("prop") == "extracts|coordinates"
+    assert wiki_src["lat"] == pytest.approx(51.4968, abs=1e-4)
+    assert wiki_src["lon"] == pytest.approx(-115.9281, abs=1e-4)
+    assert extract_coordinates_from_sources([{"title": "No coords"}, wiki_src]) == (
+        pytest.approx(51.4968, abs=1e-4),
+        pytest.approx(-115.9281, abs=1e-4),
+    )
+    assert extract_coordinates_from_sources([{"lat": "bad", "lon": 999}]) is None
+
+    # 2. GPS tile math, mocked tile stitcher, graceful network fallback & procedural topo canvas
+    tx, ty = lat_lon_to_tile_xy(51.4968, -115.9281, 8)
+    assert 40.0 < tx < 50.0 and 80.0 < ty < 95.0
+    gps_str = format_gps_coords(51.4968, -115.9281)
+    assert "51.4968° N" in gps_str and "115.9281° W" in gps_str
+
+    tile_buf = io.BytesIO()
+    Image.new("RGB", (256, 256), (48, 86, 62)).save(tile_buf, "PNG")
+    tile_png = tile_buf.getvalue()
+
+    class FakeTileSession:
+        def get(self, url: str, headers=None, timeout=None):
+            return FakeResp(status_code=200, content=tile_png)
+
+    stitched_res = fetch_map_tile_canvas(51.4968, -115.9281, width=640, height=360, zoom=8, session=FakeTileSession())
+    assert stitched_res is not None
+    stitched_im, provider_name = stitched_res
+    assert stitched_im.size == (640, 360) and provider_name == "ESRI World Imagery"
+
+    class FailingTileSession:
+        def get(self, url: str, *args, **kwargs):
+            raise requests.ConnectionError("offline tile server")
+
+    assert fetch_map_tile_canvas(51.4968, -115.9281, width=640, height=360, session=FailingTileSession()) is None
+    topo_im = generate_procedural_topo_map_canvas(51.4968, -115.9281, 640, 360)
+    assert topo_im.size == (640, 360)
+    topo_arr = np.asarray(topo_im, dtype=np.float32)
+    assert float(topo_arr.std()) > 6.0, "Procedural topo map must have visible contour texture"
+
+    # 3. Wikimedia Commons archival photo search: category derivation, geosearch, licenses, >=1600px, people/map rejection
+    assert _derive_photo_category("Category:Videos of Banff National Park") == "Category:Banff National Park"
+    assert _is_allowed_archival_license("PD-USGov-NPS") is True
+    assert _is_allowed_archival_license("CC0") is True
+    assert _is_allowed_archival_license("CC BY 4.0") is True
+    assert _is_allowed_archival_license("CC BY-SA 4.0") is False
+    assert _is_allowed_archival_license("All rights reserved") is False
+    assert _format_archival_attribution("National Park Service", "PD-USGov-NPS") == "NPS · Public Domain"
+
+    wm_params_seen: list[dict[str, Any]] = []
+
+    class FakeWikimediaSession:
+        def get(self, url: str, params=None, headers=None, timeout=None):
+            p = dict(params or {})
+            wm_params_seen.append(p)
+            if p.get("generator") == "categorymembers":
+                return FakeResp(
+                    payload={
+                        "query": {
+                            "pages": {
+                                "1": {
+                                    "title": "File:Banff_Glacier_Lake_NPS.jpg",
+                                    "imageinfo": [
+                                        {
+                                            "mime": "image/jpeg",
+                                            "width": 2400,
+                                            "height": 1350,
+                                            "size": 1_200_000,
+                                            "url": "https://upload.test/nps_banff.jpg",
+                                            "descriptionurl": "https://commons.wikimedia.org/wiki/File:Banff_Glacier_Lake_NPS.jpg",
+                                            "extmetadata": {
+                                                "LicenseShortName": {"value": "PD-USGov-NPS"},
+                                                "Artist": {"value": "National Park Service"},
+                                                "ImageDescription": {"value": "Turquoise glacier lake and alpine peaks at sunrise"},
+                                            },
+                                        }
+                                    ],
+                                },
+                                "2": {
+                                    "title": "File:Banff_CC_BY_SA_Rejected.jpg",
+                                    "imageinfo": [
+                                        {
+                                            "mime": "image/jpeg",
+                                            "width": 2400,
+                                            "height": 1600,
+                                            "size": 900_000,
+                                            "url": "https://upload.test/sa.jpg",
+                                            "extmetadata": {
+                                                "LicenseShortName": {"value": "CC BY-SA 4.0"},
+                                                "Artist": {"value": "Someone"},
+                                            },
+                                        }
+                                    ],
+                                },
+                                "3": {
+                                    "title": "File:Banff_Small_Rejected.jpg",
+                                    "imageinfo": [
+                                        {
+                                            "mime": "image/jpeg",
+                                            "width": 1200,
+                                            "height": 800,
+                                            "size": 400_000,
+                                            "url": "https://upload.test/small.jpg",
+                                            "extmetadata": {"LicenseShortName": {"value": "CC0"}},
+                                        }
+                                    ],
+                                },
+                                "4": {
+                                    "title": "File:Banff_Tourist_Selfie_Rejected.jpg",
+                                    "imageinfo": [
+                                        {
+                                            "mime": "image/jpeg",
+                                            "width": 2400,
+                                            "height": 1600,
+                                            "size": 900_000,
+                                            "url": "https://upload.test/selfie.jpg",
+                                            "extmetadata": {
+                                                "LicenseShortName": {"value": "CC0"},
+                                                "ImageDescription": {"value": "Smiling tourist selfie portrait at visitor center"},
+                                            },
+                                        }
+                                    ],
+                                },
+                            }
+                        }
+                    }
+                )
+            if p.get("generator") == "geosearch":
+                return FakeResp(
+                    payload={
+                        "query": {
+                            "pages": {
+                                "5": {
+                                    "title": "File:Moraine_Valley_CCBY.jpg",
+                                    "imageinfo": [
+                                        {
+                                            "mime": "image/jpeg",
+                                            "width": 2200,
+                                            "height": 1400,
+                                            "size": 1_100_000,
+                                            "url": "https://upload.test/moraine.jpg",
+                                            "descriptionurl": "https://commons.wikimedia.org/wiki/File:Moraine_Valley_CCBY.jpg",
+                                            "extmetadata": {
+                                                "LicenseShortName": {"value": "CC BY 4.0"},
+                                                "Artist": {"value": "Jane Wilderness"},
+                                                "ImageDescription": {"value": "Misty spruce forest valley below snowy peaks"},
+                                            },
+                                        }
+                                    ],
+                                }
+                            }
+                        }
+                    }
+                )
+            return FakeResp(payload={"query": {"pages": {}}})
+
+    archival_hits = search_wikimedia_photos(
+        "Banff National Park",
+        commons_category="Category:Videos of Banff National Park",
+        lat=51.4968,
+        lon=-115.9281,
+        limit=8,
+        session=FakeWikimediaSession(),
+    )
+    assert len(archival_hits) == 2
+    assert archival_hits[0].attribution_label == "NPS · Public Domain"
+    assert archival_hits[1].attribution_label == "Jane Wilderness · CC BY 4.0"
+    assert any(p.get("gcmtitle") == "Category:Banff National Park" for p in wm_params_seen)
+    assert any("ggscoord" in p for p in wm_params_seen)
+    assert search_wikimedia_photos("Banff", session=FailingTileSession()) == []
+
+    # 4. Content Engine optional callout schemas & sanitizers
+    ch_with_stat = DocumentaryChapter(
+        chapter_title="Glacial Fury",
+        narration="The summit endures extreme winds.",
+        visual_queries=["alpine ridge snowstorm"],
+        stat_callout=StatCallout(value="231 MPH", label="RECORD SUMMIT WIND GUST"),
+    )
+    assert ch_with_stat.stat_callout is not None and ch_with_stat.stat_callout.value == "231 MPH"
+    ch_without_stat = DocumentaryChapter(chapter_title="Quiet Valley", narration="Calm pine valley.", visual_queries=["pine valley"])
+    assert ch_without_stat.stat_callout is None
+    assert _sanitize_stat_callout(StatCallout(value="", label="empty")) is None
+    clean_vc = _sanitize_short_visual_callout(
+        ShortVisualCallout(mode="vs", wrong="wet river rocks", right="dry granite ring", target_beat=99),
+        num_beats=6,
+    )
+    assert clean_vc is not None and clean_vc.mode == "vs" and clean_vc.target_beat == 4
+    assert _sanitize_short_visual_callout(ShortVisualCallout(mode="vs", wrong="", right=""), num_beats=6) is None
+
+    # 5. Callout PNG cards & guaranteed non-overlapping safe-zone positions
+    stat_png = render_callout_overlay_png(
+        tmp_path / "doc_stat.png",
+        mode="stat",
+        value="231 MPH",
+        label="RECORD SUMMIT WIND GUST",
+        width=1920,
+        height=1080,
+        is_short=False,
+    )
+    vs_png = render_callout_overlay_png(
+        tmp_path / "short_vs.png",
+        mode="vs",
+        wrong="WET RIVER ROCKS",
+        right="DRY GRANITE RING",
+        width=1080,
+        height=1920,
+        is_short=True,
+    )
+    with Image.open(stat_png) as s_im:
+        sw, sh = s_im.size
+    doc_x, doc_y = compute_callout_safe_position(sw, sh, frame_w=1920, frame_h=1080, is_short=False, corner="top_right")
+    # Upper-right corner: right half of 1920x1080, strictly above bottom chapter-card zone (y < 300)
+    assert doc_x > 960 and doc_y < 120 and (doc_y + sh) < 340
+
+    with Image.open(vs_png) as v_im:
+        vw, vh = v_im.size
+    sh_x, sh_y = compute_callout_safe_position(vw, vh, frame_w=1080, frame_h=1920, is_short=True)
+    # Shorts safe band: strictly below progress bar (y=144) & TopPill (y=245), strictly above MarginV=625 karaoke captions (y≈1175)
+    assert sh_y >= 420 and (sh_y + vh) <= 1050 and sh_x >= 16
+
+    # 6. Editorial cut injection timing invariants (8-ch Doc map in 0:45-1:05 + 3 archival photos; Short map anchor)
+    assert _select_archival_chapter_indices(8, 3) == [1, 4, 6]
+    assert _find_location_beat_index(
+        ["One tiny mistake freezes hikers.", "High on Mount Denali winds hit 100 mph.", "Pack wool layers."],
+        "Denali National Park",
+    ) == 1
+
+    dummy_mp4 = tmp_path / "dummy.mp4"
+    dummy_mp4.write_bytes(b"mp4")
+    doc_clips = [
+        MediaAsset(f"c{i}", "Pexels", str(i), "", "", f"clip{i}", f"A{i}", "Pexels", 1920, 1080, 15.0, local_path=dummy_mp4)
+        for i in range(4)
+    ]
+    chapter_specs = [(i * 60.0, 60.0) for i in range(8)]
+    chapter_clips = [doc_clips for _ in range(8)]
+    base_doc_cuts = plan_chapter_synced_cuts(
+        chapter_clips,
+        chapter_specs,
+        480.0,
+        target_cut_seconds=7.5,
+        min_cut_seconds=5.5,
+        xfade_seconds=0.5,
+        chapter_xfade_seconds=0.6,
+    )
+    net_before = sum(c.duration - c.transition_duration for c in base_doc_cuts)
+
+    map_asset = MediaAsset("map_doc", "Editorial Map", "m1", "", "", "Map", "CG", "PD", 1920, 1080, 5.5, local_path=dummy_mp4)
+    archival_map = {
+        ch_idx: MediaAsset(f"arch_{ch_idx}", "Wikimedia Commons", f"a{ch_idx}", "", "", f"Arch {ch_idx}", "NPS", "PD", 1920, 1080, 6.5, local_path=dummy_mp4)
+        for ch_idx in _select_archival_chapter_indices(8, 3)
+    }
+    enriched_doc = inject_editorial_cuts_into_documentary(base_doc_cuts, map_asset=map_asset, archival_assets=archival_map)
+    net_after = sum(c.duration - c.transition_duration for c in enriched_doc)
+    assert abs(net_after - net_before) < 0.05, f"Net documentary timing drifted: {net_before} -> {net_after}"
+
+    # Verify GPS map sits strictly inside the 0:45-1:05 band and 3 strategic chapters received archival clips
+    t_cur = 0.0
+    map_start = None
+    archival_chs: list[int] = []
+    for c in enriched_doc:
+        vis = c.duration - c.transition_duration
+        if c.asset.asset_key == "map_doc":
+            map_start = t_cur
+            assert c.prebuilt is True
+        elif c.asset.asset_key.startswith("arch_"):
+            archival_chs.append(c.chapter_index)
+            assert c.prebuilt is True
+        t_cur += vis
+    assert map_start is not None and 44.0 <= map_start <= 66.0, f"Map placed at {map_start:.1f}s outside 0:45-1:05 band"
+    assert sorted(archival_chs) == [1, 4, 6]
+
+    # Verify Short map anchor (1.8-2.2s) injection preserves exact total duration
+    short_beat_specs = [(0.0, 2.4, True), (2.4, 3.2, False), (5.6, 2.4, False)]
+    short_cuts = plan_beat_synced_cuts([doc_clips[:2], [doc_clips[2]], [doc_clips[3]]], short_beat_specs, 8.0)
+    short_before = sum(c.duration for c in short_cuts)
+    short_map_asset = MediaAsset("map_short", "Editorial Map", "ms1", "", "", "Map", "CG", "PD", 1080, 1920, 2.0, local_path=dummy_mp4)
+    enriched_short = inject_map_anchor_into_short_cuts(
+        short_cuts,
+        short_beat_specs,
+        target_beat=1,
+        map_asset=short_map_asset,
+        anchor_duration=2.0,
+    )
+    assert abs(sum(c.duration for c in enriched_short) - short_before) < 0.02
+    short_map_cuts = [c for c in enriched_short if c.asset.asset_key == "map_short"]
+    assert len(short_map_cuts) == 1 and short_map_cuts[0].prebuilt is True and 1.8 <= short_map_cuts[0].duration <= 2.2
+
+

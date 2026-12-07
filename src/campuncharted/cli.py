@@ -48,8 +48,18 @@ from .content_engine import (
     generate_documentary_script,
     generate_short_script,
 )
-from .fact_researcher import research_topic
-from .media_engine import fetch_beat_synced_clips, fetch_chapter_synced_clips, fetch_clips_for_queries
+from PIL import Image
+
+from .fact_researcher import extract_coordinates_from_sources, research_topic
+from .graphics_engine import (
+    compute_callout_safe_position,
+    download_archival_photo,
+    render_archival_photo_clip,
+    render_callout_overlay_png,
+    render_location_map_clip,
+    search_wikimedia_photos,
+)
+from .media_engine import MediaAsset, fetch_beat_synced_clips, fetch_chapter_synced_clips, fetch_clips_for_queries
 from .state_store import StateStore, atomic_write_json, content_hash, normalize_key, read_json
 from .subtitle_engine import (
     beats_to_srt_cues,
@@ -90,8 +100,89 @@ from .youtube_engine import (
 )
 
 
+_LOCATION_STOP_WORDS = frozenset(
+    {
+        "national",
+        "park",
+        "state",
+        "forest",
+        "wilderness",
+        "trail",
+        "mountain",
+        "mountains",
+        "mount",
+        "lake",
+        "river",
+        "canyon",
+        "desert",
+        "island",
+        "valley",
+        "the",
+        "of",
+        "in",
+        "and",
+        "north",
+        "south",
+        "east",
+        "west",
+    }
+)
+
+
 def _slugify(value: str) -> str:
     return re.sub(r"[^a-z0-9]+", "_", normalize_key(value)).strip("_")[:48] or "video"
+
+
+def _find_location_beat_index(beat_texts: list[str], location_name: str) -> int:
+    """Pick the beat index mentioning `location_name` for a Short's 1.8-2.2s map anchor (preserving beat 0 hook)."""
+    if not beat_texts:
+        return 0
+    if len(beat_texts) == 1:
+        return 0
+
+    all_tokens = [tok for tok in re.findall(r"[a-z0-9]+", str(location_name or "").lower()) if len(tok) >= 3]
+    specific_tokens = [tok for tok in all_tokens if tok not in _LOCATION_STOP_WORDS] or all_tokens
+
+    best_idx: int | None = None
+    best_score = 0
+    # Prefer beats 1..N-2 so beat 0 keeps its scroll-stopping nature hook and the finale keeps its visual payoff
+    candidate_range = list(range(1, max(2, len(beat_texts) - 1)))
+    if len(beat_texts) - 1 not in candidate_range and len(beat_texts) > 1:
+        candidate_range.append(len(beat_texts) - 1)
+
+    for idx in candidate_range:
+        lower_text = str(beat_texts[idx] or "").lower()
+        score = sum(1 for tok in specific_tokens if re.search(rf"\b{re.escape(tok)}\b", lower_text))
+        if score > best_score:
+            best_score = score
+            best_idx = idx
+
+    if best_idx is not None:
+        return best_idx
+    return min(1, len(beat_texts) - 1)
+
+
+def _select_archival_chapter_indices(num_chapters: int, max_photos: int = 3) -> list[int]:
+    """Select strategic 0-based documentary chapter indices for real archival Ken Burns photo inserts."""
+    n = int(num_chapters)
+    limit = max(0, int(max_photos))
+    if n <= 0 or limit <= 0:
+        return []
+    if n == 8 and limit == 3:
+        return [1, 4, 6]
+    if n <= 2:
+        return [n - 1][:limit]
+    # Skip Ch 0 (fast curiosity cold open) and prefer middle/late story chapters before the final closing outro
+    pool = list(range(1, n - 1)) if n >= 4 else list(range(1, n))
+    if len(pool) <= limit:
+        return pool
+    picks: list[int] = []
+    for k in range(limit):
+        pos = int(round(k * (len(pool) - 1) / max(1, limit - 1))) if limit > 1 else len(pool) // 2
+        idx = pool[pos]
+        if idx not in picks:
+            picks.append(idx)
+    return picks
 
 
 def cmd_produce_short(args: argparse.Namespace, paths: StudioPaths, creds: ApiCredentials) -> int:
@@ -217,6 +308,103 @@ def cmd_produce_short(args: argparse.Namespace, paths: StudioPaths, creds: ApiCr
         for idx, b_audio in enumerate(beats)
     ]
 
+    # 4b. V9-B Optional editorial GPS map anchor (location Shorts) + safe-zone survival/telemetry callout card (never fails render)
+    graphics_dir = run_work / "graphics"
+    map_anchor: tuple[int, MediaAsset] | None = None
+    map_window: tuple[float, float] | None = None
+    if topic.location_name.strip():
+        try:
+            coords = extract_coordinates_from_sources(sources)
+            if coords is not None:
+                lat, lon = coords
+                loc_beat_idx = _find_location_beat_index([b.text for b in script.beats], topic.location_name)
+                accent_rgb = (255, 69, 58) if is_danger_hook(script.thumbnail_hook) else (255, 212, 59)
+                map_mp4 = render_location_map_clip(
+                    lat,
+                    lon,
+                    topic.location_name,
+                    "",
+                    graphics_dir / "short_map_anchor.mp4",
+                    graphics_dir / "short_map_work",
+                    duration=2.0,
+                    width=SHORTS_WIDTH,
+                    height=SHORTS_HEIGHT,
+                    accent_color=accent_rgb,
+                    zoom_level=8,
+                )
+                map_asset = MediaAsset(
+                    asset_key=f"editorial_map:{topic.topic_id}",
+                    provider="Editorial Map",
+                    asset_id=topic.topic_id,
+                    download_url="",
+                    page_url="",
+                    title=f"GPS Map — {topic.location_name}",
+                    author="CampUncharted Graphics",
+                    license_name="Public Domain",
+                    width=SHORTS_WIDTH,
+                    height=SHORTS_HEIGHT,
+                    duration=2.0,
+                    local_path=map_mp4,
+                )
+                map_anchor = (loc_beat_idx, map_asset)
+                if loc_beat_idx < len(beats):
+                    map_window = (beats[loc_beat_idx].start, beats[loc_beat_idx].start + 2.25)
+        except Exception as exc:
+            print(f"[SHORT] V9-B map anchor skipped gracefully: {exc}", flush=True)
+            map_anchor = None
+            map_window = None
+
+    short_callouts: list[tuple[Path, float, float, int, int]] = []
+    if script.visual_callout is not None and beats:
+        try:
+            vc = script.visual_callout
+            callout_beat_idx = max(1, min(len(beats) - 1, int(vc.target_beat)))
+            # Avoid stacking the Shorts callout card on the same beat as the GPS Map HUD
+            if map_anchor is not None and callout_beat_idx == map_anchor[0] and len(beats) > 2:
+                alt_candidates = [idx for idx in (callout_beat_idx + 1, callout_beat_idx - 1) if 1 <= idx < len(beats)]
+                if alt_candidates:
+                    callout_beat_idx = alt_candidates[0]
+            b_target = beats[callout_beat_idx]
+            ov_start = max(1.55, b_target.start + 0.08)
+            ov_end = min(audio_duration - 0.35, max(ov_start + 2.2, b_target.start + b_target.duration + 0.20))
+            if map_window is not None:
+                m_start, m_end = map_window
+                if ov_start < m_end and ov_end > m_start:
+                    if m_end + 1.8 < audio_duration - 0.35:
+                        ov_start = max(ov_start, m_end + 0.15)
+                        ov_end = min(audio_duration - 0.35, max(ov_end, ov_start + 2.2))
+                    elif m_start - 1.8 > 1.55:
+                        ov_end = min(ov_end, m_start - 0.15)
+            if ov_end > ov_start + 1.1:
+                callout_png = render_callout_overlay_png(
+                    graphics_dir / "short_callout.png",
+                    mode=vc.mode,
+                    value=vc.value,
+                    label=vc.label,
+                    wrong=vc.wrong,
+                    right=vc.right,
+                    width=SHORTS_WIDTH,
+                    height=SHORTS_HEIGHT,
+                    is_short=True,
+                )
+                with Image.open(callout_png) as card_im:
+                    cw, ch_h = card_im.size
+                cx, cy = compute_callout_safe_position(
+                    cw,
+                    ch_h,
+                    frame_w=SHORTS_WIDTH,
+                    frame_h=SHORTS_HEIGHT,
+                    is_short=True,
+                )
+                short_callouts.append((callout_png, round(ov_start, 3), round(ov_end, 3), cx, cy))
+                print(
+                    f"[SHORT] V9-B callout card ({vc.mode}) scheduled at {ov_start:.1f}-{ov_end:.1f}s (pos={cx},{cy})",
+                    flush=True,
+                )
+        except Exception as exc:
+            print(f"[SHORT] V9-B visual callout skipped gracefully: {exc}", flush=True)
+            short_callouts = []
+
     # 5. Pure-FFmpeg 1080x1920 master render (beat-synced cuts + punch-zoom + completion progress bar) + QC
     out_mp4 = paths.output_dir / f"{stamp}_{slug}_short.mp4"
     bar_color = "0xFF453A" if is_danger_hook(script.thumbnail_hook) else "0xFFD43B"
@@ -233,6 +421,8 @@ def cmd_produce_short(args: argparse.Namespace, paths: StudioPaths, creds: ApiCr
         beat_specs=beat_specs,
         progress_color=bar_color,
         mood=topic.mood,
+        map_anchor=map_anchor,
+        callout_overlays=short_callouts or None,
     )
     qc = verify_rendered_video(
         out_mp4,
@@ -477,6 +667,140 @@ def cmd_produce_doc(args: argparse.Namespace, paths: StudioPaths, creds: ApiCred
         if c.provider == "Wikimedia Commons" or c.author
     ]
 
+    # 4b. V9-B Editorial graphics: GPS map zoom-in (0:45-1:05), up to 3 real archival Ken Burns photos, and chapter stat cards
+    graphics_dir = run_work / "graphics"
+    coords = extract_coordinates_from_sources(sources)
+
+    doc_map_asset: MediaAsset | None = None
+    if coords is not None:
+        try:
+            lat, lon = coords
+            map_mp4 = render_location_map_clip(
+                lat,
+                lon,
+                topic.place,
+                topic.region,
+                graphics_dir / "doc_map_zoom.mp4",
+                graphics_dir / "doc_map_work",
+                duration=5.5,
+                width=DOC_WIDTH,
+                height=DOC_HEIGHT,
+                accent_color=(255, 212, 59),
+                zoom_level=8,
+            )
+            doc_map_asset = MediaAsset(
+                asset_key=f"editorial_map:{topic.slug}",
+                provider="Editorial Map",
+                asset_id=topic.slug,
+                download_url="",
+                page_url="",
+                title=f"GPS Map — {topic.place}",
+                author="CampUncharted Graphics",
+                license_name="Public Domain",
+                width=DOC_WIDTH,
+                height=DOC_HEIGHT,
+                duration=5.5,
+                local_path=map_mp4,
+            )
+        except Exception as exc:
+            print(f"[DOC] V9-B GPS map zoom-in skipped gracefully: {exc}", flush=True)
+            doc_map_asset = None
+
+    archival_assets: dict[int, MediaAsset] = {}
+    try:
+        target_chapters = _select_archival_chapter_indices(len(script.chapters), max_photos=3)
+        if target_chapters:
+            lat_opt, lon_opt = coords if coords is not None else (None, None)
+            candidates = search_wikimedia_photos(
+                topic.place,
+                commons_category=topic.commons_category,
+                lat=lat_opt,
+                lon=lon_opt,
+                limit=14,
+            )
+            assigned = 0
+            for cand_idx, photo in enumerate(candidates):
+                if assigned >= len(target_chapters):
+                    break
+                try:
+                    raw_jpg = download_archival_photo(
+                        photo,
+                        graphics_dir / "archival_raw" / f"photo_{cand_idx:02d}_{photo.photo_id}.jpg",
+                    )
+                    if raw_jpg is None:
+                        continue
+                    ch_target = target_chapters[assigned]
+                    kb_mp4 = render_archival_photo_clip(
+                        raw_jpg,
+                        photo.attribution_label,
+                        graphics_dir / f"archival_ch{ch_target + 1:02d}.mp4",
+                        graphics_dir / f"archival_work_{ch_target + 1:02d}",
+                        duration=6.5,
+                        width=DOC_WIDTH,
+                        height=DOC_HEIGHT,
+                    )
+                    archival_assets[ch_target] = MediaAsset(
+                        asset_key=f"archival:{photo.photo_id}",
+                        provider="Wikimedia Commons",
+                        asset_id=photo.photo_id,
+                        download_url=photo.download_url,
+                        page_url=photo.page_url,
+                        title=photo.title,
+                        author=photo.author,
+                        license_name=photo.license_name,
+                        width=DOC_WIDTH,
+                        height=DOC_HEIGHT,
+                        duration=6.5,
+                        local_path=kb_mp4,
+                    )
+                    media_credits.append(
+                        f"Wikimedia Commons Photo: {photo.author} ({photo.license_name}) {photo.page_url}".strip()
+                    )
+                    assigned += 1
+                except Exception as exc:
+                    print(f"[DOC] V9-B archival photo candidate {photo.photo_id} skipped: {exc}", flush=True)
+            if archival_assets:
+                print(
+                    f"[DOC] V9-B archival Ken Burns clips ready for chapters: {[c + 1 for c in sorted(archival_assets)]}",
+                    flush=True,
+                )
+    except Exception as exc:
+        print(f"[DOC] V9-B archival photo pipeline skipped gracefully: {exc}", flush=True)
+        archival_assets = {}
+
+    doc_callouts: list[tuple[Path, float, float, int, int]] = []
+    for ch_idx, (ch, beat) in enumerate(zip(script.chapters, beats)):
+        if ch.stat_callout is None:
+            continue
+        try:
+            # Schedule after the opening 0.35-4.75s lower-third chapter card finishes; sits in upper-right safe corner
+            ov_start = beat.start + 5.4
+            ov_end = min(beat.start + beat.duration - 1.2, ov_start + 5.8)
+            if ov_end <= ov_start + 1.5:
+                continue
+            stat_png = render_callout_overlay_png(
+                graphics_dir / f"doc_stat_ch{ch_idx + 1:02d}.png",
+                mode="stat",
+                value=ch.stat_callout.value,
+                label=ch.stat_callout.label,
+                width=DOC_WIDTH,
+                height=DOC_HEIGHT,
+                is_short=False,
+            )
+            with Image.open(stat_png) as card_im:
+                cw, ch_h = card_im.size
+            cx, cy = compute_callout_safe_position(
+                cw,
+                ch_h,
+                frame_w=DOC_WIDTH,
+                frame_h=DOC_HEIGHT,
+                is_short=False,
+                corner="top_right",
+            )
+            doc_callouts.append((stat_png, round(ov_start, 3), round(ov_end, 3), cx, cy))
+        except Exception as exc:
+            print(f"[DOC] V9-B stat callout skipped for chapter {ch_idx + 1}: {exc}", flush=True)
+
     # 5. Pure-FFmpeg 1920x1080 Chapter-Synced Documentary render (0.5s xfade dissolves) + automated QC
     out_mp4 = paths.output_dir / f"{stamp}_{slug}_doc.mp4"
     render_documentary(
@@ -492,6 +816,9 @@ def cmd_produce_doc(args: argparse.Namespace, paths: StudioPaths, creds: ApiCred
         chapter_specs=chapter_specs,
         xfade_seconds=0.5,
         mood=topic.mood,
+        map_asset=doc_map_asset,
+        archival_assets=archival_assets or None,
+        callout_overlays=doc_callouts or None,
     )
     qc = verify_rendered_video(
         out_mp4,
