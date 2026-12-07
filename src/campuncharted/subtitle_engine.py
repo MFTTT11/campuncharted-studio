@@ -10,8 +10,25 @@ from typing import Iterable
 from .audio_engine import BeatAudio, WordTiming
 from .config import DOC_HEIGHT, DOC_WIDTH, SHORTS_HEIGHT, SHORTS_WIDTH
 
+# Bundled SIL OFL brand display fonts in assets/fonts/ (checked FIRST before system fallbacks)
+CUSTOM_FONT_FILENAMES = (
+    "Montserrat-ExtraBold.ttf",
+    "Montserrat-Bold.ttf",
+    "Inter-ExtraBold.ttf",
+    "Inter-Bold.ttf",
+)
+
+CUSTOM_FONT_FAMILY_MAP = {
+    "montserrat-extrabold": "Montserrat ExtraBold",
+    "montserrat-bold": "Montserrat",
+    "inter-extrabold": "Inter ExtraBold",
+    "inter-bold": "Inter",
+}
+
 # Candidate bold font files across Linux (Debian/Ubuntu/GitHub Actions), macOS, and Windows
 BOLD_FONT_PATHS = (
+    "/usr/share/fonts/truetype/montserrat/Montserrat-ExtraBold.ttf",
+    "/usr/share/fonts/truetype/montserrat/Montserrat-Bold.ttf",
     "/usr/share/fonts/truetype/roboto/unhinted/RobotoTTF/Roboto-Black.ttf",
     "/usr/share/fonts/truetype/roboto/unhinted/RobotoTTF/Roboto-Bold.ttf",
     "/usr/share/fonts/truetype/roboto/Roboto-Black.ttf",
@@ -23,11 +40,44 @@ BOLD_FONT_PATHS = (
     "C:/Windows/Fonts/arialbd.ttf",
 )
 
-PREFERRED_ASS_FAMILIES = ("Roboto", "DejaVu Sans", "Liberation Sans", "Noto Sans", "Arial")
+PREFERRED_ASS_FAMILIES = ("Montserrat ExtraBold", "Montserrat", "Roboto", "DejaVu Sans", "Liberation Sans", "Noto Sans", "Arial")
 
 
-def detect_bold_font_path() -> Path | None:
-    """Return the sharpest available bold/black TrueType font file on this OS."""
+def _has_font_files(directory: Path) -> bool:
+    if not directory.is_dir():
+        return False
+    return any(p.is_file() and p.suffix.lower() in {".ttf", ".otf"} for p in directory.iterdir())
+
+
+def detect_custom_fonts_dir(repo_root: Path | None = None) -> Path | None:
+    """Locate the bundled assets/fonts directory if it contains at least one TTF/OTF font."""
+    candidates: list[Path] = []
+    if repo_root is not None:
+        candidates.append(Path(repo_root) / "assets" / "fonts")
+    candidates.append(Path(__file__).resolve().parents[2] / "assets" / "fonts")
+    candidates.append(Path.cwd() / "assets" / "fonts")
+    seen: set[Path] = set()
+    for folder in candidates:
+        resolved = folder.resolve()
+        if resolved in seen:
+            continue
+        seen.add(resolved)
+        if _has_font_files(resolved):
+            return resolved
+    return None
+
+
+def detect_bold_font_path(*, fonts_dir: Path | None = None) -> Path | None:
+    """Return the bundled SIL OFL brand display font first, falling back to sharp OS bold fonts."""
+    custom_dir = Path(fonts_dir) if fonts_dir is not None else detect_custom_fonts_dir()
+    if custom_dir is not None and custom_dir.is_dir():
+        for fname in CUSTOM_FONT_FILENAMES:
+            candidate = custom_dir / fname
+            if candidate.is_file():
+                return candidate
+        for candidate in sorted(custom_dir.iterdir()):
+            if candidate.is_file() and candidate.suffix.lower() in {".ttf", ".otf"}:
+                return candidate
     for candidate in BOLD_FONT_PATHS:
         path = Path(candidate)
         if path.is_file():
@@ -35,8 +85,24 @@ def detect_bold_font_path() -> Path | None:
     return None
 
 
-def detect_ass_font_family() -> str:
-    """Detect an installed bold sans-serif font family name for libass."""
+def detect_ass_font_family(*, fonts_dir: Path | None = None) -> str:
+    """Detect the bundled brand font family for libass (via fontsdir), falling back cleanly to OS fonts."""
+    custom_dir = Path(fonts_dir) if fonts_dir is not None else detect_custom_fonts_dir()
+    if custom_dir is not None and custom_dir.is_dir():
+        for fname in CUSTOM_FONT_FILENAMES:
+            fpath = custom_dir / fname
+            if fpath.is_file():
+                mapped = CUSTOM_FONT_FAMILY_MAP.get(fpath.stem.lower())
+                if mapped:
+                    return mapped
+        # Fallback for any custom TTF/OTF placed in assets/fonts/
+        for fpath in sorted(custom_dir.iterdir()):
+            if fpath.is_file() and fpath.suffix.lower() in {".ttf", ".otf"}:
+                mapped = CUSTOM_FONT_FAMILY_MAP.get(fpath.stem.lower())
+                if mapped:
+                    return mapped
+                return fpath.stem.replace("-", " ").replace("_", " ").strip()
+
     try:
         proc = subprocess.run(
             ["fc-list", ":", "family"],
@@ -46,19 +112,28 @@ def detect_ass_font_family() -> str:
             check=False,
         )
         if proc.returncode == 0 and proc.stdout:
-            installed = {line.strip().split(",")[0].casefold(): line.strip().split(",")[0] for line in proc.stdout.splitlines() if line.strip()}
+            installed = {
+                line.strip().split(",")[0].casefold(): line.strip().split(",")[0]
+                for line in proc.stdout.splitlines()
+                if line.strip()
+            }
             for pref in PREFERRED_ASS_FAMILIES:
                 if pref.casefold() in installed:
                     return installed[pref.casefold()]
     except (OSError, subprocess.SubprocessError):
         pass
-    path = detect_bold_font_path()
+    path = detect_bold_font_path(fonts_dir=fonts_dir)
     if path:
-        if "roboto" in path.name.lower():
+        low = path.name.lower()
+        if "montserrat-extrabold" in low:
+            return "Montserrat ExtraBold"
+        if "montserrat" in low:
+            return "Montserrat"
+        if "roboto" in low:
             return "Roboto"
-        if "dejavu" in path.name.lower():
+        if "dejavu" in low:
             return "DejaVu Sans"
-        if "liberation" in path.name.lower():
+        if "liberation" in low:
             return "Liberation Sans"
     return "DejaVu Sans"
 
@@ -206,6 +281,7 @@ def generate_shorts_karaoke_ass(
 
     # ASS colors use &HAABBGGRR format:
     # Pure white: &H00FFFFFF, Viral gold (#FFD43B): &H003BD4FF, Alert coral-red (#FF4D3B): &H003B4DFF, Outline: &H000A0A0A
+    # 2026 YouTube Shorts mobile safe zone: MarginV=625 keeps captions cleanly above channel bar, description & action icons
     header = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {width}
@@ -215,7 +291,7 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Karaoke,{font_family},92,&H00FFFFFF,&H003BD4FF,&H000A0A0A,&H96000000,-1,0,0,0,100,100,1,0,1,7,3,2,64,64,535,1
+Style: Karaoke,{font_family},92,&H00FFFFFF,&H003BD4FF,&H000A0A0A,&H96000000,-1,0,0,0,100,100,1,0,1,7,3,2,64,64,625,1
 Style: TopPill,{font_family},34,&H003BD4FF,&H00FFFFFF,&H55101418,&H00000000,-1,0,0,0,100,100,2,0,3,14,0,8,60,60,185,1
 Style: HookBanner,{font_family},96,{hook_primary},&H00FFFFFF,&H00080A0F,&HA0000000,-1,0,0,0,100,100,2,0,1,9,4,8,56,56,300,1
 
@@ -253,6 +329,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         if beat.words:
             all_bursts.extend(group_words_into_bursts(beat.words, max_words=2, max_chars=14))
 
+    pop_anim = r"\t(0,65,\fscx110\fscy110)\t(65,130,\fscx100\fscy100)"
     for b_idx, burst in enumerate(all_bursts):
         next_burst_start = all_bursts[b_idx + 1][0].start if b_idx + 1 < len(all_bursts) else None
         for w_idx, word_obj in enumerate(burst):
@@ -269,11 +346,15 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                 txt = escape_ass_text(token_obj.word.upper())
                 if j == w_idx:
                     if _is_alert_token(token_obj.word):
-                        # Highlight danger/number power words in high-contrast coral-red with punch pop
-                        styled_tokens.append(f"{{\\c&H003B4DFF&\\fscx110\\fscy110}}{txt}{{\\c&H00FFFFFF&\\fscx100\\fscy100}}")
+                        # Highlight danger/number power words in high-contrast coral-red with kinetic pop-in
+                        styled_tokens.append(
+                            f"{{\\c&H003B4DFF&{pop_anim}}}{txt}{{\\c&H00FFFFFF&\\fscx100\\fscy100}}"
+                        )
                     else:
-                        # Highlight actively spoken word in vibrant viral gold with crisp micro-pop
-                        styled_tokens.append(f"{{\\c&H003BD4FF&\\fscx108\\fscy108}}{txt}{{\\c&H00FFFFFF&\\fscx100\\fscy100}}")
+                        # Highlight actively spoken word in vibrant viral gold with smooth kinetic pop-in
+                        styled_tokens.append(
+                            f"{{\\c&H003BD4FF&{pop_anim}}}{txt}{{\\c&H00FFFFFF&\\fscx100\\fscy100}}"
+                        )
                 else:
                     styled_tokens.append(txt)
 
@@ -286,6 +367,22 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     return out_ass
 
 
+def _ass_rounded_rect_path(width: int, height: int, radius: int) -> str:
+    """Return an ASS vector drawing path for a clean rounded rectangle."""
+    w = max(8, int(width))
+    h = max(8, int(height))
+    r = max(0, min(int(radius), w // 3, h // 3))
+    if r <= 0:
+        return f"m 0 0 l {w} 0 l {w} {h} l 0 {h}"
+    return (
+        f"m {r} 0 l {w - r} 0 "
+        f"b {w} 0 {w} 0 {w} {r} l {w} {h - r} "
+        f"b {w} {h} {w} {h} {w - r} {h} l {r} {h} "
+        f"b 0 {h} 0 {h} 0 {h - r} l 0 {r} "
+        f"b 0 0 0 0 {r} 0"
+    )
+
+
 def generate_documentary_chapters_ass(
     chapters: list[tuple[float, float, int, str]],
     out_ass: Path,
@@ -293,12 +390,27 @@ def generate_documentary_chapters_ass(
     width: int = DOC_WIDTH,
     height: int = DOC_HEIGHT,
 ) -> Path:
-    """Generate elegant cinematic lower-third chapter title cards for 16:9 Documentaries.
+    """Generate modern editorial lower-third chapter cards (left gold stripe + translucent dark glass + left slide-in).
 
     Each tuple in `chapters` is (start_sec, duration_sec, chapter_number, chapter_title).
     """
     out_ass.parent.mkdir(parents=True, exist_ok=True)
     font_family = detect_ass_font_family()
+    scale = max(0.35, float(width) / 1920.0)
+    kicker_size = max(14, int(round(24 * scale)))
+    title_size = max(24, int(round(48 * scale)))
+    bar_w = max(6, int(round(10 * scale)))
+    pad_x = max(14, int(round(28 * scale)))
+    pad_y = max(12, int(round(22 * scale)))
+    card_h = max(68, int(round(126 * scale)))
+    corner_r = max(4, int(round(10 * scale)))
+    target_x = max(28, int(round(84 * scale)))
+    slide_px = max(48, int(round(120 * scale)))
+    start_x = max(0, target_x - slide_px)
+    card_y = max(24, int(height) - max(42, int(round(88 * scale))) - card_h)
+    kicker_y = card_y + pad_y
+    title_y = card_y + pad_y + int(round(kicker_size * 1.42))
+
     header = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {width}
@@ -308,8 +420,10 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: ChapterKicker,{font_family},26,&H003BD4FF,&H00FFFFFF,&H00080A0C,&H80000000,-1,0,0,0,100,100,4,0,1,3,1,1,96,96,156,1
-Style: ChapterTitle,{font_family},54,&H00FFFFFF,&H003BD4FF,&H00080A0C,&H90000000,-1,0,0,0,100,100,1,0,1,4,2,1,96,96,92,1
+Style: ChapterCardBg,{font_family},20,&H3814100B,&H00000000,&HC4FFFFFF,&H00000000,0,0,0,0,100,100,0,0,1,1,0,7,0,0,0,1
+Style: ChapterAccentBar,{font_family},20,&H003BD4FF,&H00000000,&H003BD4FF,&H00000000,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1
+Style: ChapterKicker,{font_family},{kicker_size},&H003BD4FF,&H00FFFFFF,&H00080A0C,&H80000000,-1,0,0,0,100,100,4,0,1,2,1,7,0,0,0,1
+Style: ChapterTitle,{font_family},{title_size},&H00FFFFFF,&H003BD4FF,&H00080A0C,&H90000000,-1,0,0,0,100,100,1,0,1,3,2,7,0,0,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -322,13 +436,40 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             continue
         kicker = f"CHAPTER {num:02d}"
         clean_title = escape_ass_text(title.strip())
+        # Dynamic width tailored to mixed-case Montserrat title length so glass card hugs the headline cleanly
+        est_title_w = int(round(max(len(clean_title), len(kicker) + 2) * title_size * 0.56))
+        card_w = min(
+            int(round(width * 0.72)),
+            max(int(round(width * 0.28)), bar_w + (pad_x * 2) + est_title_w),
+        )
+        t_start = format_ass_time(show_start)
+        t_end = format_ass_time(show_end)
+
+        bg_shape = _ass_rounded_rect_path(card_w, card_h, corner_r)
+        bar_shape = f"m 0 0 l {bar_w} 0 l {bar_w} {card_h} l 0 {card_h}"
+        text_x0 = start_x + bar_w + pad_x
+        text_x1 = target_x + bar_w + pad_x
+
+        # Layer 0: translucent obsidian dark-glass backing panel sliding smoothly from left
         events.append(
-            f"Dialogue: 1,{format_ass_time(show_start)},{format_ass_time(show_end)},ChapterKicker,,0,0,0,,"
-            f"{{\\fad(350,450)}}{kicker}"
+            f"Dialogue: 0,{t_start},{t_end},ChapterCardBg,,0,0,0,,"
+            f"{{\\an7\\p1\\1c&H0014100B&\\1a&H34&\\3c&H00FFFFFF&\\3a&HC8&\\bord1\\shad0"
+            f"\\move({start_x},{card_y},{target_x},{card_y},0,360)\\fad(280,420)}}{bg_shape}{{\\p0}}"
+        )
+        # Layer 1: crisp NatGeo gold vertical left accent stripe
+        events.append(
+            f"Dialogue: 1,{t_start},{t_end},ChapterAccentBar,,0,0,0,,"
+            f"{{\\an7\\p1\\1c&H003BD4FF&\\1a&H00&\\bord0\\shad0"
+            f"\\move({start_x},{card_y},{target_x},{card_y},0,360)\\fad(280,420)}}{bar_shape}{{\\p0}}"
+        )
+        # Layer 2: editorial kicker & bold chapter headline sliding together inside the panel
+        events.append(
+            f"Dialogue: 2,{t_start},{t_end},ChapterKicker,,0,0,0,,"
+            f"{{\\an7\\move({text_x0},{kicker_y},{text_x1},{kicker_y},0,360)\\fad(280,420)}}{kicker}"
         )
         events.append(
-            f"Dialogue: 1,{format_ass_time(show_start)},{format_ass_time(show_end)},ChapterTitle,,0,0,0,,"
-            f"{{\\fad(350,450)}}{clean_title}"
+            f"Dialogue: 2,{t_start},{t_end},ChapterTitle,,0,0,0,,"
+            f"{{\\an7\\move({text_x0},{title_y},{text_x1},{title_y},0,360)\\fad(280,420)}}{clean_title}"
         )
 
     out_ass.write_text(header + "\n".join(events) + "\n", encoding="utf-8")

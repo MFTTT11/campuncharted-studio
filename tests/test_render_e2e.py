@@ -602,8 +602,8 @@ def test_e2e_v5_documentary_chapter_sync_and_05s_xfade(tmp_path: Path) -> None:
     assert planned[1].asset.asset_key == ch1_b.asset_key
     assert any(c.asset.asset_key == ch2_a.asset_key for c in planned)
     assert planned[-1].asset.asset_key == ch3_a.asset_key
-    # Effective duration after (N - 1) * 0.5s crossfades matches total_dur precisely!
-    net_dur = sum(c.duration for c in planned) - (len(planned) - 1) * 0.5
+    # Effective duration after mixed 0.5s intra-chapter fade + 0.6s boundary fadeblack crossfades matches total_dur precisely!
+    net_dur = sum(c.duration for c in planned) - sum(c.transition_duration for c in planned[:-1])
     assert abs(net_dur - total_dur) < 0.05
 
     # 2. Verify recursive batched xfade stitching (force batch_size=2 across 5 segments!) preserves exact duration
@@ -705,4 +705,102 @@ def test_e2e_v7_ambient_compilation_render_and_qc(tmp_path: Path) -> None:
     assert qc["video_codec"] == "h264"
     assert qc["audio_codec"] == "aac"
     assert abs(qc["duration"] - 18.0) < 0.6
+
+
+def test_e2e_v9a_mood_grading_sinusoidal_motion_fadeblack_and_editorial_cards(tmp_path: Path) -> None:
+    from PIL import Image
+    from campuncharted.video_engine import _concat_segments_xfade, _probe_segment_duration
+
+    # 1. Mixed 0.5s fade + 0.6s fadeblack recursive tree xfade (batch_size=2 across 4 segments)
+    seg_a = _make_synthetic_clip(tmp_path / "v9a_a.mp4", width=960, height=540, duration=4.5, filter_src="testsrc2")
+    seg_b = _make_synthetic_clip(tmp_path / "v9a_b.mp4", width=960, height=540, duration=4.5, filter_src="smptehdbars")
+    seg_c = _make_synthetic_clip(tmp_path / "v9a_c.mp4", width=960, height=540, duration=4.5, filter_src="rgbtestsrc")
+    seg_d = _make_synthetic_clip(tmp_path / "v9a_d.mp4", width=960, height=540, duration=4.5, filter_src="testsrc2")
+    mixed_trans = [("fade", 0.5), ("fadeblack", 0.6), ("fade", 0.5)]
+    stitched = _concat_segments_xfade(
+        [seg_a.local_path, seg_b.local_path, seg_c.local_path, seg_d.local_path],  # type: ignore[list-item]
+        tmp_path / "v9a_mixed_xfade.mp4",
+        tmp_path / "v9a_xf_work",
+        transitions=mixed_trans,
+        batch_size=2,
+    )
+    expected_mixed = (4 * 4.5) - (0.5 + 0.6 + 0.5)
+    assert abs(_probe_segment_duration(stitched) - expected_mixed) < 0.35
+
+    # 2. Mood-graded Documentary render with editorial dark-glass + gold-bar sliding chapter card
+    doc_dur = 9.0
+    narr = _make_synthetic_narration(tmp_path / "v9a_narr.wav", doc_dur)
+    amb = generate_nature_soundscape(tmp_path / "v9a_amb.wav", doc_dur + 0.5, mood="ALPINE_WIND", include_hook_swell=False)
+    mix = mix_narration_and_ambience(narr, amb, tmp_path / "v9a_mix.m4a", duration_seconds=doc_dur)
+    ch_ass = generate_documentary_chapters_ass(
+        [(0.0, 4.5, 1, "Cold Open Summit"), (4.5, 4.5, 2, "Glacial Fury")],
+        tmp_path / "v9a_ch.ass",
+        width=960,
+        height=540,
+    )
+    doc_out = tmp_path / "v9a_doc.mp4"
+    render_documentary(
+        [seg_a, seg_b, seg_c],
+        mix,
+        ch_ass,
+        doc_out,
+        tmp_path / "v9a_doc_work",
+        total_duration=doc_dur,
+        width=960,
+        height=540,
+        chapter_clips=[[seg_a, seg_b], [seg_c, seg_d]],
+        chapter_specs=[(0.0, 4.5), (4.5, 4.5)],
+        xfade_seconds=0.5,
+        chapter_xfade_seconds=0.6,
+        mood="ALPINE_WIND",
+    )
+    qc_doc = verify_rendered_video(doc_out, expected_width=960, expected_height=540, min_duration=8.4, work_dir=tmp_path / "v9a_doc_work")
+    assert qc_doc["video_codec"] == "h264"
+
+    # Verify the gold vertical accent bar of the editorial lower-third card actually rendered on frame t=1.5s!
+    card_png = tmp_path / "v9a_doc_card.png"
+    subprocess.run(
+        ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-ss", "1.5", "-i", str(doc_out), "-frames:v", "1", str(card_png)],
+        check=True,
+    )
+    with Image.open(card_png) as im:
+        rgb = im.convert("RGB")
+        # Scan left lower-third region for NatGeo gold accent stripe pixels (high R & G, low B)
+        gold_pixels = sum(
+            1
+            for x in range(36, 56)
+            for y in range(430, 505)
+            if (p := rgb.getpixel((x, y)))[0] > 200 and p[1] > 160 and p[2] < 100
+        )
+    assert gold_pixels > 80, f"Expected gold editorial accent bar pixels on Documentary chapter card, found {gold_pixels}"
+
+    # 3. Mood-graded Short with MarginV=625 kinetic pop-in captions + bundled Montserrat font + slow zoom-in modes
+    p1 = _make_synthetic_clip(tmp_path / "v9a_p1.mp4", width=720, height=1280, duration=4.5, filter_src="testsrc2")
+    p2 = _make_synthetic_clip(tmp_path / "v9a_p2.mp4", width=720, height=1280, duration=4.5, filter_src="smptehdbars")
+    p3 = _make_synthetic_clip(tmp_path / "v9a_p3.mp4", width=720, height=1280, duration=4.5, filter_src="rgbtestsrc")
+    short_dur = 6.0
+    snarr = _make_synthetic_narration(tmp_path / "v9a_sn.wav", short_dur)
+    samb = generate_nature_soundscape(tmp_path / "v9a_sa.wav", short_dur + 0.2, mood="CAMPFIRE_NIGHT", loop_snappy=True)
+    smix = mix_narration_and_ambience(snarr, samb, tmp_path / "v9a_sm.m4a", duration_seconds=short_dur)
+    words = build_word_timings("Never place wet river rocks near your campfire.", [], timeline_offset=0.0, clip_duration=short_dur - 0.1)
+    beats = [BeatAudio(index=0, text="Never place wet river rocks near your campfire.", audio_path=snarr, start=0.0, duration=short_dur, words=words)]
+    s_ass = generate_shorts_karaoke_ass(beats, tmp_path / "v9a_s.ass", pill_label="RULE #11", hook_banner="EXPLODING ROCKS", width=540, height=960)
+    short_out = tmp_path / "v9a_short.mp4"
+    render_short(
+        [p1, p2, p3],
+        smix,
+        s_ass,
+        short_out,
+        tmp_path / "v9a_short_work",
+        total_duration=short_dur,
+        width=540,
+        height=960,
+        beat_clips=[[p1, p2, p3]],
+        beat_specs=[(0.0, short_dur, True)],
+        progress_color="0xFF453A",
+        mood="CAMPFIRE_NIGHT",
+    )
+    qc_short = verify_rendered_video(short_out, expected_width=540, expected_height=960, min_duration=5.4, work_dir=tmp_path / "v9a_short_work")
+    assert qc_short["video_codec"] == "h264"
+
 

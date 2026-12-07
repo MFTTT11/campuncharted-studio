@@ -32,6 +32,7 @@ class MediaAsset:
     duration: float
     local_path: Path | None = None
     beat_index: int | None = None
+    tags: str = ""
 
     @property
     def is_portrait(self) -> bool:
@@ -67,9 +68,91 @@ VIDEO_SOFT_DEMOTE_RE = re.compile(
     re.IGNORECASE,
 )
 
+SEMANTIC_QUERY_STOPWORDS = frozenset(
+    {
+        "a", "an", "the", "and", "or", "in", "on", "at", "of", "to", "for", "with", "from", "by",
+        "near", "over", "under", "into", "view", "shot", "video", "footage", "clip", "scene",
+        "scenery", "scenic", "background", "cinematic", "dramatic", "beautiful", "aerial", "vertical",
+        "portrait", "landscape", "nature", "natural", "outdoor", "outdoors", "wilderness", "wild",
+    }
+)
+
+CONCRETE_NATURE_GEAR_STEMS = frozenset(
+    {
+        "tent", "campfire", "fire", "ember", "flame", "smoke", "ash", "coal", "wood", "log",
+        "rock", "stone", "boulder", "river", "stream", "creek", "brook", "riverbed", "waterfall",
+        "cascade", "glacier", "glacial", "ice", "iceberg", "snow", "snowfall", "snowstorm", "blizzard",
+        "frost", "storm", "thunderstorm", "lightning", "rain", "rainforest", "downpour", "fog", "mist",
+        "cloud", "wind", "pine", "spruce", "redwood", "sequoia", "forest", "tree", "canopy", "moss",
+        "fern", "meadow", "tundra", "mountain", "alpine", "peak", "ridge", "summit", "valley", "gorge",
+        "canyon", "cliff", "mesa", "arch", "desert", "dune", "sand", "sandstone", "salt", "lake",
+        "pond", "lagoon", "fjord", "ocean", "sea", "coast", "beach", "wave", "tide", "driftwood",
+        "volcano", "volcanic", "lava", "crater", "geyser", "thermal", "geothermal", "spring", "aurora",
+        "star", "milky", "cave", "bear", "grizzly", "elk", "moose", "wolf", "fox", "bison", "goat",
+        "eagle", "owl", "wildlife", "stove", "pot", "kettle", "boot", "backpack", "bag", "pad",
+        "headlamp", "lantern", "flashlight", "rope", "knot", "carabiner", "tarp", "sleeping", "wool",
+        "compass", "map", "trail", "hiker", "camper", "camping", "climber", "climbing", "sunrise",
+        "sunset", "dawn", "dusk", "twilight", "night", "winter", "autumn", "turquoise", "granite",
+    }
+)
+
+_GENERIC_AUTHOR_KEYS = frozenset(
+    {
+        "",
+        "pexels contributor",
+        "pixabay contributor",
+        "wikimedia contributor",
+        "unknown",
+        "anonymous",
+    }
+)
+
 
 def _normalize_clip_metadata(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", " ", str(text or "").lower()).strip()
+
+
+def _stem_token(tok: str) -> str:
+    if len(tok) > 4 and tok.endswith("ies"):
+        return tok[:-3] + "y"
+    if len(tok) > 4 and tok.endswith(("es", "ed")) and tok[:-2].isalpha():
+        base = tok[:-1] if tok.endswith("es") and tok[-3] in "aeiou" else tok[:-2]
+        if len(base) >= 3:
+            return base
+    if len(tok) > 3 and tok.endswith("s") and not tok.endswith("ss"):
+        return tok[:-1]
+    return tok
+
+
+def _normalize_author_key(author: str) -> str:
+    norm = _normalize_clip_metadata(author)
+    if norm in _GENERIC_AUTHOR_KEYS:
+        return ""
+    return norm
+
+
+def clip_semantic_relevance_score(metadata_text: str, query: str) -> int:
+    """Score overlap between concrete nature/gear query terms and clip slug/tags metadata."""
+    norm_meta = _normalize_clip_metadata(metadata_text)
+    norm_query = _normalize_clip_metadata(query)
+    if not norm_meta or not norm_query:
+        return 0
+
+    meta_raw = set(norm_meta.split())
+    meta_stems = {_stem_token(tok) for tok in meta_raw if len(tok) >= 3}
+
+    seen_stems: set[str] = set()
+    score = 0
+    for q_tok in norm_query.split():
+        if len(q_tok) < 3 or q_tok in SEMANTIC_QUERY_STOPWORDS or q_tok.isdigit():
+            continue
+        q_stem = _stem_token(q_tok)
+        if q_stem in seen_stems:
+            continue
+        seen_stems.add(q_stem)
+        if q_tok in meta_raw or q_stem in meta_stems:
+            score += 2 if (q_tok in CONCRETE_NATURE_GEAR_STEMS or q_stem in CONCRETE_NATURE_GEAR_STEMS) else 1
+    return score
 
 
 def find_rejected_video_terms(metadata_text: str, *, query: str = "") -> list[str]:
@@ -248,6 +331,7 @@ def search_pexels(
                 width=int(best.get("width") or 0),
                 height=int(best.get("height") or 0),
                 duration=dur,
+                tags=tags_text,
             )
         )
     return assets
@@ -320,6 +404,7 @@ def search_pixabay(
                 width=int(best.get("width") or 0),
                 height=int(best.get("height") or 0),
                 duration=dur,
+                tags=tags_str,
             )
         )
     return assets
@@ -517,6 +602,7 @@ def fetch_beat_synced_clips(
     """
     used_ids = set(store.get_used_media_ids())
     seen_in_video: set[str] = set()
+    used_authors_in_video: set[str] = set()
     client = session or requests.Session()
     probe_fn = brightness_probe or _probe_clip_brightness
 
@@ -532,13 +618,15 @@ def fetch_beat_synced_clips(
     )
     clean_fallbacks = [sanitize_query(q) for q in (*fallback_queries, *generic_fallbacks) if q]
 
-    def _priority(a: MediaAsset, q: str) -> tuple[int, int, int, float]:
+    def _priority(a: MediaAsset, q: str) -> tuple[int, int, int, int, float]:
         orient_ok = 0 if ((orientation == "portrait" and a.is_portrait) or (orientation == "landscape" and not a.is_portrait)) else 1
-        wilderness_pen = video_wilderness_penalty(f"{a.title} {a.page_url}", query=q)
+        meta_blob = f"{a.title} {a.tags} {a.page_url}"
+        wilderness_pen = video_wilderness_penalty(meta_blob, query=q)
         hd_ok = 0 if max(a.width, a.height) >= 1080 else 1
+        sem_score = clip_semantic_relevance_score(meta_blob, q)
         # Prefer punchy 6-22s shots over 90s slow drone clips
         dur_penalty = abs(min(40.0, a.duration) - 14.0)
-        return (orient_ok, wilderness_pen, hd_ok, dur_penalty)
+        return (orient_ok, wilderness_pen, hd_ok, -sem_score, dur_penalty)
 
     query_cache: dict[str, list[MediaAsset]] = {}
 
@@ -554,7 +642,7 @@ def fetch_beat_synced_clips(
             batch.extend(
                 search_pixabay(cq, orientation=orientation, api_key=creds.pixabay_api_key, store=store, per_page=10, session=client)
             )
-        batch = [a for a in batch if not is_off_topic_video_clip(f"{a.title} {a.page_url}", query=cq)]
+        batch = [a for a in batch if not is_off_topic_video_clip(f"{a.title} {a.tags} {a.page_url}", query=cq)]
         batch.sort(key=lambda a: _priority(a, cq))
         query_cache[cq] = batch
         return batch
@@ -572,6 +660,7 @@ def fetch_beat_synced_clips(
         min_lum = hook_min_brightness if b_idx == 0 else min_brightness
         selected_for_beat: list[MediaAsset] = []
         fallback_dark: list[tuple[float, MediaAsset]] = []
+        deferred_same_author: list[tuple[str, int, MediaAsset]] = []
 
         # Search this beat's EXACT visual_query first, then topic fallback queries only if needed
         candidate_queries = [raw_q]
@@ -579,39 +668,63 @@ def fetch_beat_synced_clips(
             candidate_queries.append(clean_fallbacks[b_idx % len(clean_fallbacks)])
             candidate_queries.append(clean_fallbacks[(b_idx + 1) % len(clean_fallbacks)])
 
+        def _try_accept_candidate(
+            candidate: MediaAsset,
+            q_try: str,
+            cand_tag: str,
+            *,
+            enforce_author: bool,
+        ) -> bool:
+            if candidate.asset_key in used_ids or candidate.asset_key in seen_in_video:
+                return False
+            author_key = _normalize_author_key(candidate.author)
+            if enforce_author and author_key and author_key in used_authors_in_video:
+                deferred_same_author.append((q_try, len(deferred_same_author), candidate))
+                return False
+            seen_in_video.add(candidate.asset_key)
+            ext = ".webm" if candidate.download_url.lower().endswith(".webm") else ".mp4"
+            dest = clips_dir / f"beat{b_idx:02d}_{cand_tag}_{candidate.asset_key}{ext}"
+            if not download_asset(candidate, dest, session=client):
+                return False
+            candidate.beat_index = b_idx
+            metrics = probe_fn(dest, candidate.duration, probe_dir, f"b{b_idx:02d}_{cand_tag}")
+            if metrics is not None:
+                lum, contrast = metrics
+                if lum < min_lum or contrast < 7.0:
+                    print(
+                        f"[MEDIA] Beat {b_idx} skipped dark/flat clip {candidate.asset_key} "
+                        f"(lum={lum:.1f}<{min_lum:.0f}, std={contrast:.1f}); trying next match for '{q_try}'",
+                        flush=True,
+                    )
+                    fallback_dark.append((lum + contrast, candidate))
+                    return False
+            selected_for_beat.append(candidate)
+            all_selected.append(candidate)
+            if author_key:
+                used_authors_in_video.add(author_key)
+            print(
+                f"[MEDIA] Beat {b_idx} matched '{q_try}' -> {candidate.provider} {candidate.asset_id} "
+                f"({candidate.width}x{candidate.height}, {candidate.duration:.1f}s)",
+                flush=True,
+            )
+            return True
+
         for q_try in dict.fromkeys(sanitize_query(x) for x in candidate_queries if x):
             if len(selected_for_beat) >= wanted:
                 break
+            deferred_same_author.clear()
             candidates = _search_for(q_try)
             for cand_idx, candidate in enumerate(candidates):
                 if len(selected_for_beat) >= wanted:
                     break
-                if candidate.asset_key in used_ids or candidate.asset_key in seen_in_video:
-                    continue
-                seen_in_video.add(candidate.asset_key)
-                ext = ".webm" if candidate.download_url.lower().endswith(".webm") else ".mp4"
-                dest = clips_dir / f"beat{b_idx:02d}_{cand_idx:02d}_{candidate.asset_key}{ext}"
-                if not download_asset(candidate, dest, session=client):
-                    continue
-                candidate.beat_index = b_idx
-                metrics = probe_fn(dest, candidate.duration, probe_dir, f"b{b_idx:02d}_{cand_idx:02d}")
-                if metrics is not None:
-                    lum, contrast = metrics
-                    if lum < min_lum or contrast < 7.0:
-                        print(
-                            f"[MEDIA] Beat {b_idx} skipped dark/flat clip {candidate.asset_key} "
-                            f"(lum={lum:.1f}<{min_lum:.0f}, std={contrast:.1f}); trying next match for '{q_try}'",
-                            flush=True,
-                        )
-                        fallback_dark.append((lum + contrast, candidate))
-                        continue
-                selected_for_beat.append(candidate)
-                all_selected.append(candidate)
-                print(
-                    f"[MEDIA] Beat {b_idx} matched '{q_try}' -> {candidate.provider} {candidate.asset_id} "
-                    f"({candidate.width}x{candidate.height}, {candidate.duration:.1f}s)",
-                    flush=True,
-                )
+                _try_accept_candidate(candidate, q_try, f"{cand_idx:02d}", enforce_author=True)
+
+            # Graceful fallback ONLY if distinct authors in this query were exhausted before reaching `wanted`
+            if len(selected_for_beat) < wanted and deferred_same_author:
+                for q_def, def_idx, candidate in deferred_same_author:
+                    if len(selected_for_beat) >= wanted:
+                        break
+                    _try_accept_candidate(candidate, q_def, f"da{def_idx:02d}", enforce_author=False)
 
         if not selected_for_beat and fallback_dark:
             # Never leave a beat empty: pick the brightest available downloaded clip for this beat
@@ -619,6 +732,9 @@ def fetch_beat_synced_clips(
             best_fb = fallback_dark[0][1]
             selected_for_beat.append(best_fb)
             all_selected.append(best_fb)
+            fb_author = _normalize_author_key(best_fb.author)
+            if fb_author:
+                used_authors_in_video.add(fb_author)
 
         beat_results.append(selected_for_beat)
 
@@ -664,11 +780,13 @@ def fetch_chapter_synced_clips(
     )
     clean_fallbacks = [sanitize_query(q) for q in (*fallback_queries, *generic_fallbacks) if q]
 
-    def _priority(a: MediaAsset, q: str) -> tuple[int, int, int, float]:
+    def _priority(a: MediaAsset, q: str) -> tuple[int, int, int, int, float]:
         orient_ok = 0 if ((orientation == "portrait" and a.is_portrait) or (orientation == "landscape" and not a.is_portrait)) else 1
-        wilderness_pen = video_wilderness_penalty(f"{a.title} {a.page_url}", query=q)
+        meta_blob = f"{a.title} {a.tags} {a.page_url}"
+        wilderness_pen = video_wilderness_penalty(meta_blob, query=q)
         hd_ok = 0 if max(a.width, a.height) >= 1280 else 1
-        return (orient_ok, wilderness_pen, hd_ok, -min(35.0, a.duration))
+        sem_score = clip_semantic_relevance_score(meta_blob, q)
+        return (orient_ok, wilderness_pen, hd_ok, -sem_score, -min(35.0, a.duration))
 
     query_cache: dict[str, list[MediaAsset]] = {}
 
@@ -694,7 +812,7 @@ def fetch_chapter_synced_clips(
                     session=client,
                 )
             )
-        batch = [a for a in batch if not is_off_topic_video_clip(f"{a.title} {a.page_url}", query=cq)]
+        batch = [a for a in batch if not is_off_topic_video_clip(f"{a.title} {a.tags} {a.page_url}", query=cq)]
         batch.sort(key=lambda a: _priority(a, cq))
         query_cache[cache_key] = batch
         return batch
@@ -705,7 +823,9 @@ def fetch_chapter_synced_clips(
 
     for ch_idx, raw_queries in enumerate(chapter_queries):
         selected_for_ch: list[MediaAsset] = []
+        used_authors_in_chapter: set[str] = set()
         fallback_dark: list[tuple[float, MediaAsset]] = []
+        deferred_same_author: list[tuple[str, int, MediaAsset]] = []
 
         # Try THIS chapter's own visual queries first (1 clip per distinct chapter query for visual variety, then second pass)
         own_queries = [sanitize_query(q) for q in raw_queries if str(q or "").strip()]
@@ -717,8 +837,49 @@ def fetch_chapter_synced_clips(
             ]
         ordered_queries = list(dict.fromkeys([*own_queries, *ch_fallbacks]))
 
-        # Pass A: take up to 1 distinct bright clip per query so a chapter spans all its visual motifs
-        # Pass B: if still short of `wanted`, pull additional clips from those same chapter queries
+        def _try_accept_ch_candidate(
+            candidate: MediaAsset,
+            q_try: str,
+            cand_tag: str,
+            *,
+            enforce_author: bool,
+        ) -> bool:
+            if candidate.asset_key in used_ids or candidate.asset_key in seen_in_video:
+                return False
+            author_key = _normalize_author_key(candidate.author)
+            if enforce_author and author_key and author_key in used_authors_in_chapter:
+                deferred_same_author.append((q_try, len(deferred_same_author), candidate))
+                return False
+            seen_in_video.add(candidate.asset_key)
+            ext = ".webm" if candidate.download_url.lower().endswith(".webm") else ".mp4"
+            dest = clips_dir / f"ch{ch_idx:02d}_{cand_tag}_{candidate.asset_key}{ext}"
+            if not download_asset(candidate, dest, session=client):
+                return False
+            candidate.beat_index = ch_idx
+            metrics = probe_fn(dest, candidate.duration, probe_dir, f"ch{ch_idx:02d}_{cand_tag}")
+            if metrics is not None:
+                lum, contrast = metrics
+                if lum < min_brightness or contrast < 6.5:
+                    print(
+                        f"[MEDIA] Chapter {ch_idx + 1} skipped dark/flat clip {candidate.asset_key} "
+                        f"(lum={lum:.1f}<{min_brightness:.0f}, std={contrast:.1f})",
+                        flush=True,
+                    )
+                    fallback_dark.append((lum + contrast, candidate))
+                    return False
+            selected_for_ch.append(candidate)
+            all_selected.append(candidate)
+            if author_key:
+                used_authors_in_chapter.add(author_key)
+            print(
+                f"[MEDIA] Chapter {ch_idx + 1} ({len(selected_for_ch)}/{wanted}) matched '{q_try}' -> "
+                f"{candidate.provider} {candidate.asset_id} ({candidate.width}x{candidate.height}, {candidate.duration:.1f}s)",
+                flush=True,
+            )
+            return True
+
+        # Pass A: take up to 1 distinct bright clip per query & distinct author so a chapter spans all its visual motifs
+        # Pass B: if still short of `wanted`, pull additional distinct-author clips from those same chapter queries
         for pass_cap in (1, wanted):
             if len(selected_for_ch) >= wanted:
                 break
@@ -730,33 +891,15 @@ def fetch_chapter_synced_clips(
                 for cand_idx, candidate in enumerate(candidates):
                     if len(selected_for_ch) >= wanted or taken_from_query >= pass_cap:
                         break
-                    if candidate.asset_key in used_ids or candidate.asset_key in seen_in_video:
-                        continue
-                    seen_in_video.add(candidate.asset_key)
-                    ext = ".webm" if candidate.download_url.lower().endswith(".webm") else ".mp4"
-                    dest = clips_dir / f"ch{ch_idx:02d}_q{q_idx:02d}_{cand_idx:02d}_{candidate.asset_key}{ext}"
-                    if not download_asset(candidate, dest, session=client):
-                        continue
-                    candidate.beat_index = ch_idx
-                    metrics = probe_fn(dest, candidate.duration, probe_dir, f"ch{ch_idx:02d}_q{q_idx:02d}_{cand_idx:02d}")
-                    if metrics is not None:
-                        lum, contrast = metrics
-                        if lum < min_brightness or contrast < 6.5:
-                            print(
-                                f"[MEDIA] Chapter {ch_idx + 1} skipped dark/flat clip {candidate.asset_key} "
-                                f"(lum={lum:.1f}<{min_brightness:.0f}, std={contrast:.1f})",
-                                flush=True,
-                            )
-                            fallback_dark.append((lum + contrast, candidate))
-                            continue
-                    selected_for_ch.append(candidate)
-                    all_selected.append(candidate)
-                    taken_from_query += 1
-                    print(
-                        f"[MEDIA] Chapter {ch_idx + 1} ({len(selected_for_ch)}/{wanted}) matched '{q_try}' -> "
-                        f"{candidate.provider} {candidate.asset_id} ({candidate.width}x{candidate.height}, {candidate.duration:.1f}s)",
-                        flush=True,
-                    )
+                    if _try_accept_ch_candidate(candidate, q_try, f"q{q_idx:02d}_{cand_idx:02d}", enforce_author=True):
+                        taken_from_query += 1
+
+        # Graceful fallback ONLY if distinct authors in this chapter were exhausted before reaching `wanted`
+        if len(selected_for_ch) < wanted and deferred_same_author:
+            for q_try, def_idx, candidate in deferred_same_author:
+                if len(selected_for_ch) >= wanted:
+                    break
+                _try_accept_ch_candidate(candidate, q_try, f"da{def_idx:02d}", enforce_author=False)
 
         if not selected_for_ch and fallback_dark:
             fallback_dark.sort(key=lambda pair: pair[0], reverse=True)
@@ -822,7 +965,7 @@ def fetch_clips_for_queries(
         for item in batch:
             if item.asset_key in seen_keys or item.asset_key in used_ids:
                 continue
-            if is_off_topic_video_clip(f"{item.title} {item.page_url}", query=query):
+            if is_off_topic_video_clip(f"{item.title} {item.tags} {item.page_url}", query=query):
                 continue
             seen_keys.add(item.asset_key)
             deduped.append(item)
@@ -832,12 +975,14 @@ def fetch_clips_for_queries(
             buckets.append((query, deduped))
             total_found += len(deduped)
 
-    # Prefer native orientation & pure wilderness first within each query bucket, then interleave round-robin
-    def asset_priority(a: MediaAsset, q: str) -> tuple[int, int, int, float]:
+    # Prefer native orientation, pure wilderness, HD, and strong semantic overlap first, then interleave round-robin
+    def asset_priority(a: MediaAsset, q: str) -> tuple[int, int, int, int, float]:
         orient_ok = 0 if ((orientation == "portrait" and a.is_portrait) or (orientation == "landscape" and not a.is_portrait)) else 1
-        wilderness_pen = video_wilderness_penalty(f"{a.title} {a.page_url}", query=q)
+        meta_blob = f"{a.title} {a.tags} {a.page_url}"
+        wilderness_pen = video_wilderness_penalty(meta_blob, query=q)
         hd_ok = 0 if max(a.width, a.height) >= 1280 else 1
-        return (orient_ok, wilderness_pen, hd_ok, -min(30.0, a.duration))
+        sem_score = clip_semantic_relevance_score(meta_blob, q)
+        return (orient_ok, wilderness_pen, hd_ok, -sem_score, -min(30.0, a.duration))
 
     sorted_buckets: list[list[MediaAsset]] = []
     for q, bucket in buckets:

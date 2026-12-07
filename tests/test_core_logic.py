@@ -2806,3 +2806,263 @@ def test_v8_separate_avp_analytics_underperforming_thumbnails_earlier_slots_and_
     assert used2 == "gemini-3.8-flash"
     assert calls_made == ["gemini-3.8-flash"]  # Skipped cooled-down 3.5-flash immediately!
     reset_model_cooldowns()
+
+
+def test_v9a_cinema_grading_vignette_fonts_kinetic_subs_semantic_author_and_thumb_cooldown(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    import re
+    from typing import Any
+    import campuncharted.media_engine as media_mod
+    from PIL import Image
+    from campuncharted.config import ApiCredentials
+    from campuncharted.media_engine import (
+        MediaAsset,
+        clip_semantic_relevance_score,
+        fetch_beat_synced_clips,
+        fetch_chapter_synced_clips,
+    )
+    from campuncharted.subtitle_engine import (
+        detect_ass_font_family,
+        detect_bold_font_path,
+        detect_custom_fonts_dir,
+        generate_documentary_chapters_ass,
+        generate_shorts_karaoke_ass,
+    )
+    from campuncharted.thumbnail_engine import (
+        configure_image_cooldown_store,
+        generate_ai_thumbnail_background,
+        reset_image_cooldowns,
+    )
+    from campuncharted.video_engine import (
+        MOOD_COLOR_GRADES,
+        VisualCut,
+        build_camera_motion_filter,
+        build_clip_grade_filter,
+        create_gradient_scrim,
+        plan_chapter_synced_cuts,
+    )
+
+    # 1. All 5 mood grading palettes + luminance-adaptive exposure/gamma + light unsharp
+    expected_moods = {"ALPINE_WIND", "FOREST_RAIN", "CAMPFIRE_NIGHT", "CANYON_BREEZE", "EPIC_DISCOVERY"}
+    assert set(MOOD_COLOR_GRADES.keys()) == expected_moods
+    rendered_filters = {m: build_clip_grade_filter(m, mean_luminance=112.0) for m in expected_moods}
+    assert len(set(rendered_filters.values())) == 5
+    for flt in rendered_filters.values():
+        assert "colorbalance=" in flt and "unsharp=" in flt and "setsar=1" in flt
+
+    dark_flt = build_clip_grade_filter("CAMPFIRE_NIGHT", mean_luminance=42.0)
+    bright_flt = build_clip_grade_filter("ALPINE_WIND", mean_luminance=208.0)
+    dark_gamma = float(re.search(r"gamma=([0-9.]+)", dark_flt).group(1))
+    bright_gamma = float(re.search(r"gamma=([0-9.]+)", bright_flt).group(1))
+    assert dark_gamma > 1.15, f"Dark clip should lift gamma, got {dark_flt}"
+    assert bright_gamma < 0.90, f"Overbright snow clip should lower gamma, got {bright_flt}"
+
+    # 2. Radial cinematic corner vignette inside create_gradient_scrim (zero extra FFmpeg cost)
+    scrim_path = create_gradient_scrim(tmp_path / "v9a_scrim.png", width=320, height=180)
+    with Image.open(scrim_path) as im:
+        rgba = im.convert("RGBA")
+        center_a = rgba.getpixel((160, 90))[3]
+        top_mid_a = rgba.getpixel((160, 0))[3]
+        top_corner_a = rgba.getpixel((0, 0))[3]
+        mid_edge_a = rgba.getpixel((0, 90))[3]
+    assert center_a == 0
+    assert top_corner_a > top_mid_a  # Corner darkened softly beyond pure vertical top scrim
+    assert mid_edge_a > center_a     # Radial edge falloff present at sides
+
+    # 3. Sinusoidal camera motion physics + controlled slow zoom-in (1.00 -> 1.07)
+    dummy_mp4 = tmp_path / "dummy.mp4"
+    dummy_mp4.write_bytes(b"mp4")
+    dummy_asset = MediaAsset(
+        asset_key="m1", provider="Pexels", asset_id="1", download_url="", page_url="",
+        title="pine", author="A", license_name="CC0", width=1920, height=1080, duration=15.0, local_path=dummy_mp4,
+    )
+    pan_vf = build_camera_motion_filter(
+        VisualCut(index=0, asset=dummy_asset, source_start=0.0, duration=5.0, motion_mode=0),
+        width=1920, height=1080, fps=30,
+    )
+    zoom_vf = build_camera_motion_filter(
+        VisualCut(index=2, asset=dummy_asset, source_start=0.0, duration=6.0, motion_mode=2),
+        width=1920, height=1080, fps=30,
+    )
+    assert "0.5-0.5*cos(PI*min(1" in pan_vf
+    assert "zoompan=" in zoom_vf and "1+0.07*(0.5-0.5*cos(PI*min(1" in zoom_vf
+
+    # 4. Documentary Chapter 1 45s cold-open acceleration (~3.8s cuts) + 6.5-8.5s body + 0.6s fadeblack chapter boundaries
+    c1a = MediaAsset("c1a", "Pexels", "1a", "", "", "a", "A1", "CC0", 1920, 1080, 20.0, dummy_mp4)
+    c1b = MediaAsset("c1b", "Pexels", "1b", "", "", "b", "A2", "CC0", 1920, 1080, 20.0, dummy_mp4)
+    c2a = MediaAsset("c2a", "Pexels", "2a", "", "", "c", "A3", "CC0", 1920, 1080, 20.0, dummy_mp4)
+    c3a = MediaAsset("c3a", "Pexels", "3a", "", "", "d", "A4", "CC0", 1920, 1080, 20.0, dummy_mp4)
+    planned = plan_chapter_synced_cuts(
+        [[c1a, c1b], [c2a], [c3a]],
+        [(0.0, 75.0), (75.0, 45.0), (120.0, 45.0)],
+        total_duration=165.0,
+    )
+    ch0_cuts = [c for c in planned if c.chapter_index == 0]
+    ch1_cuts = [c for c in planned if c.chapter_index == 1]
+    # First ~45s of Ch 1 should have ~12 fast cuts (~3.75s visible), followed by ~7.5s cuts!
+    ch0_vis = [c.duration - c.transition_duration for c in ch0_cuts]
+    ch1_vis = [c.duration - c.transition_duration for c in ch1_cuts]
+    assert sum(1 for v in ch0_vis[:10] if 3.0 <= v <= 4.4) >= 9
+    assert all(6.2 <= v <= 8.8 for v in ch1_vis)
+    # Chapter boundaries MUST use 0.6s fadeblack; intra-chapter cuts MUST use 0.5s fade!
+    boundary_cuts = [c for idx, c in enumerate(planned[:-1]) if planned[idx + 1].chapter_index != c.chapter_index]
+    intra_cuts = [c for idx, c in enumerate(planned[:-1]) if planned[idx + 1].chapter_index == c.chapter_index]
+    assert len(boundary_cuts) == 2
+    assert all(c.transition_after == "fadeblack" and abs(c.transition_duration - 0.6) < 1e-6 for c in boundary_cuts)
+    assert len(intra_cuts) >= 10
+    assert all(c.transition_after == "fade" and abs(c.transition_duration - 0.5) < 1e-6 for c in intra_cuts)
+    net_dur = sum(c.duration for c in planned) - sum(c.transition_duration for c in planned[:-1])
+    assert abs(net_dur - 165.0) < 0.05
+
+    # 5. Bundled SIL OFL brand font prioritized for both Pillow and libass, with graceful fallback if absent
+    fonts_dir = detect_custom_fonts_dir()
+    assert fonts_dir is not None and (fonts_dir / "Montserrat-ExtraBold.ttf").is_file()
+    assert detect_bold_font_path() == fonts_dir / "Montserrat-ExtraBold.ttf"
+    assert detect_ass_font_family() == "Montserrat ExtraBold"
+    empty_fonts = tmp_path / "empty_fonts"
+    empty_fonts.mkdir()
+    fallback_font = detect_bold_font_path(fonts_dir=empty_fonts)
+    assert fallback_font is not None and fallback_font.is_file()
+
+    # 6. Shorts 2026 safe-zone MarginV=625 + kinetic pop-in + Documentary sliding dark-glass editorial chapter cards
+    words = build_word_timings("Never camp inside dry canyons.", [], timeline_offset=0.0, clip_duration=3.0)
+    beats = [BeatAudio(index=0, text="Never camp inside dry canyons.", audio_path=tmp_path / "a.wav", start=0.0, duration=3.0, words=words)]
+    short_ass = generate_shorts_karaoke_ass(beats, tmp_path / "v9a_short.ass", pill_label="RULE #09", hook_banner="DRY CANYON")
+    short_text = short_ass.read_text(encoding="utf-8")
+    assert ",64,64,625,1" in short_text
+    assert r"\t(0,65,\fscx110\fscy110)\t(65,130,\fscx100\fscy100)" in short_text
+    assert "Montserrat ExtraBold" in short_text
+
+    doc_ass = generate_documentary_chapters_ass([(0.0, 20.0, 1, "Into The Storm")], tmp_path / "v9a_doc.ass")
+    doc_text = doc_ass.read_text(encoding="utf-8")
+    assert "Style: ChapterCardBg," in doc_text
+    assert "Style: ChapterAccentBar," in doc_text
+    assert r"\move(" in doc_text
+    assert r"\1c&H003BD4FF&" in doc_text
+
+    # 7. Semantic relevance score + max 1 clip per author in Shorts and per Documentary chapter
+    assert clip_semantic_relevance_score("campfire-river-stones-flames-123", "campfire river stones") > clip_semantic_relevance_score(
+        "generic-green-hills-clouds-456", "campfire river stones"
+    )
+
+    def _fake_pexels_semantic(query: str, *, orientation: str, api_key: str, store: StateStore, per_page: int = 10, session=None):
+        w, h = (1080, 1920) if orientation == "portrait" else (1920, 1080)
+        return [
+            # Generic clip with ideal 14s duration from AuthorAlpha
+            MediaAsset(f"pex_gen_{query[:4]}_1", "Pexels", f"g1_{query[:4]}", "https://v/1.mp4", "https://p/generic-clouds", "generic-clouds", "AuthorAlpha", "Pexels", w, h, 14.0),
+            # Semantically relevant clip #1 from AuthorAlpha
+            MediaAsset(f"pex_rel_{query[:4]}_1", "Pexels", f"r1_{query[:4]}", "https://v/2.mp4", f"https://p/{query.replace(' ', '-')}", f"{query.replace(' ', '-')}-1", "AuthorAlpha", "Pexels", w, h, 18.0, tags=query),
+            # Semantically relevant clip #2 ALSO from AuthorAlpha (must be skipped in favor of distinct author!)
+            MediaAsset(f"pex_rel_{query[:4]}_2", "Pexels", f"r2_{query[:4]}", "https://v/3.mp4", f"https://p/{query.replace(' ', '-')}-2", f"{query.replace(' ', '-')}-2", "AuthorAlpha", "Pexels", w, h, 17.0, tags=query),
+            # Semantically relevant clip from AuthorBeta
+            MediaAsset(f"pex_rel_{query[:4]}_3", "Pexels", f"r3_{query[:4]}", "https://v/4.mp4", f"https://p/{query.replace(' ', '-')}-3", f"{query.replace(' ', '-')}-3", "AuthorBeta", "Pexels", w, h, 16.0, tags=query),
+            # Semantically relevant clip from AuthorGamma
+            MediaAsset(f"pex_rel_{query[:4]}_4", "Pexels", f"r4_{query[:4]}", "https://v/5.mp4", f"https://p/{query.replace(' ', '-')}-4", f"{query.replace(' ', '-')}-4", "AuthorGamma", "Pexels", w, h, 15.0, tags=query),
+        ]
+
+    def _fake_dl(asset: MediaAsset, dest_path: Path, *, session=None) -> bool:
+        dest_path.write_bytes(b"mp4")
+        asset.local_path = dest_path
+        return True
+
+    monkeypatch.setattr(media_mod, "search_pexels", _fake_pexels_semantic)
+    monkeypatch.setattr(media_mod, "search_pixabay", lambda *a, **kw: [])
+    monkeypatch.setattr(media_mod, "search_wikimedia_commons", lambda *a, **kw: [])
+    monkeypatch.setattr(media_mod, "download_asset", _fake_dl)
+
+    m_store = StateStore(tmp_path / "v9a_media_state")
+    short_buckets = fetch_beat_synced_clips(
+        ["campfire river stones", "wet camping tent"],
+        orientation="portrait",
+        work_dir=tmp_path / "v9a_short_media",
+        creds=ApiCredentials(pexels_api_key="k"),
+        store=m_store,
+        clips_per_beat=1,
+        hook_clips=2,
+        brightness_probe=lambda *a: (110.0, 40.0),
+    )
+    short_flat = [c for b in short_buckets for c in b]
+    # First hook clip MUST be semantically matched clip (not generic-clouds), and ALL 3 clips MUST have distinct authors!
+    assert "rel" in short_flat[0].asset_key
+    short_authors = [c.author for c in short_flat]
+    assert len(short_authors) == 3 and len(set(short_authors)) == 3
+
+    doc_buckets = fetch_chapter_synced_clips(
+        [["glacier lake mountain", "pine forest mist"]],
+        orientation="landscape",
+        clips_per_chapter=3,
+        work_dir=tmp_path / "v9a_doc_media",
+        creds=ApiCredentials(pexels_api_key="k"),
+        store=m_store,
+        brightness_probe=lambda *a: (110.0, 40.0),
+    )
+    ch0_authors = [c.author for c in doc_buckets[0]]
+    assert len(ch0_authors) == 3 and len(set(ch0_authors)) == 3
+
+    # 8. Thumbnail Gemini image 429 persistent cooldown via StateStore survives fresh process restart
+    import io
+    reset_image_cooldowns()
+    t_store = StateStore(tmp_path / "v9a_thumb_state")
+    configure_image_cooldown_store(t_store)
+    img_calls: list[str] = []
+
+    from PIL import ImageDraw
+    buf = io.BytesIO()
+    im = Image.new("RGB", (1280, 720), (22, 48, 86))
+    dr = ImageDraw.Draw(im)
+    dr.rectangle([0, 0, 1280, 320], fill=(240, 175, 72))
+    dr.polygon([(520, 720), (880, 140), (1240, 720)], fill=(235, 244, 252))
+    dr.rectangle([0, 480, 1280, 720], fill=(18, 176, 188))
+    im.save(buf, "PNG")
+    valid_png_bytes = buf.getvalue()
+
+    class FakeFlakyImageModels:
+        def list(self):
+            return [
+                SimpleNamespace(name="models/gemini-3.1-flash-image-preview", supported_actions=["generateContent"]),
+                SimpleNamespace(name="models/gemini-2.5-flash-image", supported_actions=["generateContent"]),
+            ]
+
+        def generate_content(self, *, model: str, contents: str, config: Any):
+            img_calls.append(model)
+            if model == "gemini-3.1-flash-image-preview":
+                raise RuntimeError("429 RESOURCE_EXHAUSTED")
+            return SimpleNamespace(
+                candidates=[
+                    SimpleNamespace(
+                        content=SimpleNamespace(
+                            parts=[SimpleNamespace(inline_data=SimpleNamespace(data=valid_png_bytes))]
+                        )
+                    )
+                ]
+            )
+
+    ai_out1 = generate_ai_thumbnail_background(
+        tmp_path / "ai1.png",
+        title="Banff Turquoise Lakes",
+        format_type="documentary",
+        api_key="dummy",
+        client=SimpleNamespace(models=FakeFlakyImageModels()),
+        store=t_store,
+    )
+    assert ai_out1 is not None and ai_out1.is_file()
+    assert img_calls == ["gemini-3.1-flash-image-preview", "gemini-2.5-flash-image"]
+    assert "gemini-3.1-flash-image-preview" in t_store.get_gemini_model_cooldowns()
+
+    # Simulate brand-new workflow process: in-process cache cleared, StateStore cooldown skips 429 model immediately!
+    reset_image_cooldowns(keep_store=True)
+    img_calls.clear()
+    ai_out2 = generate_ai_thumbnail_background(
+        tmp_path / "ai2.png",
+        title="Banff Turquoise Lakes",
+        format_type="documentary",
+        api_key="dummy",
+        client=SimpleNamespace(models=FakeFlakyImageModels()),
+        store=t_store,
+    )
+    assert ai_out2 is not None and ai_out2.is_file()
+    assert img_calls == ["gemini-2.5-flash-image"]
+    reset_image_cooldowns()
+

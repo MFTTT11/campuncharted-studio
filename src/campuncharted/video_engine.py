@@ -10,10 +10,12 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+import numpy as np
 from PIL import Image, ImageStat
 
 from .config import DOC_HEIGHT, DOC_WIDTH, SHORTS_HEIGHT, SHORTS_WIDTH, VIDEO_FPS
 from .media_engine import MediaAsset
+from .subtitle_engine import detect_custom_fonts_dir
 
 
 @dataclass(frozen=True)
@@ -24,6 +26,85 @@ class VisualCut:
     duration: float
     motion_mode: int
     punch_zoom: bool = False
+    chapter_index: int | None = None
+    transition_after: str = "fade"
+    transition_duration: float = 0.5
+    mean_luminance: float | None = None
+    prebuilt: bool = False
+
+
+# 5 mood-specific cinematic FFmpeg colorbalance + eq palettes (100% free, pure FFmpeg)
+MOOD_COLOR_GRADES: dict[str, dict[str, float]] = {
+    "ALPINE_WIND": {
+        "contrast": 1.08,
+        "saturation": 1.14,
+        "rs": -0.03, "gs": 0.01, "bs": 0.05,
+        "rm": -0.01, "gm": 0.00, "bm": 0.02,
+        "rh": 0.03, "gh": 0.01, "bh": -0.01,
+    },
+    "FOREST_RAIN": {
+        "contrast": 1.07,
+        "saturation": 1.16,
+        "rs": -0.03, "gs": 0.04, "bs": 0.03,
+        "rm": -0.01, "gm": 0.02, "bm": 0.00,
+        "rh": 0.02, "gh": 0.02, "bh": -0.01,
+    },
+    "CAMPFIRE_NIGHT": {
+        "contrast": 1.10,
+        "saturation": 1.18,
+        "rs": -0.01, "gs": 0.00, "bs": 0.04,
+        "rm": 0.05, "gm": 0.02, "bm": -0.04,
+        "rh": 0.07, "gh": 0.03, "bh": -0.05,
+    },
+    "CANYON_BREEZE": {
+        "contrast": 1.09,
+        "saturation": 1.18,
+        "rs": 0.03, "gs": 0.01, "bs": -0.02,
+        "rm": 0.05, "gm": 0.02, "bm": -0.03,
+        "rh": 0.06, "gh": 0.02, "bh": -0.04,
+    },
+    "EPIC_DISCOVERY": {
+        "contrast": 1.09,
+        "saturation": 1.17,
+        "rs": -0.03, "gs": 0.01, "bs": 0.05,
+        "rm": 0.02, "gm": 0.01, "bm": -0.01,
+        "rh": 0.05, "gh": 0.02, "bh": -0.03,
+    },
+}
+
+
+def build_clip_grade_filter(
+    mood: str = "EPIC_DISCOVERY",
+    *,
+    mean_luminance: float | None = None,
+) -> str:
+    """Build an FFmpeg cinema grading filter with luminance-adaptive exposure/gamma, mood colorbalance, and crisp unsharp."""
+    key = str(mood or "EPIC_DISCOVERY").strip().upper()
+    palette = MOOD_COLOR_GRADES.get(key, MOOD_COLOR_GRADES["EPIC_DISCOVERY"])
+
+    # Automatic clip-luminance exposure & gamma balance so dark clips lift cleanly and snowy/sky highlights stay rich
+    brightness = 0.010
+    gamma = 1.000
+    if mean_luminance is not None:
+        lum = float(mean_luminance)
+        if lum < 95.0:
+            deficit = max(0.0, 95.0 - lum)
+            gamma = min(1.26, 1.0 + deficit / 220.0)
+            brightness = min(0.060, 0.010 + deficit / 1400.0)
+        elif lum > 145.0:
+            excess = max(0.0, lum - 145.0)
+            gamma = max(0.84, 1.0 - excess / 360.0)
+            brightness = max(-0.050, 0.005 - excess / 1600.0)
+
+    return (
+        f"eq=contrast={palette['contrast']:.3f}:saturation={palette['saturation']:.3f}"
+        f":brightness={brightness:.3f}:gamma={gamma:.3f},"
+        f"colorbalance="
+        f"rs={palette['rs']:.3f}:gs={palette['gs']:.3f}:bs={palette['bs']:.3f}:"
+        f"rm={palette['rm']:.3f}:gm={palette['gm']:.3f}:bm={palette['bm']:.3f}:"
+        f"rh={palette['rh']:.3f}:gh={palette['gh']:.3f}:bh={palette['bh']:.3f},"
+        f"unsharp=5:5:0.35:3:3:0.0,setsar=1"
+    )
 
 
 def _escape_ffmpeg_filter_path(path: Path) -> str:
@@ -40,27 +121,46 @@ def create_gradient_scrim(
     top_alpha: int = 105,
     bottom_ratio: float = 0.38,
     bottom_alpha: int = 160,
+    vignette_strength: float = 0.28,
 ) -> Path:
-    """Create a smooth transparent PNG readability gradient for subtitles and pills."""
+    """Create a smooth transparent PNG readability gradient + soft radial cinematic corner vignette (zero extra FFmpeg cost)."""
     out_png.parent.mkdir(parents=True, exist_ok=True)
-    # Build a 1px-wide vertical alpha strip and resize cleanly for speed
-    strip = Image.new("RGBA", (1, height), (0, 0, 0, 0))
-    px = strip.load()
-    top_px = int(height * top_ratio)
-    bot_start = int(height * (1.0 - bottom_ratio))
+    w = max(2, int(width))
+    h = max(2, int(height))
 
-    for y in range(height):
-        alpha = 0
-        if top_px > 0 and y < top_px:
-            frac = 1.0 - (y / float(top_px))
-            alpha = max(alpha, int(top_alpha * (frac**1.6)))
-        if y >= bot_start and height > bot_start:
-            frac = (y - bot_start) / float(height - bot_start)
-            alpha = max(alpha, int(bottom_alpha * (frac**1.45)))
-        px[0, y] = (6, 9, 14, min(255, max(0, alpha)))
+    y_coords = np.arange(h, dtype=np.float32)
+    v_alpha = np.zeros(h, dtype=np.float32)
 
-    full = strip.resize((width, height), Image.Resampling.NEAREST)
-    full.save(out_png, "PNG")
+    top_px = int(h * top_ratio)
+    if top_px > 0:
+        top_mask = y_coords < top_px
+        frac = 1.0 - (y_coords[top_mask] / float(top_px))
+        v_alpha[top_mask] = np.maximum(v_alpha[top_mask], float(top_alpha) * (frac**1.6))
+
+    bot_start = int(h * (1.0 - bottom_ratio))
+    if h > bot_start:
+        bot_mask = y_coords >= bot_start
+        frac = (y_coords[bot_mask] - float(bot_start)) / float(h - bot_start)
+        v_alpha[bot_mask] = np.maximum(v_alpha[bot_mask], float(bottom_alpha) * (frac**1.45))
+
+    alpha_2d = np.broadcast_to(v_alpha[:, None] / 255.0, (h, w)).copy()
+
+    vig = max(0.0, min(0.85, float(vignette_strength)))
+    if vig > 0.0:
+        nx = np.linspace(-1.0, 1.0, w, dtype=np.float32)[None, :]
+        ny = np.linspace(-1.0, 1.0, h, dtype=np.float32)[:, None]
+        radius = np.sqrt(nx * nx + ny * ny)
+        # Keep center completely crystal-clear (radius <= 0.72); feather softly into all four corners
+        vig_t = np.clip((radius - 0.72) / (1.41421356 - 0.72), 0.0, 1.0) ** 1.8
+        vig_alpha = vig_t * vig
+        alpha_2d = 1.0 - (1.0 - alpha_2d) * (1.0 - vig_alpha)
+
+    rgba = np.empty((h, w, 4), dtype=np.uint8)
+    rgba[..., 0] = 6
+    rgba[..., 1] = 9
+    rgba[..., 2] = 14
+    rgba[..., 3] = np.clip(np.rint(alpha_2d * 255.0), 0, 255).astype(np.uint8)
+    Image.fromarray(rgba, mode="RGBA").save(out_png, "PNG")
     return out_png
 
 
@@ -108,22 +208,23 @@ def _probe_frame_metrics(
         return None
 
 
-def _find_bright_start_offset(
+def _find_bright_start_offset_and_luminance(
     asset: MediaAsset,
     shot_dur: float,
     work_dir: Path | None,
     tag: str,
-) -> float:
-    """Pick the brightest non-fade-in start offset inside a stock clip so cuts open vividly."""
+) -> tuple[float, float | None]:
+    """Pick the brightest non-fade-in start offset inside a stock clip and return `(offset_sec, mean_luminance)`."""
     max_start = max(0.0, asset.duration - shot_dur - 0.15)
     default_start = min(max_start, min(1.5, round(asset.duration * 0.10, 2)) if asset.duration >= 8.0 else 0.25)
     if work_dir is None or asset.local_path is None or not asset.local_path.is_file() or max_start < 0.8:
-        return round(max(0.0, default_start), 3)
+        return round(max(0.0, default_start), 3), None
 
     probe_dir = work_dir / "cut_offsets"
     probe_dir.mkdir(parents=True, exist_ok=True)
     candidates = sorted({round(min(max_start, max(0.25, t)), 2) for t in (default_start, asset.duration * 0.28, asset.duration * 0.52)})
     best_ts = default_start
+    best_lum: float | None = None
     best_score = float("-inf")
     for idx, ts in enumerate(candidates):
         metrics = _probe_frame_metrics(asset.local_path, ts, probe_dir / f"{tag}_{idx}.png", resize=(180, 180))
@@ -135,7 +236,19 @@ def _find_bright_start_offset(
         if score > best_score:
             best_score = score
             best_ts = ts
-    return round(max(0.0, best_ts), 3)
+            best_lum = brightness
+    return round(max(0.0, best_ts), 3), best_lum
+
+
+def _find_bright_start_offset(
+    asset: MediaAsset,
+    shot_dur: float,
+    work_dir: Path | None,
+    tag: str,
+) -> float:
+    """Pick the brightest non-fade-in start offset inside a stock clip so cuts open vividly."""
+    offset, _ = _find_bright_start_offset_and_luminance(asset, shot_dur, work_dir, tag)
+    return offset
 
 
 def rank_clips_for_hook(
@@ -285,9 +398,9 @@ def plan_beat_synced_cuts(
             dur = max(0.55, dur)
 
             if asset.asset_key not in clip_cursors:
-                cursor = _find_bright_start_offset(asset, dur, work_dir, f"b{b_idx:02d}_s{sub_idx}")
+                cursor, lum = _find_bright_start_offset_and_luminance(asset, dur, work_dir, f"b{b_idx:02d}_s{sub_idx}")
             else:
-                cursor = clip_cursors[asset.asset_key]
+                cursor, lum = clip_cursors[asset.asset_key], None
             max_start = max(0.0, asset.duration - dur - 0.15)
             if cursor > max_start:
                 cursor = (cursor * 0.43) % max(0.05, max_start) if max_start > 0.2 else 0.0
@@ -299,8 +412,9 @@ def plan_beat_synced_cuts(
                     asset=asset,
                     source_start=round(max(0.0, cursor), 3),
                     duration=dur,
-                    motion_mode=cut_index % 4,
+                    motion_mode=cut_index % 6,
                     punch_zoom=bool((b_punch and sub_idx == 0) or cut_index == 0),
+                    mean_luminance=lum,
                 )
             )
             cut_index += 1
@@ -317,6 +431,11 @@ def plan_beat_synced_cuts(
                 duration=max(0.6, round(last.duration + drift, 3)),
                 motion_mode=last.motion_mode,
                 punch_zoom=last.punch_zoom,
+                chapter_index=last.chapter_index,
+                transition_after=last.transition_after,
+                transition_duration=last.transition_duration,
+                mean_luminance=last.mean_luminance,
+                prebuilt=last.prebuilt,
             )
     return cuts
 
@@ -327,16 +446,20 @@ def plan_chapter_synced_cuts(
     total_duration: float,
     *,
     work_dir: Path | None = None,
-    target_cut_seconds: float = 8.5,
+    target_cut_seconds: float = 7.5,
     min_cut_seconds: float = 5.5,
     xfade_seconds: float = 0.5,
+    chapter_xfade_seconds: float = 0.6,
+    cold_open_seconds: float = 45.0,
+    cold_open_cut_seconds: float = 3.8,
 ) -> list[VisualCut]:
-    """Plan Documentary scenic cuts strictly aligned to each chapter's narration timeline with xfade overlap compensation.
+    """Plan Documentary scenic cuts synced to chapters with fast Chapter-1 cold-open pacing & boundary fadeblacks.
 
-    Each tuple in `chapter_specs` is `(chapter_start_sec, chapter_duration_sec)`.
-    Non-final cuts receive `+xfade_seconds` overlap padding so after `(N - 1)` crossfades,
-    every chapter's visuals transition in at the exact chapter narration start timestamp and
-    the final stitched duration matches `total_duration`.
+    - Chapter 1's opening `cold_open_seconds` (45s) uses brisk `cold_open_cut_seconds` (3.8s) curiosity cuts,
+      then settles into cinematic `target_cut_seconds` (6.5-8.5s) pacing for the rest of the film.
+    - Chapter boundaries receive `chapter_xfade_seconds` (0.6s) `fadeblack` transitions while intra-chapter cuts
+      use `xfade_seconds` (0.5s) `fade` dissolves, each compensated with exact segment overlap padding so
+      every chapter enters on its exact narration timestamp and total duration matches `total_duration`.
     """
     flat_fallback = list(
         {
@@ -348,6 +471,21 @@ def plan_chapter_synced_cuts(
     )
     if not flat_fallback:
         raise ValueError("No playable chapter-synced local video clips available for Documentary rendering.")
+
+    def _split_window(dur_sec: float, target_sec: float, min_sec: float) -> list[float]:
+        cnt = max(1, int(round(dur_sec / max(1.0, target_sec))))
+        base = dur_sec / cnt
+        if base < min_sec and cnt > 1:
+            cnt = max(1, int(math.floor(dur_sec / max(1.0, min_sec))))
+            base = dur_sec / cnt
+        out: list[float] = []
+        rem = dur_sec
+        for i in range(cnt):
+            v = rem if i == cnt - 1 else round(base, 3)
+            v = max(1.2, v)
+            rem = max(0.0, rem - v)
+            out.append(v)
+        return out
 
     visible_plan: list[tuple[int, MediaAsset, float]] = []
     num_chapters = len(chapter_specs)
@@ -379,19 +517,26 @@ def plan_chapter_synced_cuts(
                 alt = next((c for c in flat_fallback if c.asset_key != visible_plan[-1][1].asset_key), bucket[0])
                 bucket = [alt]
 
-        cut_count = max(1, int(round(window_dur / max(1.0, target_cut_seconds))))
-        base_dur = window_dur / cut_count
-        if base_dur < min_cut_seconds and cut_count > 1:
-            cut_count = max(1, int(math.floor(window_dur / max(1.0, min_cut_seconds))))
-            base_dur = window_dur / cut_count
+        # Chapter 1 Cold-Open acceleration: first 45s at brisk 3.8s montage pace, then 6.5-8.5s cinema tempo
+        if (
+            ch_idx == 0
+            and cold_open_seconds > 0.0
+            and cold_open_cut_seconds > 0.5
+            and target_cut_seconds > cold_open_cut_seconds
+            and window_dur >= cold_open_cut_seconds * 1.6
+        ):
+            cold_min = min(min_cut_seconds, max(2.2, cold_open_cut_seconds * 0.72))
+            if window_dur <= cold_open_seconds + max(3.5, min_cut_seconds * 0.65):
+                vis_durs = _split_window(window_dur, cold_open_cut_seconds, cold_min)
+            else:
+                cold_part = _split_window(cold_open_seconds, cold_open_cut_seconds, cold_min)
+                body_part = _split_window(window_dur - cold_open_seconds, target_cut_seconds, min_cut_seconds)
+                vis_durs = cold_part + body_part
+        else:
+            vis_durs = _split_window(window_dur, target_cut_seconds, min_cut_seconds)
 
-        remaining = window_dur
-        for s_idx in range(cut_count):
-            vis_dur = remaining if s_idx == cut_count - 1 else round(base_dur, 3)
-            vis_dur = max(1.2, vis_dur)
-            remaining = max(0.0, remaining - vis_dur)
+        for s_idx, vis_dur in enumerate(vis_durs):
             asset = bucket[s_idx % len(bucket)]
-            # If chapter bucket has only 1 clip and we have multiple cuts, keep distinct visual cursor offsets
             visible_plan.append((ch_idx, asset, vis_dur))
         elapsed_visible += window_dur
 
@@ -403,17 +548,33 @@ def plan_chapter_synced_cuts(
             visible_plan[-1] = (ch_i, a_last, max(1.2, round(v_last + drift, 3)))
 
     fade_pad = max(0.0, float(xfade_seconds))
+    chapter_fade_pad = max(0.0, float(chapter_xfade_seconds)) if fade_pad > 0.01 else 0.0
     clip_cursors: dict[str, float] = {}
+    clip_lums: dict[str, float | None] = {}
     cuts: list[VisualCut] = []
     total_cuts = len(visible_plan)
 
     for cut_idx, (ch_idx, asset, vis_dur) in enumerate(visible_plan):
-        # Add +xfade_seconds overlap pad to every cut except the final cut so xfade total duration stays exact!
-        seg_dur = round(vis_dur + (fade_pad if cut_idx < total_cuts - 1 else 0.0), 3)
+        if cut_idx < total_cuts - 1:
+            next_ch_idx = visible_plan[cut_idx + 1][0]
+            if next_ch_idx != ch_idx:
+                trans_name = "fadeblack"
+                trans_dur = chapter_fade_pad
+            else:
+                trans_name = "fade"
+                trans_dur = fade_pad
+        else:
+            trans_name = "fade"
+            trans_dur = 0.0
+
+        # Add exact transition overlap pad so xfade total duration & chapter boundaries stay millisecond-accurate!
+        seg_dur = round(vis_dur + trans_dur, 3)
         if asset.asset_key not in clip_cursors:
-            cursor = _find_bright_start_offset(asset, seg_dur, work_dir, f"ch{ch_idx:02d}_c{cut_idx:03d}")
+            cursor, lum = _find_bright_start_offset_and_luminance(asset, seg_dur, work_dir, f"ch{ch_idx:02d}_c{cut_idx:03d}")
+            clip_lums[asset.asset_key] = lum
         else:
             cursor = clip_cursors[asset.asset_key]
+            lum = clip_lums.get(asset.asset_key)
         max_start = max(0.0, asset.duration - seg_dur - 0.15)
         if cursor > max_start:
             cursor = (cursor * 0.41) % max(0.05, max_start) if max_start > 0.2 else 0.0
@@ -425,8 +586,12 @@ def plan_chapter_synced_cuts(
                 asset=asset,
                 source_start=round(max(0.0, cursor), 3),
                 duration=seg_dur,
-                motion_mode=cut_idx % 4,
+                motion_mode=cut_idx % 6,
                 punch_zoom=False,
+                chapter_index=ch_idx,
+                transition_after=trans_name,
+                transition_duration=trans_dur,
+                mean_luminance=lum,
             )
         )
     return cuts
@@ -502,11 +667,81 @@ def plan_visual_cuts(
                 asset=asset,
                 source_start=round(max(0.0, cursor), 3),
                 duration=round(dur, 3),
-                motion_mode=idx % 4,
+                motion_mode=idx % 6,
                 punch_zoom=bool(front_loaded_hook and idx == 0),
             )
         )
     return cuts
+
+
+def build_camera_motion_filter(
+    cut: VisualCut,
+    *,
+    width: int,
+    height: int,
+    fps: int = VIDEO_FPS,
+    grade_filter: str = "",
+) -> str:
+    """Build sinusoidal ease-in/ease-out pan/tilt or controlled slow zoom-in (1.00->1.07) FFmpeg filter chain."""
+    dur = max(0.5, float(cut.duration))
+    total_frames = max(1, int(round(dur * fps)))
+    grade_suffix = f",{grade_filter}" if grade_filter else ""
+
+    if cut.punch_zoom:
+        # Smooth sinusoidal punch zoom-in (1.00x -> 1.13x) on hook & climax payoff cuts
+        ease_on = f"(0.5-0.5*cos(PI*min(1,on/{total_frames})))"
+        return (
+            f"fps={fps},"
+            f"scale={width}:{height}:force_original_aspect_ratio=increase:flags=fast_bilinear,"
+            f"crop={width}:{height},"
+            f"zoompan=z='1+0.13*{ease_on}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s={width}x{height}:fps={fps}"
+            f"{grade_suffix},format=yuv420p"
+        )
+
+    mode = int(cut.motion_mode) % 6
+    if mode in (2, 5):
+        # Controlled cinematic slow zoom-in (1.00x -> 1.07x) with sinusoidal ease-in/ease-out
+        ease_on = f"(0.5-0.5*cos(PI*min(1,on/{total_frames})))"
+        z_expr = f"1+0.07*{ease_on}"
+        if mode == 2:
+            x_expr = "iw/2-(iw/zoom/2)"
+            y_expr = "ih/2-(ih/zoom/2)"
+        else:
+            # Gentle horizontal drift as the camera glides inward (strictly bounded within frame)
+            x_expr = f"max(0,min(iw-iw/zoom,(iw-iw/zoom)*(0.35+0.30*{ease_on})))"
+            y_expr = "ih/2-(ih/zoom/2)"
+        return (
+            f"fps={fps},"
+            f"scale={width}:{height}:force_original_aspect_ratio=increase:flags=fast_bilinear,"
+            f"crop={width}:{height},"
+            f"zoompan=z='{z_expr}':x='{x_expr}':y='{y_expr}':d=1:s={width}x{height}:fps={fps}"
+            f"{grade_suffix},format=yuv420p"
+        )
+
+    # Sinusoidal ease-in/ease-out crop panning/tilting over 10% overscan canvas (ultra-fast & silky)
+    overscan = 1.10
+    ow = int(math.ceil((width * overscan) / 2.0) * 2)
+    oh = int(math.ceil((height * overscan) / 2.0) * 2)
+    ease_t = f"(0.5-0.5*cos(PI*min(1\\,max(0\\,t/{dur:.3f}))))"
+    if mode == 0:
+        x_expr = f"(iw-{width})*{ease_t}"
+        y_expr = f"(ih-{height})/2"
+    elif mode == 1:
+        x_expr = f"(iw-{width})*(1-{ease_t})"
+        y_expr = f"(ih-{height})/2"
+    elif mode == 3:
+        x_expr = f"(iw-{width})/2"
+        y_expr = f"(ih-{height})*{ease_t}"
+    else:
+        x_expr = f"(iw-{width})/2"
+        y_expr = f"(ih-{height})*(1-{ease_t})"
+
+    return (
+        f"fps={fps},"
+        f"scale={ow}:{oh}:force_original_aspect_ratio=increase:flags=fast_bilinear,"
+        f"crop={width}:{height}:x='{x_expr}':y='{y_expr}'"
+        f"{grade_suffix},format=yuv420p"
+    )
 
 
 def _render_single_cut(
@@ -516,14 +751,56 @@ def _render_single_cut(
     width: int,
     height: int,
     fps: int = VIDEO_FPS,
+    mood: str = "EPIC_DISCOVERY",
 ) -> Path:
-    """Normalize, color-grade, and animate one visual cut with FFmpeg (including punch-zoom when enabled)."""
+    """Normalize, mood-grade with auto exposure balance, and animate one visual cut with FFmpeg."""
     assert cut.asset.local_path is not None
     src = cut.asset.local_path
     dur = max(0.5, cut.duration)
     is_target_portrait = height > width
 
-    grade = "eq=contrast=1.08:saturation=1.16:brightness=0.015,setsar=1"
+    # Pre-rendered editorial graphics clips (maps, archival Ken Burns) skip re-zooming & re-grading
+    if cut.prebuilt:
+        need_loop = cut.asset.duration < (cut.source_start + dur + 0.1)
+        cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error"]
+        if need_loop:
+            cmd.extend(["-stream_loop", "-1", "-i", str(src), "-t", f"{dur:.3f}"])
+        else:
+            cmd.extend(["-ss", f"{cut.source_start:.3f}", "-i", str(src), "-t", f"{dur:.3f}"])
+        vf = (
+            f"fps={fps},"
+            f"scale={width}:{height}:force_original_aspect_ratio=increase:flags=lanczos,"
+            f"crop={width}:{height},setsar=1,format=yuv420p"
+        )
+        cmd.extend(
+            [
+                "-vf",
+                vf,
+                "-an",
+                "-c:v",
+                "libx264",
+                "-preset",
+                "ultrafast",
+                "-crf",
+                "18",
+                "-r",
+                str(fps),
+                str(out_mp4),
+            ]
+        )
+        subprocess.run(cmd, check=True, timeout=180)
+        return out_mp4
+
+    mean_lum = cut.mean_luminance
+    if mean_lum is None and src.is_file():
+        probe_png = out_mp4.with_suffix(".lum.png")
+        sample_ts = min(max(0.15, cut.source_start + min(0.8, dur * 0.35)), max(0.15, cut.asset.duration - 0.15))
+        metrics = _probe_frame_metrics(src, sample_ts, probe_png, resize=(96, 96))
+        if metrics is not None:
+            mean_lum = metrics[0]
+        probe_png.unlink(missing_ok=True)
+
+    grade = build_clip_grade_filter(mood=mood, mean_luminance=mean_lum)
     need_loop = cut.asset.duration < (cut.source_start + dur + 0.25)
 
     # Determine whether to full-bleed animate or use tasteful blurred ambient fill (for low-res landscape in 9:16)
@@ -554,42 +831,8 @@ def _render_single_cut(
             f"[bg][fg]overlay=(W-w)/2:{fg_y}:shortest=1,format=yuv420p[vout]"
         )
         cmd.extend(["-filter_complex", filter_complex, "-map", "[vout]"])
-    elif cut.punch_zoom:
-        # Real dynamic scroll-stopping punch zoom-in (1.00x -> 1.13x) on hook & climax payoff cuts!
-        total_frames = max(1, int(round(dur * fps)))
-        vf = (
-            f"fps={fps},"
-            f"scale={width}:{height}:force_original_aspect_ratio=increase:flags=fast_bilinear,"
-            f"crop={width}:{height},"
-            f"zoompan=z='1+0.13*min(1,on/{total_frames})':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s={width}x{height}:fps={fps},"
-            f"{grade},format=yuv420p"
-        )
-        cmd.extend(["-vf", vf])
     else:
-        # Smooth floating-point crop motion over slightly oversized canvas (fast, silky, zero jitter)
-        overscan = 1.10
-        ow = int(math.ceil((width * overscan) / 2.0) * 2)
-        oh = int(math.ceil((height * overscan) / 2.0) * 2)
-        prog = f"min(1\\,max(0\\,t/{dur:.3f}))"
-        if cut.motion_mode == 0:
-            x_expr = f"(iw-{width})*{prog}"
-            y_expr = f"(ih-{height})/2"
-        elif cut.motion_mode == 1:
-            x_expr = f"(iw-{width})*(1-{prog})"
-            y_expr = f"(ih-{height})/2"
-        elif cut.motion_mode == 2:
-            x_expr = f"(iw-{width})/2"
-            y_expr = f"(ih-{height})*{prog}"
-        else:
-            x_expr = f"(iw-{width})/2"
-            y_expr = f"(ih-{height})*(1-{prog})"
-
-        vf = (
-            f"fps={fps},"
-            f"scale={ow}:{oh}:force_original_aspect_ratio=increase:flags=fast_bilinear,"
-            f"crop={width}:{height}:x='{x_expr}':y='{y_expr}',"
-            f"{grade},format=yuv420p"
-        )
+        vf = build_camera_motion_filter(cut, width=width, height=height, fps=fps, grade_filter=grade)
         cmd.extend(["-vf", vf])
 
     cmd.extend(
@@ -662,9 +905,10 @@ def _xfade_batch(
     out_mp4: Path,
     *,
     xfade_seconds: float = 0.5,
+    transitions: list[tuple[str, float]] | None = None,
     fps: int = VIDEO_FPS,
 ) -> Path:
-    """Join up to ~8 normalized video segments with smooth FFmpeg xfade dissolves using probed exact durations."""
+    """Join up to ~8 normalized video segments with per-boundary FFmpeg xfade transitions using probed exact durations."""
     if len(seg_paths) == 1:
         subprocess.run(
             ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", str(seg_paths[0]), "-c", "copy", str(out_mp4)],
@@ -686,11 +930,15 @@ def _xfade_batch(
     running_dur = durations[0]
     prev_label = "[v0]"
     for idx in range(1, len(seg_paths)):
-        fade = min(float(xfade_seconds), max(0.05, durations[idx - 1] * 0.4), max(0.05, durations[idx] * 0.4))
+        if transitions is not None and idx - 1 < len(transitions):
+            t_name, t_dur = transitions[idx - 1]
+        else:
+            t_name, t_dur = "fade", float(xfade_seconds)
+        fade = min(max(0.05, float(t_dur)), max(0.05, durations[idx - 1] * 0.4), max(0.05, durations[idx] * 0.4))
         offset = max(0.0, running_dur - fade)
         next_label = f"[x{idx}]"
         filter_parts.append(
-            f"{prev_label}[v{idx}]xfade=transition=fade:duration={fade:.3f}:offset={offset:.3f}{next_label}"
+            f"{prev_label}[v{idx}]xfade=transition={t_name}:duration={fade:.3f}:offset={offset:.3f}{next_label}"
         )
         running_dur = offset + durations[idx]
         prev_label = next_label
@@ -727,13 +975,22 @@ def _concat_segments_xfade(
     work_dir: Path,
     *,
     xfade_seconds: float = 0.5,
+    transitions: list[tuple[str, float]] | None = None,
     fps: int = VIDEO_FPS,
     batch_size: int = 8,
 ) -> Path:
-    """Join arbitrarily many Documentary segments with 0.5s cinematic crossfades in RAM-safe batches (<=8 decoders)."""
+    """Join arbitrarily many Documentary segments with per-boundary crossfades in RAM-safe batches (<=8 decoders)."""
     if not segments:
         raise ValueError("No video segments provided for xfade stitching.")
-    if len(segments) == 1 or xfade_seconds <= 0.01:
+    if len(segments) == 1:
+        return _concat_segments(segments, out_mp4, work_dir)
+
+    if transitions is not None and len(transitions) == len(segments) - 1:
+        current_trans = [(str(name or "fade"), max(0.0, float(dur))) for name, dur in transitions]
+    else:
+        current_trans = [("fade", max(0.0, float(xfade_seconds))) for _ in range(len(segments) - 1)]
+
+    if all(dur <= 0.01 for _, dur in current_trans):
         return _concat_segments(segments, out_mp4, work_dir)
 
     xfade_dir = work_dir / "xfade_batches"
@@ -744,18 +1001,27 @@ def _concat_segments_xfade(
 
     while len(current) > step:
         next_level: list[Path] = []
-        for b_idx in range(0, len(current), step):
+        next_trans: list[tuple[str, float]] = []
+        total_curr = len(current)
+        for b_idx in range(0, total_curr, step):
             chunk = current[b_idx : b_idx + step]
-            if len(chunk) == 1:
+            chunk_len = len(chunk)
+            if chunk_len == 1:
                 next_level.append(chunk[0])
             else:
+                chunk_trans = current_trans[b_idx : b_idx + chunk_len - 1]
                 batch_out = xfade_dir / f"xf_l{level}_b{b_idx // step:02d}.mp4"
-                _xfade_batch(chunk, batch_out, xfade_seconds=xfade_seconds, fps=fps)
+                _xfade_batch(chunk, batch_out, xfade_seconds=xfade_seconds, transitions=chunk_trans, fps=fps)
                 next_level.append(batch_out)
+            # Preserve the exact transition between this chunk and the next chunk across tree levels!
+            boundary_idx = b_idx + chunk_len - 1
+            if boundary_idx < total_curr - 1:
+                next_trans.append(current_trans[boundary_idx])
         current = next_level
+        current_trans = next_trans
         level += 1
 
-    return _xfade_batch(current, out_mp4, xfade_seconds=xfade_seconds, fps=fps)
+    return _xfade_batch(current, out_mp4, xfade_seconds=xfade_seconds, transitions=current_trans, fps=fps)
 
 
 def compute_progress_bar_geometry(width: int, height: int) -> tuple[int, int, int, int]:
@@ -785,13 +1051,19 @@ def _finalize_master(
     progress_color: str = "0xFFD43B",
     width: int = SHORTS_WIDTH,
     height: int | None = None,
+    fonts_dir: Path | None = None,
 ) -> Path:
-    """Apply smooth readability scrim, burn ASS captions/titles, optional safe-zone progress bar, and mux AAC audio."""
+    """Apply smooth readability scrim, burn ASS captions/titles (with bundled fontsdir), optional safe-zone progress bar, and mux AAC audio."""
     out_mp4.parent.mkdir(parents=True, exist_ok=True)
     base_chain = "[0:v][1:v]overlay=0:0:shortest=1"
     if ass_path and ass_path.is_file():
         escaped = _escape_ffmpeg_filter_path(ass_path)
-        base_chain += f",ass='{escaped}'"
+        active_fonts_dir = fonts_dir if (fonts_dir is not None and fonts_dir.is_dir()) else detect_custom_fonts_dir()
+        if active_fonts_dir is not None and active_fonts_dir.is_dir():
+            escaped_fonts = _escape_ffmpeg_filter_path(active_fonts_dir)
+            base_chain += f",ass='{escaped}':fontsdir='{escaped_fonts}'"
+        else:
+            base_chain += f",ass='{escaped}'"
 
     cmd: list[str] = [
         "ffmpeg",
@@ -875,8 +1147,9 @@ def render_short(
     beat_clips: list[list[MediaAsset]] | None = None,
     beat_specs: list[tuple[float, float, bool]] | None = None,
     progress_color: str = "0xFFD43B",
+    mood: str = "ALPINE_WIND",
 ) -> Path:
-    """Render a crisp, jump-cut-free 9:16 viral Short with beat-synced visuals, punch-zoom, safe-zone progress bar, and karaoke ASS."""
+    """Render a crisp, jump-cut-free 9:16 viral Short with mood grading, sinusoidal motion, safe-zone progress bar, and karaoke ASS."""
     seg_dir = work_dir / "segments_short"
     seg_dir.mkdir(parents=True, exist_ok=True)
 
@@ -900,7 +1173,7 @@ def render_short(
     segments: list[Path] = []
     for cut in cuts:
         seg_path = seg_dir / f"seg_{cut.index:03d}.mp4"
-        _render_single_cut(cut, seg_path, width=width, height=height)
+        _render_single_cut(cut, seg_path, width=width, height=height, mood=mood)
         segments.append(seg_path)
 
     stitched = work_dir / "short_stitched.mp4"
@@ -944,25 +1217,29 @@ def render_documentary(
     chapter_clips: list[list[MediaAsset]] | None = None,
     chapter_specs: list[tuple[float, float]] | None = None,
     xfade_seconds: float = 0.5,
+    chapter_xfade_seconds: float = 0.6,
+    mood: str = "EPIC_DISCOVERY",
 ) -> Path:
-    """Render a cinematic 16:9 1080p Documentary with chapter-synced visuals, 0.5s xfade transitions, and chapter cards."""
+    """Render a cinematic 16:9 1080p Documentary with cold-open acceleration, mood grading, boundary fadeblack, and editorial chapter cards."""
     seg_dir = work_dir / "segments_doc"
     seg_dir.mkdir(parents=True, exist_ok=True)
 
     fade_sec = max(0.0, float(xfade_seconds))
+    ch_fade_sec = max(0.0, float(chapter_xfade_seconds)) if fade_sec > 0.01 else 0.0
     if chapter_clips and chapter_specs:
         cuts = plan_chapter_synced_cuts(
             chapter_clips,
             chapter_specs,
             total_duration + 0.25,
             work_dir=work_dir,
-            target_cut_seconds=8.5,
+            target_cut_seconds=7.5,
             min_cut_seconds=5.5,
             xfade_seconds=fade_sec,
+            chapter_xfade_seconds=ch_fade_sec,
         )
     else:
         ranked_clips = rank_clips_for_hook(clips, work_dir, prefer_portrait=False)
-        raw_cuts = plan_visual_cuts(ranked_clips, total_duration + 0.25, target_cut_seconds=8.5, min_cut_seconds=5.5)
+        raw_cuts = plan_visual_cuts(ranked_clips, total_duration + 0.25, target_cut_seconds=7.5, min_cut_seconds=5.5)
         if fade_sec > 0.01 and len(raw_cuts) > 1:
             cuts = [
                 VisualCut(
@@ -972,6 +1249,8 @@ def render_documentary(
                     duration=round(c.duration + (fade_sec if idx < len(raw_cuts) - 1 else 0.0), 3),
                     motion_mode=c.motion_mode,
                     punch_zoom=c.punch_zoom,
+                    transition_after="fade",
+                    transition_duration=fade_sec if idx < len(raw_cuts) - 1 else 0.0,
                 )
                 for idx, c in enumerate(raw_cuts)
             ]
@@ -981,11 +1260,12 @@ def render_documentary(
     segments: list[Path] = []
     for cut in cuts:
         seg_path = seg_dir / f"doc_seg_{cut.index:03d}.mp4"
-        _render_single_cut(cut, seg_path, width=width, height=height)
+        _render_single_cut(cut, seg_path, width=width, height=height, mood=mood)
         segments.append(seg_path)
 
+    transitions = [(c.transition_after, c.transition_duration) for c in cuts[:-1]] if len(cuts) > 1 else None
     stitched = work_dir / "doc_stitched.mp4"
-    _concat_segments_xfade(segments, stitched, work_dir, xfade_seconds=fade_sec)
+    _concat_segments_xfade(segments, stitched, work_dir, xfade_seconds=fade_sec, transitions=transitions)
 
     scrim = create_gradient_scrim(
         work_dir / "doc_scrim.png",
@@ -1021,8 +1301,9 @@ def render_ambient_compilation(
     height: int = DOC_HEIGHT,
     cycle_seconds: float = 240.0,
     xfade_seconds: float = 0.8,
+    mood: str = "FOREST_RAIN",
 ) -> Path:
-    """Render a 35-50 min 1080p Ambient Wilderness Marathon fast via a lush crossfaded visual cycle + stream copy."""
+    """Render a 35-50 min 1080p Ambient Wilderness Marathon fast via a lush mood-graded crossfaded cycle + stream copy."""
     seg_dir = work_dir / "segments_compilation"
     seg_dir.mkdir(parents=True, exist_ok=True)
     out_mp4.parent.mkdir(parents=True, exist_ok=True)
@@ -1058,7 +1339,7 @@ def render_ambient_compilation(
     segments: list[Path] = []
     for cut in cuts:
         seg_path = seg_dir / f"comp_seg_{cut.index:03d}.mp4"
-        _render_single_cut(cut, seg_path, width=width, height=height)
+        _render_single_cut(cut, seg_path, width=width, height=height, mood=mood)
         segments.append(seg_path)
 
     stitched = work_dir / "comp_stitched.mp4"
