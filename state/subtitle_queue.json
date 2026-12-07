@@ -1,6 +1,6 @@
 {
   "quota": {
-    "2026-12-06": 850
+    "2026-12-07": 400
   },
   "videos": {
     "KNkAeiRp3so": {
@@ -2740,7 +2740,8 @@
         ]
       ],
       "done_langs": [
-        "en"
+        "en",
+        "es"
       ],
       "localized_langs": [
         "de",
@@ -3591,10 +3592,10 @@
         "tr"
       ],
       "pinned_comment": "Would you trust ultra-light aluminum stakes in Patagonia, or are heavy rocks the only real option?",
-      "comment_posted": false,
+      "comment_posted": true,
       "publish_at": "2026-12-06T21:30:00Z",
       "queued_at": "2026-12-06T18:05:57.286881+00:00"
     }
   },
-  "updated_at": "2026-12-06T18:06:02.252382+00:00"
+  "updated_at": "2026-12-07T04:27:22.755366+00:00"
 }
