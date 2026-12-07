@@ -60,6 +60,7 @@ from .subtitle_engine import (
 )
 from .thumbnail_engine import (
     build_photo_search_queries,
+    configure_image_cooldown_store,
     extract_best_frame,
     generate_thumbnail,
     resolve_thumbnail_background,
@@ -97,6 +98,7 @@ def cmd_produce_short(args: argparse.Namespace, paths: StudioPaths, creds: ApiCr
     paths.ensure_dirs()
     store = StateStore(paths.state_dir)
     configure_model_cooldown_store(store)
+    configure_image_cooldown_store(store)
 
     topic = pick_next_short_topic(
         store,
@@ -230,6 +232,7 @@ def cmd_produce_short(args: argparse.Namespace, paths: StudioPaths, creds: ApiCr
         beat_clips=beat_clips,
         beat_specs=beat_specs,
         progress_color=bar_color,
+        mood=topic.mood,
     )
     qc = verify_rendered_video(
         out_mp4,
@@ -257,6 +260,7 @@ def cmd_produce_short(args: argparse.Namespace, paths: StudioPaths, creds: ApiCr
         visual_queries=short_photo_queries,
         fallback_video=clean_thumb_source if clean_thumb_source.is_file() else out_mp4,
         sample_count=7,
+        store=store,
     )
     thumb_jpg = paths.output_dir / f"{stamp}_{slug}_short.jpg"
     generate_thumbnail(
@@ -371,6 +375,7 @@ def cmd_produce_doc(args: argparse.Namespace, paths: StudioPaths, creds: ApiCred
     paths.ensure_dirs()
     store = StateStore(paths.state_dir)
     configure_model_cooldown_store(store)
+    configure_image_cooldown_store(store)
 
     topic = pick_next_documentary_topic(store, place_override=args.place or "")
     print(f"[DOC] Selected documentary: {topic.place} ({topic.region})", flush=True)
@@ -486,6 +491,7 @@ def cmd_produce_doc(args: argparse.Namespace, paths: StudioPaths, creds: ApiCred
         chapter_clips=chapter_clips,
         chapter_specs=chapter_specs,
         xfade_seconds=0.5,
+        mood=topic.mood,
     )
     qc = verify_rendered_video(
         out_mp4,
@@ -512,6 +518,7 @@ def cmd_produce_doc(args: argparse.Namespace, paths: StudioPaths, creds: ApiCred
         visual_queries=topic.visual_queries,
         fallback_video=clean_doc_source if clean_doc_source.is_file() else out_mp4,
         sample_count=9,
+        store=store,
     )
     thumb_jpg = paths.output_dir / f"{stamp}_{slug}_doc.jpg"
     generate_thumbnail(
@@ -613,6 +620,7 @@ def cmd_produce_compilation(args: argparse.Namespace, paths: StudioPaths, creds:
     paths.ensure_dirs()
     store = StateStore(paths.state_dir)
     configure_model_cooldown_store(store)
+    configure_image_cooldown_store(store)
 
     theme = pick_next_compilation_theme(store, theme_override=args.theme or "")
     raw_minutes = int(getattr(args, "duration_minutes", COMPILATION_DEFAULT_MINUTES) or COMPILATION_DEFAULT_MINUTES)
@@ -668,6 +676,7 @@ def cmd_produce_compilation(args: argparse.Namespace, paths: StudioPaths, creds:
         height=DOC_HEIGHT,
         cycle_seconds=min(target_seconds, 240.0),
         xfade_seconds=0.8,
+        mood=theme.mood,
     )
     qc = verify_rendered_video(
         out_mp4,
@@ -694,6 +703,7 @@ def cmd_produce_compilation(args: argparse.Namespace, paths: StudioPaths, creds:
         visual_queries=theme.visual_queries,
         fallback_video=clean_source if clean_source.is_file() else out_mp4,
         sample_count=7,
+        store=store,
     )
     thumb_jpg = paths.output_dir / f"{stamp}_{slug}_marathon.jpg"
     generate_thumbnail(
@@ -905,6 +915,7 @@ def cmd_refresh_thumbnail(args: argparse.Namespace, paths: StudioPaths, creds: A
     paths.ensure_dirs()
     store = StateStore(paths.state_dir)
     configure_model_cooldown_store(store)
+    configure_image_cooldown_store(store)
     history = store.get_topic_history()
     by_vid = {str(row.get("video_id", "")): row for row in history if row.get("video_id")}
     doc_archive = store.get_documentary_archive()
@@ -1055,6 +1066,7 @@ def cmd_refresh_thumbnail(args: argparse.Namespace, paths: StudioPaths, creds: A
                 pixabay_api_key=creds.pixabay_api_key,
                 place_label=place_hint,
                 visual_queries=visual_queries,
+                store=store,
             )
         except RuntimeError:
             orient = "portrait" if fmt == "short" else "landscape"

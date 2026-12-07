@@ -19,6 +19,8 @@ cache/
 *.png
 !assets/
 !assets/**
+!assets/fonts/
+!assets/fonts/**
 !assets/music/
 !assets/music/**
 *.youtube.json

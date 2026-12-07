@@ -1714,6 +1714,10 @@ def pick_next_short_topic(
 
     if series_override:
         filtered = [t for t in (unused_trending + unused_evergreen) if t.series == series_override.upper()]
+        if series_override.upper() == "WILD_STAYS":
+            high_stakes_wild = [t for t in filtered if t.high_stakes]
+            if high_stakes_wild:
+                filtered = high_stakes_wild
         if filtered:
             candidates = filtered
     else:
@@ -1736,7 +1740,7 @@ def pick_next_short_topic(
                 candidates = core_fallback
 
     # Hypothermia theme cooldown: prevent consecutive freezing/hypothermia Shorts across a rolling window
-    if not series_override and store.is_theme_in_cooldown("hypothermia", cooldown_shorts=HYPOTHERMIA_COOLDOWN_SHORTS):
+    if store.is_theme_in_cooldown("hypothermia", cooldown_shorts=HYPOTHERMIA_COOLDOWN_SHORTS):
         def _is_hypothermia(topic: ShortTopic) -> bool:
             return "hypothermia" in detect_topic_themes(
                 topic.topic_id,
@@ -1749,7 +1753,7 @@ def pick_next_short_topic(
         non_hypo = [t for t in candidates if not _is_hypothermia(t)]
         if non_hypo:
             candidates = non_hypo
-        else:
+        elif not series_override:
             # Also try the broader active pool before ever allowing a back-to-back hypothermia Short
             active_set = set(SHORTS_ACTIVE_VIRAL_SERIES)
             alt_pool = [

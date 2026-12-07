@@ -7,6 +7,7 @@ from dataclasses import dataclass
 import io
 import re
 import subprocess
+import time
 from pathlib import Path
 from typing import Any
 
@@ -17,8 +18,9 @@ from google.genai import types
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageStat
 
 from .audio_engine import probe_audio_duration
-from .config import USER_AGENT
+from .config import GEMINI_IMAGE_MODEL_COOLDOWN_SECONDS, GEMINI_MODEL_COOLDOWN_SECONDS, USER_AGENT
 from .media_engine import sanitize_query
+from .state_store import StateStore
 from .subtitle_engine import detect_bold_font_path
 
 # Preferred Gemini native image & Imagen models (auto-discovered dynamically via models.list)
@@ -30,6 +32,41 @@ PREFERRED_IMAGE_MODELS = (
     "imagen-4.0-fast-generate-001",
     "imagen-3.0-generate-002",
 )
+
+# In-process + durable StateStore cooldown cache so 429-exhausted Gemini image models skip cleanly across runs
+_IMAGE_COOLDOWN_UNTIL: dict[tuple[str, str], float] = {}
+_IMAGE_COOLDOWN_STORE: StateStore | None = None
+
+
+def configure_image_cooldown_store(store: StateStore | None) -> None:
+    """Attach (or detach) a persistent StateStore for Gemini image model cooldowns."""
+    global _IMAGE_COOLDOWN_STORE
+    _IMAGE_COOLDOWN_STORE = store
+
+
+def reset_image_cooldowns(*, keep_store: bool = False) -> None:
+    """Clear in-process Gemini image model cooldowns (useful for tests)."""
+    global _IMAGE_COOLDOWN_STORE
+    _IMAGE_COOLDOWN_UNTIL.clear()
+    if not keep_store:
+        _IMAGE_COOLDOWN_STORE = None
+
+
+def _image_cooldown_bucket(client: Any) -> str:
+    return "live" if type(client).__module__.startswith("google.genai") else f"mock:{id(client)}"
+
+
+def _is_image_model_rate_limited_or_unavailable(err_msg: str) -> tuple[bool, float]:
+    """Return (should_cooldown, retry_seconds) for rate-limited or missing Gemini image models."""
+    msg = str(err_msg or "")
+    upper = msg.upper()
+    if "429" in msg or "RESOURCE_EXHAUSTED" in upper or "QUOTA" in upper:
+        return True, GEMINI_IMAGE_MODEL_COOLDOWN_SECONDS
+    if "404" in msg or "NOT_FOUND" in upper:
+        return True, GEMINI_IMAGE_MODEL_COOLDOWN_SECONDS
+    if any(code in upper for code in ("500", "502", "503", "504", "UNAVAILABLE", "DEADLINE_EXCEEDED", "INTERNAL", "TIMED OUT", "TIMEOUT")):
+        return True, GEMINI_MODEL_COOLDOWN_SECONDS
+    return False, 0.0
 
 DANGER_HOOK_WORDS = frozenset(
     {
@@ -272,12 +309,18 @@ def generate_ai_thumbnail_background(
     mood: str = "EPIC_DISCOVERY",
     api_key: str = "",
     client: Any | None = None,
+    store: StateStore | None = None,
 ) -> Path | None:
-    """Generate a bespoke zero-text cinematic thumbnail scene via Gemini/Imagen with graceful fallback."""
+    """Generate a bespoke zero-text cinematic thumbnail scene via Gemini/Imagen with persistent 429 cooldowns."""
     if not api_key and client is None:
         return None
 
     active_client = client or genai.Client(api_key=api_key, http_options={"timeout": 60000})
+    active_store = store or _IMAGE_COOLDOWN_STORE
+    bucket = _image_cooldown_bucket(active_client)
+    now_mono = time.monotonic()
+    persisted_cooldowns = active_store.get_gemini_model_cooldowns(now_epoch=time.time()) if active_store is not None else {}
+
     aspect = "9:16" if format_type == "short" else "16:9"
     prompt = build_thumbnail_scene_prompt(
         title=title,
@@ -288,7 +331,16 @@ def generate_ai_thumbnail_background(
     )
 
     candidates = list_candidate_image_models(active_client)[:4]
-    for mode, model_name in candidates:
+    healthy_candidates = [
+        (mode, model_name)
+        for mode, model_name in candidates
+        if now_mono >= _IMAGE_COOLDOWN_UNTIL.get((bucket, model_name), 0.0) and model_name not in persisted_cooldowns
+    ]
+    if not healthy_candidates:
+        print("[THUMB] All candidate AI image models are in persistent cooldown; jumping directly to 4K stock photography.", flush=True)
+        return None
+
+    for mode, model_name in healthy_candidates:
         try:
             raw_bytes: bytes | None = None
             if mode == "imagen":
@@ -319,11 +371,20 @@ def generate_ai_thumbnail_background(
             if raw_bytes:
                 saved = _validate_image_bytes(raw_bytes, out_png)
                 if saved is not None:
+                    _IMAGE_COOLDOWN_UNTIL.pop((bucket, model_name), None)
+                    if active_store is not None:
+                        active_store.clear_gemini_model_cooldown(model_name)
                     print(f"[THUMB] Generated bespoke AI scene via {model_name} ({aspect})", flush=True)
                     return saved
                 print(f"[THUMB] AI image from '{model_name}' failed visual QC; trying next model...", flush=True)
         except Exception as err:
-            print(f"[THUMB] AI image model '{model_name}' unavailable ({str(err)[:130]}); trying next...", flush=True)
+            msg = str(err)
+            should_cool, cooldown_sec = _is_image_model_rate_limited_or_unavailable(msg)
+            if should_cool:
+                _IMAGE_COOLDOWN_UNTIL[(bucket, model_name)] = time.monotonic() + min(600.0, cooldown_sec)
+                if active_store is not None:
+                    active_store.set_gemini_model_cooldown(model_name, cooldown_sec, reason=msg[:140])
+            print(f"[THUMB] AI image model '{model_name}' unavailable ({msg[:130]}); trying next...", flush=True)
             continue
 
     print("[THUMB] AI thumbnail background unavailable; trying 4K stock photography next.", flush=True)
@@ -924,6 +985,7 @@ def resolve_thumbnail_background(
     sample_count: int = 7,
     client: Any | None = None,
     http_session: Any | None = None,
+    store: StateStore | None = None,
 ) -> tuple[Path, str]:
     """Return `(background_image_path, source_kind)` with 3-tier priority: AI -> 4K Stock Photo -> Video Frame."""
     ai_path = generate_ai_thumbnail_background(
@@ -935,6 +997,7 @@ def resolve_thumbnail_background(
         mood=mood,
         api_key=api_key,
         client=client,
+        store=store,
     )
     if ai_path is not None and ai_path.is_file():
         return ai_path, "ai"

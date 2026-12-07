@@ -35,6 +35,7 @@ THUMBNAIL_MIN_AGE_HOURS = 48
 
 # Persistent cross-run cooldown for transiently overloaded Gemini models (429/503/504)
 GEMINI_MODEL_COOLDOWN_SECONDS = 900.0
+GEMINI_IMAGE_MODEL_COOLDOWN_SECONDS = 3600.0
 
 # Multi-language subtitles & localized titles (priority order)
 SUBTITLE_LANGUAGES = {
@@ -141,6 +142,10 @@ class StudioPaths:
             output_dir=base / "build_output",
             cache_dir=base / "cache",
         )
+
+    @property
+    def fonts_dir(self) -> Path:
+        return self.repo_root / "assets" / "fonts"
 
     @property
     def music_dir(self) -> Path:
