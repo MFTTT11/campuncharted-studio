@@ -24,15 +24,49 @@ def _strip_html(markup: str) -> str:
     return "\n".join(cleaned[:18])[:7000]
 
 
-def fetch_wikipedia_extract(title: str, *, session: requests.Session | None = None) -> dict[str, str] | None:
-    """Fetch clean plaintext summary + full lead/sections from English Wikipedia API."""
+def _extract_page_coordinates(page: dict[str, Any]) -> tuple[float, float] | None:
+    """Safely extract valid (lat, lon) floats from a Wikipedia API page dict."""
+    coords = page.get("coordinates")
+    if not isinstance(coords, list) or not coords:
+        return None
+    first = coords[0]
+    if not isinstance(first, dict):
+        return None
+    try:
+        lat = float(first["lat"])
+        lon = float(first["lon"])
+    except (KeyError, TypeError, ValueError):
+        return None
+    if -90.0 <= lat <= 90.0 and -180.0 <= lon <= 180.0:
+        return round(lat, 6), round(lon, 6)
+    return None
+
+
+def extract_coordinates_from_sources(sources: list[dict[str, Any]] | None) -> tuple[float, float] | None:
+    """Return the first valid (lat, lon) GPS coordinate pair embedded in grounded research sources."""
+    for src in sources or []:
+        if not isinstance(src, dict):
+            continue
+        if "lat" in src and "lon" in src:
+            try:
+                lat = float(src["lat"])
+                lon = float(src["lon"])
+            except (TypeError, ValueError):
+                continue
+            if -90.0 <= lat <= 90.0 and -180.0 <= lon <= 180.0:
+                return lat, lon
+    return None
+
+
+def fetch_wikipedia_extract(title: str, *, session: requests.Session | None = None) -> dict[str, Any] | None:
+    """Fetch clean plaintext summary + optional GPS coordinates from English Wikipedia API (single request)."""
     client = session or requests.Session()
     api = "https://en.wikipedia.org/w/api.php"
     params = {
         "action": "query",
         "titles": title.replace("_", " "),
         "redirects": 1,
-        "prop": "extracts",
+        "prop": "extracts|coordinates",
         "explaintext": 1,
         "exchars": 7500,
         "format": "json",
@@ -50,13 +84,22 @@ def fetch_wikipedia_extract(title: str, *, session: requests.Session | None = No
             if len(extract) < 200:
                 continue
             canonical = "https://en.wikipedia.org/wiki/" + quote(page["title"].replace(" ", "_"), safe="_()")
-            return {"url": canonical, "title": page["title"], "text": extract[:7500], "kind": "wikipedia"}
+            item: dict[str, Any] = {
+                "url": canonical,
+                "title": page["title"],
+                "text": extract[:7500],
+                "kind": "wikipedia",
+            }
+            coords = _extract_page_coordinates(page)
+            if coords is not None:
+                item["lat"], item["lon"] = coords
+            return item
     except (requests.RequestException, ValueError, KeyError):
         return None
     return None
 
 
-def fetch_official_page(url: str, *, session: requests.Session | None = None) -> dict[str, str] | None:
+def fetch_official_page(url: str, *, session: requests.Session | None = None) -> dict[str, Any] | None:
     """Fetch readable paragraph text from an official park/authority page."""
     client = session or requests.Session()
     try:
@@ -78,8 +121,8 @@ def research_topic(
     official_urls: tuple[str, ...] = (),
     cache_dir: Path | None = None,
     session: requests.Session | None = None,
-) -> list[dict[str, str]]:
-    """Collect grounded reference text for a Short or Documentary topic with 24h caching."""
+) -> list[dict[str, Any]]:
+    """Collect grounded reference text & optional GPS coordinates for a Short or Documentary topic with 24h caching."""
     cache_path = None
     if cache_dir is not None:
         cache_dir.mkdir(parents=True, exist_ok=True)
@@ -89,7 +132,7 @@ def research_topic(
         if cached.get("expires_at", 0) > time.time() and cached.get("sources"):
             return list(cached["sources"])
 
-    sources: list[dict[str, str]] = []
+    sources: list[dict[str, Any]] = []
     seen_urls: set[str] = set()
 
     for url in official_urls[:3]:
@@ -106,7 +149,7 @@ def research_topic(
             sources.append(item)
             seen_urls.add(item["url"])
 
-    # If no explicit wiki titles succeeded, search Wikipedia cleanly for the subject
+    # If no explicit wiki titles succeeded, search Wikipedia cleanly for the subject (also grabbing coordinates)
     if not sources:
         client = session or requests.Session()
         try:
@@ -118,7 +161,7 @@ def research_topic(
                     "gsrsearch": subject,
                     "gsrnamespace": 0,
                     "gsrlimit": 2,
-                    "prop": "extracts",
+                    "prop": "extracts|coordinates",
                     "explaintext": 1,
                     "exchars": 5000,
                     "format": "json",
@@ -135,9 +178,16 @@ def research_topic(
                             page["title"].replace(" ", "_"), safe="_()"
                         )
                         if canonical not in seen_urls:
-                            sources.append(
-                                {"url": canonical, "title": page["title"], "text": extract[:5000], "kind": "wikipedia"}
-                            )
+                            item = {
+                                "url": canonical,
+                                "title": page["title"],
+                                "text": extract[:5000],
+                                "kind": "wikipedia",
+                            }
+                            coords = _extract_page_coordinates(page)
+                            if coords is not None:
+                                item["lat"], item["lon"] = coords
+                            sources.append(item)
                             seen_urls.add(canonical)
         except (requests.RequestException, ValueError):
             pass

@@ -804,3 +804,211 @@ def test_e2e_v9a_mood_grading_sinusoidal_motion_fadeblack_and_editorial_cards(tm
     assert qc_short["video_codec"] == "h264"
 
 
+def test_e2e_v9b_map_zoom_archival_ken_burns_and_callout_overlays(tmp_path: Path) -> None:
+    from PIL import Image, ImageDraw
+    from campuncharted.graphics_engine import (
+        compute_callout_safe_position,
+        render_archival_photo_clip,
+        render_callout_overlay_png,
+        render_location_map_clip,
+    )
+    from campuncharted.video_engine import _probe_frame_metrics, _probe_segment_duration
+
+    # 1. Real FFmpeg GPS Map Zoom-In Clip (offline procedural topo contour fallback, landscape + vertical)
+    doc_map_mp4 = render_location_map_clip(
+        51.4968,
+        -115.9281,
+        "Banff National Park",
+        "Alberta, Canada",
+        tmp_path / "v9b_doc_map.mp4",
+        tmp_path / "v9b_doc_map_w",
+        duration=4.8,
+        width=960,
+        height=540,
+        accent_color=(255, 212, 59),
+        allow_network=False,
+    )
+    assert doc_map_mp4.is_file()
+    assert abs(_probe_segment_duration(doc_map_mp4) - 4.8) < 0.35
+    map_metrics = _probe_frame_metrics(doc_map_mp4, 2.2, tmp_path / "v9b_map_probe.png")
+    assert map_metrics is not None and map_metrics[0] > 15.0 and map_metrics[1] > 12.0
+
+    short_map_mp4 = render_location_map_clip(
+        63.1148,
+        -151.1926,
+        "Denali National Park",
+        "",
+        tmp_path / "v9b_short_map.mp4",
+        tmp_path / "v9b_short_map_w",
+        duration=2.0,
+        width=540,
+        height=960,
+        accent_color=(255, 69, 58),
+        allow_network=False,
+    )
+    assert short_map_mp4.is_file()
+    assert abs(_probe_segment_duration(short_map_mp4) - 2.0) < 0.30
+
+    # 2. Real FFmpeg Archival Photo Ken Burns Clip (1800x1100 synthetic nature scene + 'NPS · Public Domain' credit)
+    raw_photo = tmp_path / "v9b_raw_nps.jpg"
+    im_src = Image.new("RGB", (1800, 1100), (20, 44, 72))
+    dr = ImageDraw.Draw(im_src)
+    dr.rectangle([0, 0, 1800, 480], fill=(235, 168, 82))
+    dr.polygon([(200, 1100), (740, 200), (1280, 1100)], fill=(224, 236, 246))
+    dr.polygon([(780, 1100), (1320, 260), (1800, 1100)], fill=(182, 208, 228))
+    dr.rectangle([0, 740, 1800, 1100], fill=(24, 152, 164))
+    im_src.save(raw_photo, "JPEG", quality=92)
+
+    archival_mp4 = render_archival_photo_clip(
+        raw_photo,
+        "NPS · Public Domain",
+        tmp_path / "v9b_archival.mp4",
+        tmp_path / "v9b_archival_w",
+        duration=5.6,
+        width=960,
+        height=540,
+    )
+    assert archival_mp4.is_file()
+    assert abs(_probe_segment_duration(archival_mp4) - 5.6) < 0.35
+    arch_metrics = _probe_frame_metrics(archival_mp4, 2.8, tmp_path / "v9b_arch_probe.png")
+    assert arch_metrics is not None and arch_metrics[0] > 35.0 and arch_metrics[1] > 20.0
+
+    # 3. Full Documentary E2E with injected GPS map, archival Ken Burns photo, AND upper-right stat_callout PNG overlay
+    seg_a = _make_synthetic_clip(tmp_path / "v9b_a.mp4", width=960, height=540, duration=7.0, filter_src="testsrc2")
+    seg_b = _make_synthetic_clip(tmp_path / "v9b_b.mp4", width=960, height=540, duration=7.0, filter_src="smptehdbars")
+    map_asset = MediaAsset(
+        "v9b_map", "Editorial Map", "m1", "", "", "Banff Map", "CG", "PD", 960, 540, 4.8, local_path=doc_map_mp4
+    )
+    arch_asset = MediaAsset(
+        "v9b_arch", "Wikimedia Commons", "a1", "", "", "Banff Archive", "NPS", "PD", 960, 540, 5.6, local_path=archival_mp4
+    )
+
+    doc_stat_png = render_callout_overlay_png(
+        tmp_path / "v9b_doc_stat.png",
+        mode="stat",
+        value="231 MPH",
+        label="RECORD SUMMIT WIND GUST",
+        width=960,
+        height=540,
+        is_short=False,
+    )
+    with Image.open(doc_stat_png) as ds_im:
+        dsw, dsh = ds_im.size
+    dsx, dsy = compute_callout_safe_position(dsw, dsh, frame_w=960, frame_h=540, is_short=False, corner="top_right")
+
+    doc_dur = 10.0
+    dnarr = _make_synthetic_narration(tmp_path / "v9b_dn.wav", doc_dur)
+    damb = generate_nature_soundscape(tmp_path / "v9b_da.wav", doc_dur + 0.5, mood="EPIC_DISCOVERY", include_hook_swell=False)
+    dmix = mix_narration_and_ambience(dnarr, damb, tmp_path / "v9b_dm.m4a", duration_seconds=doc_dur)
+    d_ass = generate_documentary_chapters_ass(
+        [(0.0, 5.0, 1, "Cold Open"), (5.0, 5.0, 2, "Glacial Valley")],
+        tmp_path / "v9b_doc.ass",
+        width=960,
+        height=540,
+    )
+    doc_out = tmp_path / "v9b_doc_master.mp4"
+    render_documentary(
+        [seg_a, seg_b],
+        dmix,
+        d_ass,
+        doc_out,
+        tmp_path / "v9b_doc_render",
+        total_duration=doc_dur,
+        width=960,
+        height=540,
+        chapter_clips=[[seg_a], [seg_b]],
+        chapter_specs=[(0.0, 5.0), (5.0, 5.0)],
+        xfade_seconds=0.5,
+        chapter_xfade_seconds=0.6,
+        mood="EPIC_DISCOVERY",
+        map_asset=map_asset,
+        archival_assets={1: arch_asset},
+        callout_overlays=[(doc_stat_png, 2.0, 5.0, dsx, dsy)],
+    )
+    qc_doc = verify_rendered_video(doc_out, expected_width=960, expected_height=540, min_duration=9.3, work_dir=tmp_path / "v9b_doc_render")
+    assert qc_doc["video_codec"] == "h264"
+
+    # Confirm the gold telemetry stat card rendered at t=3.5s inside upper-right safe corner
+    doc_ov_frame = tmp_path / "v9b_doc_ov.png"
+    subprocess.run(
+        ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-ss", "3.5", "-i", str(doc_out), "-frames:v", "1", str(doc_ov_frame)],
+        check=True,
+    )
+    with Image.open(doc_ov_frame) as im:
+        rgb = im.convert("RGB")
+        gold_stat_px = sum(
+            1
+            for x in range(dsx, min(960, dsx + dsw))
+            for y in range(dsy, min(540, dsy + dsh))
+            if (p := rgb.getpixel((x, y)))[0] > 200 and p[1] > 160 and p[2] < 95
+        )
+    assert gold_stat_px > 120, f"Expected gold telemetry stat pixels in upper-right corner, found {gold_stat_px}"
+
+    # 4. Full Short E2E with injected 2.0s vertical GPS map anchor AND Shorts ✗ / ✓ survival callout card
+    p1 = _make_synthetic_clip(tmp_path / "v9b_p1.mp4", width=720, height=1280, duration=4.5, filter_src="testsrc2")
+    p2 = _make_synthetic_clip(tmp_path / "v9b_p2.mp4", width=720, height=1280, duration=4.5, filter_src="smptehdbars")
+    short_map_asset = MediaAsset(
+        "v9b_smap", "Editorial Map", "ms1", "", "", "Denali Map", "CG", "PD", 540, 960, 2.0, local_path=short_map_mp4
+    )
+    vs_png = render_callout_overlay_png(
+        tmp_path / "v9b_short_vs.png",
+        mode="vs",
+        wrong="WET RIVER ROCKS",
+        right="DRY GRANITE RING",
+        width=540,
+        height=960,
+        is_short=True,
+    )
+    with Image.open(vs_png) as vi:
+        vw, vh = vi.size
+    vx, vy = compute_callout_safe_position(vw, vh, frame_w=540, frame_h=960, is_short=True)
+
+    s_dur = 6.5
+    snarr = _make_synthetic_narration(tmp_path / "v9b_sn.wav", s_dur)
+    samb = generate_nature_soundscape(tmp_path / "v9b_sa.wav", s_dur + 0.2, mood="ALPINE_WIND", loop_snappy=True)
+    smix = mix_narration_and_ambience(snarr, samb, tmp_path / "v9b_sm.m4a", duration_seconds=s_dur)
+    b0_w = build_word_timings("Never camp in Denali without a dry ring.", [], timeline_offset=0.0, clip_duration=3.0)
+    b1_w = build_word_timings("Wet stones explode from steam.", [], timeline_offset=3.2, clip_duration=3.0)
+    s_beats = [
+        BeatAudio(index=0, text="Never camp in Denali without a dry ring.", audio_path=snarr, start=0.0, duration=3.2, words=b0_w),
+        BeatAudio(index=1, text="Wet stones explode from steam.", audio_path=snarr, start=3.2, duration=3.3, words=b1_w),
+    ]
+    s_ass = generate_shorts_karaoke_ass(s_beats, tmp_path / "v9b_short.ass", pill_label="RULE #12", hook_banner="EXPLODING ROCKS", width=540, height=960)
+    short_out = tmp_path / "v9b_short_master.mp4"
+    render_short(
+        [p1, p2],
+        smix,
+        s_ass,
+        short_out,
+        tmp_path / "v9b_short_render",
+        total_duration=s_dur,
+        width=540,
+        height=960,
+        beat_clips=[[p1], [p2]],
+        beat_specs=[(0.0, 3.2, True), (3.2, 3.3, False)],
+        progress_color="0xFF453A",
+        mood="ALPINE_WIND",
+        map_anchor=(1, short_map_asset),
+        callout_overlays=[(vs_png, 1.5, 3.1, vx, vy)],
+    )
+    qc_short = verify_rendered_video(short_out, expected_width=540, expected_height=960, min_duration=5.9, work_dir=tmp_path / "v9b_short_render")
+    assert qc_short["video_codec"] == "h264"
+
+    # Confirm vector green ✓ badge pixels appear inside Shorts safe zone at t=2.3s
+    sh_ov_frame = tmp_path / "v9b_short_ov.png"
+    subprocess.run(
+        ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-ss", "2.3", "-i", str(short_out), "-frames:v", "1", str(sh_ov_frame)],
+        check=True,
+    )
+    with Image.open(sh_ov_frame) as im:
+        rgb = im.convert("RGB")
+        green_check_px = sum(
+            1
+            for x in range(vx, min(540, vx + vw))
+            for y in range(vy, min(960, vy + vh))
+            if (p := rgb.getpixel((x, y)))[1] > 160 and p[0] < 95 and p[2] < 130
+        )
+    assert green_check_px > 60, f"Expected green ✓ badge pixels on Shorts vs callout card, found {green_check_px}"
+
+
+
