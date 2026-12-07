@@ -1,70 +1,70 @@
 {
   "period": {
-    "start": "2026-11-04",
-    "end": "2026-12-04"
+    "start": "2026-11-05",
+    "end": "2026-12-05"
   },
   "channel_stats": {
     "subscribers": 32,
-    "total_views": 47122,
-    "video_count": 261
+    "total_views": 48137,
+    "video_count": 263
   },
   "rolling_30d": {
-    "views": 13307,
-    "watch_minutes": 2089.0,
-    "watch_hours": 34.82,
+    "views": 15471,
+    "watch_minutes": 2493.0,
+    "watch_hours": 41.55,
     "avg_view_duration_sec": 20.0,
-    "avg_view_percentage": 60.2,
-    "shorts_avg_avp": 58.7,
+    "avg_view_percentage": 63.9,
+    "shorts_avg_avp": 61.1,
     "documentary_avg_avp": 34.1,
     "subscribers_gained": 31,
-    "subscribers_lost": 23,
-    "net_subscribers": 8,
-    "likes": 146,
-    "comments": 17
+    "subscribers_lost": 24,
+    "net_subscribers": 7,
+    "likes": 165,
+    "comments": 19
   },
   "format_metrics": {
     "shorts": {
       "count": 44,
-      "views": 12593,
-      "watch_hours": 32.52,
-      "avg_views": 286.2,
-      "avg_avp": 58.7,
-      "avg_avd_sec": 21.1,
+      "views": 14736,
+      "watch_hours": 39.13,
+      "avg_views": 334.9,
+      "avg_avp": 61.1,
+      "avg_avd_sec": 21.7,
       "net_subs": 4
     },
     "documentary": {
       "count": 6,
-      "views": 211,
+      "views": 208,
       "watch_hours": 0.92,
-      "avg_views": 35.2,
+      "avg_views": 34.7,
       "avg_avp": 34.1,
-      "avg_avd_sec": 40.0,
+      "avg_avd_sec": 39.3,
       "net_subs": 1
     }
   },
   "series_metrics": {
     "EXTREME_WEATHER_NATURE": {
-      "count": 3,
-      "avg_views": 817.7,
-      "avg_avp": 74.0,
+      "count": 4,
+      "avg_views": 857.5,
+      "avg_avp": 85.9,
       "net_subs": 1
     },
     "CAMP_MISTAKES": {
-      "count": 4,
-      "avg_views": 1074.5,
-      "avg_avp": 64.0,
+      "count": 5,
+      "avg_views": 1051.4,
+      "avg_avp": 66.0,
       "net_subs": 3
     },
     "WILD_STAYS": {
       "count": 1,
-      "avg_views": 1287.0,
+      "avg_views": 1291.0,
       "avg_avp": 64.1,
       "net_subs": 0
     },
     "GEAR_AND_HACKS": {
       "count": 4,
-      "avg_views": 828.8,
-      "avg_avp": 70.4,
+      "avg_views": 890.8,
+      "avg_avp": 70.7,
       "net_subs": 0
     },
     "TURKEY_AND_EURASIA_HIDDEN": {
@@ -75,10 +75,10 @@
     }
   },
   "series_weights": {
-    "CAMP_MISTAKES": 0.2556,
+    "CAMP_MISTAKES": 0.2505,
     "WILD_STAYS": 0.25,
-    "GEAR_AND_HACKS": 0.1951,
-    "EXTREME_WEATHER_NATURE": 0.1993,
+    "GEAR_AND_HACKS": 0.1882,
+    "EXTREME_WEATHER_NATURE": 0.2113,
     "TURKEY_AND_EURASIA_HIDDEN": 0.1
   },
   "top_videos": [
@@ -117,7 +117,7 @@
       "title": "Why Sailors Feared Namibia's Skeleton Coast",
       "format": "short",
       "series": "WILD_STAYS",
-      "views": 1287,
+      "views": 1291,
       "avp": 64.1,
       "avd": 23.0,
       "net_subs": 0
@@ -137,8 +137,8 @@
       "title": "Why Survivalists Pack Charcoal in Emergency Water Kits",
       "format": "short",
       "series": "GEAR_AND_HACKS",
-      "views": 1132,
-      "avp": 72.2,
+      "views": 1145,
+      "avp": 71.8,
       "avd": 20.0,
       "net_subs": 0
     },
@@ -153,13 +153,13 @@
       "net_subs": 0
     },
     {
-      "video_id": "3Tgj-m5EQag",
-      "title": "You Are Packing Your Backpack Wrong",
+      "video_id": "4E0g94xSsMw",
+      "title": "Why Zion's Desert Canyon Can Trap You in Minutes",
       "format": "short",
-      "series": "GEAR_AND_HACKS",
-      "views": 694,
-      "avp": 56.7,
-      "avd": 13.0,
+      "series": "EXTREME_WEATHER_NATURE",
+      "views": 968,
+      "avp": 121.3,
+      "avd": 30.0,
       "net_subs": 0
     }
   ],
@@ -169,7 +169,7 @@
       "title": "Mount Olympus: Exploring Greece's Highest Massif | Thessaly and... #Shorts #Camp",
       "format": "documentary",
       "series": "DOCUMENTARY",
-      "views": 13,
+      "views": 12,
       "avp": 46.9,
       "published_at": "2026-10-03T20:03:22Z"
     },
@@ -187,8 +187,8 @@
       "title": "Blue Mountains National Park: Australia's Uplifted Plateau | Blue... #Shorts #Camp",
       "format": "documentary",
       "series": "DOCUMENTARY",
-      "views": 22,
-      "avp": 32.8,
+      "views": 21,
+      "avp": 32.9,
       "published_at": "2026-10-03T14:03:31Z"
     },
     {
@@ -196,8 +196,8 @@
       "title": "The Dolomites: A Factual Documentary",
       "format": "documentary",
       "series": "DOCUMENTARY",
-      "views": 23,
-      "avp": 16.4,
+      "views": 22,
+      "avp": 15.4,
       "published_at": "2026-10-14T16:30:17Z"
     },
     {
@@ -206,7 +206,7 @@
       "format": "documentary",
       "series": "DOCUMENTARY",
       "views": 65,
-      "avp": 43.5,
+      "avp": 44.3,
       "published_at": "2026-10-02T10:27:38Z"
     },
     {
@@ -219,20 +219,11 @@
       "published_at": "2026-09-28T09:30:11Z"
     },
     {
-      "video_id": "8jp-DCBwxuo",
-      "title": "Zermatt: Inside the Car-Free Alpine Town | Valais, Switzerland #Shorts #Camp",
-      "format": "short",
-      "series": "LEGACY",
-      "views": 10,
-      "avp": 14.4,
-      "published_at": "2026-10-11T05:39:28Z"
-    },
-    {
       "video_id": "DizauPaZJdk",
       "title": "Lake Bohinj: Slovenia's Glacial Alpine Wonder | Upper Carniola... #Shorts #Camp",
       "format": "short",
       "series": "LEGACY",
-      "views": 10,
+      "views": 11,
       "avp": 0.0,
       "published_at": "2026-10-11T14:03:33Z"
     },
@@ -255,29 +246,38 @@
       "published_at": "2026-09-17T10:06:09Z"
     },
     {
-      "video_id": "gZ-ZK3UGux4",
-      "title": "Durmitor National Park: Exploring Europe's Deepest Gorge |... #Shorts #Camp",
+      "video_id": "gIi7xiFDbPM",
+      "title": "Snowy River National Park: Victoria's Deepest Alpine Gorge |... #Shorts #Camp",
       "format": "short",
       "series": "LEGACY",
       "views": 11,
-      "avp": 132.5,
-      "published_at": "2026-10-10T11:39:10Z"
+      "avp": 41.5,
+      "published_at": "2026-10-02T04:27:32Z"
     },
     {
-      "video_id": "o3SZ1zjd24M",
-      "title": "Oymyakon, Russia | Sakha Republic, Russia: Would You Camp Here? #Shorts #Camp",
+      "video_id": "3ITOLXM9_iQ",
+      "title": "Mountain Zebra National Park: Saving the Cape Herd | Eastern Cape... #Shorts #Camp",
       "format": "short",
       "series": "LEGACY",
-      "views": 11,
-      "avp": 24.1,
-      "published_at": "2026-09-19T15:03:45Z"
+      "views": 12,
+      "avp": 19.4,
+      "published_at": "2026-10-14T23:39:36Z"
+    },
+    {
+      "video_id": "CB2i0kLWHEc",
+      "title": "Ranomafana National Park: Exploring Madagascar's Rainforest Trails... #Shorts #Camp",
+      "format": "short",
+      "series": "LEGACY",
+      "views": 13,
+      "avp": 39.9,
+      "published_at": "2026-11-01T14:03:35Z"
     }
   ],
-  "summary_guidance": "Last 30d channel performance: 13307 views, 34.8h watch time, 60.2% blended AVP, +8 net subscribers. Split AVP — Shorts: 58.7% (44 vids) | Documentaries: 34.1% (6 vids, 0.9h watch time). Top Shorts series: EXTREME_WEATHER_NATURE (74% avg AVP, 818 avg views). Keep Shorts ultra-tight (21-27s, 58-78 words), hit with a <=10-word danger/curiosity hook in Beat 1, deliver a save-worthy survival or gear fix, and end on a seamless loop lead-in with ZERO closing questions. Live YouTube trends: High-performing outdoor Shorts leverage 'invisible physics mistakes' where campers follow intuition but accidentally trigger rapid heat loss or equipment failure. | Microclimate weather traps (such as sudden canyon wind shifts or valley cold pools) generate high click-through rates by exposing subtle hazards in scenic campsites.",
+  "summary_guidance": "Last 30d channel performance: 15471 views, 41.5h watch time, 63.9% blended AVP, +7 net subscribers. Split AVP — Shorts: 61.1% (44 vids) | Documentaries: 34.1% (6 vids, 0.9h watch time). Top Shorts series: EXTREME_WEATHER_NATURE (86% avg AVP, 858 avg views). Keep Shorts ultra-tight (21-27s, 58-78 words), hit with a <=10-word danger/curiosity hook in Beat 1, deliver a save-worthy survival or gear fix, and end on a seamless loop lead-in with ZERO closing questions. Live YouTube trends: High-performing outdoor Shorts leverage 'invisible physics mistakes' where campers follow intuition but accidentally trigger rapid heat loss or equipment failure. | Microclimate weather traps (such as sudden canyon wind shifts or valley cold pools) generate high click-through rates by exposing subtle hazards in scenic campsites.",
   "live_youtube_trends": [
     "High-performing outdoor Shorts leverage 'invisible physics mistakes' where campers follow intuition but accidentally trigger rapid heat loss or equipment failure.",
     "Microclimate weather traps (such as sudden canyon wind shifts or valley cold pools) generate high click-through rates by exposing subtle hazards in scenic campsites.",
     "Bushcraft tool technique clips perform exceptionally well when contrasting destructive gear habits with efficient, high-yield survival mechanics."
   ],
-  "updated_at": "2026-12-06T14:25:21.536516+00:00"
+  "updated_at": "2026-12-07T16:58:47.828252+00:00"
 }
