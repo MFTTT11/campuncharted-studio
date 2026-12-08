@@ -1,28 +1,28 @@
 {
-  "updated_at": "2026-12-06T14:25:20.531407+00:00",
+  "updated_at": "2026-12-08T16:46:53.495407+00:00",
   "patterns": [
-    "High-performing outdoor Shorts leverage 'invisible physics mistakes' where campers follow intuition but accidentally trigger rapid heat loss or equipment failure.",
-    "Microclimate weather traps (such as sudden canyon wind shifts or valley cold pools) generate high click-through rates by exposing subtle hazards in scenic campsites.",
-    "Bushcraft tool technique clips perform exceptionally well when contrasting destructive gear habits with efficient, high-yield survival mechanics."
+    "Sub-zero winter living and extreme cold insulation setups are driving high retention due to immediate stakes around hypothermia and thermal management.",
+    "Micro-meteorology warnings (like sudden localized mountain winds or cold air pooling) convert exceptionally well when framed as counter-intuitive camping mistakes.",
+    "Natural material survival physics—leveraging specific tree resins or bark chemistry under wet conditions—outperforms generic survival advice."
   ],
   "recent_outliers": [
     {
-      "video_id": "5SVB6-IBdq0",
-      "title": "They Kept Camping Me… BIG MISTAKE",
-      "channel_title": "Souz2z",
-      "channel_subs": 8180,
-      "duration_sec": 73,
-      "views": 33375,
-      "likes": 699,
-      "comments": 23,
-      "age_days": 15.6,
-      "query": "camping mistakes",
-      "views_per_day": 2133.7,
-      "outlier_ratio": 4.08,
-      "like_pct": 2.09,
-      "comment_pct": 0.069,
-      "engagement_pct": 2.3,
-      "viral_score": 17.2
+      "video_id": "UI7C8UrVVvs",
+      "title": "WINTER LIVING IN AN RV🚐🌨️ #rvlife #rvliving #vanlife #wintercamping #snow",
+      "channel_title": "Madison and Tyler White",
+      "channel_subs": 105000,
+      "duration_sec": 21,
+      "views": 12644,
+      "likes": 454,
+      "comments": 12,
+      "age_days": 6.9,
+      "query": "winter camping tips",
+      "views_per_day": 1822.7,
+      "outlier_ratio": 0.12,
+      "like_pct": 3.59,
+      "comment_pct": 0.095,
+      "engagement_pct": 3.88,
+      "viral_score": 5.97
     }
   ],
   "topics": [
@@ -510,25 +510,25 @@
       "discovered_at": "2026-12-06T14:25:20.531407+00:00"
     },
     {
-      "topic_id": "trend_torres_del_paine_w_trek_gusts",
+      "topic_id": "trend_kahramanmaras_plateau_camps",
       "series": "WILD_STAYS",
-      "subject": "Extreme Patagonian winds snapping shelter poles in Torres del Paine without boulder guylines",
-      "angle_hook": "Pitching a shelter in Patagonia's granite valleys requires rock-anchor guylines, or 80-mph wind gusts will collapse your frame by midnight.",
+      "subject": "High-altitude winter backcountry survival setups across the Taurus Mountain plateaus",
+      "angle_hook": "High on the frozen plateaus of the Taurus Mountains, extreme alpine winds test whether four-season shelters can survive the open winter expanse.",
       "wiki_titles": [
-        "Torres_del_Paine_National_Park",
-        "Patagonian_Ice_Sheet"
+        "Taurus_Mountains",
+        "Anatolian_Plateau"
       ],
       "visual_queries": [
-        "torres del PAINE patagonia peaks",
-        "extreme wind hiking patagonia",
-        "tent pitched high alpine wind",
-        "turquoise glacial lake wind waves"
+        "snowy mountain plateau camping",
+        "winter expedition tent storm",
+        "epic snow mountain sunrise",
+        "frozen mountain landscape wilderness"
       ],
-      "location_name": "Torres del Paine National Park",
+      "location_name": "Taurus Mountains",
       "mood": "EPIC_DISCOVERY",
       "category_id": "19",
-      "inspired_by_pattern": "Combining high-stakes severe weather realities with iconic, bucket-list backcountry trekking destinations.",
-      "discovered_at": "2026-12-06T14:25:20.531407+00:00"
+      "inspired_by_pattern": "High-stakes wild stay setups in harsh high-altitude winter environments.",
+      "discovered_at": "2026-12-08T16:46:53.495407+00:00"
     }
   ]
 }
