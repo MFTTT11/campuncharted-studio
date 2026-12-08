@@ -1,22 +1,17 @@
 {
-  "gemini-2.5-flash-image": {
-    "retry_at": 1796702991.5,
-    "reason": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For",
-    "updated_at": "2026-12-08T03:09:51.537292+00:00"
+  "gemini-3.5-flash": {
+    "retry_at": 1796719465.0,
+    "reason": "504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'",
+    "updated_at": "2026-12-08T08:29:24.984735+00:00"
   },
-  "gemini-3.1-flash-lite-image": {
-    "retry_at": 1796702991.6,
-    "reason": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For",
-    "updated_at": "2026-12-08T03:09:51.622342+00:00"
+  "gemini-3.7-flash": {
+    "retry_at": 1796719466.3,
+    "reason": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporar",
+    "updated_at": "2026-12-08T08:29:26.267092+00:00"
   },
-  "gemini-3.1-flash-image": {
-    "retry_at": 1796702991.7,
-    "reason": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For",
-    "updated_at": "2026-12-08T03:09:51.712141+00:00"
-  },
-  "gemini-3-pro-image": {
-    "retry_at": 1796702992.0,
-    "reason": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For",
-    "updated_at": "2026-12-08T03:09:51.970424+00:00"
+  "gemini-3.8-flash": {
+    "retry_at": 1796719467.0,
+    "reason": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporar",
+    "updated_at": "2026-12-08T08:29:26.992074+00:00"
   }
 }
