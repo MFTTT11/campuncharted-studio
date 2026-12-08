@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-07T23:09:14.042788+00:00",
+  "updated_at": "2026-12-08T21:31:57.300167+00:00",
   "slots": [
     {
       "publish_at": "2026-11-23T13:15:00Z",
@@ -126,6 +126,13 @@
       "video_id": "gdV4AP5G4s8",
       "title": "Why Your Toothpaste Attracts Bears to Your Tent",
       "recorded_at": "2026-12-07T23:09:14.042760+00:00"
+    },
+    {
+      "publish_at": "2026-12-09T11:30:00Z",
+      "format": "short",
+      "video_id": "8o91gdmpLfo",
+      "title": "How to Saw Wood With Paracord in Seconds",
+      "recorded_at": "2026-12-08T21:31:57.300134+00:00"
     }
   ]
 }

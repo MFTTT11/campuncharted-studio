@@ -1,6 +1,6 @@
 {
   "quota": {
-    "2026-12-08": 400
+    "2026-12-08": 850
   },
   "videos": {
     "KNkAeiRp3so": {
@@ -3645,7 +3645,56 @@
       "comment_posted": true,
       "publish_at": "2026-12-08T11:30:00Z",
       "queued_at": "2026-12-07T23:09:14.047038+00:00"
+    },
+    "8o91gdmpLfo": {
+      "title": "How to Saw Wood With Paracord in Seconds",
+      "description": "Did you know standard 550 paracord can slice through firewood when your hand saw breaks? By generating rapid friction heat, nylon cord melts right through dry branches in a pinch. Have you ever tried using friction tools in the backcountry?\n\nKey Takeaway: Rapid back-and-forth friction from nylon 550 paracord generates enough thermal heat to cut through dry tree branches without steel tools.\n\nQ: Can you cut wood with 550 paracord?\nA: Yes, pulling 550 paracord back and forth rapidly around a dry branch creates thermal friction that burns and cuts through wood fibers in an emergency.\n\nFull Wilderness Documentary (Related Video): The Hidden Hazards Inside Olympic National Park's Biomes — tap the Related Video link or visit @CampUncharted\n\nSubscribe to @CampUncharted for real outdoor stories, backcountry safety, and Earth's wildest places.\n\nReferences:\n- https://en.wikipedia.org/wiki/Parachute_cord\n- https://en.wikipedia.org/wiki/Fire_making\n\n#ParacordHack #BushcraftSkills #SurvivalHacks #CampingGear #Shorts",
+      "cues": [
+        [
+          0.0,
+          3.011,
+          "If your campfire saw snaps in the wilderness,"
+        ],
+        [
+          3.051,
+          6.95,
+          "standard five-hundred-fifty paracord can slice hardwood using pure friction."
+        ],
+        [
+          6.99,
+          10.906,
+          "Wrap the smooth nylon cord tightly around a fallen branch."
+        ],
+        [
+          10.946,
+          14.387,
+          "Pulling back and forth at high speed creates intense thermal heat."
+        ],
+        [
+          14.427,
+          18.363,
+          "The friction instantly burns and melts right through tough wood fibers."
+        ],
+        [
+          18.403,
+          21.344,
+          "You can gather critical winter firewood in seconds, even..."
+        ]
+      ],
+      "done_langs": [
+        "en"
+      ],
+      "localized_langs": [
+        "de",
+        "es",
+        "fr",
+        "tr"
+      ],
+      "pinned_comment": "Would you trust a piece of standard paracord to cut your emergency firewood in sub-zero weather?",
+      "comment_posted": false,
+      "publish_at": "2026-12-09T11:30:00Z",
+      "queued_at": "2026-12-08T21:31:57.310050+00:00"
     }
   },
-  "updated_at": "2026-12-08T16:46:55.753416+00:00"
+  "updated_at": "2026-12-08T21:32:13.375293+00:00"
 }
