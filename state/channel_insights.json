@@ -1,69 +1,69 @@
 {
   "period": {
-    "start": "2026-11-06",
-    "end": "2026-12-06"
+    "start": "2026-11-07",
+    "end": "2026-12-07"
   },
   "channel_stats": {
-    "subscribers": 32,
-    "total_views": 49379,
-    "video_count": 264
+    "subscribers": 35,
+    "total_views": 50576,
+    "video_count": 265
   },
   "rolling_30d": {
-    "views": 16620,
-    "watch_minutes": 2652.0,
-    "watch_hours": 44.2,
+    "views": 17737,
+    "watch_minutes": 2891.0,
+    "watch_hours": 48.18,
     "avg_view_duration_sec": 20.0,
-    "avg_view_percentage": 63.7,
-    "shorts_avg_avp": 60.7,
-    "documentary_avg_avp": 34.3,
+    "avg_view_percentage": 66.4,
+    "shorts_avg_avp": 67.0,
+    "documentary_avg_avp": 32.8,
     "subscribers_gained": 32,
     "subscribers_lost": 24,
     "net_subscribers": 8,
-    "likes": 175,
-    "comments": 19
+    "likes": 182,
+    "comments": 21
   },
   "format_metrics": {
     "shorts": {
       "count": 44,
-      "views": 15859,
-      "watch_hours": 41.72,
-      "avg_views": 360.4,
-      "avg_avp": 60.7,
-      "avg_avd_sec": 21.1,
+      "views": 16975,
+      "watch_hours": 45.63,
+      "avg_views": 385.8,
+      "avg_avp": 67.0,
+      "avg_avd_sec": 24.0,
       "net_subs": 5
     },
     "documentary": {
       "count": 6,
-      "views": 218,
-      "watch_hours": 0.95,
-      "avg_views": 36.3,
-      "avg_avp": 34.3,
-      "avg_avd_sec": 39.3,
+      "views": 225,
+      "watch_hours": 0.97,
+      "avg_views": 37.5,
+      "avg_avp": 32.8,
+      "avg_avd_sec": 37.8,
       "net_subs": 1
     }
   },
   "series_metrics": {
     "EXTREME_WEATHER_NATURE": {
       "count": 5,
-      "avg_views": 892.8,
-      "avg_avp": 79.4,
+      "avg_views": 903.6,
+      "avg_avp": 79.1,
       "net_subs": 2
+    },
+    "WILD_STAYS": {
+      "count": 2,
+      "avg_views": 1163.5,
+      "avg_avp": 101.5,
+      "net_subs": 0
     },
     "CAMP_MISTAKES": {
       "count": 5,
-      "avg_views": 1062.8,
+      "avg_views": 1067.8,
       "avg_avp": 65.7,
       "net_subs": 3
     },
-    "WILD_STAYS": {
-      "count": 1,
-      "avg_views": 1295.0,
-      "avg_avp": 64.1,
-      "net_subs": 0
-    },
     "GEAR_AND_HACKS": {
       "count": 4,
-      "avg_views": 901.5,
+      "avg_views": 902.8,
       "avg_avp": 70.5,
       "net_subs": 0
     },
@@ -75,10 +75,10 @@
     }
   },
   "series_weights": {
-    "CAMP_MISTAKES": 0.2455,
-    "WILD_STAYS": 0.25,
-    "GEAR_AND_HACKS": 0.1824,
-    "EXTREME_WEATHER_NATURE": 0.222,
+    "CAMP_MISTAKES": 0.2419,
+    "WILD_STAYS": 0.2506,
+    "GEAR_AND_HACKS": 0.1783,
+    "EXTREME_WEATHER_NATURE": 0.2292,
     "TURKEY_AND_EURASIA_HIDDEN": 0.1
   },
   "top_videos": [
@@ -90,6 +90,16 @@
       "views": 1420,
       "avp": 75.7,
       "avd": 15.0,
+      "net_subs": 0
+    },
+    {
+      "video_id": "TH7tpGQNVfQ",
+      "title": "Why Sailors Feared Namibia's Skeleton Coast",
+      "format": "short",
+      "series": "WILD_STAYS",
+      "views": 1301,
+      "avp": 64.1,
+      "avd": 23.0,
       "net_subs": 0
     },
     {
@@ -113,16 +123,6 @@
       "net_subs": 1
     },
     {
-      "video_id": "TH7tpGQNVfQ",
-      "title": "Why Sailors Feared Namibia's Skeleton Coast",
-      "format": "short",
-      "series": "WILD_STAYS",
-      "views": 1295,
-      "avp": 64.1,
-      "avd": 23.0,
-      "net_subs": 0
-    },
-    {
       "video_id": "4Mkitwsv_uE",
       "title": "Your Sleeping Bag Is Useless Without Ground Insulation",
       "format": "short",
@@ -133,33 +133,33 @@
       "net_subs": 2
     },
     {
+      "video_id": "4E0g94xSsMw",
+      "title": "Why Zion's Desert Canyon Can Trap You in Minutes",
+      "format": "short",
+      "series": "EXTREME_WEATHER_NATURE",
+      "views": 1146,
+      "avp": 114.0,
+      "avd": 28.0,
+      "net_subs": 0
+    },
+    {
       "video_id": "tSwc6Mh0028",
       "title": "Why Survivalists Pack Charcoal in Emergency Water Kits",
       "format": "short",
       "series": "GEAR_AND_HACKS",
-      "views": 1145,
+      "views": 1146,
       "avp": 71.8,
       "avd": 20.0,
       "net_subs": 0
     },
     {
-      "video_id": "4E0g94xSsMw",
-      "title": "Why Zion's Desert Canyon Can Trap You in Minutes",
+      "video_id": "2GHsgoDFmvM",
+      "title": "Why Closing Tent Vents Causes Hypothermia",
       "format": "short",
-      "series": "EXTREME_WEATHER_NATURE",
-      "views": 1095,
-      "avp": 115.7,
-      "avd": 28.0,
-      "net_subs": 0
-    },
-    {
-      "video_id": "K2wRMQHo-XQ",
-      "title": "Why Tight Space Blankets Can Still Freeze You",
-      "format": "short",
-      "series": "GEAR_AND_HACKS",
-      "views": 1017,
-      "avp": 77.7,
-      "avd": 19.0,
+      "series": "CAMP_MISTAKES",
+      "views": 1041,
+      "avp": 72.5,
+      "avd": 20.0,
       "net_subs": 0
     }
   ],
@@ -169,8 +169,8 @@
       "title": "Mount Olympus: Exploring Greece's Highest Massif | Thessaly and... #Shorts #Camp",
       "format": "documentary",
       "series": "DOCUMENTARY",
-      "views": 14,
-      "avp": 46.9,
+      "views": 16,
+      "avp": 43.1,
       "published_at": "2026-10-03T20:03:22Z"
     },
     {
@@ -179,7 +179,7 @@
       "format": "documentary",
       "series": "DOCUMENTARY",
       "views": 20,
-      "avp": 54.9,
+      "avp": 53.2,
       "published_at": "2026-10-30T20:03:20Z"
     },
     {
@@ -187,7 +187,7 @@
       "title": "The Dolomites: A Factual Documentary",
       "format": "documentary",
       "series": "DOCUMENTARY",
-      "views": 21,
+      "views": 20,
       "avp": 15.4,
       "published_at": "2026-10-14T16:30:17Z"
     },
@@ -196,8 +196,8 @@
       "title": "Blue Mountains National Park: Australia's Uplifted Plateau | Blue... #Shorts #Camp",
       "format": "documentary",
       "series": "DOCUMENTARY",
-      "views": 22,
-      "avp": 37.1,
+      "views": 24,
+      "avp": 34.0,
       "published_at": "2026-10-03T14:03:31Z"
     },
     {
@@ -205,7 +205,7 @@
       "title": "Konya: Exploring Central Anatolian Plateau History | Konya... #Shorts #Camp",
       "format": "documentary",
       "series": "DOCUMENTARY",
-      "views": 69,
+      "views": 68,
       "avp": 41.5,
       "published_at": "2026-10-02T10:27:38Z"
     },
@@ -214,18 +214,9 @@
       "title": "Joshua Tree National Park: A Calm Documentary",
       "format": "documentary",
       "series": "DOCUMENTARY",
-      "views": 72,
-      "avp": 10.3,
+      "views": 77,
+      "avp": 9.4,
       "published_at": "2026-09-28T09:30:11Z"
-    },
-    {
-      "video_id": "CB2i0kLWHEc",
-      "title": "Ranomafana National Park: Exploring Madagascar's Rainforest Trails... #Shorts #Camp",
-      "format": "short",
-      "series": "LEGACY",
-      "views": 11,
-      "avp": 44.8,
-      "published_at": "2026-11-01T14:03:35Z"
     },
     {
       "video_id": "DizauPaZJdk",
@@ -244,6 +235,15 @@
       "views": 11,
       "avp": 13.3,
       "published_at": "2026-09-17T10:06:09Z"
+    },
+    {
+      "video_id": "QB0KJy5C-PY",
+      "title": "Senja, Norway: The Island of Splited Peaks | Troms county, Norway #Shorts #Camp",
+      "format": "short",
+      "series": "LEGACY",
+      "views": 12,
+      "avp": 111.9,
+      "published_at": "2026-10-10T08:03:27Z"
     },
     {
       "video_id": "zg2Y1Zgvd9A",
@@ -273,11 +273,12 @@
       "published_at": "2026-10-14T23:39:36Z"
     }
   ],
-  "summary_guidance": "Last 30d channel performance: 16620 views, 44.2h watch time, 63.7% blended AVP, +8 net subscribers. Split AVP — Shorts: 60.7% (44 vids) | Documentaries: 34.3% (6 vids, 0.9h watch time). Top Shorts series: EXTREME_WEATHER_NATURE (79% avg AVP, 893 avg views). Keep Shorts ultra-tight (21-27s, 58-78 words), hit with a <=10-word danger/curiosity hook in Beat 1, deliver a save-worthy survival or gear fix, and end on a seamless loop lead-in with ZERO closing questions. Live YouTube trends: Sub-zero winter living and extreme cold insulation setups are driving high retention due to immediate stakes around hypothermia and thermal management. | Micro-meteorology warnings (like sudden localized mountain winds or cold air pooling) convert exceptionally well when framed as counter-intuitive camping mistakes.",
+  "summary_guidance": "Last 30d channel performance: 17737 views, 48.2h watch time, 66.4% blended AVP, +8 net subscribers. Split AVP — Shorts: 67.0% (44 vids) | Documentaries: 32.8% (6 vids, 1.0h watch time). Top Shorts series: WILD_STAYS (102% avg AVP, 1164 avg views). Keep Shorts ultra-tight (21-27s, 58-78 words), hit with a <=10-word danger/curiosity hook in Beat 1, deliver a save-worthy survival or gear fix, and end on a seamless loop lead-in with ZERO closing questions. Live YouTube trends: High-urgency gear safety and equipment failure warnings driven by fear of sudden equipment malfunction in remote locations. | Counter-intuitive camping practices where common conventional wisdom actually causes bodily or gear harm.",
   "live_youtube_trends": [
-    "Sub-zero winter living and extreme cold insulation setups are driving high retention due to immediate stakes around hypothermia and thermal management.",
-    "Micro-meteorology warnings (like sudden localized mountain winds or cold air pooling) convert exceptionally well when framed as counter-intuitive camping mistakes.",
-    "Natural material survival physics—leveraging specific tree resins or bark chemistry under wet conditions—outperforms generic survival advice."
+    "High-urgency gear safety and equipment failure warnings driven by fear of sudden equipment malfunction in remote locations.",
+    "Counter-intuitive camping practices where common conventional wisdom actually causes bodily or gear harm.",
+    "Extreme environment survival mechanics explained through crisp, high-stakes physical laws.",
+    "Hidden geographical and meteorological hazards that can trap or endanger campers within minutes."
   ],
-  "updated_at": "2026-12-08T16:46:53.989216+00:00"
+  "updated_at": "2026-12-09T18:58:36.224935+00:00"
 }

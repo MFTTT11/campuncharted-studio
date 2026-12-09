@@ -1,28 +1,29 @@
 {
-  "updated_at": "2026-12-08T16:46:53.495407+00:00",
+  "updated_at": "2026-12-09T18:58:35.795510+00:00",
   "patterns": [
-    "Sub-zero winter living and extreme cold insulation setups are driving high retention due to immediate stakes around hypothermia and thermal management.",
-    "Micro-meteorology warnings (like sudden localized mountain winds or cold air pooling) convert exceptionally well when framed as counter-intuitive camping mistakes.",
-    "Natural material survival physics—leveraging specific tree resins or bark chemistry under wet conditions—outperforms generic survival advice."
+    "High-urgency gear safety and equipment failure warnings driven by fear of sudden equipment malfunction in remote locations.",
+    "Counter-intuitive camping practices where common conventional wisdom actually causes bodily or gear harm.",
+    "Extreme environment survival mechanics explained through crisp, high-stakes physical laws.",
+    "Hidden geographical and meteorological hazards that can trap or endanger campers within minutes."
   ],
   "recent_outliers": [
     {
-      "video_id": "UI7C8UrVVvs",
-      "title": "WINTER LIVING IN AN RV🚐🌨️ #rvlife #rvliving #vanlife #wintercamping #snow",
-      "channel_title": "Madison and Tyler White",
-      "channel_subs": 105000,
-      "duration_sec": 21,
-      "views": 12644,
-      "likes": 454,
-      "comments": 12,
-      "age_days": 6.9,
-      "query": "winter camping tips",
-      "views_per_day": 1822.7,
-      "outlier_ratio": 0.12,
-      "like_pct": 3.59,
-      "comment_pct": 0.095,
-      "engagement_pct": 3.88,
-      "viral_score": 5.97
+      "video_id": "h-GBx6y5wzg",
+      "title": "Check This Propane Adapter Before Your Next Camping Trip! 🏕️ #Propane-Adapter #CampingGear #Safety",
+      "channel_title": "Chief Grunto",
+      "channel_subs": 2490,
+      "duration_sec": 106,
+      "views": 113837,
+      "likes": 1749,
+      "comments": 228,
+      "age_days": 1.9,
+      "query": "camping safety",
+      "views_per_day": 59138.1,
+      "outlier_ratio": 45.72,
+      "like_pct": 1.54,
+      "comment_pct": 0.2,
+      "engagement_pct": 2.14,
+      "viral_score": 46.25
     }
   ],
   "topics": [
@@ -213,27 +214,6 @@
       "mood": "FOREST_RAIN",
       "category_id": "27",
       "inspired_by_pattern": "Capitalizes on the massive viral traction of emergency stormproofing hack demonstrations with immediate practical payoffs.",
-      "discovered_at": "2026-11-26T15:15:00.334125+00:00"
-    },
-    {
-      "topic_id": "trend_paracord_friction_saw",
-      "series": "GEAR_AND_HACKS",
-      "subject": "Using standard 550 paracord as a high-friction emergency branch saw through rapid back-and-forth thermal friction",
-      "angle_hook": "If your camping saw breaks, a simple shoelace or paracord can saw through hardwood in seconds using pure friction heat.",
-      "wiki_titles": [
-        "Parachute_cord",
-        "Friction_fire"
-      ],
-      "visual_queries": [
-        "cutting green wood with string tension",
-        "hands pulling cord back and forth on branch",
-        "smoke rising from friction on dry timber",
-        "dense pine forest canopy overhead"
-      ],
-      "location_name": "",
-      "mood": "ALPINE_WIND",
-      "category_id": "27",
-      "inspired_by_pattern": "Mirrors the viral fascination with clever, improvised bushcraft survival tricks that solve unexpected gear failures.",
       "discovered_at": "2026-11-26T15:15:00.334125+00:00"
     },
     {
@@ -529,6 +509,26 @@
       "category_id": "19",
       "inspired_by_pattern": "High-stakes wild stay setups in harsh high-altitude winter environments.",
       "discovered_at": "2026-12-08T16:46:53.495407+00:00"
+    },
+    {
+      "topic_id": "trend_sub_zero_boot_freezing_mistake",
+      "series": "WILD_STAYS",
+      "subject": "Leaving hiking boots outside freezing tents causing moisture inside the leather to solidify solid rock",
+      "angle_hook": "Leaving your hiking boots outside your tent in sub-zero weather means starting tomorrow with frozen concrete blocks on your feet.",
+      "wiki_titles": [
+        "Frostbite"
+      ],
+      "visual_queries": [
+        "hiking boots covered in morning frost",
+        "winter camping tent morning light",
+        "snow covered boots in wilderness",
+        "cold winter mountain landscape"
+      ],
+      "location_name": "",
+      "mood": "ALPINE_WIND",
+      "category_id": "19",
+      "inspired_by_pattern": "Highlighting severe everyday camping comfort and safety oversights with immediate stakes.",
+      "discovered_at": "2026-12-09T18:58:35.795510+00:00"
     }
   ]
 }
