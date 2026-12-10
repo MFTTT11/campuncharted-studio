@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T21:31:57.300167+00:00",
+  "updated_at": "2026-12-10T00:12:41.719221+00:00",
   "slots": [
     {
       "publish_at": "2026-11-23T13:15:00Z",
@@ -133,6 +133,13 @@
       "video_id": "8o91gdmpLfo",
       "title": "How to Saw Wood With Paracord in Seconds",
       "recorded_at": "2026-12-08T21:31:57.300134+00:00"
+    },
+    {
+      "publish_at": "2026-12-10T16:00:00Z",
+      "format": "documentary",
+      "video_id": "OLb4fCbUPjs",
+      "title": "Why Patagonia's Savage Weather Traps Hikers in Torres del Paine",
+      "recorded_at": "2026-12-10T00:12:41.719190+00:00"
     }
   ]
 }

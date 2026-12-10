@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T21:31:57.301567+00:00",
+  "updated_at": "2026-12-10T00:12:41.721500+00:00",
   "topics": [
     {
       "topic_id": "mistake_cotton_kills_trail",
@@ -216,6 +216,15 @@
       "duration_seconds": 21.4,
       "format": "short",
       "created_at": "2026-12-08T21:31:57.301555+00:00"
+    },
+    {
+      "topic_id": "doc_torres_del_paine",
+      "series": "DOCUMENTARY",
+      "title": "Why Patagonia's Savage Weather Traps Hikers in Torres del Paine",
+      "video_id": "OLb4fCbUPjs",
+      "duration_seconds": 577.4,
+      "format": "documentary",
+      "created_at": "2026-12-10T00:12:41.721489+00:00"
     }
   ]
 }
