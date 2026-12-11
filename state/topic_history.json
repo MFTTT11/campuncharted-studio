@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T00:12:41.721500+00:00",
+  "updated_at": "2026-12-11T02:48:56.635581+00:00",
   "topics": [
     {
       "topic_id": "mistake_cotton_kills_trail",
@@ -225,6 +225,15 @@
       "duration_seconds": 577.4,
       "format": "documentary",
       "created_at": "2026-12-10T00:12:41.721489+00:00"
+    },
+    {
+      "topic_id": "bridge_doc_torres_del_paine",
+      "series": "EXTREME_WEATHER_NATURE",
+      "title": "Why Patagonia Traps Hikers in Savage Storms",
+      "video_id": "oKo0tioc9F4",
+      "duration_seconds": 26.9,
+      "format": "short",
+      "created_at": "2026-12-11T02:48:56.635565+00:00"
     }
   ]
 }

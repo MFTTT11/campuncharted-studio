@@ -1,6 +1,6 @@
 {
   "quota": {
-    "2026-12-10": 450
+    "2026-12-11": 450
   },
   "videos": {
     "KNkAeiRp3so": {
@@ -4374,7 +4374,61 @@
       "comment_posted": true,
       "publish_at": "2026-12-10T16:00:00Z",
       "queued_at": "2026-12-10T00:12:41.725522+00:00"
+    },
+    "oKo0tioc9F4": {
+      "title": "Why Patagonia Traps Hikers in Savage Storms",
+      "description": "Torres del Paine in Chilean Patagonia can experience four extreme seasons in just one afternoon. Would you be prepared if hurricane-force mountain winds destroyed your campsite?\n\nWatch the Full Documentary: Tap the Related Video link on this Short — Why Patagonia's Savage Weather Traps Hikers in Torres del Paine\n\nKey Takeaway: Torres del Paine's sharp Andean geography creates rapid microclimates where Pacific air collides with mountain peaks to produce sudden blizzards and violent wind gusts.\n\nQ: Why is the weather so dangerous in Torres del Paine?\nA: Torres del Paine experiences sudden windstorms and rapid temperature drops because moist Pacific air collides directly with high Andean mountain peaks, creating unpredictable microclimates.\n\nSubscribe to @CampUncharted for real outdoor stories, backcountry safety, and Earth's wildest places.\n\nReferences:\n- https://en.wikipedia.org/wiki/Torres_del_Paine_National_Park\n\n#TorresDelPaine #PatagoniaWeather #PatagoniaHiking #MountainSurvival #Shorts",
+      "cues": [
+        [
+          0.0,
+          3.431,
+          "Patagonia's savage weather can snap your tent poles in seconds."
+        ],
+        [
+          3.471,
+          8.707,
+          "In Torres del Paine, Pacific moisture smashes directly into cold Andean peaks."
+        ],
+        [
+          8.747,
+          12.707,
+          "This unleashes hurricane-force gusts that drop temperatures from sunshine"
+        ],
+        [
+          12.923,
+          14.567,
+          "to freezing snow instantly"
+        ],
+        [
+          14.607,
+          19.738,
+          "Hikers get trapped when sudden katabatic winds flatten flimsy shelters without warning."
+        ],
+        [
+          19.778,
+          24.161,
+          "Always guy-out four extra anchor points using heavy granite rocks before nightfall."
+        ],
+        [
+          24.201,
+          26.863,
+          "Without proper mountain anchoring, you will quickly learn why..."
+        ]
+      ],
+      "done_langs": [
+        "en"
+      ],
+      "localized_langs": [
+        "de",
+        "es",
+        "fr",
+        "tr"
+      ],
+      "pinned_comment": "Would you attempt a multi-day trek in a region where 100 km/h winds drop out of nowhere? Tap the Related Video link below to watch the full documentary: \"Why Patagonia's Savage Weather Traps Hikers in Torres del Paine\"!",
+      "comment_posted": false,
+      "publish_at": "2026-12-11T11:30:00Z",
+      "queued_at": "2026-12-11T02:48:56.641258+00:00"
     }
   },
-  "updated_at": "2026-12-10T20:53:09.303173+00:00"
+  "updated_at": "2026-12-11T02:49:11.635332+00:00"
 }
