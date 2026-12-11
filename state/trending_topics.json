@@ -1,29 +1,28 @@
 {
-  "updated_at": "2026-12-09T18:58:35.795510+00:00",
+  "updated_at": "2026-12-11T21:58:00.517321+00:00",
   "patterns": [
-    "High-urgency gear safety and equipment failure warnings driven by fear of sudden equipment malfunction in remote locations.",
-    "Counter-intuitive camping practices where common conventional wisdom actually causes bodily or gear harm.",
-    "Extreme environment survival mechanics explained through crisp, high-stakes physical laws.",
-    "Hidden geographical and meteorological hazards that can trap or endanger campers within minutes."
+    "High-retention Shorts are capitalizing on counterintuitive gear physics, specifically highlighting common winter sleep system flaws and thermal heat transfer mistakes.",
+    "Audience engagement spikes when demonstrating natural backcountry fire techniques using rainproof materials found directly in harsh wilderness environments.",
+    "Extreme atmospheric phenomena angles (like sudden nocturnal microclimates and katabatic wind traps) drive high viral curiosity among outdoor enthusiasts."
   ],
   "recent_outliers": [
     {
-      "video_id": "h-GBx6y5wzg",
-      "title": "Check This Propane Adapter Before Your Next Camping Trip! 🏕️ #Propane-Adapter #CampingGear #Safety",
-      "channel_title": "Chief Grunto",
-      "channel_subs": 2490,
-      "duration_sec": 106,
-      "views": 113837,
-      "likes": 1749,
-      "comments": 228,
-      "age_days": 1.9,
-      "query": "camping safety",
-      "views_per_day": 59138.1,
-      "outlier_ratio": 45.72,
-      "like_pct": 1.54,
-      "comment_pct": 0.2,
-      "engagement_pct": 2.14,
-      "viral_score": 46.25
+      "video_id": "5SVB6-IBdq0",
+      "title": "They Kept Camping Me… BIG MISTAKE",
+      "channel_title": "Souz2z",
+      "channel_subs": 8450,
+      "duration_sec": 73,
+      "views": 34638,
+      "likes": 726,
+      "comments": 23,
+      "age_days": 21.0,
+      "query": "camping mistakes",
+      "views_per_day": 1652.9,
+      "outlier_ratio": 4.1,
+      "like_pct": 2.1,
+      "comment_pct": 0.066,
+      "engagement_pct": 2.3,
+      "viral_score": 16.68
     }
   ],
   "topics": [
