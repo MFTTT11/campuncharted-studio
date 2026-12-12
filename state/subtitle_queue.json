@@ -1,6 +1,6 @@
 {
   "quota": {
-    "2026-12-11": 450
+    "2026-12-12": 450
   },
   "videos": {
     "KNkAeiRp3so": {
@@ -4428,7 +4428,61 @@
       "comment_posted": true,
       "publish_at": "2026-12-11T11:30:00Z",
       "queued_at": "2026-12-11T02:48:56.641258+00:00"
+    },
+    "Zmra5XK3_-8": {
+      "title": "Why Your Camp Stove Burns Triple Fuel in Wind",
+      "description": "Unprotected backpacking stoves lose massive thermal efficiency to light mountain breezes. Are you wasting half your gas canister every time you cook in the backcountry?\n\nKey Takeaway: Using a flexible aluminum windscreen around a portable camp stove prevents convective heat loss, dramatically reducing boil times and fuel consumption.\n\nQ: How do you protect a camp stove from wind?\nA: To protect a camp stove from wind, position a lightweight aluminum windscreen around the burner base to block drafts and trap convective heat against your pot.\n\nFull Wilderness Documentary (Related Video): Why Patagonia's Savage Weather Traps Hikers in Torres del Paine — tap the Related Video link or visit @CampUncharted\n\nSubscribe to @CampUncharted for real outdoor stories, backcountry safety, and Earth's wildest places.\n\nReferences:\n- https://en.wikipedia.org/wiki/Portable_stove\n- https://en.wikipedia.org/wiki/Heat_transfer\n\n#BackpackingStove #CampStoveHacks #OutdoorSurvival #BushcraftPhysics #Shorts",
+      "cues": [
+        [
+          0.0,
+          3.2,
+          "Your backpacking stove is quietly burning triple your fuel."
+        ],
+        [
+          3.24,
+          7.126,
+          "Just a gentle alpine breeze strips convective heat off your pot."
+        ],
+        [
+          7.166,
+          11.642,
+          "Unshielded flames spread outward, heating cold air instead of water."
+        ],
+        [
+          11.682,
+          14.758,
+          "Placing a simple aluminum wind guard around your burner base..."
+        ],
+        [
+          14.798,
+          18.223,
+          "...traps extreme thermal energy and cuts your boil time in half."
+        ],
+        [
+          18.263,
+          21.406,
+          "You can even craft a makeshift shield using a clean beverage can."
+        ],
+        [
+          21.446,
+          25.428,
+          "Stop wasting precious canister gas on windy mountain ridges because..."
+        ]
+      ],
+      "done_langs": [
+        "en"
+      ],
+      "localized_langs": [
+        "de",
+        "es",
+        "fr",
+        "tr"
+      ],
+      "pinned_comment": "Do you always carry a stove windscreen or do you rely on natural rocks for shelter?",
+      "comment_posted": false,
+      "publish_at": "2026-12-12T11:30:00Z",
+      "queued_at": "2026-12-12T02:41:36.091558+00:00"
     }
   },
-  "updated_at": "2026-12-11T12:13:47.638279+00:00"
+  "updated_at": "2026-12-12T02:43:30.266907+00:00"
 }

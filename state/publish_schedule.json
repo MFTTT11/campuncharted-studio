@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T02:48:56.634047+00:00",
+  "updated_at": "2026-12-12T02:41:36.085519+00:00",
   "slots": [
     {
       "publish_at": "2026-11-23T13:15:00Z",
@@ -147,6 +147,13 @@
       "video_id": "oKo0tioc9F4",
       "title": "Why Patagonia Traps Hikers in Savage Storms",
       "recorded_at": "2026-12-11T02:48:56.634019+00:00"
+    },
+    {
+      "publish_at": "2026-12-12T11:30:00Z",
+      "format": "short",
+      "video_id": "Zmra5XK3_-8",
+      "title": "Why Your Camp Stove Burns Triple Fuel in Wind",
+      "recorded_at": "2026-12-12T02:41:36.085486+00:00"
     }
   ]
 }
