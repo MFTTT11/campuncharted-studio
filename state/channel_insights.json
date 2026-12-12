@@ -1,69 +1,69 @@
 {
   "period": {
-    "start": "2026-11-09",
-    "end": "2026-12-09"
+    "start": "2026-11-10",
+    "end": "2026-12-10"
   },
   "channel_stats": {
-    "subscribers": 35,
-    "total_views": 52143,
-    "video_count": 268
+    "subscribers": 37,
+    "total_views": 53280,
+    "video_count": 269
   },
   "rolling_30d": {
-    "views": 20169,
-    "watch_minutes": 3213.0,
-    "watch_hours": 53.55,
+    "views": 20476,
+    "watch_minutes": 3228.0,
+    "watch_hours": 53.8,
     "avg_view_duration_sec": 19.0,
-    "avg_view_percentage": 65.8,
-    "shorts_avg_avp": 68.3,
-    "documentary_avg_avp": 33.6,
+    "avg_view_percentage": 65.9,
+    "shorts_avg_avp": 62.7,
+    "documentary_avg_avp": 33.4,
     "subscribers_gained": 35,
     "subscribers_lost": 24,
     "net_subscribers": 11,
-    "likes": 196,
-    "comments": 24
+    "likes": 197,
+    "comments": 25
   },
   "format_metrics": {
     "shorts": {
       "count": 44,
-      "views": 19379,
-      "watch_hours": 51.24,
-      "avg_views": 440.4,
-      "avg_avp": 68.3,
-      "avg_avd_sec": 23.7,
+      "views": 19699,
+      "watch_hours": 51.56,
+      "avg_views": 447.7,
+      "avg_avp": 62.7,
+      "avg_avd_sec": 22.6,
       "net_subs": 8
     },
     "documentary": {
       "count": 6,
-      "views": 238,
-      "watch_hours": 0.9,
-      "avg_views": 39.7,
-      "avg_avp": 33.6,
-      "avg_avd_sec": 40.7,
+      "views": 230,
+      "watch_hours": 0.87,
+      "avg_views": 38.3,
+      "avg_avp": 33.4,
+      "avg_avd_sec": 43.0,
       "net_subs": 1
     }
   },
   "series_metrics": {
     "EXTREME_WEATHER_NATURE": {
       "count": 5,
-      "avg_views": 933.2,
+      "avg_views": 934.2,
       "avg_avp": 78.4,
       "net_subs": 2
     },
     "WILD_STAYS": {
       "count": 2,
-      "avg_views": 1193.0,
-      "avg_avp": 99.7,
+      "avg_views": 1195.5,
+      "avg_avp": 99.4,
       "net_subs": 0
     },
     "CAMP_MISTAKES": {
       "count": 6,
-      "avg_views": 1070.3,
+      "avg_views": 1070.2,
       "avg_avp": 67.1,
       "net_subs": 6
     },
     "GEAR_AND_HACKS": {
       "count": 5,
-      "avg_views": 952.6,
+      "avg_views": 955.8,
       "avg_avp": 68.3,
       "net_subs": 0
     },
@@ -75,10 +75,10 @@
     }
   },
   "series_weights": {
-    "CAMP_MISTAKES": 0.266,
-    "WILD_STAYS": 0.2401,
-    "GEAR_AND_HACKS": 0.1659,
-    "EXTREME_WEATHER_NATURE": 0.2279,
+    "CAMP_MISTAKES": 0.2732,
+    "WILD_STAYS": 0.237,
+    "GEAR_AND_HACKS": 0.162,
+    "EXTREME_WEATHER_NATURE": 0.2278,
     "TURKEY_AND_EURASIA_HIDDEN": 0.1
   },
   "top_videos": [
@@ -97,7 +97,7 @@
       "title": "Why Sailors Feared Namibia's Skeleton Coast",
       "format": "short",
       "series": "WILD_STAYS",
-      "views": 1307,
+      "views": 1308,
       "avp": 64.2,
       "avd": 23.0,
       "net_subs": 0
@@ -127,7 +127,7 @@
       "title": "Why Zion's Desert Canyon Can Trap You in Minutes",
       "format": "short",
       "series": "EXTREME_WEATHER_NATURE",
-      "views": 1190,
+      "views": 1194,
       "avp": 112.9,
       "avd": 28.0,
       "net_subs": 0
@@ -157,8 +157,8 @@
       "title": "How to Saw Wood With Paracord in Seconds",
       "format": "short",
       "series": "GEAR_AND_HACKS",
-      "views": 1133,
-      "avp": 58.7,
+      "views": 1138,
+      "avp": 58.6,
       "avd": 12.0,
       "net_subs": 0
     }
@@ -169,27 +169,27 @@
       "title": "The Dolomites: A Factual Documentary",
       "format": "documentary",
       "series": "DOCUMENTARY",
-      "views": 14,
-      "avp": 18.9,
+      "views": 12,
+      "avp": 21.9,
       "published_at": "2026-10-14T16:30:17Z"
-    },
-    {
-      "video_id": "saB8Zs-cZYo",
-      "title": "Mount Olympus: Exploring Greece's Highest Massif | Thessaly and... #Shorts #Camp",
-      "format": "documentary",
-      "series": "DOCUMENTARY",
-      "views": 16,
-      "avp": 43.1,
-      "published_at": "2026-10-03T20:03:22Z"
     },
     {
       "video_id": "UtZcEC_9wVQ",
       "title": "Green River Park: Inside Egypt's Capital Oasis | New... #Shorts #Camp",
       "format": "documentary",
       "series": "DOCUMENTARY",
-      "views": 18,
-      "avp": 50.7,
+      "views": 13,
+      "avp": 47.5,
       "published_at": "2026-10-30T20:03:20Z"
+    },
+    {
+      "video_id": "saB8Zs-cZYo",
+      "title": "Mount Olympus: Exploring Greece's Highest Massif | Thessaly and... #Shorts #Camp",
+      "format": "documentary",
+      "series": "DOCUMENTARY",
+      "views": 13,
+      "avp": 43.1,
+      "published_at": "2026-10-03T20:03:22Z"
     },
     {
       "video_id": "fX9GuxPm6lM",
@@ -205,8 +205,8 @@
       "title": "Konya: Exploring Central Anatolian Plateau History | Konya... #Shorts #Camp",
       "format": "documentary",
       "series": "DOCUMENTARY",
-      "views": 75,
-      "avp": 40.8,
+      "views": 78,
+      "avp": 38.9,
       "published_at": "2026-10-02T10:27:38Z"
     },
     {
@@ -214,8 +214,8 @@
       "title": "Joshua Tree National Park: A Calm Documentary",
       "format": "documentary",
       "series": "DOCUMENTARY",
-      "views": 89,
-      "avp": 9.4,
+      "views": 88,
+      "avp": 10.3,
       "published_at": "2026-09-28T09:30:11Z"
     },
     {
@@ -232,18 +232,27 @@
       "title": "Mount Ararat, Turkey | Eastern Anatolia Region, Turkey: Would You... #Shorts #Camp",
       "format": "short",
       "series": "LEGACY",
-      "views": 12,
+      "views": 11,
       "avp": 47.2,
       "published_at": "2026-09-19T09:02:57Z"
     },
     {
-      "video_id": "VKxUcW8LSnQ",
-      "title": "Daintree, Australia: Ancient World Heritage Rainforest | Far North... #Shorts #Camp",
+      "video_id": "Xhq3X_zZF8A",
+      "title": "Nairobi National Park: Kenya's Urban Wildlife Sanctuary #Shorts #Camp",
+      "format": "short",
+      "series": "LEGACY",
+      "views": 11,
+      "avp": 16.8,
+      "published_at": "2026-10-01T23:39:32Z"
+    },
+    {
+      "video_id": "14iti0JI59U",
+      "title": "Uludag, Turkey: Exploring the Great Mountain Slopes | Bursa... #Shorts #Camp",
       "format": "short",
       "series": "LEGACY",
       "views": 12,
-      "avp": 246.9,
-      "published_at": "2026-11-03T18:51:25Z"
+      "avp": 53.2,
+      "published_at": "2026-10-12T02:03:06Z"
     },
     {
       "video_id": "zg2Y1Zgvd9A",
@@ -255,29 +264,20 @@
       "published_at": "2026-10-05T12:51:08Z"
     },
     {
-      "video_id": "14iti0JI59U",
-      "title": "Uludag, Turkey: Exploring the Great Mountain Slopes | Bursa... #Shorts #Camp",
+      "video_id": "JgrGBJRFwtM",
+      "title": "Gezer: Ancient Foothills and Biblical History | Judaean Mountains... #Shorts #Camp",
       "format": "short",
       "series": "LEGACY",
       "views": 13,
-      "avp": 44.4,
-      "published_at": "2026-10-12T02:03:06Z"
-    },
-    {
-      "video_id": "3ITOLXM9_iQ",
-      "title": "Mountain Zebra National Park: Saving the Cape Herd | Eastern Cape... #Shorts #Camp",
-      "format": "short",
-      "series": "LEGACY",
-      "views": 13,
-      "avp": 22.6,
-      "published_at": "2026-10-14T23:39:36Z"
+      "avp": 67.6,
+      "published_at": "2026-10-26T09:15:32Z"
     }
   ],
-  "summary_guidance": "Last 30d channel performance: 20169 views, 53.5h watch time, 65.8% blended AVP, +11 net subscribers. Split AVP — Shorts: 68.3% (44 vids) | Documentaries: 33.6% (6 vids, 0.9h watch time). Top Shorts series: WILD_STAYS (100% avg AVP, 1193 avg views). Keep Shorts ultra-tight (21-27s, 58-78 words), hit with a <=10-word danger/curiosity hook in Beat 1, deliver a save-worthy survival or gear fix, and end on a seamless loop lead-in with ZERO closing questions. Live YouTube trends: High-retention Shorts are capitalizing on counterintuitive gear physics, specifically highlighting common winter sleep system flaws and thermal heat transfer mistakes. | Audience engagement spikes when demonstrating natural backcountry fire techniques using rainproof materials found directly in harsh wilderness environments.",
+  "summary_guidance": "Last 30d channel performance: 20476 views, 53.8h watch time, 65.9% blended AVP, +11 net subscribers. Split AVP — Shorts: 62.7% (44 vids) | Documentaries: 33.4% (6 vids, 0.9h watch time). Top Shorts series: WILD_STAYS (99% avg AVP, 1196 avg views). Keep Shorts ultra-tight (21-27s, 58-78 words), hit with a <=10-word danger/curiosity hook in Beat 1, deliver a save-worthy survival or gear fix, and end on a seamless loop lead-in with ZERO closing questions. Live YouTube trends: High-retention Shorts are capitalizing on counterintuitive gear physics, specifically highlighting common winter sleep system flaws and thermal heat transfer mistakes. | Audience engagement spikes when demonstrating natural backcountry fire techniques using rainproof materials found directly in harsh wilderness environments.",
   "live_youtube_trends": [
     "High-retention Shorts are capitalizing on counterintuitive gear physics, specifically highlighting common winter sleep system flaws and thermal heat transfer mistakes.",
     "Audience engagement spikes when demonstrating natural backcountry fire techniques using rainproof materials found directly in harsh wilderness environments.",
     "Extreme atmospheric phenomena angles (like sudden nocturnal microclimates and katabatic wind traps) drive high viral curiosity among outdoor enthusiasts."
   ],
-  "updated_at": "2026-12-11T21:58:00.531690+00:00"
+  "updated_at": "2026-12-12T20:43:45.383663+00:00"
 }
