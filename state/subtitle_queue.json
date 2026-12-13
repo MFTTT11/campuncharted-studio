@@ -1,6 +1,6 @@
 {
   "quota": {
-    "2026-12-13": 450
+    "2026-12-13": 900
   },
   "videos": {
     "KNkAeiRp3so": {
@@ -5211,7 +5211,61 @@
       "comment_posted": false,
       "publish_at": "2026-12-13T16:00:00Z",
       "queued_at": "2026-12-13T00:51:37.320733+00:00"
+    },
+    "O9vNmpJPXaw": {
+      "title": "Why Scotland Lets You Camp Anywhere on Skye",
+      "description": "Scotland's Land Reform Act grants outdoor enthusiasts the legal right to wild camp across its breathtaking volcanic terrain. But can your gear withstand the fierce Atlantic winds blowing over the Isle of Skye?\n\nWatch the Full Documentary: Tap the Related Video link on this Short — Why Scotland's Volcanic Isle Hides Europe's Wildest Ridge\n\nKey Takeaway: Scotland's Land Reform Act allows wild camping on non-enclosed land, but Skye's volcanic topography requires setting camp below windward ridges to avoid gale-force Atlantic storms.\n\nQ: Is wild camping legal on the Isle of Skye in Scotland?\nA: Yes, Scotland's Land Reform Act 2003 grants a legal Right to Roam, permitting wild camping on most unenclosed land provided campers follow the Scottish Outdoor Access Code.\n\nSubscribe to @CampUncharted for real outdoor stories, backcountry safety, and Earth's wildest places.\n\nReferences:\n- https://en.wikipedia.org/wiki/Isle_of_Skye\n\n#IsleOfSkye #WildCamping #ScotlandCamping #RightToRoam #Shorts",
+      "cues": [
+        [
+          0.0,
+          2.286,
+          "You can pitch a tent almost anywhere in Scotland,"
+        ],
+        [
+          2.326,
+          5.787,
+          "thanks to ancient Land Reform laws granting full Right to Roam."
+        ],
+        [
+          5.827,
+          10.851,
+          "On Skye, ancient volcanic eruptions carved massive basalt ridges like the Trotternish."
+        ],
+        [
+          10.891,
+          15.627,
+          "Cold Atlantic gales hit these sheer cliffs, creating unpredictable mountain weather."
+        ],
+        [
+          15.667,
+          19.762,
+          "Pitching high on exposed rock can destroy gear during sudden midnight storms."
+        ],
+        [
+          19.802,
+          23.91,
+          "Smart campers stake tents below basalt ridges for natural windbreaks,"
+        ],
+        [
+          23.95,
+          25.236,
+          "leaving you to marvel at why..."
+        ]
+      ],
+      "done_langs": [
+        "en"
+      ],
+      "localized_langs": [
+        "de",
+        "es",
+        "fr",
+        "tr"
+      ],
+      "pinned_comment": "Would you pitch a tent on an exposed volcanic ridge in Skye during gale-force winds? Tap the Related Video link below to watch the full documentary: \"Why Scotland's Volcanic Isle Hides Europe's Wildest Ridge\"!",
+      "comment_posted": false,
+      "publish_at": "2026-12-13T11:30:00Z",
+      "queued_at": "2026-12-13T01:22:32.545772+00:00"
     }
   },
-  "updated_at": "2026-12-13T00:52:06.256389+00:00"
+  "updated_at": "2026-12-13T01:23:19.907562+00:00"
 }

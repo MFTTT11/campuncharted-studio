@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T00:51:37.313467+00:00",
+  "updated_at": "2026-12-13T01:22:32.539330+00:00",
   "slots": [
     {
       "publish_at": "2026-11-23T13:15:00Z",
@@ -161,6 +161,13 @@
       "video_id": "Moa8_6lVtfA",
       "title": "Why Scotland's Volcanic Isle Hides Europe's Wildest Ridge",
       "recorded_at": "2026-12-13T00:51:37.313436+00:00"
+    },
+    {
+      "publish_at": "2026-12-13T11:30:00Z",
+      "format": "short",
+      "video_id": "O9vNmpJPXaw",
+      "title": "Why Scotland Lets You Camp Anywhere on Skye",
+      "recorded_at": "2026-12-13T01:22:32.539304+00:00"
     }
   ]
 }

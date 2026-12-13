@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T00:51:37.316019+00:00",
+  "updated_at": "2026-12-13T01:22:32.540784+00:00",
   "topics": [
     {
       "topic_id": "mistake_cotton_kills_trail",
@@ -252,6 +252,15 @@
       "duration_seconds": 607.0,
       "format": "documentary",
       "created_at": "2026-12-13T00:51:37.316008+00:00"
+    },
+    {
+      "topic_id": "bridge_doc_scottish_highlands_isle_of_skye",
+      "series": "EXTREME_WEATHER_NATURE",
+      "title": "Why Scotland Lets You Camp Anywhere on Skye",
+      "video_id": "O9vNmpJPXaw",
+      "duration_seconds": 25.3,
+      "format": "short",
+      "created_at": "2026-12-13T01:22:32.540775+00:00"
     }
   ]
 }
