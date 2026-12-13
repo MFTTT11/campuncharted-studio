@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T02:41:36.085519+00:00",
+  "updated_at": "2026-12-13T00:51:37.313467+00:00",
   "slots": [
     {
       "publish_at": "2026-11-23T13:15:00Z",
@@ -154,6 +154,13 @@
       "video_id": "Zmra5XK3_-8",
       "title": "Why Your Camp Stove Burns Triple Fuel in Wind",
       "recorded_at": "2026-12-12T02:41:36.085486+00:00"
+    },
+    {
+      "publish_at": "2026-12-13T16:00:00Z",
+      "format": "documentary",
+      "video_id": "Moa8_6lVtfA",
+      "title": "Why Scotland's Volcanic Isle Hides Europe's Wildest Ridge",
+      "recorded_at": "2026-12-13T00:51:37.313436+00:00"
     }
   ]
 }
