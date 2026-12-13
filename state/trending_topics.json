@@ -1,28 +1,28 @@
 {
-  "updated_at": "2026-12-11T21:58:00.517321+00:00",
+  "updated_at": "2026-12-13T19:56:02.104720+00:00",
   "patterns": [
-    "High-retention Shorts are capitalizing on counterintuitive gear physics, specifically highlighting common winter sleep system flaws and thermal heat transfer mistakes.",
-    "Audience engagement spikes when demonstrating natural backcountry fire techniques using rainproof materials found directly in harsh wilderness environments.",
-    "Extreme atmospheric phenomena angles (like sudden nocturnal microclimates and katabatic wind traps) drive high viral curiosity among outdoor enthusiasts."
+    "Sub-Zero Thermal & Microclimate Traps: Viewers respond heavily to visual breakdowns of how subtle gear setups inadvertently cause rapid heat loss or moisture trapping in cold environments.",
+    "Counter-Intuitive Bushcraft Thermodynamics: High virality around fire and shelter physics that challenge conventional wisdom during rain or extreme wind.",
+    "Microclimate & Terrain Hazard Science: Outdoor Shorts highlighting high-velocity localized weather events, such as katabatic winds in valleys, achieve high retention due to real-world stakes."
   ],
   "recent_outliers": [
     {
-      "video_id": "5SVB6-IBdq0",
-      "title": "They Kept Camping Me… BIG MISTAKE",
-      "channel_title": "Souz2z",
-      "channel_subs": 8450,
-      "duration_sec": 73,
-      "views": 34638,
-      "likes": 726,
-      "comments": 23,
-      "age_days": 21.0,
-      "query": "camping mistakes",
-      "views_per_day": 1652.9,
-      "outlier_ratio": 4.1,
-      "like_pct": 2.1,
-      "comment_pct": 0.066,
-      "engagement_pct": 2.3,
-      "viral_score": 16.68
+      "video_id": "UI7C8UrVVvs",
+      "title": "WINTER LIVING IN AN RV🚐🌨️ #rvlife #rvliving #vanlife #wintercamping #snow",
+      "channel_title": "Madison and Tyler White",
+      "channel_subs": 105000,
+      "duration_sec": 21,
+      "views": 20461,
+      "likes": 600,
+      "comments": 14,
+      "age_days": 12.1,
+      "query": "winter camping tips",
+      "views_per_day": 1695.1,
+      "outlier_ratio": 0.19,
+      "like_pct": 2.93,
+      "comment_pct": 0.068,
+      "engagement_pct": 3.14,
+      "viral_score": 5.7
     }
   ],
   "topics": [
@@ -298,27 +298,6 @@
       "category_id": "27",
       "inspired_by_pattern": "Overcoming extreme physical hazards in nature with smart mechanical advantage.",
       "discovered_at": "2026-11-28T14:14:56.215721+00:00"
-    },
-    {
-      "topic_id": "trend_aluminum_can_windbreak",
-      "series": "CAMP_MISTAKES",
-      "subject": "The explosive fuel-wasting mistake of positioning a backpacking stove without a proper circular aluminum wind baffle in open alpine drafts.",
-      "angle_hook": "Why your camp stove is burning triple the fuel it should and how a cut beverage can completely alters your boil time.",
-      "wiki_titles": [
-        "Portable_stove",
-        "Heat_transfer"
-      ],
-      "visual_queries": [
-        "camping stove flame flickering wind",
-        "boiling water pot outdoors",
-        "mountain peak windy weather",
-        "cutting aluminum can closeup"
-      ],
-      "location_name": "",
-      "mood": "ALPINE_WIND",
-      "category_id": "27",
-      "inspired_by_pattern": "Capitalizes on high-retention camper pain points caused by simple equipment setup oversights.",
-      "discovered_at": "2026-11-29T14:16:33.354014+00:00"
     },
     {
       "topic_id": "trend_isotak_boot_waterproofing",

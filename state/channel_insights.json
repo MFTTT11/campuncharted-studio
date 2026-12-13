@@ -1,21 +1,21 @@
 {
   "period": {
-    "start": "2026-11-10",
-    "end": "2026-12-10"
+    "start": "2026-11-11",
+    "end": "2026-12-11"
   },
   "channel_stats": {
-    "subscribers": 37,
-    "total_views": 53280,
-    "video_count": 269
+    "subscribers": 35,
+    "total_views": 54533,
+    "video_count": 271
   },
   "rolling_30d": {
-    "views": 20476,
-    "watch_minutes": 3228.0,
-    "watch_hours": 53.8,
+    "views": 20437,
+    "watch_minutes": 3226.0,
+    "watch_hours": 53.77,
     "avg_view_duration_sec": 19.0,
-    "avg_view_percentage": 65.9,
-    "shorts_avg_avp": 62.7,
-    "documentary_avg_avp": 33.4,
+    "avg_view_percentage": 66.0,
+    "shorts_avg_avp": 63.7,
+    "documentary_avg_avp": 28.7,
     "subscribers_gained": 35,
     "subscribers_lost": 24,
     "net_subscribers": 11,
@@ -24,28 +24,28 @@
   },
   "format_metrics": {
     "shorts": {
-      "count": 44,
-      "views": 19699,
-      "watch_hours": 51.56,
-      "avg_views": 447.7,
-      "avg_avp": 62.7,
-      "avg_avd_sec": 22.6,
+      "count": 43,
+      "views": 19680,
+      "watch_hours": 51.54,
+      "avg_views": 457.7,
+      "avg_avp": 63.7,
+      "avg_avd_sec": 22.9,
       "net_subs": 8
     },
     "documentary": {
-      "count": 6,
-      "views": 230,
-      "watch_hours": 0.87,
-      "avg_views": 38.3,
-      "avg_avp": 33.4,
-      "avg_avd_sec": 43.0,
+      "count": 7,
+      "views": 241,
+      "watch_hours": 0.88,
+      "avg_views": 34.4,
+      "avg_avp": 28.7,
+      "avg_avd_sec": 37.3,
       "net_subs": 1
     }
   },
   "series_metrics": {
     "EXTREME_WEATHER_NATURE": {
       "count": 5,
-      "avg_views": 934.2,
+      "avg_views": 934.4,
       "avg_avp": 78.4,
       "net_subs": 2
     },
@@ -57,7 +57,7 @@
     },
     "CAMP_MISTAKES": {
       "count": 6,
-      "avg_views": 1070.2,
+      "avg_views": 1069.3,
       "avg_avp": 67.1,
       "net_subs": 6
     },
@@ -75,10 +75,10 @@
     }
   },
   "series_weights": {
-    "CAMP_MISTAKES": 0.2732,
-    "WILD_STAYS": 0.237,
-    "GEAR_AND_HACKS": 0.162,
-    "EXTREME_WEATHER_NATURE": 0.2278,
+    "CAMP_MISTAKES": 0.2782,
+    "WILD_STAYS": 0.2348,
+    "GEAR_AND_HACKS": 0.1593,
+    "EXTREME_WEATHER_NATURE": 0.2277,
     "TURKEY_AND_EURASIA_HIDDEN": 0.1
   },
   "top_videos": [
@@ -127,7 +127,7 @@
       "title": "Why Zion's Desert Canyon Can Trap You in Minutes",
       "format": "short",
       "series": "EXTREME_WEATHER_NATURE",
-      "views": 1194,
+      "views": 1195,
       "avp": 112.9,
       "avd": 28.0,
       "net_subs": 0
@@ -164,6 +164,15 @@
     }
   ],
   "underperforming_videos": [
+    {
+      "video_id": "lU84VAdD12U",
+      "title": "Why Zion's Desert River Carved 2,000-Foot Vertical Walls",
+      "format": "documentary",
+      "series": "DOCUMENTARY",
+      "views": 11,
+      "avp": 0.5,
+      "published_at": "2026-12-03T16:00:15Z"
+    },
     {
       "video_id": "wNERNF4pEf0",
       "title": "The Dolomites: A Factual Documentary",
@@ -237,15 +246,6 @@
       "published_at": "2026-09-19T09:02:57Z"
     },
     {
-      "video_id": "Xhq3X_zZF8A",
-      "title": "Nairobi National Park: Kenya's Urban Wildlife Sanctuary #Shorts #Camp",
-      "format": "short",
-      "series": "LEGACY",
-      "views": 11,
-      "avp": 16.8,
-      "published_at": "2026-10-01T23:39:32Z"
-    },
-    {
       "video_id": "14iti0JI59U",
       "title": "Uludag, Turkey: Exploring the Great Mountain Slopes | Bursa... #Shorts #Camp",
       "format": "short",
@@ -273,11 +273,11 @@
       "published_at": "2026-10-26T09:15:32Z"
     }
   ],
-  "summary_guidance": "Last 30d channel performance: 20476 views, 53.8h watch time, 65.9% blended AVP, +11 net subscribers. Split AVP — Shorts: 62.7% (44 vids) | Documentaries: 33.4% (6 vids, 0.9h watch time). Top Shorts series: WILD_STAYS (99% avg AVP, 1196 avg views). Keep Shorts ultra-tight (21-27s, 58-78 words), hit with a <=10-word danger/curiosity hook in Beat 1, deliver a save-worthy survival or gear fix, and end on a seamless loop lead-in with ZERO closing questions. Live YouTube trends: High-retention Shorts are capitalizing on counterintuitive gear physics, specifically highlighting common winter sleep system flaws and thermal heat transfer mistakes. | Audience engagement spikes when demonstrating natural backcountry fire techniques using rainproof materials found directly in harsh wilderness environments.",
+  "summary_guidance": "Last 30d channel performance: 20437 views, 53.8h watch time, 66.0% blended AVP, +11 net subscribers. Split AVP — Shorts: 63.7% (43 vids) | Documentaries: 28.7% (7 vids, 0.9h watch time). Top Shorts series: WILD_STAYS (99% avg AVP, 1196 avg views). Keep Shorts ultra-tight (21-27s, 58-78 words), hit with a <=10-word danger/curiosity hook in Beat 1, deliver a save-worthy survival or gear fix, and end on a seamless loop lead-in with ZERO closing questions. Live YouTube trends: Sub-Zero Thermal & Microclimate Traps: Viewers respond heavily to visual breakdowns of how subtle gear setups inadvertently cause rapid heat loss or moisture trapping in cold environments. | Counter-Intuitive Bushcraft Thermodynamics: High virality around fire and shelter physics that challenge conventional wisdom during rain or extreme wind.",
   "live_youtube_trends": [
-    "High-retention Shorts are capitalizing on counterintuitive gear physics, specifically highlighting common winter sleep system flaws and thermal heat transfer mistakes.",
-    "Audience engagement spikes when demonstrating natural backcountry fire techniques using rainproof materials found directly in harsh wilderness environments.",
-    "Extreme atmospheric phenomena angles (like sudden nocturnal microclimates and katabatic wind traps) drive high viral curiosity among outdoor enthusiasts."
+    "Sub-Zero Thermal & Microclimate Traps: Viewers respond heavily to visual breakdowns of how subtle gear setups inadvertently cause rapid heat loss or moisture trapping in cold environments.",
+    "Counter-Intuitive Bushcraft Thermodynamics: High virality around fire and shelter physics that challenge conventional wisdom during rain or extreme wind.",
+    "Microclimate & Terrain Hazard Science: Outdoor Shorts highlighting high-velocity localized weather events, such as katabatic winds in valleys, achieve high retention due to real-world stakes."
   ],
-  "updated_at": "2026-12-12T20:43:45.383663+00:00"
+  "updated_at": "2026-12-13T19:56:02.113076+00:00"
 }
