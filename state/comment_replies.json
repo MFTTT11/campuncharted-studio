@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-01T12:00:57.170153+00:00",
+  "updated_at": "2026-12-13T22:05:57.246992+00:00",
   "quota": {
-    "2026-12-01": 50
+    "2026-12-13": 0
   },
   "processed": {
     "UgySm9RWfxiTyDUu0Wh4AaABAg": {
@@ -80,6 +80,12 @@
       "sentiment": "story_or_debate",
       "reply": "That's certainly the ultimate gut check! I'd definitely prefer to avoid Giardia if I have charcoal handy though. Ever gotten sick from trail water? 🌲",
       "at": "2026-12-01T12:00:57.170153+00:00"
+    },
+    "Ugy0UO9aBA8OIeqJ68V4AaABAg": {
+      "video_id": "O9vNmpJPXaw",
+      "status": "SKIPPED",
+      "sentiment": "spam_or_toxic",
+      "at": "2026-12-13T22:05:57.246992+00:00"
     }
   }
 }
