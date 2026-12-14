@@ -232,7 +232,18 @@
       "shorts_avp_30d": 63.7,
       "doc_avp_30d": 28.7,
       "net_subs_30d": 11
+    },
+    {
+      "date": "2026-12-14",
+      "subscribers": 35,
+      "total_views": 55571,
+      "views_30d": 22731,
+      "watch_hours_30d": 58.35,
+      "avp_30d": 65.5,
+      "shorts_avp_30d": 63.2,
+      "doc_avp_30d": 28.4,
+      "net_subs_30d": 10
     }
   ],
-  "updated_at": "2026-12-13T19:55:38.360233+00:00"
+  "updated_at": "2026-12-14T22:37:42.020025+00:00"
 }

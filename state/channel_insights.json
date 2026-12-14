@@ -1,70 +1,70 @@
 {
   "period": {
-    "start": "2026-11-11",
-    "end": "2026-12-11"
+    "start": "2026-11-12",
+    "end": "2026-12-12"
   },
   "channel_stats": {
     "subscribers": 35,
-    "total_views": 54533,
-    "video_count": 271
+    "total_views": 55571,
+    "video_count": 272
   },
   "rolling_30d": {
-    "views": 20437,
-    "watch_minutes": 3226.0,
-    "watch_hours": 53.77,
+    "views": 22731,
+    "watch_minutes": 3501.0,
+    "watch_hours": 58.35,
     "avg_view_duration_sec": 19.0,
-    "avg_view_percentage": 66.0,
-    "shorts_avg_avp": 63.7,
-    "documentary_avg_avp": 28.7,
-    "subscribers_gained": 35,
-    "subscribers_lost": 24,
-    "net_subscribers": 11,
-    "likes": 197,
-    "comments": 25
+    "avg_view_percentage": 65.5,
+    "shorts_avg_avp": 63.2,
+    "documentary_avg_avp": 28.4,
+    "subscribers_gained": 36,
+    "subscribers_lost": 26,
+    "net_subscribers": 10,
+    "likes": 213,
+    "comments": 26
   },
   "format_metrics": {
     "shorts": {
-      "count": 43,
-      "views": 19680,
-      "watch_hours": 51.54,
-      "avg_views": 457.7,
-      "avg_avp": 63.7,
-      "avg_avd_sec": 22.9,
-      "net_subs": 8
+      "count": 44,
+      "views": 21946,
+      "watch_hours": 55.97,
+      "avg_views": 498.8,
+      "avg_avp": 63.2,
+      "avg_avd_sec": 22.8,
+      "net_subs": 9
     },
     "documentary": {
-      "count": 7,
-      "views": 241,
-      "watch_hours": 0.88,
-      "avg_views": 34.4,
-      "avg_avp": 28.7,
-      "avg_avd_sec": 37.3,
-      "net_subs": 1
+      "count": 6,
+      "views": 236,
+      "watch_hours": 0.71,
+      "avg_views": 39.3,
+      "avg_avp": 28.4,
+      "avg_avd_sec": 26.2,
+      "net_subs": 0
     }
   },
   "series_metrics": {
     "EXTREME_WEATHER_NATURE": {
-      "count": 5,
-      "avg_views": 934.4,
-      "avg_avp": 78.4,
+      "count": 6,
+      "avg_views": 937.8,
+      "avg_avp": 72.8,
       "net_subs": 2
     },
     "WILD_STAYS": {
       "count": 2,
-      "avg_views": 1195.5,
-      "avg_avp": 99.4,
+      "avg_views": 1200.5,
+      "avg_avp": 99.2,
       "net_subs": 0
     },
     "CAMP_MISTAKES": {
-      "count": 6,
-      "avg_views": 1069.3,
-      "avg_avp": 67.1,
-      "net_subs": 6
+      "count": 7,
+      "avg_views": 1064.0,
+      "avg_avp": 67.8,
+      "net_subs": 7
     },
     "GEAR_AND_HACKS": {
       "count": 5,
-      "avg_views": 955.8,
-      "avg_avp": 68.3,
+      "avg_views": 957.8,
+      "avg_avp": 68.4,
       "net_subs": 0
     },
     "TURKEY_AND_EURASIA_HIDDEN": {
@@ -75,10 +75,10 @@
     }
   },
   "series_weights": {
-    "CAMP_MISTAKES": 0.2782,
-    "WILD_STAYS": 0.2348,
-    "GEAR_AND_HACKS": 0.1593,
-    "EXTREME_WEATHER_NATURE": 0.2277,
+    "CAMP_MISTAKES": 0.287,
+    "WILD_STAYS": 0.233,
+    "GEAR_AND_HACKS": 0.1574,
+    "EXTREME_WEATHER_NATURE": 0.2226,
     "TURKEY_AND_EURASIA_HIDDEN": 0.1
   },
   "top_videos": [
@@ -97,7 +97,7 @@
       "title": "Why Sailors Feared Namibia's Skeleton Coast",
       "format": "short",
       "series": "WILD_STAYS",
-      "views": 1308,
+      "views": 1312,
       "avp": 64.2,
       "avd": 23.0,
       "net_subs": 0
@@ -127,8 +127,8 @@
       "title": "Why Zion's Desert Canyon Can Trap You in Minutes",
       "format": "short",
       "series": "EXTREME_WEATHER_NATURE",
-      "views": 1195,
-      "avp": 112.9,
+      "views": 1204,
+      "avp": 112.5,
       "avd": 28.0,
       "net_subs": 0
     },
@@ -147,8 +147,8 @@
       "title": "Why Survivalists Pack Charcoal in Emergency Water Kits",
       "format": "short",
       "series": "GEAR_AND_HACKS",
-      "views": 1149,
-      "avp": 71.9,
+      "views": 1152,
+      "avp": 72.0,
       "avd": 20.0,
       "net_subs": 0
     },
@@ -165,39 +165,30 @@
   ],
   "underperforming_videos": [
     {
-      "video_id": "lU84VAdD12U",
-      "title": "Why Zion's Desert River Carved 2,000-Foot Vertical Walls",
-      "format": "documentary",
-      "series": "DOCUMENTARY",
-      "views": 11,
-      "avp": 0.5,
-      "published_at": "2026-12-03T16:00:15Z"
-    },
-    {
-      "video_id": "wNERNF4pEf0",
-      "title": "The Dolomites: A Factual Documentary",
-      "format": "documentary",
-      "series": "DOCUMENTARY",
-      "views": 12,
-      "avp": 21.9,
-      "published_at": "2026-10-14T16:30:17Z"
-    },
-    {
       "video_id": "UtZcEC_9wVQ",
       "title": "Green River Park: Inside Egypt's Capital Oasis | New... #Shorts #Camp",
       "format": "documentary",
       "series": "DOCUMENTARY",
-      "views": 13,
-      "avp": 47.5,
+      "views": 12,
+      "avp": 45.2,
       "published_at": "2026-10-30T20:03:20Z"
+    },
+    {
+      "video_id": "lU84VAdD12U",
+      "title": "Why Zion's Desert River Carved 2,000-Foot Vertical Walls",
+      "format": "documentary",
+      "series": "DOCUMENTARY",
+      "views": 14,
+      "avp": 0.5,
+      "published_at": "2026-12-03T16:00:15Z"
     },
     {
       "video_id": "saB8Zs-cZYo",
       "title": "Mount Olympus: Exploring Greece's Highest Massif | Thessaly and... #Shorts #Camp",
       "format": "documentary",
       "series": "DOCUMENTARY",
-      "views": 13,
-      "avp": 43.1,
+      "views": 14,
+      "avp": 36.1,
       "published_at": "2026-10-03T20:03:22Z"
     },
     {
@@ -214,8 +205,8 @@
       "title": "Konya: Exploring Central Anatolian Plateau History | Konya... #Shorts #Camp",
       "format": "documentary",
       "series": "DOCUMENTARY",
-      "views": 78,
-      "avp": 38.9,
+      "views": 80,
+      "avp": 39.7,
       "published_at": "2026-10-02T10:27:38Z"
     },
     {
@@ -223,61 +214,70 @@
       "title": "Joshua Tree National Park: A Calm Documentary",
       "format": "documentary",
       "series": "DOCUMENTARY",
-      "views": 88,
+      "views": 90,
       "avp": 10.3,
       "published_at": "2026-09-28T09:30:11Z"
     },
     {
-      "video_id": "8jp-DCBwxuo",
-      "title": "Zermatt: Inside the Car-Free Alpine Town | Valais, Switzerland #Shorts #Camp",
-      "format": "short",
-      "series": "LEGACY",
-      "views": 11,
-      "avp": 27.5,
-      "published_at": "2026-10-11T05:39:28Z"
-    },
-    {
-      "video_id": "FxvLgRCQCxE",
-      "title": "Mount Ararat, Turkey | Eastern Anatolia Region, Turkey: Would You... #Shorts #Camp",
-      "format": "short",
-      "series": "LEGACY",
-      "views": 11,
-      "avp": 47.2,
-      "published_at": "2026-09-19T09:02:57Z"
-    },
-    {
-      "video_id": "14iti0JI59U",
-      "title": "Uludag, Turkey: Exploring the Great Mountain Slopes | Bursa... #Shorts #Camp",
+      "video_id": "HIN2-G1VSwk",
+      "title": "Hasan Mountain, Aksaray, Turkey | Central Anatolia Region, Turkey... #Shorts #Camp",
       "format": "short",
       "series": "LEGACY",
       "views": 12,
-      "avp": 53.2,
-      "published_at": "2026-10-12T02:03:06Z"
+      "avp": 25.2,
+      "published_at": "2026-09-22T16:54:03Z"
+    },
+    {
+      "video_id": "f0QWb0G5_ek",
+      "title": "Bursa: Exploring the Green City of the Ottoman Empire | Bursa... #Shorts #Camp",
+      "format": "short",
+      "series": "LEGACY",
+      "views": 12,
+      "avp": 40.7,
+      "published_at": "2026-10-11T06:51:18Z"
+    },
+    {
+      "video_id": "g3WcC1f7hEU",
+      "title": "Etosha National Park: Exploring the Great White Place | Kunene... #Shorts #Camp",
+      "format": "short",
+      "series": "LEGACY",
+      "views": 12,
+      "avp": 37.9,
+      "published_at": "2026-10-11T09:15:18Z"
+    },
+    {
+      "video_id": "3ITOLXM9_iQ",
+      "title": "Mountain Zebra National Park: Saving the Cape Herd | Eastern Cape... #Shorts #Camp",
+      "format": "short",
+      "series": "LEGACY",
+      "views": 13,
+      "avp": 22.6,
+      "published_at": "2026-10-14T23:39:36Z"
+    },
+    {
+      "video_id": "pn99IF0L8MQ",
+      "title": "Hardangervidda, Norway: Europe's Largest Alpine Plateau |... #Shorts #Camp",
+      "format": "short",
+      "series": "LEGACY",
+      "views": 13,
+      "avp": 27.7,
+      "published_at": "2026-10-17T18:51:18Z"
     },
     {
       "video_id": "zg2Y1Zgvd9A",
       "title": "High Tatras: Exploring Slovakia's Alpine Mountain Range | Prešov... #Shorts #Camp",
       "format": "short",
       "series": "LEGACY",
-      "views": 12,
+      "views": 13,
       "avp": 19.3,
       "published_at": "2026-10-05T12:51:08Z"
-    },
-    {
-      "video_id": "JgrGBJRFwtM",
-      "title": "Gezer: Ancient Foothills and Biblical History | Judaean Mountains... #Shorts #Camp",
-      "format": "short",
-      "series": "LEGACY",
-      "views": 13,
-      "avp": 67.6,
-      "published_at": "2026-10-26T09:15:32Z"
     }
   ],
-  "summary_guidance": "Last 30d channel performance: 20437 views, 53.8h watch time, 66.0% blended AVP, +11 net subscribers. Split AVP — Shorts: 63.7% (43 vids) | Documentaries: 28.7% (7 vids, 0.9h watch time). Top Shorts series: WILD_STAYS (99% avg AVP, 1196 avg views). Keep Shorts ultra-tight (21-27s, 58-78 words), hit with a <=10-word danger/curiosity hook in Beat 1, deliver a save-worthy survival or gear fix, and end on a seamless loop lead-in with ZERO closing questions. Live YouTube trends: Sub-Zero Thermal & Microclimate Traps: Viewers respond heavily to visual breakdowns of how subtle gear setups inadvertently cause rapid heat loss or moisture trapping in cold environments. | Counter-Intuitive Bushcraft Thermodynamics: High virality around fire and shelter physics that challenge conventional wisdom during rain or extreme wind.",
+  "summary_guidance": "Last 30d channel performance: 22731 views, 58.4h watch time, 65.5% blended AVP, +10 net subscribers. Split AVP — Shorts: 63.2% (44 vids) | Documentaries: 28.4% (6 vids, 0.7h watch time). Top Shorts series: WILD_STAYS (99% avg AVP, 1200 avg views). Keep Shorts ultra-tight (21-27s, 58-78 words), hit with a <=10-word danger/curiosity hook in Beat 1, deliver a save-worthy survival or gear fix, and end on a seamless loop lead-in with ZERO closing questions. Live YouTube trends: Solo safety and overnight vulnerability: High curiosity around nighttime security hazards, camp placement rules, and pitch-black emergency risks. | Invisible physics failures: Heavy engagement with videos showing how subtle atmospheric cold-air drains or moisture traps ruin camp warmth overnight.",
   "live_youtube_trends": [
-    "Sub-Zero Thermal & Microclimate Traps: Viewers respond heavily to visual breakdowns of how subtle gear setups inadvertently cause rapid heat loss or moisture trapping in cold environments.",
-    "Counter-Intuitive Bushcraft Thermodynamics: High virality around fire and shelter physics that challenge conventional wisdom during rain or extreme wind.",
-    "Microclimate & Terrain Hazard Science: Outdoor Shorts highlighting high-velocity localized weather events, such as katabatic winds in valleys, achieve high retention due to real-world stakes."
+    "Solo safety and overnight vulnerability: High curiosity around nighttime security hazards, camp placement rules, and pitch-black emergency risks.",
+    "Invisible physics failures: Heavy engagement with videos showing how subtle atmospheric cold-air drains or moisture traps ruin camp warmth overnight.",
+    "Real-world wilderness hacks vs gimmicks: Viewers respond strongly to verified primitive bushcraft mechanics utilizing natural forest materials during wet conditions."
   ],
-  "updated_at": "2026-12-13T19:56:02.113076+00:00"
+  "updated_at": "2026-12-14T22:38:05.152274+00:00"
 }

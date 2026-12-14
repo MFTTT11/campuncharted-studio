@@ -1,28 +1,28 @@
 {
-  "updated_at": "2026-12-13T19:56:02.104720+00:00",
+  "updated_at": "2026-12-14T22:38:04.656749+00:00",
   "patterns": [
-    "Sub-Zero Thermal & Microclimate Traps: Viewers respond heavily to visual breakdowns of how subtle gear setups inadvertently cause rapid heat loss or moisture trapping in cold environments.",
-    "Counter-Intuitive Bushcraft Thermodynamics: High virality around fire and shelter physics that challenge conventional wisdom during rain or extreme wind.",
-    "Microclimate & Terrain Hazard Science: Outdoor Shorts highlighting high-velocity localized weather events, such as katabatic winds in valleys, achieve high retention due to real-world stakes."
+    "Solo safety and overnight vulnerability: High curiosity around nighttime security hazards, camp placement rules, and pitch-black emergency risks.",
+    "Invisible physics failures: Heavy engagement with videos showing how subtle atmospheric cold-air drains or moisture traps ruin camp warmth overnight.",
+    "Real-world wilderness hacks vs gimmicks: Viewers respond strongly to verified primitive bushcraft mechanics utilizing natural forest materials during wet conditions."
   ],
   "recent_outliers": [
     {
-      "video_id": "UI7C8UrVVvs",
-      "title": "WINTER LIVING IN AN RV🚐🌨️ #rvlife #rvliving #vanlife #wintercamping #snow",
-      "channel_title": "Madison and Tyler White",
-      "channel_subs": 105000,
-      "duration_sec": 21,
-      "views": 20461,
-      "likes": 600,
-      "comments": 14,
-      "age_days": 12.1,
-      "query": "winter camping tips",
-      "views_per_day": 1695.1,
-      "outlier_ratio": 0.19,
-      "like_pct": 2.93,
-      "comment_pct": 0.068,
-      "engagement_pct": 3.14,
-      "viral_score": 5.7
+      "video_id": "zQ3oqNsmmUE",
+      "title": "💖🩰🏡🚐💗🎀 Solo G318 Road Trip: Is Sleeping at a Service Area Safe? #rvlife #camping #outdoors #vanlife",
+      "channel_title": "Zero Just",
+      "channel_subs": 229000,
+      "duration_sec": 81,
+      "views": 14578,
+      "likes": 302,
+      "comments": 8,
+      "age_days": 3.7,
+      "query": "camping safety",
+      "views_per_day": 3954.6,
+      "outlier_ratio": 0.06,
+      "like_pct": 2.07,
+      "comment_pct": 0.055,
+      "engagement_pct": 2.24,
+      "viral_score": 5.26
     }
   ],
   "topics": [
@@ -468,27 +468,6 @@
       "discovered_at": "2026-12-06T14:25:20.531407+00:00"
     },
     {
-      "topic_id": "trend_kahramanmaras_plateau_camps",
-      "series": "WILD_STAYS",
-      "subject": "High-altitude winter backcountry survival setups across the Taurus Mountain plateaus",
-      "angle_hook": "High on the frozen plateaus of the Taurus Mountains, extreme alpine winds test whether four-season shelters can survive the open winter expanse.",
-      "wiki_titles": [
-        "Taurus_Mountains",
-        "Anatolian_Plateau"
-      ],
-      "visual_queries": [
-        "snowy mountain plateau camping",
-        "winter expedition tent storm",
-        "epic snow mountain sunrise",
-        "frozen mountain landscape wilderness"
-      ],
-      "location_name": "Taurus Mountains",
-      "mood": "EPIC_DISCOVERY",
-      "category_id": "19",
-      "inspired_by_pattern": "High-stakes wild stay setups in harsh high-altitude winter environments.",
-      "discovered_at": "2026-12-08T16:46:53.495407+00:00"
-    },
-    {
       "topic_id": "trend_sub_zero_boot_freezing_mistake",
       "series": "WILD_STAYS",
       "subject": "Leaving hiking boots outside freezing tents causing moisture inside the leather to solidify solid rock",
@@ -507,6 +486,27 @@
       "category_id": "19",
       "inspired_by_pattern": "Highlighting severe everyday camping comfort and safety oversights with immediate stakes.",
       "discovered_at": "2026-12-09T18:58:35.795510+00:00"
+    },
+    {
+      "topic_id": "trend_fjords_norway_wild_camping",
+      "series": "WILD_STAYS",
+      "subject": "Allemannsretten and cliffside camping safety in Norwegian Fjords",
+      "angle_hook": "Norway's ancient wilderness law lets you pitch a tent on cliff edges 2,000 feet above the fjords, but night mist makes rocky exits lethal.",
+      "wiki_titles": [
+        "Freedom_to_roam",
+        "Nærøyfjord"
+      ],
+      "visual_queries": [
+        "norway fjord camping tent",
+        "cliffside tent view",
+        "norwegian fjords mist",
+        "alpine fjord hiking"
+      ],
+      "location_name": "Nærøyfjord, Norway",
+      "mood": "EPIC_DISCOVERY",
+      "category_id": "19",
+      "inspired_by_pattern": "High-risk, breathtaking wild-camping locations combining extreme scenery with genuine physical danger.",
+      "discovered_at": "2026-12-14T22:38:04.656749+00:00"
     }
   ]
 }
