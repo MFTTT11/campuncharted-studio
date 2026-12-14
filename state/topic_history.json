@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T01:22:32.540784+00:00",
+  "updated_at": "2026-12-14T01:10:22.870714+00:00",
   "topics": [
     {
       "topic_id": "mistake_cotton_kills_trail",
@@ -261,6 +261,15 @@
       "duration_seconds": 25.3,
       "format": "short",
       "created_at": "2026-12-13T01:22:32.540775+00:00"
+    },
+    {
+      "topic_id": "trend_kahramanmaras_plateau_camps",
+      "series": "WILD_STAYS",
+      "title": "Why Alpine Tents Fail on Frozen Mountain Plateaus",
+      "video_id": "_lE3r_k9DtU",
+      "duration_seconds": 26.7,
+      "format": "short",
+      "created_at": "2026-12-14T01:10:22.870700+00:00"
     }
   ]
 }

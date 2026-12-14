@@ -1,6 +1,6 @@
 {
   "quota": {
-    "2026-12-13": 900
+    "2026-12-14": 450
   },
   "videos": {
     "KNkAeiRp3so": {
@@ -5265,7 +5265,61 @@
       "comment_posted": true,
       "publish_at": "2026-12-13T11:30:00Z",
       "queued_at": "2026-12-13T01:22:32.545772+00:00"
+    },
+    "_lE3r_k9DtU": {
+      "title": "Why Alpine Tents Fail on Frozen Mountain Plateaus",
+      "description": "High on the Taurus Mountain plateaus, extreme alpine winds can instantly destroy improper shelter setups. Are your winter backcountry skills strong enough to survive sub-zero ridge blasts?\n\nKey Takeaway: To prevent alpine tent failure in severe plateau winds, construct a dense upwind snow wall and anchor guy lines using buried deadman stakes while keeping high vents open to eliminate internal condensation.\n\nQ: How do you secure a tent on high alpine snow plateaus?\nA: Use buried deadman anchors such as snow stakes or skis packed horizontally into dense snow, and construct a sloped windward snow wall to deflect high-velocity gale gusts.\n\nFull Wilderness Documentary (Related Video): Why Scotland's Volcanic Isle Hides Europe's Wildest Ridge — tap the Related Video link or visit @CampUncharted\n\nSubscribe to @CampUncharted for real outdoor stories, backcountry safety, and Earth's wildest places.\n\nReferences:\n- https://en.wikipedia.org/wiki/Taurus_Mountains\n- https://en.wikipedia.org/wiki/Anatolian_plateau\n\n#WinterCamping #TaurusMountains #AlpineSurvival #SnowShelter #Shorts",
+      "cues": [
+        [
+          0.0,
+          3.778,
+          "Your four-season tent will fail on frozen mountain plateaus"
+        ],
+        [
+          3.818,
+          8.005,
+          "when gale-force alpine winds rip across the exposed Taurus range."
+        ],
+        [
+          8.045,
+          12.696,
+          "Unshielded shelters catch drag, instantly snapping poles under lateral force."
+        ],
+        [
+          12.736,
+          17.662,
+          "Trapped internal humidity creates an icy microclimate inside your sleeping bag."
+        ],
+        [
+          17.702,
+          21.83,
+          "Build a dense snow wall upwind and bury solid deadman anchors."
+        ],
+        [
+          21.87,
+          25.082,
+          "Always vent high thermal flaps to purge moisture so"
+        ],
+        [
+          25.122,
+          26.669,
+          "without proper windward protection..."
+        ]
+      ],
+      "done_langs": [
+        "en"
+      ],
+      "localized_langs": [
+        "de",
+        "es",
+        "fr",
+        "tr"
+      ],
+      "pinned_comment": "Would you camp exposed on an alpine plateau in sub-zero winter winds?",
+      "comment_posted": false,
+      "publish_at": "2026-12-14T11:30:00Z",
+      "queued_at": "2026-12-14T01:10:22.880812+00:00"
     }
   },
-  "updated_at": "2026-12-13T19:56:04.453288+00:00"
+  "updated_at": "2026-12-14T01:10:36.572005+00:00"
 }

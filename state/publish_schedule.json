@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T01:22:32.539330+00:00",
+  "updated_at": "2026-12-14T01:10:22.868969+00:00",
   "slots": [
     {
       "publish_at": "2026-11-23T13:15:00Z",
@@ -168,6 +168,13 @@
       "video_id": "O9vNmpJPXaw",
       "title": "Why Scotland Lets You Camp Anywhere on Skye",
       "recorded_at": "2026-12-13T01:22:32.539304+00:00"
+    },
+    {
+      "publish_at": "2026-12-14T11:30:00Z",
+      "format": "short",
+      "video_id": "_lE3r_k9DtU",
+      "title": "Why Alpine Tents Fail on Frozen Mountain Plateaus",
+      "recorded_at": "2026-12-14T01:10:22.868942+00:00"
     }
   ]
 }
