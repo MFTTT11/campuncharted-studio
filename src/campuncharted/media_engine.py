@@ -588,7 +588,7 @@ def fetch_beat_synced_clips(
     clips_per_beat: int = 1,
     hook_clips: int = 2,
     beat_durations: list[float] | None = None,
-    split_beat_threshold: float = 3.0,
+    split_beat_threshold: float = 2.3,
     min_brightness: float = 20.0,
     hook_min_brightness: float = 42.0,
     session: requests.Session | None = None,

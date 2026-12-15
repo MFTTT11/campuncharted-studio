@@ -36,6 +36,7 @@ THUMBNAIL_MIN_AGE_HOURS = 48
 # Persistent cross-run cooldown for transiently overloaded Gemini models (429/503/504)
 GEMINI_MODEL_COOLDOWN_SECONDS = 900.0
 GEMINI_IMAGE_MODEL_COOLDOWN_SECONDS = 3600.0
+GEMINI_ZERO_QUOTA_COOLDOWN_SECONDS = 604800.0
 
 # Multi-language subtitles & localized titles (priority order)
 SUBTITLE_LANGUAGES = {
@@ -55,11 +56,12 @@ DAILY_EN_CAPTION_RESERVE = 1250
 # Rolling FIFO limit for used stock media IDs so top wilderness search results recycle cleanly after ~650 clips
 MAX_USED_MEDIA_IDS = 650
 
-# High-quality Gemini model preference (active 3.x models first; 2.5 is retired for new keys!)
+# High-quality Gemini model preference (active 3.x models first; 2.5 is last-resort emergency fallback)
 GEMINI_PREFERRED_MODELS = (
     "gemini-3.5-flash",
     "gemini-3.7-flash",
     "gemini-3.8-flash",
+    "gemini-3.6-flash",
     "gemini-3.0-flash",
     "gemini-3.1-pro-preview",
     "gemini-3.5-flash-lite",
@@ -79,14 +81,14 @@ DOCUMENTARY_VOICES_EN = (
 )
 
 # Shorts narration pacing: crisp, urgent, zero dead air for >100% seamless loop retention
-SHORTS_TTS_RATE = "+10%"
+SHORTS_TTS_RATE = "+13%"
 SHORTS_TTS_PITCH = "+0Hz"
-SHORTS_BEAT_GAP_SECONDS = 0.04
+SHORTS_BEAT_GAP_SECONDS = 0.02
 
-# Documentary narration pacing: warm, cinematic, steady
-DOC_TTS_RATE = "+0%"
+# Documentary narration pacing: warm, cinematic, engaging cold-open momentum
+DOC_TTS_RATE = "+3%"
 DOC_TTS_PITCH = "-1Hz"
-DOC_CHAPTER_GAP_SECONDS = 0.65
+DOC_CHAPTER_GAP_SECONDS = 0.55
 
 # Core high-retention Shorts series (includes high-stakes WILD_STAYS; regional sightseeing stays in Documentaries or manual overrides)
 SHORTS_ACTIVE_VIRAL_SERIES = (
@@ -105,8 +107,9 @@ SERIES_IDENTITY_PREFIX = {
     "TURKEY_AND_EURASIA_HIDDEN": "HIDDEN",
 }
 
-# Cooldown window (in recent Shorts) to avoid consecutive hypothermia/freezing topics
+# Cooldown window (in recent Shorts) to avoid consecutive hypothermia/freezing topics or back-to-back Documentary bridges
 HYPOTHERMIA_COOLDOWN_SHORTS = 4
+BRIDGE_COOLDOWN_SHORTS = 3
 
 # Initial series rotation weights (dynamically updated by analytics_engine)
 DEFAULT_SERIES_WEIGHTS = {

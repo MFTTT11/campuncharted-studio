@@ -1383,17 +1383,17 @@ def render_short(
         cuts = plan_beat_synced_cuts(
             beat_clips,
             beat_specs,
-            total_duration + 0.12,
+            total_duration + 0.03,
             work_dir=work_dir,
-            max_shot_seconds=2.15,
+            max_shot_seconds=1.90,
         )
     else:
         ranked_clips = rank_clips_for_hook(clips, work_dir)
         cuts = plan_visual_cuts(
             ranked_clips,
-            total_duration + 0.12,
-            target_cut_seconds=2.25,
-            min_cut_seconds=1.65,
+            total_duration + 0.03,
+            target_cut_seconds=1.95,
+            min_cut_seconds=1.45,
             front_loaded_hook=True,
         )
 

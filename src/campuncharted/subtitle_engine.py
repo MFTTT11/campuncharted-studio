@@ -430,7 +430,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
     events: list[str] = []
     for start_sec, dur_sec, num, title in chapters:
-        show_start = max(0.0, start_sec + 0.35)
+        lead_delay = 3.6 if (num == 1 and dur_sec >= 15.0) else 0.35
+        show_start = max(0.0, start_sec + lead_delay)
         show_end = min(start_sec + max(2.5, dur_sec - 0.5), show_start + 4.4)
         if show_end <= show_start + 0.5:
             continue

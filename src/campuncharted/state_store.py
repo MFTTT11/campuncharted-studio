@@ -122,6 +122,32 @@ def detect_topic_themes(*parts: str) -> set[str]:
     return matched
 
 
+UNSHOOTABLE_DIY_GIMMICK_RE = re.compile(
+    r"\b("
+    r"jerrycan|soda can|aluminum can|beverage can|tin can|penny stove|"
+    r"plastic bottle|plastic[- ]weld\w*|thermal[- ]weld\w*|polyethylene|"
+    r"chocolate|candle wax|beeswax|linseed|crayons|doritos|potato chip|hand sanitizer|nail polish|lip balm tube|"
+    r"paracord[^.\n]{0,30}\bsaw\w*|\bsaw\w*[^.\n]{0,25}\bparacord|friction saw|"
+    r"tripwire|bear bells?|alert bells?|"
+    r"duct tape|super glue|hot glue|toothpick|cotton ball|vaseline|tampon|battery|batteries|steel wool|gum wrapper|"
+    r"aluminum foil|foil wrapper|soap|dish soap|bleach|zip tie|rubber band|paperclip|safety pin|"
+    r"toy|toys|homemade gloves|diy craft|unboxing|review|amazon|aliexpress|gadget|tutorial|diagram|"
+    r"household|kitchen|microwave|oven|fridge|blender|bottle cap|plastic bag|trash bag|straw"
+    r")\b",
+    re.IGNORECASE,
+)
+
+
+def is_unshootable_diy_or_gimmick(*parts: str) -> bool:
+    """Return True if any topic field references unshootable household DIY crafts or debunked survival gimmicks."""
+    for part in parts:
+        text = str(part or "").strip()
+        if text and UNSHOOTABLE_DIY_GIMMICK_RE.search(text):
+            return True
+    return False
+
+
+
 def atomic_write_json(path: Path, data: Any) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     fd, tmp_name = tempfile.mkstemp(prefix=path.name + ".", suffix=".tmp", dir=path.parent)
@@ -218,6 +244,28 @@ class StateStore:
     def recent_series(self, limit: int = 6) -> list[str]:
         shorts = [r.get("series", "") for r in self.get_topic_history() if r.get("format") == "short"]
         return [s for s in shorts[-limit:] if s]
+
+    def recent_titles(self, *, format_type: str = "short", limit: int = 3) -> list[str]:
+        """Return the last `limit` published titles for `format_type` to enforce title-opener diversity."""
+        fmt = str(format_type or "short").strip().lower()
+        titles = [
+            str(r.get("title", "")).strip()
+            for r in self.get_topic_history()
+            if str(r.get("format", "")).strip().lower() == fmt and str(r.get("title", "")).strip()
+        ]
+        return titles[-max(1, int(limit)) :] if limit > 0 else []
+
+    def count_shorts_created_today(self, *, now_utc: datetime | None = None) -> int:
+        """Count Shorts recorded on the current UTC calendar day for idempotent 2x/day catch-up crons."""
+        ref_day = (now_utc or datetime.now(timezone.utc)).astimezone(timezone.utc).date().isoformat()
+        count = 0
+        for row in self.get_topic_history():
+            if row.get("format") != "short":
+                continue
+            created = str(row.get("created_at", "")).strip()
+            if created[:10] == ref_day:
+                count += 1
+        return count
 
     def is_theme_in_cooldown(self, theme: str, *, cooldown_shorts: int = 4) -> bool:
         """Return True if any of the most recent `cooldown_shorts` Shorts touched `theme`."""

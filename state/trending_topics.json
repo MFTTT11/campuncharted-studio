@@ -174,27 +174,6 @@
       "discovered_at": "2026-11-25T15:36:23.374253+00:00"
     },
     {
-      "topic_id": "trend_perimeter_tripwire_alarm_camp",
-      "series": "CAMP_MISTAKES",
-      "subject": "Positioning campsite perimeter security and night bear alert bells incorrectly",
-      "angle_hook": "Why hanging bear bells on your tent zipper is useless and how setting a low perimeter friction wire gives you a 10-second night warning.",
-      "wiki_titles": [
-        "Tripwire",
-        "Bear_danger"
-      ],
-      "visual_queries": [
-        "night forest tent campfire",
-        "camper setting wire tree",
-        "grizzly bear in dark forest",
-        "flashlight beam woods night"
-      ],
-      "location_name": "",
-      "mood": "CAMPFIRE_NIGHT",
-      "category_id": "27",
-      "inspired_by_pattern": "Solo car and stealth camping safety strategies addressing night-time wildlife perimeter defense.",
-      "discovered_at": "2026-11-25T15:36:23.374253+00:00"
-    },
-    {
       "topic_id": "trend_pine_pitch_fire_plugs",
       "series": "GEAR_AND_HACKS",
       "subject": "Creating waterproof emergency fire plugs using natural pine pitch and cotton twine for saturated wilderness conditions",
@@ -237,48 +216,6 @@
       "discovered_at": "2026-11-26T15:15:00.334125+00:00"
     },
     {
-      "topic_id": "trend_aluminum_can_solar_reflector",
-      "series": "GEAR_AND_HACKS",
-      "subject": "Polishing the bottom of an aluminum beverage can with chocolate to create a parabolic solar fire starter",
-      "angle_hook": "How backpackers turn a standard soda can and a piece of chocolate into an intense solar ignition beam.",
-      "wiki_titles": [
-        "Parabolic_reflector",
-        "Solar_furnace"
-      ],
-      "visual_queries": [
-        "reflecting sunlight off metal outdoors",
-        "camping gear flat lay sunlight",
-        "focusing sunbeam dry tinder macro",
-        "bright alpine sun wilderness landscape"
-      ],
-      "location_name": "",
-      "mood": "ALPINE_WIND",
-      "category_id": "27",
-      "inspired_by_pattern": "Clever improvised smart ideas using everyday items in a wilderness setting.",
-      "discovered_at": "2026-11-28T14:14:56.215721+00:00"
-    },
-    {
-      "topic_id": "trend_tent_zipper_salt_hack",
-      "series": "CAMP_MISTAKES",
-      "subject": "Preventing emergency tent zipper freeze-lock in sub-zero alpine camps using ordinary candle wax",
-      "angle_hook": "The silent gear failure that traps campers inside their tents during freezing night drops, and the quick wax fix.",
-      "wiki_titles": [
-        "Zipper",
-        "Frost"
-      ],
-      "visual_queries": [
-        "frozen tent zipper winter morning",
-        "rubbing wax on zipper close up",
-        "snowy winter tent camping exterior",
-        "frost covered tent mesh macro"
-      ],
-      "location_name": "",
-      "mood": "ALPINE_WIND",
-      "category_id": "27",
-      "inspired_by_pattern": "High-urgency camping pain points that prevent disastrous emergency situations.",
-      "discovered_at": "2026-11-28T14:14:56.215721+00:00"
-    },
-    {
       "topic_id": "trend_river_crossing_rock_anchor",
       "series": "EXTREME_WEATHER_NATURE",
       "subject": "Using a weighted heavy boulder triangulation method to cross rushing glacial meltwater streams safely",
@@ -300,27 +237,6 @@
       "discovered_at": "2026-11-28T14:14:56.215721+00:00"
     },
     {
-      "topic_id": "trend_isotak_boot_waterproofing",
-      "series": "GEAR_AND_HACKS",
-      "subject": "Melting natural beeswax and raw linseed oil into canvas hiking boots to create a hydrophobic barrier against deep bog water.",
-      "angle_hook": "Why factory waterproof sprays wash off after one creek crossing and the old-school wax trick that keeps feet bone dry for days.",
-      "wiki_titles": [
-        "Beeswax",
-        "Waterproofing"
-      ],
-      "visual_queries": [
-        "melting beeswax in pan",
-        "brushing oil on leather boot",
-        "walking through wet mud stream",
-        "water droplets sliding off fabric"
-      ],
-      "location_name": "",
-      "mood": "CAMPFIRE_NIGHT",
-      "category_id": "27",
-      "inspired_by_pattern": "Leverages the satisfying craftsmanship and problem-solving dynamic of DIY gear modifications seen in top outlier shorts.",
-      "discovered_at": "2026-11-29T14:16:33.354014+00:00"
-    },
-    {
       "topic_id": "trend_ridge_line_physics",
       "series": "GEAR_AND_HACKS",
       "subject": "The catenary curve knotless tension trick for tarps in high winds",
@@ -340,27 +256,6 @@
       "category_id": "27",
       "inspired_by_pattern": "Minimalist wilderness rigging hacks and high-velocity wind survival hooks.",
       "discovered_at": "2026-11-30T16:55:41.267924+00:00"
-    },
-    {
-      "topic_id": "trend_plastic_canteen_stone_weld",
-      "series": "GEAR_AND_HACKS",
-      "subject": "Repairing a cracked polyethylene water canteen in the backcountry using a smooth, heated river pebble to plastic-weld the seam.",
-      "angle_hook": "Why smart survivalists use a heated river pebble to thermal-weld cracked plastic water bottles in seconds.",
-      "wiki_titles": [
-        "Plastic_welding",
-        "Polyethylene"
-      ],
-      "visual_queries": [
-        "camper holding water bottle",
-        "river stones clear stream",
-        "campfire embers hot rock",
-        "pouring fresh mountain water"
-      ],
-      "location_name": "",
-      "mood": "CAMPFIRE_NIGHT",
-      "category_id": "27",
-      "inspired_by_pattern": "Instant leak and vessel micro-repair hacks using friction and heat techniques.",
-      "discovered_at": "2026-12-01T23:53:31.780196+00:00"
     },
     {
       "topic_id": "trend_cattail_fluff_tinder_ball",

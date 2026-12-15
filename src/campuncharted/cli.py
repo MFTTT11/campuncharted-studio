@@ -21,6 +21,7 @@ from .audio_engine import (
 from .config import (
     ApiCredentials,
     CATEGORY_TRAVEL_EVENTS,
+    CHANNEL_HANDLE,
     COMPILATION_DEFAULT_MINUTES,
     COMPILATION_MAX_MINUTES,
     COMPILATION_MIN_MINUTES,
@@ -32,6 +33,7 @@ from .config import (
     DOC_WIDTH,
     DOCUMENTARY_VOICES_EN,
     SHORTS_BEAT_GAP_SECONDS,
+    SHORTS_DAILY_LIMIT,
     SHORTS_HEIGHT,
     SHORTS_TTS_PITCH,
     SHORTS_TTS_RATE,
@@ -188,6 +190,15 @@ def _select_archival_chapter_indices(num_chapters: int, max_photos: int = 3) -> 
 def cmd_produce_short(args: argparse.Namespace, paths: StudioPaths, creds: ApiCredentials) -> int:
     paths.ensure_dirs()
     store = StateStore(paths.state_dir)
+    if getattr(args, "respect_daily_limit", False) and not args.dry_run:
+        created_today = store.count_shorts_created_today()
+        if created_today >= SHORTS_DAILY_LIMIT:
+            print(
+                f"[SHORT] Daily target already met ({created_today}/{SHORTS_DAILY_LIMIT} Shorts published today UTC); "
+                "catch-up cron exiting cleanly.",
+                flush=True,
+            )
+            return 0
     configure_model_cooldown_store(store)
     configure_image_cooldown_store(store)
 
@@ -209,12 +220,14 @@ def cmd_produce_short(args: argparse.Namespace, paths: StudioPaths, creds: ApiCr
     insights = store.get_channel_insights()
     known_hashes = store.get_content_hashes()
     series_number = store.next_series_episode_number(topic.series)
+    recent_short_titles = store.recent_titles(format_type="short", limit=3)
     script = generate_short_script(
         topic,
         sources,
         api_key=creds.gemini_api_key,
         insights=insights,
         series_number=series_number,
+        recent_titles=recent_short_titles,
     )
     digest = content_hash([topic.topic_id, script.title] + [b.narration for b in script.beats])
     if digest in known_hashes:
@@ -226,6 +239,7 @@ def cmd_produce_short(args: argparse.Namespace, paths: StudioPaths, creds: ApiCr
             insights=insights,
             freshness_note="Use a completely different hook, phrasing, and concrete fact angle than previous scripts.",
             series_number=series_number,
+            recent_titles=recent_short_titles,
         )
         digest = content_hash([topic.topic_id, script.title] + [b.narration for b in script.beats])
     print(
@@ -317,7 +331,7 @@ def cmd_produce_short(args: argparse.Namespace, paths: StudioPaths, creds: ApiCr
             coords = extract_coordinates_from_sources(sources)
             if coords is not None:
                 lat, lon = coords
-                loc_beat_idx = _find_location_beat_index([b.text for b in script.beats], topic.location_name)
+                loc_beat_idx = _find_location_beat_index([b.narration for b in script.beats], topic.location_name)
                 accent_rgb = (255, 69, 58) if is_danger_hook(script.thumbnail_hook) else (255, 212, 59)
                 map_mp4 = render_location_map_clip(
                     lat,
@@ -464,10 +478,10 @@ def cmd_produce_short(args: argparse.Namespace, paths: StudioPaths, creds: ApiCr
     featured_doc = get_latest_uploaded_documentary(store)
     description = build_short_description(script, topic, sources, featured_documentary=featured_doc)
     pinned_comment = script.pinned_comment
-    if topic.related_video_id and "related video" not in pinned_comment.lower():
+    if topic.related_video_id and CHANNEL_HANDLE.lower() not in pinned_comment.lower():
         doc_label = topic.related_video_title or topic.location_name or "Full Documentary"
         pinned_comment = (
-            f'{pinned_comment} Tap the Related Video link below to watch the full documentary: "{doc_label}"!'
+            f'{pinned_comment} Full documentary on {CHANNEL_HANDLE} — tap our channel icon below to watch "{doc_label}"!'
         ).strip()
 
     manifest: dict[str, Any] = {
@@ -580,7 +594,14 @@ def cmd_produce_doc(args: argparse.Namespace, paths: StudioPaths, creds: ApiCred
 
     insights = store.get_channel_insights()
     known_hashes = store.get_content_hashes()
-    script = generate_documentary_script(topic, sources, api_key=creds.gemini_api_key, insights=insights)
+    recent_doc_titles = store.recent_titles(format_type="documentary", limit=2)
+    script = generate_documentary_script(
+        topic,
+        sources,
+        api_key=creds.gemini_api_key,
+        insights=insights,
+        recent_titles=recent_doc_titles,
+    )
     digest = content_hash([topic.slug, script.title] + [c.narration for c in script.chapters])
     if digest in known_hashes:
         print(f"[DOC] Documentary content hash collided with prior upload; regenerating with fresh angle...", flush=True)
@@ -590,6 +611,7 @@ def cmd_produce_doc(args: argparse.Namespace, paths: StudioPaths, creds: ApiCred
             api_key=creds.gemini_api_key,
             insights=insights,
             freshness_note="Approach this destination from a completely fresh seasonal, ecological, and historical narrative angle.",
+            recent_titles=recent_doc_titles,
         )
         digest = content_hash([topic.slug, script.title] + [c.narration for c in script.chapters])
     print(f"[DOC] Script ready: '{script.title}' ({len(script.chapters)} chapters)", flush=True)
@@ -610,12 +632,12 @@ def cmd_produce_doc(args: argparse.Namespace, paths: StudioPaths, creds: ApiCred
     )
     print(f"[DOC] Narration synthesized: {audio_duration / 60.0:.2f} min across {len(beats)} chapters", flush=True)
 
-    # 2. Deep cinematic sub-bass/string score (or assets/music/ bed) + ducking + -14 LUFS loudness
+    # 2. Deep cinematic sub-bass/string score (with cold-open tension swell at t=0.0s) + ducking + -14 LUFS loudness
     ambience_wav = generate_nature_soundscape(
         run_work / "audio" / "doc_ambience.wav",
         audio_duration + 1.0,
         mood=topic.mood,
-        include_hook_swell=False,
+        include_hook_swell=True,
         music_dir=paths.music_dir,
         format_type="documentary",
         seed_key=topic.slug,
@@ -773,8 +795,8 @@ def cmd_produce_doc(args: argparse.Namespace, paths: StudioPaths, creds: ApiCred
         if ch.stat_callout is None:
             continue
         try:
-            # Schedule after the opening 0.35-4.75s lower-third chapter card finishes; sits in upper-right safe corner
-            ov_start = beat.start + 5.4
+            # Schedule after the opening lower-third chapter card finishes; sits in upper-right safe corner
+            ov_start = beat.start + (8.4 if ch_idx == 0 else 5.4)
             ov_end = min(beat.start + beat.duration - 1.2, ov_start + 5.8)
             if ov_end <= ov_start + 1.5:
                 continue
@@ -829,7 +851,7 @@ def cmd_produce_doc(args: argparse.Namespace, paths: StudioPaths, creds: ApiCred
     )
     print(f"[DOC] QC PASSED: {qc}", flush=True)
 
-    # 6. High-CTR 1280x720 Documentary Thumbnail (AI scene -> 4K Stock Photo -> clean stitched video frame fallback)
+    # 6. High-CTR 1280x720 Documentary Thumbnail (AI scene -> 4K Stock/Wikimedia Landmark Photo -> clean stitched video frame)
     clean_doc_source = run_work / "doc_stitched.mp4"
     thumb_bg, thumb_source = resolve_thumbnail_background(
         work_dir=run_work,
@@ -842,6 +864,7 @@ def cmd_produce_doc(args: argparse.Namespace, paths: StudioPaths, creds: ApiCred
         pexels_api_key=creds.pexels_api_key,
         pixabay_api_key=creds.pixabay_api_key,
         place_label=topic.place,
+        commons_category=topic.commons_category,
         visual_queries=topic.visual_queries,
         fallback_video=clean_doc_source if clean_doc_source.is_file() else out_mp4,
         sample_count=9,
@@ -1267,12 +1290,14 @@ def cmd_refresh_thumbnail(args: argparse.Namespace, paths: StudioPaths, creds: A
     ) -> dict[str, Any]:
         topic_id = str(row.get("topic_id", "")).strip()
         place = doc_place_by_vid.get(vid, "")
+        commons_category = ""
         visual_queries: tuple[str, ...] = ()
         doc_t = doc_topic_by_id.get(topic_id) or (doc_topic_by_place.get(normalize_key(place)) if place else None)
         short_t = short_topic_by_id.get(topic_id)
         comp_t = comp_topic_by_id.get(topic_id)
         if doc_t is not None:
             place = place or doc_t.place
+            commons_category = doc_t.commons_category
             visual_queries = tuple(doc_t.visual_queries)
         elif comp_t is not None:
             place = place or comp_t.pill_label
@@ -1287,6 +1312,7 @@ def cmd_refresh_thumbnail(args: argparse.Namespace, paths: StudioPaths, creds: A
             "format": thumb_fmt,
             "series": series or "CAMPUNCHARTED",
             "place": place,
+            "commons_category": commons_category,
             "visual_queries": visual_queries,
             "views_before": int(views_before),
         }
@@ -1372,6 +1398,7 @@ def cmd_refresh_thumbnail(args: argparse.Namespace, paths: StudioPaths, creds: A
         title = str(item["title"])
         fmt = str(item["format"])
         place_hint = (args.label or "").strip() or str(item.get("place", "")).strip()
+        commons_cat = str(item.get("commons_category", "")).strip()
         visual_queries = tuple(item.get("visual_queries") or ())
         hook = (args.hook or "").strip().upper() or _derive_hook_from_title(title)
         label = (args.label or "").strip().upper() or str(item.get("place", "")).strip().upper() or str(item["series"]).replace("_", " ")
@@ -1392,6 +1419,7 @@ def cmd_refresh_thumbnail(args: argparse.Namespace, paths: StudioPaths, creds: A
                 pexels_api_key=creds.pexels_api_key,
                 pixabay_api_key=creds.pixabay_api_key,
                 place_label=place_hint,
+                commons_category=commons_cat,
                 visual_queries=visual_queries,
                 store=store,
             )
@@ -1563,6 +1591,11 @@ def build_parser() -> argparse.ArgumentParser:
     p_short.add_argument("--topic", default="", help="Override topic ID or custom subject")
     p_short.add_argument("--publish-now", action="store_true", help="Publish immediately instead of peak UTC slot")
     p_short.add_argument("--skip-i18n", action="store_true", help="Skip immediate multi-language subtitle pass")
+    p_short.add_argument(
+        "--respect-daily-limit",
+        action="store_true",
+        help="Exit cleanly if SHORTS_DAILY_LIMIT has already been published today UTC (for catch-up crons)",
+    )
     p_short.set_defaults(func=cmd_produce_short)
 
     p_doc = sub.add_parser("produce-doc", help="Generate and publish one 10-13 min 16:9 Story/Mystery Documentary")
