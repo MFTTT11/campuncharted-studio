@@ -1,22 +1,22 @@
 {
   "gemini-2.5-flash-image": {
-    "retry_at": 1797214211.3,
+    "retry_at": 1797321228.9,
     "reason": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For",
-    "updated_at": "2026-12-14T01:10:11.335419+00:00"
+    "updated_at": "2026-12-15T06:53:48.931002+00:00"
   },
   "gemini-3.1-flash-lite-image": {
-    "retry_at": 1797214211.4,
+    "retry_at": 1797321229.0,
     "reason": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For",
-    "updated_at": "2026-12-14T01:10:11.423110+00:00"
+    "updated_at": "2026-12-15T06:53:49.002170+00:00"
   },
   "gemini-3.1-flash-image": {
-    "retry_at": 1797214211.5,
+    "retry_at": 1797321229.1,
     "reason": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For",
-    "updated_at": "2026-12-14T01:10:11.498915+00:00"
+    "updated_at": "2026-12-15T06:53:49.072950+00:00"
   },
   "gemini-3-pro-image": {
-    "retry_at": 1797214211.6,
+    "retry_at": 1797321229.1,
     "reason": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For",
-    "updated_at": "2026-12-14T01:10:11.587269+00:00"
+    "updated_at": "2026-12-15T06:53:49.135155+00:00"
   }
 }

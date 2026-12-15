@@ -1,6 +1,6 @@
 {
   "quota": {
-    "2026-12-14": 450
+    "2026-12-15": 450
   },
   "videos": {
     "KNkAeiRp3so": {
@@ -5319,7 +5319,61 @@
       "comment_posted": true,
       "publish_at": "2026-12-14T11:30:00Z",
       "queued_at": "2026-12-14T01:10:22.880812+00:00"
+    },
+    "kdisYKKsQ74": {
+      "title": "Why Dry Riverbed Camps Can Instantly Flood",
+      "description": "Camping in a dry desert riverbed might feel safe under a clear blue sky, but hidden rainstorm runoff miles away can strike in seconds. Would you know how high to pitch your tent to stay safe?\n\nKey Takeaway: Flash floods can surge through dry riverbeds under clear skies due to intense rainfall occurring miles upstream in the drainage basin.\n\nQ: Why do dry riverbeds flood under clear skies?\nA: Dry riverbeds flood without local rain because storm water miles upstream drains down narrow canyon systems. This concentrated runoff creates sudden flash floods hours before storm clouds reach downstream campers.\n\nFull Wilderness Documentary (Related Video): Why Scotland's Volcanic Isle Hides Europe's Wildest Ridge — tap the Related Video link or visit @CampUncharted\n\nSubscribe to @CampUncharted for real outdoor stories, backcountry safety, and Earth's wildest places.\n\nReferences:\n- https://en.wikipedia.org/wiki/Flash_flood\n- https://en.wikipedia.org/wiki/Slot_canyon\n\n#CampingMistakes #FlashFloodSurvival #SlotCanyonCamping #DesertSurvival #Shorts",
+      "cues": [
+        [
+          0.0,
+          2.38,
+          "Setting your tent in a dry canyon can kill you."
+        ],
+        [
+          2.42,
+          8.121,
+          "Blue skies overhead never guarantee safety inside narrow rock drainages."
+        ],
+        [
+          8.161,
+          11.613,
+          "Heavy rain miles upstream collects massive water volume in minutes."
+        ],
+        [
+          11.653,
+          15.992,
+          "Dry riverbeds rapidly transform into surging walls of muddy water."
+        ],
+        [
+          16.032,
+          19.352,
+          "A flash flood travels faster than you can sprint up sandstone."
+        ],
+        [
+          19.392,
+          22.778,
+          "Always pitch camp on high benches well above debris lines..."
+        ],
+        [
+          22.818,
+          24.001,
+          "...and you must never forget that..."
+        ]
+      ],
+      "done_langs": [
+        "en"
+      ],
+      "localized_langs": [
+        "de",
+        "es",
+        "fr",
+        "tr"
+      ],
+      "pinned_comment": "Would you camp inside a narrow slot canyon if the forecast called for clear skies?",
+      "comment_posted": false,
+      "publish_at": "2026-12-15T11:30:00Z",
+      "queued_at": "2026-12-15T06:54:03.924335+00:00"
     }
   },
-  "updated_at": "2026-12-14T22:38:06.674586+00:00"
+  "updated_at": "2026-12-15T06:54:22.440524+00:00"
 }

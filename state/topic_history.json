@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T01:10:22.870714+00:00",
+  "updated_at": "2026-12-15T06:54:03.917717+00:00",
   "topics": [
     {
       "topic_id": "mistake_cotton_kills_trail",
@@ -270,6 +270,15 @@
       "duration_seconds": 26.7,
       "format": "short",
       "created_at": "2026-12-14T01:10:22.870700+00:00"
+    },
+    {
+      "topic_id": "mistake_dry_riverbed_flash_flood",
+      "series": "CAMP_MISTAKES",
+      "title": "Why Dry Riverbed Camps Can Instantly Flood",
+      "video_id": "kdisYKKsQ74",
+      "duration_seconds": 24.0,
+      "format": "short",
+      "created_at": "2026-12-15T06:54:03.917708+00:00"
     }
   ]
 }

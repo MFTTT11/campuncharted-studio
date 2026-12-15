@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T01:10:22.868969+00:00",
+  "updated_at": "2026-12-15T06:54:03.916471+00:00",
   "slots": [
     {
       "publish_at": "2026-11-23T13:15:00Z",
@@ -175,6 +175,13 @@
       "video_id": "_lE3r_k9DtU",
       "title": "Why Alpine Tents Fail on Frozen Mountain Plateaus",
       "recorded_at": "2026-12-14T01:10:22.868942+00:00"
+    },
+    {
+      "publish_at": "2026-12-15T11:30:00Z",
+      "format": "short",
+      "video_id": "kdisYKKsQ74",
+      "title": "Why Dry Riverbed Camps Can Instantly Flood",
+      "recorded_at": "2026-12-15T06:54:03.916441+00:00"
     }
   ]
 }
