@@ -159,8 +159,14 @@ def find_underperforming_videos(
                 }
             )
 
-    # Prioritize long-form documentaries (highest watch-hour ROI) then lowest-view Shorts
-    candidates.sort(key=lambda r: (0 if r["format"] != "short" else 1, r["views"]))
+    # Prioritize active v2 videos ahead of old LEGACY uploads, then long-form documentaries, then lowest views
+    candidates.sort(
+        key=lambda r: (
+            1 if str(r.get("series", "")).upper() == "LEGACY" else 0,
+            0 if r["format"] != "short" else 1,
+            r["views"],
+        )
+    )
     return candidates[: max(1, int(max_candidates))]
 
 
@@ -248,7 +254,7 @@ def run_analytics_optimization(
         title = str(meta_row.get("title", "") or hist_row.get("title", "") or vid)
         published_at = str(meta_row.get("published_at", "") or hist_row.get("created_at", "") or "")
 
-        # Determine format cleanly (topic_history -> archive -> YouTube duration -> AVD heuristic)
+        # Determine format cleanly (topic_history -> archive -> #Shorts tag -> YouTube duration -> AVD heuristic)
         raw_fmt = str(hist_row.get("format", "") or "").strip().lower()
         if raw_fmt in {"short", "documentary", "compilation"}:
             video_fmt = raw_fmt
@@ -256,6 +262,8 @@ def run_analytics_optimization(
             video_fmt = "compilation"
         elif vid in doc_archive_vids:
             video_fmt = "documentary"
+        elif "#shorts" in title.lower():
+            video_fmt = "short"
         else:
             dur_sec = int(meta_row.get("duration_sec", 0) or 0)
             if dur_sec > 0:

@@ -15,10 +15,12 @@ from .config import CATEGORY_EDUCATION, CATEGORY_TRAVEL_EVENTS
 from .content_engine import _generate_structured_with_fallback
 from .media_engine import is_off_topic_video_clip, search_pexels
 from .state_store import (
+    UNSHOOTABLE_DIY_GIMMICK_RE,
     StateStore,
     atomic_write_json,
     concept_tokens,
     is_near_duplicate_concept,
+    is_unshootable_diy_or_gimmick,
     normalize_key,
     read_json,
 )
@@ -90,18 +92,8 @@ _NON_ENGLISH_TITLE_WORDS = frozenset(
     }
 )
 
-# Unshootable DIY / household craft / indoor item terms that fail Pexels wilderness stock video matching
-_UNSHOOTABLE_DIY_RE = re.compile(
-    r"\b("
-    r"jerrycan|soda can|aluminum can|tin can|penny stove|plastic bottle|duct tape|super glue|"
-    r"hot glue|toothpick|cotton ball|vaseline|tampon|battery|batteries|steel wool|gum wrapper|"
-    r"aluminum foil|foil wrapper|soap|dish soap|bleach|zip tie|rubber band|paperclip|safety pin|"
-    r"toy|toys|homemade gloves|diy craft|unboxing|review|amazon|aliexpress|gadget|tutorial|diagram|"
-    r"household|kitchen|microwave|oven|fridge|blender|bottle cap|plastic bag|trash bag|straw|"
-    r"candle wax|crayons|doritos|chips|potato chip|hand sanitizer|nail polish|lip balm tube"
-    r")\b",
-    re.IGNORECASE,
-)
+# Unshootable DIY / household craft / debunked survival gimmick terms that fail Pexels wilderness stock video matching
+_UNSHOOTABLE_DIY_RE = UNSHOOTABLE_DIY_GIMMICK_RE
 
 
 class TrendingShortIdea(BaseModel):
@@ -576,7 +568,12 @@ TASK:
             continue
 
         clean_visuals = [q.strip() for q in idea.visual_queries[:4] if q.strip()]
-        if not is_idea_pexels_shootable(
+        if is_unshootable_diy_or_gimmick(
+            slug,
+            idea.subject,
+            idea.angle_hook,
+            " ".join(idea.wiki_titles),
+        ) or not is_idea_pexels_shootable(
             clean_visuals,
             subject=idea.subject,
             pexels_api_key=pexels_api_key,
@@ -614,7 +611,7 @@ TASK:
             existing_concept_sets.append(idea_tokens)
         added += 1
 
-    # Prune already-used topics and deduplicate any legacy repeated concepts/locations, keeping freshest 24
+    # Prune already-used topics, DIY/gimmick leaks, and deduplicate any legacy repeated concepts/locations, keeping freshest 24
     history_ids = {normalize_key(r.get("topic_id", "")) for r in history}
     history_concept_sets = [
         concept_tokens(str(r.get("topic_id", "")), str(r.get("title", "")))
@@ -627,6 +624,13 @@ TASK:
     for row in existing_topics:
         tid = normalize_key(row.get("topic_id", ""))
         if not tid or tid in history_ids:
+            continue
+        if is_unshootable_diy_or_gimmick(
+            str(row.get("topic_id", "")),
+            str(row.get("subject", "")),
+            str(row.get("angle_hook", "")),
+            " ".join(str(x) for x in (row.get("wiki_titles") or [])),
+        ):
             continue
         loc = str(row.get("location_name", "")).strip()
         loc_base = normalize_key(loc.split(",", 1)[0]) if loc else ""

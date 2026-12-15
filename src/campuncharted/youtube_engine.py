@@ -490,6 +490,9 @@ def process_subtitle_queue(
     quota_map = queue.setdefault("quota", {})
     used_today = int(quota_map.get(today, 0) or 0)
     before_used = used_today
+    en_quota_raw = queue.get("en_quota")
+    en_used_today = int((en_quota_raw or {}).get(today, 0) or 0) if isinstance(en_quota_raw, dict) else 0
+    before_en_used = en_used_today
 
     videos = queue.setdefault("videos", {})
     before_videos = copy.deepcopy(videos)
@@ -524,8 +527,9 @@ def process_subtitle_queue(
     for lang_code, lang_name in SUBTITLE_LANGUAGES.items():
         if caption_quota_blocked:
             break
-        # Keep DAILY_EN_CAPTION_RESERVE unspent during non-English backfill so fresh Shorts/Docs uploaded later today always get English CC!
-        lang_cap = daily_budget if lang_code == "en" else max(0, daily_budget - en_reserve)
+        # Keep remaining DAILY_EN_CAPTION_RESERVE unspent during non-English backfill, drawing down reserve as English CC runs!
+        remaining_en_reserve = max(0, int(en_reserve) - en_used_today)
+        lang_cap = daily_budget if lang_code == "en" else max(0, daily_budget - remaining_en_reserve)
         if used_today + CAPTION_INSERT_QUOTA_COST > lang_cap:
             continue
         if max_captions is not None and captions_uploaded >= max_captions:
@@ -536,6 +540,8 @@ def process_subtitle_queue(
         # Newest-first for English (instant CC on fresh uploads); oldest-incomplete-first for non-English (fair backfill)
         tier_order = ordered_newest if lang_code == "en" else ordered_oldest
         for video_id, entry in tier_order:
+            remaining_en_reserve = max(0, int(en_reserve) - en_used_today)
+            lang_cap = daily_budget if lang_code == "en" else max(0, daily_budget - remaining_en_reserve)
             if used_today + CAPTION_INSERT_QUOTA_COST > lang_cap:
                 break
             if max_captions is not None and captions_uploaded >= max_captions:
@@ -591,6 +597,8 @@ def process_subtitle_queue(
                 done_langs.add(lang_code)
                 entry["done_langs"] = sorted(done_langs)
                 used_today += CAPTION_INSERT_QUOTA_COST
+                if lang_code == "en":
+                    en_used_today += CAPTION_INSERT_QUOTA_COST
                 captions_uploaded += 1
                 print(f"[I18N] Uploaded {lang_code} caption for {video_id} (daily quota used: {used_today}/{daily_budget})", flush=True)
             except HttpError as err:
@@ -674,6 +682,7 @@ def process_subtitle_queue(
                 localized_langs.update(pending_for_vid.keys())
                 entry["localized_langs"] = sorted(localized_langs)
                 used_today += LOCALIZATION_UPDATE_QUOTA_COST
+                en_used_today += LOCALIZATION_UPDATE_QUOTA_COST
                 localizations_updated += len(pending_for_vid)
                 localized_videos += 1
                 print(f"[I18N] Updated localizations {sorted(pending_for_vid)} for {video_id}", flush=True)
@@ -683,12 +692,13 @@ def process_subtitle_queue(
             if status in {403, 429}:
                 break
 
-    state_changed = (videos != before_videos) or (used_today != before_used)
+    state_changed = (videos != before_videos) or (used_today != before_used) or (en_used_today != before_en_used)
     if state_changed:
         # Prune old dates from quota ledger only when persisting a real state change
         for old_day in [d for d in list(quota_map.keys()) if d != today]:
             quota_map.pop(old_day, None)
         quota_map[today] = used_today
+        queue["en_quota"] = {today: en_used_today}
         store.save_subtitle_queue(queue)
     else:
         print("[I18N] No captions, localizations, or comments changed; leaving subtitle_queue.json untouched.", flush=True)

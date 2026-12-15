@@ -6,6 +6,7 @@ import asyncio
 import hashlib
 import json
 import math
+import re
 import subprocess
 import wave
 from dataclasses import dataclass
@@ -42,6 +43,15 @@ class BeatAudio:
     words: list[WordTiming]
 
 
+def prepare_tts_spoken_text(text: str) -> str:
+    """Strip trailing ellipses/em-dashes before Edge-TTS so loop-connector beats keep energetic forward pitch."""
+    cleaned = " ".join(str(text or "").split()).strip()
+    if not cleaned:
+        return ""
+    cleaned = re.sub(r"(?:\.{2,}|…|[—–-])+\s*$", "", cleaned).strip()
+    return cleaned or " ".join(str(text or "").split()).strip()
+
+
 def probe_audio_duration(path: Path) -> float:
     proc = subprocess.run(
         [
@@ -71,6 +81,7 @@ async def _synthesize_one(
     pitch: str,
 ) -> tuple[str, list[dict[str, Any]]]:
     """Synthesize text via Edge-TTS using WordBoundary events, falling back smoothly across voices."""
+    spoken_text = prepare_tts_spoken_text(text)
     last_error: Exception | None = None
     for voice in voices:
         for attempt in range(2):
@@ -78,7 +89,7 @@ async def _synthesize_one(
                 if out_mp3.exists():
                     out_mp3.unlink()
                 comm = edge_tts.Communicate(
-                    text,
+                    spoken_text,
                     voice,
                     rate=rate,
                     pitch=pitch,
@@ -109,12 +120,18 @@ async def _synthesize_one(
     raise RuntimeError(f"Edge-TTS failed across all voices: {last_error}")
 
 
-def _trim_silence_and_convert(src_mp3: Path, dst_wav: Path) -> tuple[float, float]:
+def _trim_silence_and_convert(
+    src_mp3: Path,
+    dst_wav: Path,
+    *,
+    tight_tail: bool = False,
+) -> tuple[float, float]:
     """Trim leading/trailing dead silence tightly so Shorts have zero awkward pauses.
 
     Returns (new_duration_sec, estimated_leading_trim_sec).
     """
     raw_dur = probe_audio_duration(src_mp3)
+    tail_thresh = "-35dB" if tight_tail else "-42dB"
     # Trim leading silence gently and trailing silence tightly while converting to 44.1kHz stereo WAV
     subprocess.run(
         [
@@ -126,8 +143,8 @@ def _trim_silence_and_convert(src_mp3: Path, dst_wav: Path) -> tuple[float, floa
             "-i",
             str(src_mp3),
             "-af",
-            "silenceremove=start_periods=1:start_duration=0.02:start_threshold=-42dB,"
-            "areverse,silenceremove=start_periods=1:start_duration=0.02:start_threshold=-42dB,areverse,"
+            f"silenceremove=start_periods=1:start_duration=0.02:start_threshold=-42dB,"
+            f"areverse,silenceremove=start_periods=1:start_duration=0.015:start_threshold={tail_thresh},areverse,"
             "highpass=f=75,equalizer=f=2800:width_type=o:width=1.5:g=1.8",
             "-ar",
             "44100",
@@ -216,7 +233,8 @@ def synthesize_narration_beats(
     timeline = 0.0
     for idx, (text, (mp3, bounds)) in enumerate(zip(texts, raw_results)):
         wav = audio_dir / f"beat_{idx:02d}.wav"
-        dur, lead_shift = _trim_silence_and_convert(mp3, wav)
+        is_loop_tail = idx == len(texts) - 1 and gap_seconds <= 0.08
+        dur, lead_shift = _trim_silence_and_convert(mp3, wav, tight_tail=is_loop_tail)
         words = build_word_timings(
             text,
             bounds,

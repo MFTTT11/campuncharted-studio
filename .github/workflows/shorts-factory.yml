@@ -4,6 +4,8 @@ on:
   schedule:
     # 2 Shorts/day earlier at off-minute :19 UTC (09:19 & 15:19) -> pre-indexes 2h ahead of 11:30 & 17:15 UTC EU/US peaks
     - cron: '19 9,15 * * *'
+    # Idempotent evening catch-up slot: runs ONLY if GitHub Actions dropped an earlier cron or Gemini had a transient outage
+    - cron: '23 21 * * *'
   workflow_dispatch:
     inputs:
       dry_run:
@@ -78,6 +80,7 @@ jobs:
           YOUTUBE_CHANNEL_ID: UCwzbmfB6P-s7RrZqHA1JCqw
         run: |
           ARGS=()
+          if [ "${{ github.event_name }}" = "schedule" ]; then ARGS+=(--respect-daily-limit); fi
           if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS+=(--dry-run); fi
           if [ -n "${{ inputs.series }}" ]; then ARGS+=(--series "${{ inputs.series }}"); fi
           if [ -n "${{ inputs.topic }}" ]; then ARGS+=(--topic "${{ inputs.topic }}"); fi

@@ -3422,3 +3422,349 @@ def test_v9b_wiki_coords_map_tiles_archival_search_callouts_and_editorial_inject
     assert len(short_map_cuts) == 1 and short_map_cuts[0].prebuilt is True and 1.8 <= short_map_cuts[0].duration <= 2.2
 
 
+def test_v10_viral_breakout_title_diversity_tts_loop_gimmick_filter_i18n_unblock_and_daily_catchup(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    import argparse
+    import io
+    from PIL import Image
+
+    import campuncharted.graphics_engine as gfx_mod
+    import campuncharted.youtube_engine as yt_mod
+    from campuncharted.analytics_engine import find_underperforming_videos, run_analytics_optimization
+    from campuncharted.audio_engine import prepare_tts_spoken_text
+    from campuncharted.cli import build_parser, cmd_produce_short
+    from campuncharted.config import (
+        ApiCredentials,
+        GEMINI_IMAGE_MODEL_COOLDOWN_SECONDS,
+        GEMINI_ZERO_QUOTA_COOLDOWN_SECONDS,
+        StudioPaths,
+    )
+    from campuncharted.content_engine import (
+        ShortBeat,
+        ShortScript,
+        TranslationBatch,
+        build_short_description,
+        check_v10_short_viral_style,
+        check_viral_title_diversity,
+        list_candidate_gemini_models,
+        validate_and_polish_short_script,
+    )
+    from campuncharted.graphics_engine import ArchivalPhoto
+    from campuncharted.state_store import StateStore, atomic_write_json, is_unshootable_diy_or_gimmick, read_json
+    from campuncharted.thumbnail_engine import (
+        _is_image_model_rate_limited_or_unavailable,
+        fetch_best_stock_photo_background,
+    )
+    from campuncharted.topic_catalog import SHORT_TOPICS, _load_trending_short_topics, pick_next_short_topic
+    from campuncharted.youtube_engine import enqueue_video_for_post_processing, process_subtitle_queue
+
+    # 1. Title-opener diversity & V10 viral style guardrails + mid-script anti-ellipsis normalization
+    with pytest.raises(ValueError, match="Title-opener fatigue"):
+        check_viral_title_diversity(
+            "Why Wet River Rocks Explode Near Fire",
+            recent_titles=["Why Dry Canyons Flood Fast", "Never Sleep on Bare Ground"],
+        )
+    # Rotating to an Imperative Warning or Consequence title passes cleanly
+    check_viral_title_diversity(
+        "Never Put Wet River Rocks Around Your Fire",
+        recent_titles=["Why Dry Canyons Flood Fast", "Why Tent Vents Freeze"],
+    )
+
+    topic = SHORT_TOPICS[6]  # mistake_river_rocks_campfire
+    raw_script = ShortScript(
+        title="Never Put Wet River Rocks Around Your Fire",
+        thumbnail_hook="EXPLODING ROCKS",
+        pill_label="RULE #07",
+        description_hook="Smooth creek stones trap hidden water pockets inside.",
+        pinned_comment="Have you ever heard a river stone crack in a fire ring?",
+        tags=["campfire", "bushcraft", "camping safety"],
+        beats=[
+            ShortBeat(narration="Never build a campfire ring with wet river stones.", visual_query="campfire river stones"),
+            ShortBeat(narration="Smooth creek rocks soak cold water deep into tiny hidden cracks...", visual_query="stream stones water"),
+            ShortBeat(narration="Your campfire heats that trapped moisture past boiling within minutes.", visual_query="campfire flames wood"),
+            ShortBeat(narration="Extreme steam pressure builds until the rock shatters like hot shrapnel.", visual_query="fire sparks night"),
+            ShortBeat(narration="Always gather dry hillside rocks far above the river high-water line.", visual_query="forest rocks camp"),
+            ShortBeat(narration="Toss one soaked creek stone beside hot coals and...", visual_query="glowing campfire embers"),
+        ],
+    )
+    polished = validate_and_polish_short_script(raw_script, topic, series_number=7)
+    # Non-final Beat 2 trailing '...' normalized to '.', while Final Beat keeps '...' loop lead-in!
+    assert polished.beats[1].narration.endswith("cracks.")
+    assert polished.beats[-1].narration.endswith("and...")
+    check_v10_short_viral_style(polished, recent_titles=["Why Dry Canyons Flood Fast"])
+
+    jargon_script = polished.model_copy(
+        update={
+            "beats": [
+                polished.beats[0],
+                polished.beats[1].model_copy(update={"narration": "Rapid convective heat transfer triggers thermodynamic shock."}),
+                *polished.beats[2:],
+            ]
+        }
+    )
+    with pytest.raises(ValueError, match="V10 plain-English gate"):
+        check_v10_short_viral_style(jargon_script)
+
+    # Mobile @CampUncharted CTA + preserved Related Video phrases
+    desc = build_short_description(
+        polished,
+        topic,
+        [],
+        featured_documentary={"video_id": "lU84VAdD12U", "title": "Inside Zion's Deadliest Slot Canyon"},
+    )
+    assert "@CampUncharted" in desc and "Full Wilderness Documentary (Related Video):" in desc
+
+    # 2. Edge-TTS spoken prosody stripper removes loop-killing trailing ellipses/dashes
+    assert prepare_tts_spoken_text("Toss one soaked creek stone beside hot coals and...") == (
+        "Toss one soaked creek stone beside hot coals and"
+    )
+    assert prepare_tts_spoken_text("Skip that foam pad—") == "Skip that foam pad"
+
+    # 3. DIY / debunked survival myth filter + repo trending_topics.json hygiene + BRIDGE_COOLDOWN_SHORTS
+    assert is_unshootable_diy_or_gimmick("How to Saw Wood With Paracord")
+    assert is_unshootable_diy_or_gimmick("Polishing an aluminum beverage can with chocolate")
+    assert is_unshootable_diy_or_gimmick("Melting beeswax and raw linseed oil")
+    assert is_unshootable_diy_or_gimmick("thermal-weld polyethylene canteen")
+    assert not is_unshootable_diy_or_gimmick("Shaving dry inner heartwood feather sticks in pouring rain")
+
+    repo_root = Path(__file__).resolve().parents[1]
+    live_trends = read_json(repo_root / "state" / "trending_topics.json", {}).get("topics") or []
+    assert all(
+        not is_unshootable_diy_or_gimmick(
+            r.get("topic_id", ""),
+            r.get("subject", ""),
+            r.get("angle_hook", ""),
+            " ".join(r.get("wiki_titles") or []),
+        )
+        for r in live_trends
+    )
+
+    t_store = StateStore(tmp_path / "v10_trends")
+    atomic_write_json(
+        t_store.state_dir / "trending_topics.json",
+        {
+            "topics": [
+                {"topic_id": "trend_paracord_saw", "subject": "How to saw wood with paracord friction"},
+                {"topic_id": "trend_clean_feather_stick", "subject": "Carving dry heartwood curls in rain"},
+            ]
+        },
+    )
+    loaded_trends = _load_trending_short_topics(t_store)
+    assert [t.topic_id for t in loaded_trends] == ["trend_clean_feather_stick"]
+
+    # Bridge cooldown: after 1 bridge Short + only 1 standalone Short, a 2nd unbridged doc waits until 3 standalone Shorts pass
+    b_store = StateStore(tmp_path / "v10_bridge_cd")
+    b_store.record_documentary("Banff National Park", "doc1", "Banff Mystery", 620.0)
+    b_store.record_documentary("Zion National Park", "doc2", "Zion Flood Trap", 640.0)
+    b_store.record_topic(topic_id="bridge_doc_zion_national_park", series="EXTREME_WEATHER_NATURE", title="T1", video_id="s1")
+    b_store.record_topic(topic_id="mistake_river_rocks_campfire", series="CAMP_MISTAKES", title="T2", video_id="s2")
+    picked_during_cd = pick_next_short_topic(b_store)
+    assert not picked_during_cd.topic_id.startswith("bridge_doc_")
+    b_store.record_topic(topic_id="hack_split_wet_log_dry_core", series="GEAR_AND_HACKS", title="T3", video_id="s3")
+    b_store.record_topic(topic_id="mistake_lone_tree_lightning", series="CAMP_MISTAKES", title="T4", video_id="s4")
+    picked_after_cd = pick_next_short_topic(b_store)
+    assert picked_after_cd.topic_id == "bridge_doc_banff_national_park"
+
+    # 4. Fix 8-day non-English caption deadlock when morning upload already spent 450 units on English CC + localizations
+    q_store = StateStore(tmp_path / "v10_i18n")
+    cues = [(0.0, 2.0, "Never camp in a dry slot canyon.")]
+    enqueue_video_for_post_processing(q_store, video_id="v_morning", title="Morning Short", description="Desc", cues=cues, comment_posted=True)
+    uploaded_caps: list[tuple[str, str]] = []
+
+    class FakeCaps:
+        def insert(self, **kwargs):
+            s = kwargs["body"]["snippet"]
+            uploaded_caps.append((s["videoId"], s["language"]))
+            return SimpleNamespace(execute=lambda: {"id": "cap_ok"})
+
+    class FakeVids:
+        def list(self, **kwargs):
+            return SimpleNamespace(execute=lambda: {"items": [{"id": kwargs["id"], "snippet": {"title": "T", "description": "D"}, "localizations": {}}]})
+
+        def update(self, **kwargs):
+            return SimpleNamespace(execute=lambda: {"id": kwargs["body"]["id"]})
+
+    fake_yt = SimpleNamespace(captions=lambda: FakeCaps(), videos=lambda: FakeVids())
+    monkeypatch.setattr(
+        yt_mod,
+        "translate_subtitles_and_metadata",
+        lambda **kw: TranslationBatch(localized_title="Titulo", localized_description="Desc", translated_lines=["Linea"]),
+    )
+    monkeypatch.setattr(
+        yt_mod,
+        "translate_metadata_multi_lang",
+        lambda **kw: {code: {"title": f"T_{code}", "description": f"D_{code}"} for code in kw["target_langs"]},
+    )
+
+    ref_day = datetime(2026, 12, 15, 9, 30, 0, tzinfo=timezone.utc)
+    morning_stats = process_subtitle_queue(
+        fake_yt,
+        q_store,
+        ApiCredentials(gemini_api_key="dummy"),
+        tmp_path / "w_morn",
+        daily_budget=1800,
+        en_reserve=1250,
+        max_captions=1,
+        now_utc=ref_day,
+    )
+    assert morning_stats["quota_used_today"] == 450  # 400 EN caption + 50 batched metadata localization
+    assert uploaded_caps == [("v_morning", "en")]
+
+    # Afternoon optimizer run on the SAME UTC day now unblocks Spanish CC (850 <= 1800 - (1250 - 450) = 1000)!
+    afternoon_stats = process_subtitle_queue(
+        fake_yt,
+        q_store,
+        ApiCredentials(gemini_api_key="dummy"),
+        tmp_path / "w_aft",
+        daily_budget=1800,
+        en_reserve=1250,
+        now_utc=ref_day.replace(hour=14),
+    )
+    assert ("v_morning", "es") in uploaded_caps
+    assert afternoon_stats["captions_uploaded"] == 1
+    assert afternoon_stats["quota_used_today"] == 850
+
+    # 5. Analytics #Shorts legacy format classification & active non-LEGACY thumbnail refresh prioritization
+    under = find_underperforming_videos(
+        [
+            {"video_id": "leg1", "title": "Old Spot #Shorts #Camp", "format": "short", "series": "LEGACY", "views": 80, "published_at": "2026-10-10T10:00:00Z"},
+            {"video_id": "doc_zion", "title": "Inside Zion's Flood Canyon", "format": "documentary", "series": "DOCUMENTARY", "views": 14, "published_at": "2026-12-07T16:00:00Z"},
+            {"video_id": "sh_v2", "title": "Never Touch a Wet Tent Wall", "format": "short", "series": "CAMP_MISTAKES", "views": 110, "published_at": "2026-12-08T11:30:00Z"},
+            {"video_id": "sh_top", "title": "Top Short", "format": "short", "series": "CAMP_MISTAKES", "views": 1350, "published_at": "2026-12-08T17:15:00Z"},
+            {"video_id": "doc_top", "title": "Top Doc", "format": "documentary", "series": "DOCUMENTARY", "views": 400, "published_at": "2026-12-01T16:00:00Z"},
+        ],
+        now_utc=datetime(2026, 12, 15, 12, 0, 0, tzinfo=timezone.utc),
+    )
+    assert [u["video_id"] for u in under[:3]] == ["doc_zion", "sh_v2", "leg1"]
+
+    a_store = StateStore(tmp_path / "v10_ana")
+    class FakeAnaReports:
+        def query(self, **kwargs):
+            if "dimensions" not in kwargs:
+                return SimpleNamespace(
+                    execute=lambda: {
+                        "columnHeaders": [{"name": "views"}, {"name": "estimatedMinutesWatched"}, {"name": "averageViewDuration"}, {"name": "averageViewPercentage"}, {"name": "subscribersGained"}, {"name": "subscribersLost"}, {"name": "likes"}, {"name": "comments"}],
+                        "rows": [[500, 10.0, 20.0, 65.0, 5, 1, 20, 2]],
+                    }
+                )
+            return SimpleNamespace(
+                execute=lambda: {
+                    "columnHeaders": [{"name": "video"}, {"name": "views"}, {"name": "estimatedMinutesWatched"}, {"name": "averageViewDuration"}, {"name": "averageViewPercentage"}, {"name": "subscribersGained"}, {"name": "subscribersLost"}, {"name": "likes"}, {"name": "comments"}],
+                    "rows": [["legacy_75s", 500, 10.0, 24.0, 62.0, 2, 0, 15, 1]],
+                }
+            )
+
+    class FakeYtMeta:
+        def list(self, **kwargs):
+            return SimpleNamespace(
+                execute=lambda: {
+                    "items": [
+                        {
+                            "id": "legacy_75s",
+                            "snippet": {"title": "Top 3 Winter Spots #Shorts #Camp", "publishedAt": "2026-10-12T10:00:00Z"},
+                            "contentDetails": {"duration": "PT1M15S"},
+                        }
+                    ]
+                }
+            )
+
+    ana_out = run_analytics_optimization(
+        SimpleNamespace(videos=lambda: FakeYtMeta()),
+        SimpleNamespace(reports=lambda: FakeAnaReports()),
+        a_store,
+        {"channel_id": "UCtest", "title": "CampUncharted"},
+    )
+    assert ana_out["format_metrics"]["shorts"]["count"] == 1
+    assert ana_out["format_metrics"]["documentary"]["count"] == 0
+
+    # 6. 7-day zero-quota Gemini image cooldown + Wikimedia landmark photo fallback + Gemini 2.5 emergency tail
+    cool_zero, sec_zero = _is_image_model_rate_limited_or_unavailable(
+        "429 RESOURCE_EXHAUSTED: Quota exceeded, please check your plan and billing details (limit: 0)"
+    )
+    cool_transient, sec_transient = _is_image_model_rate_limited_or_unavailable("429 RESOURCE_EXHAUSTED: rate limit")
+    assert cool_zero and sec_zero == GEMINI_ZERO_QUOTA_COOLDOWN_SECONDS == 604800.0
+    assert cool_transient and sec_transient == GEMINI_IMAGE_MODEL_COOLDOWN_SECONDS == 3600.0
+
+    buf = io.BytesIO()
+    img = Image.new("RGB", (1920, 1080), (24, 48, 72))
+    img.paste((240, 185, 70), (960, 0, 1920, 1080))
+    img.save(buf, format="JPEG", quality=90)
+    wm_bytes = buf.getvalue()
+
+    monkeypatch.setattr(
+        gfx_mod,
+        "search_wikimedia_photos",
+        lambda *a, **kw: [
+            ArchivalPhoto(
+                photo_id="wmp_zion1",
+                title="File:Zion Angels Landing Sunrise.jpg",
+                download_url="https://upload.wikimedia.org/mock/zion.jpg",
+                page_url="https://commons.wikimedia.org/wiki/File:Zion.jpg",
+                author="NPS",
+                license_name="Public Domain",
+                attribution_label="NPS · Public Domain",
+                width=2400,
+                height=1350,
+            )
+        ],
+    )
+
+    class FakeWmSession:
+        def get(self, url, **kwargs):
+            return SimpleNamespace(status_code=200, content=wm_bytes)
+
+    wm_best = fetch_best_stock_photo_background(
+        tmp_path / "wm_thumb",
+        title="Inside Zion's Deadliest Slot Canyon",
+        place_label="Zion National Park",
+        commons_category="Category:Videos of Zion National Park",
+        format_type="documentary",
+        session=FakeWmSession(),
+    )
+    assert wm_best is not None and wm_best.is_file() and "wikimedia_wmp_zion1" in wm_best.name
+
+    fake_text_client = SimpleNamespace(
+        models=SimpleNamespace(
+            list=lambda: [
+                SimpleNamespace(name="models/gemini-2.5-flash", supported_actions=["generateContent"]),
+                SimpleNamespace(name="models/gemini-3.5-flash", supported_actions=["generateContent"]),
+            ]
+        )
+    )
+    cand_models = list_candidate_gemini_models(fake_text_client)
+    assert cand_models[0] == "gemini-3.5-flash"
+    assert cand_models[-1] == "gemini-2.5-flash"
+
+    # 7. Idempotent 2x/day Shorts catch-up guard (--respect-daily-limit + shorts-factory.yml catch-up schedule)
+    c_paths = StudioPaths.from_root(tmp_path / "catchup_repo")
+    c_paths.ensure_dirs()
+    c_store = StateStore(c_paths.state_dir)
+    c_store.record_topic(topic_id="t1", series="CAMP_MISTAKES", title="Short 1", video_id="v1", format_type="short")
+    c_store.record_topic(topic_id="t2", series="GEAR_AND_HACKS", title="Short 2", video_id="v2", format_type="short")
+    assert c_store.count_shorts_created_today() == 2
+
+    parsed = build_parser().parse_args(["produce-short", "--respect-daily-limit"])
+    assert parsed.respect_daily_limit is True
+    rc = cmd_produce_short(
+        argparse.Namespace(
+            dry_run=False,
+            series="",
+            topic="",
+            publish_now=False,
+            skip_i18n=True,
+            respect_daily_limit=True,
+        ),
+        c_paths,
+        ApiCredentials(gemini_api_key=""),  # Would raise if not short-circuited by daily limit!
+    )
+    assert rc == 0
+
+    wf_text = (repo_root / ".github" / "workflows" / "shorts-factory.yml").read_text(encoding="utf-8")
+    assert "19 9,15 * * *" in wf_text
+    assert "23 21 * * *" in wf_text
+    assert "--respect-daily-limit" in wf_text
+
+
+

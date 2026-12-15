@@ -18,7 +18,12 @@ from google.genai import types
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageStat
 
 from .audio_engine import probe_audio_duration
-from .config import GEMINI_IMAGE_MODEL_COOLDOWN_SECONDS, GEMINI_MODEL_COOLDOWN_SECONDS, USER_AGENT
+from .config import (
+    GEMINI_IMAGE_MODEL_COOLDOWN_SECONDS,
+    GEMINI_MODEL_COOLDOWN_SECONDS,
+    GEMINI_ZERO_QUOTA_COOLDOWN_SECONDS,
+    USER_AGENT,
+)
 from .media_engine import sanitize_query
 from .state_store import StateStore
 from .subtitle_engine import detect_bold_font_path
@@ -57,10 +62,12 @@ def _image_cooldown_bucket(client: Any) -> str:
 
 
 def _is_image_model_rate_limited_or_unavailable(err_msg: str) -> tuple[bool, float]:
-    """Return (should_cooldown, retry_seconds) for rate-limited or missing Gemini image models."""
+    """Return (should_cooldown, retry_seconds) for rate-limited, zero-quota, or missing Gemini image models."""
     msg = str(err_msg or "")
     upper = msg.upper()
     if "429" in msg or "RESOURCE_EXHAUSTED" in upper or "QUOTA" in upper:
+        if "PLAN AND BILLING" in upper or "LIMIT: 0" in upper or "BILLING DETAILS" in upper:
+            return True, GEMINI_ZERO_QUOTA_COOLDOWN_SECONDS
         return True, GEMINI_IMAGE_MODEL_COOLDOWN_SECONDS
     if "404" in msg or "NOT_FOUND" in upper:
         return True, GEMINI_IMAGE_MODEL_COOLDOWN_SECONDS
@@ -775,6 +782,7 @@ def fetch_best_stock_photo_background(
     title: str,
     subject: str = "",
     place_label: str = "",
+    commons_category: str = "",
     visual_queries: Sequence[str] = (),
     format_type: str = "documentary",
     pexels_api_key: str = "",
@@ -782,8 +790,8 @@ def fetch_best_stock_photo_background(
     max_download: int = 8,
     session: Any | None = None,
 ) -> Path | None:
-    """Search Pexels + Pixabay 4K photography APIs, filter tourists/portraits, and score top candidates."""
-    if not pexels_api_key and not pixabay_api_key:
+    """Search Pexels + Pixabay + Wikimedia Commons landmark APIs, filter tourists/portraits, and score top candidates."""
+    if not pexels_api_key and not pixabay_api_key and not commons_category:
         return None
 
     is_short = format_type == "short"
@@ -805,6 +813,38 @@ def fetch_best_stock_photo_background(
     seen_keys: set[tuple[str, str]] = set()
     primary_queries = queries[:-1] if len(queries) > 1 else queries
     fallback_query = queries[-1] if len(queries) > 1 else None
+
+    if not is_short and str(commons_category or "").strip():
+        try:
+            from .graphics_engine import search_wikimedia_photos
+
+            wm_photos = search_wikimedia_photos(
+                primary_queries[0],
+                commons_category=str(commons_category).strip(),
+                limit=4,
+                min_width=1600,
+                session=client,
+            )
+            for wp in wm_photos:
+                key = ("Wikimedia", wp.photo_id or wp.download_url)
+                if key not in seen_keys:
+                    seen_keys.add(key)
+                    all_candidates.append(
+                        StockPhotoCandidate(
+                            provider="Wikimedia",
+                            photo_id=wp.photo_id,
+                            download_url=wp.download_url,
+                            page_url=wp.page_url,
+                            width=wp.width,
+                            height=wp.height,
+                            description=f"{wp.title} {place_label}".strip(),
+                            purity_tier=0,
+                            query_rank=0,
+                            popularity=250,
+                        )
+                    )
+        except Exception as err:
+            print(f"[THUMB] Wikimedia landmark photo search skipped gracefully: {err}", flush=True)
 
     def _collect(q_list: Sequence[str], start_rank: int = 0) -> None:
         for offset, q in enumerate(q_list):
@@ -849,7 +889,7 @@ def fetch_best_stock_photo_background(
         print(f"[THUMB] Stock photo search returned 0 filtered candidates for queries={queries[:3]}", flush=True)
         return None
 
-    # Sort candidates within each provider and interleave Pexels + Pixabay for head-to-head visual scoring
+    # Sort candidates within each provider and interleave Wikimedia + Pexels + Pixabay for head-to-head visual scoring
     def _rank_key(c: StockPhotoCandidate) -> tuple[int, int, int, int]:
         return (
             c.purity_tier,
@@ -860,6 +900,10 @@ def fetch_best_stock_photo_background(
 
     interleaved: list[StockPhotoCandidate] = []
     for tier in (0, 1):
+        wiki_pool = sorted(
+            [c for c in all_candidates if c.provider == "Wikimedia" and c.purity_tier == tier],
+            key=_rank_key,
+        )
         pexels_pool = sorted(
             [c for c in all_candidates if c.provider == "Pexels" and c.purity_tier == tier],
             key=_rank_key,
@@ -868,7 +912,10 @@ def fetch_best_stock_photo_background(
             [c for c in all_candidates if c.provider == "Pixabay" and c.purity_tier == tier],
             key=_rank_key,
         )
-        for i in range(max(len(pexels_pool), len(pixabay_pool))):
+        max_len = max(len(wiki_pool), len(pexels_pool), len(pixabay_pool))
+        for i in range(max_len):
+            if i < len(wiki_pool):
+                interleaved.append(wiki_pool[i])
             if i < len(pexels_pool):
                 interleaved.append(pexels_pool[i])
             if i < len(pixabay_pool):
@@ -890,7 +937,7 @@ def fetch_best_stock_photo_background(
             if getattr(resp, "status_code", 0) != 200:
                 continue
             raw_bytes = getattr(resp, "content", b"")
-            if not raw_bytes or len(raw_bytes) > 12_000_000:
+            if not raw_bytes or len(raw_bytes) > 16_000_000:
                 continue
         except Exception:
             continue
@@ -980,6 +1027,7 @@ def resolve_thumbnail_background(
     pexels_api_key: str = "",
     pixabay_api_key: str = "",
     place_label: str = "",
+    commons_category: str = "",
     visual_queries: Sequence[str] = (),
     fallback_video: Path | None = None,
     sample_count: int = 7,
@@ -987,7 +1035,7 @@ def resolve_thumbnail_background(
     http_session: Any | None = None,
     store: StateStore | None = None,
 ) -> tuple[Path, str]:
-    """Return `(background_image_path, source_kind)` with 3-tier priority: AI -> 4K Stock Photo -> Video Frame."""
+    """Return `(background_image_path, source_kind)` with 3-tier priority: AI -> 4K Stock/Landmark Photo -> Video Frame."""
     ai_path = generate_ai_thumbnail_background(
         work_dir / f"ai_thumb_bg_{format_type}.png",
         title=title,
@@ -1007,6 +1055,7 @@ def resolve_thumbnail_background(
         title=title,
         subject=subject,
         place_label=place_label,
+        commons_category=commons_category,
         visual_queries=visual_queries,
         format_type=format_type,
         pexels_api_key=pexels_api_key,

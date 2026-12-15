@@ -8,6 +8,7 @@ from datetime import datetime, timezone
 from typing import Any
 
 from .config import (
+    BRIDGE_COOLDOWN_SHORTS,
     CATEGORY_EDUCATION,
     CATEGORY_TRAVEL_EVENTS,
     DEFAULT_SERIES_WEIGHTS,
@@ -19,6 +20,7 @@ from .state_store import (
     concept_tokens,
     detect_topic_themes,
     is_near_duplicate_concept,
+    is_unshootable_diy_or_gimmick,
     normalize_key,
 )
 
@@ -1507,7 +1509,7 @@ COMPILATION_THEMES: tuple[CompilationTheme, ...] = (
 
 
 def _load_trending_short_topics(store: StateStore) -> list[ShortTopic]:
-    """Load fresh unused Short ideas discovered by the daily YouTube Trend Radar."""
+    """Load fresh unused Short ideas discovered by the daily YouTube Trend Radar (filtering out DIY/gimmick leaks)."""
     from .state_store import read_json
 
     data = read_json(store.state_dir / "trending_topics.json", {})
@@ -1516,14 +1518,27 @@ def _load_trending_short_topics(store: StateStore) -> list[ShortTopic]:
     for row in raw_list:
         if not isinstance(row, dict) or not row.get("topic_id") or not row.get("subject"):
             continue
+        tid = str(row["topic_id"])
+        subject = str(row["subject"])
+        angle_hook = str(row.get("angle_hook") or subject)
+        wiki_titles = tuple(str(x) for x in (row.get("wiki_titles") or []) if x)
+        visual_queries = tuple(str(x) for x in (row.get("visual_queries") or []) if x)
+        if is_unshootable_diy_or_gimmick(
+            tid,
+            subject,
+            angle_hook,
+            " ".join(wiki_titles),
+            " ".join(visual_queries),
+        ):
+            continue
         topics.append(
             ShortTopic(
-                topic_id=str(row["topic_id"]),
+                topic_id=tid,
                 series=str(row.get("series") or "CAMP_MISTAKES"),
-                subject=str(row["subject"]),
-                angle_hook=str(row.get("angle_hook") or row["subject"]),
-                wiki_titles=tuple(str(x) for x in (row.get("wiki_titles") or []) if x),
-                visual_queries=tuple(str(x) for x in (row.get("visual_queries") or []) if x),
+                subject=subject,
+                angle_hook=angle_hook,
+                wiki_titles=wiki_titles,
+                visual_queries=visual_queries,
                 location_name=str(row.get("location_name") or ""),
                 mood=str(row.get("mood") or "ALPINE_WIND"),
                 category_id=str(row.get("category_id") or CATEGORY_TRAVEL_EVENTS),
@@ -1659,10 +1674,12 @@ def pick_next_short_topic(
     history = store.get_topic_history()
     used_topics = {normalize_key(row.get("topic_id", "")) for row in history}
     recent_shorts_all = [r for r in history if r.get("format") == "short"]
-    last_was_bridge = bool(
-        recent_shorts_all and str(recent_shorts_all[-1].get("topic_id", "")).startswith("bridge_doc_")
+    cooldown_window = max(1, int(BRIDGE_COOLDOWN_SHORTS))
+    recent_had_bridge = any(
+        str(r.get("topic_id", "")).startswith("bridge_doc_")
+        for r in recent_shorts_all[-cooldown_window:]
     )
-    if series_override.upper() == "BRIDGE" or (not series_override and not last_was_bridge):
+    if series_override.upper() == "BRIDGE" or (not series_override and not recent_had_bridge):
         bridge_topic = find_unbridged_documentary_short(store)
         if bridge_topic is not None:
             return bridge_topic

@@ -1011,4 +1011,105 @@ def test_e2e_v9b_map_zoom_archival_ken_burns_and_callout_overlays(tmp_path: Path
     assert green_check_px > 60, f"Expected green ✓ badge pixels on Shorts vs callout card, found {green_check_px}"
 
 
+def test_e2e_v10_fast_cut_short_loop_trim_and_doc_cold_open_swell(tmp_path: Path) -> None:
+    from campuncharted.audio_engine import (
+        BeatAudio,
+        _trim_silence_and_convert,
+        build_word_timings,
+        generate_nature_soundscape,
+        mix_narration_and_ambience,
+        probe_audio_duration,
+    )
+    from campuncharted.subtitle_engine import (
+        generate_documentary_chapters_ass,
+        generate_shorts_karaoke_ass,
+    )
+    from campuncharted.video_engine import render_short, verify_rendered_video
+
+    # 1. Verify tight_tail=True trims low-level (-38dB) loop-ending breath tail more aggressively than standard -42dB
+    tail_src = tmp_path / "loop_tail_test.mp3"
+    subprocess.run(
+        [
+            "ffmpeg",
+            "-y",
+            "-hide_banner",
+            "-loglevel",
+            "error",
+            "-f",
+            "lavfi",
+            "-i",
+            "sine=frequency=440:duration=1.2:sample_rate=44100,volume=2.5",
+            "-f",
+            "lavfi",
+            "-i",
+            "sine=frequency=220:duration=0.45:sample_rate=44100,volume=0.095",
+            "-filter_complex",
+            "[0:a][1:a]concat=n=2:v=0:a=1",
+            str(tail_src),
+        ],
+        check=True,
+    )
+    dur_standard, _ = _trim_silence_and_convert(tail_src, tmp_path / "std.wav", tight_tail=False)
+    dur_tight, _ = _trim_silence_and_convert(tail_src, tmp_path / "tight.wav", tight_tail=True)
+    assert dur_tight < dur_standard - 0.25, f"Expected tight_tail ({dur_tight:.2f}s) < standard ({dur_standard:.2f}s)"
+
+    # 2. Verify Documentary CHAPTER 01 lower-third delays to 3.6s on real >=15s cold-open chapters
+    doc_ass = generate_documentary_chapters_ass(
+        [(0.0, 42.0, 1, "The Hidden Flood Trap"), (42.55, 180.0, 2, "Forces Beneath Zion")],
+        tmp_path / "v10_doc_chapters.ass",
+        width=1280,
+        height=720,
+    )
+    ass_text = doc_ass.read_text(encoding="utf-8")
+    assert "0:00:03.60,0:00:08.00,ChapterKicker" in ass_text
+    assert "0:00:42.90,0:00:47.30,ChapterKicker" in ass_text
+
+    # 3. Verify Documentary cold-open soundscape with include_hook_swell=True renders clean stereo audio
+    doc_amb = generate_nature_soundscape(
+        tmp_path / "v10_doc_swell.wav",
+        5.0,
+        mood="CANYON_BREEZE",
+        include_hook_swell=True,
+        format_type="documentary",
+    )
+    assert doc_amb.is_file() and probe_audio_duration(doc_amb) >= 4.8
+
+    # 4. Verify V10 fast-cut Short render (1.90s max_shot_seconds + tight +0.03s loop seam)
+    c1 = _make_synthetic_clip(tmp_path / "v10_c1.mp4", width=720, height=1280, duration=4.5, filter_src="testsrc2")
+    c2 = _make_synthetic_clip(tmp_path / "v10_c2.mp4", width=720, height=1280, duration=4.5, filter_src="smptehdbars")
+    c3 = _make_synthetic_clip(tmp_path / "v10_c3.mp4", width=720, height=1280, duration=4.5, filter_src="rgbtestsrc")
+
+    s_dur = 5.2
+    snarr = _make_synthetic_narration(tmp_path / "v10_sn.wav", s_dur)
+    samb = generate_nature_soundscape(tmp_path / "v10_sa.wav", s_dur + 0.15, mood="CAMPFIRE_NIGHT", include_hook_swell=True, loop_snappy=True)
+    smix = mix_narration_and_ambience(snarr, samb, tmp_path / "v10_sm.m4a", duration_seconds=s_dur)
+    w0 = build_word_timings("Never put wet creek stones near fire.", [], timeline_offset=0.0, clip_duration=2.5)
+    w1 = build_word_timings("Toss one soaked stone in and...", [], timeline_offset=2.6, clip_duration=2.5)
+    beats = [
+        BeatAudio(index=0, text="Never put wet creek stones near fire.", audio_path=snarr, start=0.0, duration=2.6, words=w0),
+        BeatAudio(index=1, text="Toss one soaked stone in and...", audio_path=snarr, start=2.6, duration=2.6, words=w1),
+    ]
+    s_ass = generate_shorts_karaoke_ass(beats, tmp_path / "v10_s.ass", pill_label="RULE #07", hook_banner="EXPLODING ROCKS", width=540, height=960)
+    out_short = tmp_path / "v10_short.mp4"
+    render_short(
+        [c1, c2, c3],
+        smix,
+        s_ass,
+        out_short,
+        tmp_path / "v10_render",
+        total_duration=s_dur,
+        width=540,
+        height=960,
+        beat_clips=[[c1, c2], [c3, c1]],
+        beat_specs=[(0.0, 2.6, True), (2.6, 2.6, False)],
+        progress_color="0xFF453A",
+        mood="CAMPFIRE_NIGHT",
+    )
+    qc = verify_rendered_video(out_short, expected_width=540, expected_height=960, min_duration=4.9, work_dir=tmp_path / "v10_render")
+    assert qc["video_codec"] == "h264"
+    # Tight loop seam: rendered master has no sluggish tail bloat beyond total_duration + 0.15s
+    assert abs(qc["duration"] - s_dur) <= 0.16, f"Expected tight loop duration ~{s_dur}s, got {qc['duration']}s"
+
+
+
 
