@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T06:54:03.916471+00:00",
+  "updated_at": "2026-12-16T04:31:07.459430+00:00",
   "slots": [
     {
       "publish_at": "2026-11-23T13:15:00Z",
@@ -182,6 +182,13 @@
       "video_id": "kdisYKKsQ74",
       "title": "Why Dry Riverbed Camps Can Instantly Flood",
       "recorded_at": "2026-12-15T06:54:03.916441+00:00"
+    },
+    {
+      "publish_at": "2026-12-16T11:30:00Z",
+      "format": "short",
+      "video_id": "VNJ6wx304sc",
+      "title": "Stop Sparking Raw Cattail Fluff in Wind",
+      "recorded_at": "2026-12-16T04:31:07.459402+00:00"
     }
   ]
 }

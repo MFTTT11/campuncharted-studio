@@ -1,6 +1,6 @@
 {
   "quota": {
-    "2026-12-16": 400
+    "2026-12-16": 850
   },
   "videos": {
     "KNkAeiRp3so": {
@@ -5374,10 +5374,59 @@
       "comment_posted": true,
       "publish_at": "2026-12-15T11:30:00Z",
       "queued_at": "2026-12-15T06:54:03.924335+00:00"
+    },
+    "VNJ6wx304sc": {
+      "title": "Stop Sparking Raw Cattail Fluff in Wind",
+      "description": "Blowing sparks into raw cattail down often snuffs out your fire before it starts. Dusting the fluff with crushed campfire charcoal creates a windproof ember trap that catches instantly. Would you try this wild tinder trick on your next trip?\n\nKey Takeaway: Dusting dry cattail fluff with crushed campfire charcoal increases surface heat retention, turning loose plant down into a windproof ember catcher.\n\nQ: How do you make cattail fluff ignite faster for fire starting?\nA: Dusting dry cattail seed fluff with finely crushed campfire charcoal coats the plant fibers in carbon, allowing sparks to catch and hold heat without blowing out in high winds.\n\nFull Wilderness Documentary (Related Video): Why Scotland's Volcanic Isle Hides Europe's Wildest Ridge — tap @CampUncharted below or the Related Video link\n\nSubscribe to @CampUncharted for real outdoor stories, backcountry safety, and Earth's wildest places.\n\nReferences:\n- https://en.wikipedia.org/wiki/Typha\n- https://en.wikipedia.org/wiki/Tinder\n\n#CattailFluffFire #BushcraftFireHack #SurvivalTinder #CampfireCharcoalHack #Shorts",
+      "cues": [
+        [
+          0.0,
+          2.409,
+          "Never spark raw cattail fluff without this hack."
+        ],
+        [
+          2.429,
+          5.871,
+          "Soft seed down flashes too fast and blows away in wind."
+        ],
+        [
+          5.891,
+          10.234,
+          "Crushing black campfire charcoal into dry plant fibers fixes this completely."
+        ],
+        [
+          10.254,
+          14.056,
+          "Fine carbon dust coats every strand and traps sparks immediately."
+        ],
+        [
+          14.076,
+          17.98,
+          "Your prepared tinder bundle ignites instantly and easily resists cold gusts."
+        ],
+        [
+          18.0,
+          21.486,
+          "powdered campfire charcoal holds intense ember heat, so"
+        ]
+      ],
+      "done_langs": [
+        "en"
+      ],
+      "localized_langs": [
+        "de",
+        "es",
+        "fr",
+        "tr"
+      ],
+      "pinned_comment": "Is raw cattail fluff overrated as a survival tinder, or do you just need charcoal?",
+      "comment_posted": false,
+      "publish_at": "2026-12-16T11:30:00Z",
+      "queued_at": "2026-12-16T04:31:07.464161+00:00"
     }
   },
-  "updated_at": "2026-12-16T01:11:39.981039+00:00",
+  "updated_at": "2026-12-16T04:34:36.819009+00:00",
   "en_quota": {
-    "2026-12-16": 0
+    "2026-12-16": 450
   }
 }
