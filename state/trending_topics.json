@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-16T01:10:48.427356+00:00",
+  "updated_at": "2026-12-16T15:59:08.367591+00:00",
   "patterns": [
-    "Silent Gear Failure Mechanics: Audiences are hooked by gear mistakes where equipment looks completely fine externally but suffers invisible, critical failure in sub-zero or high-stress environments.",
-    "Overnight Microclimate & Canopy Traps: Content revealing sudden nighttime environmental hazards—such as nocturnal wind funnels or deadwood anchor risks—generates high audience retention and save rates.",
-    "Unmaintained Remote Wilderness Challenges: Explorations of raw, trail-free national parks demanding extreme navigation and self-reliance spark intense curiosity among outdoor enthusiasts."
+    "Silent gear breakdown hooks: Outdoor audiences engage heavily with warnings about micro-failures in basic essentials (like water filters or stove seals) that invisibly compromise safety.",
+    "Thermal shift hazards: Content explaining how rapid sun exposure after freezing nights triggers sudden physical hazards (like frost-wedged rockfalls) generates high curiosity and retention.",
+    "Micro-geometry campfire hacks: Explaining simple physical angles and radiant thermal principles using natural materials drives high save and share metrics."
   ],
   "recent_outliers": [
     {
@@ -12,17 +12,17 @@
       "channel_title": "Nature Reliance",
       "channel_subs": 314000,
       "duration_sec": 127,
-      "views": 34218,
-      "likes": 2279,
+      "views": 34493,
+      "likes": 2290,
       "comments": 54,
-      "age_days": 12.0,
+      "age_days": 12.7,
       "query": "camping mistakes",
-      "views_per_day": 2840.1,
+      "views_per_day": 2723.5,
       "outlier_ratio": 0.11,
-      "like_pct": 6.66,
-      "comment_pct": 0.158,
-      "engagement_pct": 7.13,
-      "viral_score": 8.45
+      "like_pct": 6.64,
+      "comment_pct": 0.157,
+      "engagement_pct": 7.11,
+      "viral_score": 8.39
     }
   ],
   "topics": [
@@ -258,27 +258,6 @@
       "discovered_at": "2026-11-30T16:55:41.267924+00:00"
     },
     {
-      "topic_id": "trend_cattail_fluff_tinder_ball",
-      "series": "GEAR_AND_HACKS",
-      "subject": "Boosting cattail seed fluff ignition speed by dusting it with crushed campfire charcoal to create a windproof ember catcher.",
-      "angle_hook": "The secret to turning soft cattail seed fluff into a windproof ember launcher with a single dusting of charcoal.",
-      "wiki_titles": [
-        "Typha",
-        "Tinder"
-      ],
-      "visual_queries": [
-        "cattail plant marsh wind",
-        "hiker lighting tinder spark",
-        "ferro rod spark fire",
-        "smoke blowing wilderness campfire"
-      ],
-      "location_name": "",
-      "mood": "EPIC_DISCOVERY",
-      "category_id": "27",
-      "inspired_by_pattern": "Combining raw natural materials with basic bushcraft chemistry to create foolproof ignition.",
-      "discovered_at": "2026-12-01T23:53:31.780196+00:00"
-    },
-    {
       "topic_id": "trend_pine_needles_nesting_error",
       "series": "CAMP_MISTAKES",
       "subject": "Why piling dead pine needles directly against a tent wall creates a capillary moisture trap and rapid thermal drain.",
@@ -423,6 +402,90 @@
       "category_id": "19",
       "inspired_by_pattern": "Inspired by high-retention breakdowns of unmaintained, remote high-risk wild locations.",
       "discovered_at": "2026-12-16T01:10:48.427356+00:00"
+    },
+    {
+      "topic_id": "trend_frozen_water_filter_crack",
+      "series": "CAMP_MISTAKES",
+      "subject": "How sub-zero overnight temperatures permanently destroy micro-porous membrane water filters without visible exterior damage.",
+      "angle_hook": "Leaving your micro-membrane water filter out overnight in sub-zero weather secretly breaks internal fibers, allowing dangerous bacteria to pass through undetected.",
+      "wiki_titles": [
+        "Portable_water_purification",
+        "Microfiltration"
+      ],
+      "visual_queries": [
+        "hiker filtering river water",
+        "frost on camping gear winter",
+        "close up frozen stream ice",
+        "backpacking tent winter dawn"
+      ],
+      "location_name": "",
+      "mood": "FOREST_RAIN",
+      "category_id": "27",
+      "inspired_by_pattern": "Silent gear breakdown hooks highlighting invisible mechanical failures caused by sub-zero cold.",
+      "discovered_at": "2026-12-16T15:59:08.367591+00:00"
+    },
+    {
+      "topic_id": "trend_thermal_rockfall_hazard",
+      "series": "EXTREME_WEATHER_NATURE",
+      "subject": "Frost wedging and rapid morning sun heat causing unpredictable rockfall along mountain cliff bases.",
+      "angle_hook": "Pitching camp directly beneath freezing mountain cliffs right as sunrise hits can trigger sudden, silent rockfalls due to rapid ice expansion release.",
+      "wiki_titles": [
+        "Frost_weathering",
+        "Rockfall"
+      ],
+      "visual_queries": [
+        "mountain cliff face sunrise",
+        "rockfall falling stones mountain",
+        "hiker looking up alpine valley",
+        "rocky canyon wall morning light"
+      ],
+      "location_name": "Canadian Rockies",
+      "mood": "CANYON_BREEZE",
+      "category_id": "27",
+      "inspired_by_pattern": "Thermal shift hazards explaining counter-intuitive environmental dangers caused by morning sun exposure.",
+      "discovered_at": "2026-12-16T15:59:08.367591+00:00"
+    },
+    {
+      "topic_id": "trend_radiant_heat_reflector_angle",
+      "series": "GEAR_AND_HACKS",
+      "subject": "The physics of building a green-wood campfire heat reflector wall to maximize infrared radiation toward your shelter.",
+      "angle_hook": "Stacking green logs at a strict 45-degree angle behind your campfire doubles radiant heat transfer into your tarp shelter while blocking wind.",
+      "wiki_titles": [
+        "Campfire",
+        "Radiant_heating"
+      ],
+      "visual_queries": [
+        "campfire glowing night woods",
+        "building fire camp wood logs",
+        "tarp shelter fire wilderness",
+        "smoke rising campfire night"
+      ],
+      "location_name": "",
+      "mood": "CAMPFIRE_NIGHT",
+      "category_id": "27",
+      "inspired_by_pattern": "Micro-geometry campfire hacks showing how basic angles dramatically improve thermal output.",
+      "discovered_at": "2026-12-16T15:59:08.367591+00:00"
+    },
+    {
+      "topic_id": "trend_kamchatka_gas_hollow_hazard",
+      "series": "WILD_STAYS",
+      "subject": "Heavier-than-air volcanic carbon dioxide gas accumulation in low-lying backcountry depression zones.",
+      "angle_hook": "Pitching a tent in low terrain depressions near volcanic fields can cause silent asphyxiation as heavy, odorless carbon dioxide pools in the ground.",
+      "wiki_titles": [
+        "Valley_of_Geysers",
+        "Mazuku"
+      ],
+      "visual_queries": [
+        "volcanic landscape steam vents",
+        "wild camping valley fog steam",
+        "wilderness expedition mountain tundra",
+        "steaming geothermal river valley"
+      ],
+      "location_name": "Kamchatka Peninsula",
+      "mood": "EPIC_DISCOVERY",
+      "category_id": "19",
+      "inspired_by_pattern": "High-stakes wild destination survival risks linked to invisible atmospheric physics.",
+      "discovered_at": "2026-12-16T15:59:08.367591+00:00"
     }
   ]
 }

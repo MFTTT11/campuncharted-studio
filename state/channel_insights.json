@@ -5,8 +5,8 @@
   },
   "channel_stats": {
     "subscribers": 37,
-    "total_views": 56189,
-    "video_count": 273
+    "total_views": 56846,
+    "video_count": 274
   },
   "rolling_30d": {
     "views": 23761,
@@ -75,10 +75,10 @@
     }
   },
   "series_weights": {
-    "CAMP_MISTAKES": 0.2933,
-    "WILD_STAYS": 0.2318,
-    "GEAR_AND_HACKS": 0.1561,
-    "EXTREME_WEATHER_NATURE": 0.2188,
+    "CAMP_MISTAKES": 0.2977,
+    "WILD_STAYS": 0.231,
+    "GEAR_AND_HACKS": 0.1552,
+    "EXTREME_WEATHER_NATURE": 0.2162,
     "TURKEY_AND_EURASIA_HIDDEN": 0.1
   },
   "top_videos": [
@@ -273,11 +273,11 @@
       "published_at": "2026-09-17T09:49:39Z"
     }
   ],
-  "summary_guidance": "Last 30d channel performance: 23761 views, 60.8h watch time, 65.7% blended AVP, +10 net subscribers. Split AVP — Shorts: 62.2% (48 vids) | Documentaries: 5.4% (2 vids, 0.2h watch time). Top Shorts series: WILD_STAYS (99% avg AVP, 1201 avg views). Keep Shorts ultra-tight (21-27s, 58-78 words), hit with a <=10-word danger/curiosity hook in Beat 1, deliver a save-worthy survival or gear fix, and end on a seamless loop lead-in with ZERO closing questions. Live YouTube trends: Silent Gear Failure Mechanics: Audiences are hooked by gear mistakes where equipment looks completely fine externally but suffers invisible, critical failure in sub-zero or high-stress environments. | Overnight Microclimate & Canopy Traps: Content revealing sudden nighttime environmental hazards—such as nocturnal wind funnels or deadwood anchor risks—generates high audience retention and save rates.",
+  "summary_guidance": "Last 30d channel performance: 23761 views, 60.8h watch time, 65.7% blended AVP, +10 net subscribers. Split AVP — Shorts: 62.2% (48 vids) | Documentaries: 5.4% (2 vids, 0.2h watch time). Top Shorts series: WILD_STAYS (99% avg AVP, 1201 avg views). Keep Shorts ultra-tight (21-27s, 58-78 words), hit with a <=10-word danger/curiosity hook in Beat 1, deliver a save-worthy survival or gear fix, and end on a seamless loop lead-in with ZERO closing questions. Live YouTube trends: Silent gear breakdown hooks: Outdoor audiences engage heavily with warnings about micro-failures in basic essentials (like water filters or stove seals) that invisibly compromise safety. | Thermal shift hazards: Content explaining how rapid sun exposure after freezing nights triggers sudden physical hazards (like frost-wedged rockfalls) generates high curiosity and retention.",
   "live_youtube_trends": [
-    "Silent Gear Failure Mechanics: Audiences are hooked by gear mistakes where equipment looks completely fine externally but suffers invisible, critical failure in sub-zero or high-stress environments.",
-    "Overnight Microclimate & Canopy Traps: Content revealing sudden nighttime environmental hazards—such as nocturnal wind funnels or deadwood anchor risks—generates high audience retention and save rates.",
-    "Unmaintained Remote Wilderness Challenges: Explorations of raw, trail-free national parks demanding extreme navigation and self-reliance spark intense curiosity among outdoor enthusiasts."
+    "Silent gear breakdown hooks: Outdoor audiences engage heavily with warnings about micro-failures in basic essentials (like water filters or stove seals) that invisibly compromise safety.",
+    "Thermal shift hazards: Content explaining how rapid sun exposure after freezing nights triggers sudden physical hazards (like frost-wedged rockfalls) generates high curiosity and retention.",
+    "Micro-geometry campfire hacks: Explaining simple physical angles and radiant thermal principles using natural materials drives high save and share metrics."
   ],
-  "updated_at": "2026-12-16T01:10:48.933838+00:00"
+  "updated_at": "2026-12-16T15:59:10.240714+00:00"
 }
