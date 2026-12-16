@@ -1,6 +1,6 @@
 {
   "quota": {
-    "2026-12-15": 450
+    "2026-12-16": 400
   },
   "videos": {
     "KNkAeiRp3so": {
@@ -3585,7 +3585,8 @@
         ]
       ],
       "done_langs": [
-        "en"
+        "en",
+        "es"
       ],
       "localized_langs": [
         "de",
@@ -5370,10 +5371,13 @@
         "tr"
       ],
       "pinned_comment": "Would you camp inside a narrow slot canyon if the forecast called for clear skies?",
-      "comment_posted": false,
+      "comment_posted": true,
       "publish_at": "2026-12-15T11:30:00Z",
       "queued_at": "2026-12-15T06:54:03.924335+00:00"
     }
   },
-  "updated_at": "2026-12-15T06:54:22.440524+00:00"
+  "updated_at": "2026-12-16T01:11:39.981039+00:00",
+  "en_quota": {
+    "2026-12-16": 0
+  }
 }

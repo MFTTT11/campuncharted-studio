@@ -1,28 +1,28 @@
 {
-  "updated_at": "2026-12-14T22:38:04.656749+00:00",
+  "updated_at": "2026-12-16T01:10:48.427356+00:00",
   "patterns": [
-    "Solo safety and overnight vulnerability: High curiosity around nighttime security hazards, camp placement rules, and pitch-black emergency risks.",
-    "Invisible physics failures: Heavy engagement with videos showing how subtle atmospheric cold-air drains or moisture traps ruin camp warmth overnight.",
-    "Real-world wilderness hacks vs gimmicks: Viewers respond strongly to verified primitive bushcraft mechanics utilizing natural forest materials during wet conditions."
+    "Silent Gear Failure Mechanics: Audiences are hooked by gear mistakes where equipment looks completely fine externally but suffers invisible, critical failure in sub-zero or high-stress environments.",
+    "Overnight Microclimate & Canopy Traps: Content revealing sudden nighttime environmental hazards—such as nocturnal wind funnels or deadwood anchor risks—generates high audience retention and save rates.",
+    "Unmaintained Remote Wilderness Challenges: Explorations of raw, trail-free national parks demanding extreme navigation and self-reliance spark intense curiosity among outdoor enthusiasts."
   ],
   "recent_outliers": [
     {
-      "video_id": "zQ3oqNsmmUE",
-      "title": "💖🩰🏡🚐💗🎀 Solo G318 Road Trip: Is Sleeping at a Service Area Safe? #rvlife #camping #outdoors #vanlife",
-      "channel_title": "Zero Just",
-      "channel_subs": 229000,
-      "duration_sec": 81,
-      "views": 14578,
-      "likes": 302,
-      "comments": 8,
-      "age_days": 3.7,
-      "query": "camping safety",
-      "views_per_day": 3954.6,
-      "outlier_ratio": 0.06,
-      "like_pct": 2.07,
-      "comment_pct": 0.055,
-      "engagement_pct": 2.24,
-      "viral_score": 5.26
+      "video_id": "vLXCAZ7xoc4",
+      "title": "5 Water Filter Mistakes Every Hiker Should Avoid",
+      "channel_title": "Nature Reliance",
+      "channel_subs": 314000,
+      "duration_sec": 127,
+      "views": 34218,
+      "likes": 2279,
+      "comments": 54,
+      "age_days": 12.0,
+      "query": "camping mistakes",
+      "views_per_day": 2840.1,
+      "outlier_ratio": 0.11,
+      "like_pct": 6.66,
+      "comment_pct": 0.158,
+      "engagement_pct": 7.13,
+      "viral_score": 8.45
     }
   ],
   "topics": [
@@ -402,6 +402,27 @@
       "category_id": "19",
       "inspired_by_pattern": "High-risk, breathtaking wild-camping locations combining extreme scenery with genuine physical danger.",
       "discovered_at": "2026-12-14T22:38:04.656749+00:00"
+    },
+    {
+      "topic_id": "trend_sarek_arctic_wilderness_nav",
+      "series": "WILD_STAYS",
+      "subject": "Navigating Sarek National Park's roadless Arctic valleys and glacial delta crossings without marked trails",
+      "angle_hook": "Europe's most unforgiving backcountry wilderness has no marked trails or bridges, requiring hikers to cross roaring glacial deltas using raw terrain reading.",
+      "wiki_titles": [
+        "Sarek_National_Park",
+        "Rapa_Valley"
+      ],
+      "visual_queries": [
+        "arctic valley mountain vista",
+        "wild glacial river valley",
+        "backcountry hiker tundra",
+        "dramatic mountain fog landscape"
+      ],
+      "location_name": "Sarek National Park",
+      "mood": "EPIC_DISCOVERY",
+      "category_id": "19",
+      "inspired_by_pattern": "Inspired by high-retention breakdowns of unmaintained, remote high-risk wild locations.",
+      "discovered_at": "2026-12-16T01:10:48.427356+00:00"
     }
   ]
 }
