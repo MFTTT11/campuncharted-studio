@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T04:31:07.459430+00:00",
+  "updated_at": "2026-12-16T19:26:23.415467+00:00",
   "slots": [
     {
       "publish_at": "2026-11-23T13:15:00Z",
@@ -189,6 +189,13 @@
       "video_id": "VNJ6wx304sc",
       "title": "Stop Sparking Raw Cattail Fluff in Wind",
       "recorded_at": "2026-12-16T04:31:07.459402+00:00"
+    },
+    {
+      "publish_at": "2026-12-17T16:00:00Z",
+      "format": "documentary",
+      "video_id": "Gsw4vClLJOE",
+      "title": "Never Pitch a Tent Beneath Switzerland's 72 Waterfalls",
+      "recorded_at": "2026-12-16T19:26:23.415441+00:00"
     }
   ]
 }

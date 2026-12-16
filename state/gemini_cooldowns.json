@@ -1,32 +1,27 @@
 {
   "gemini-2.5-flash-image": {
-    "retry_at": 1797418736.8,
+    "retry_at": 1797535508.6,
     "reason": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For",
-    "updated_at": "2026-12-15T10:58:56.762999+00:00"
+    "updated_at": "2026-12-16T19:25:08.579170+00:00"
   },
   "gemini-3.1-flash-lite-image": {
-    "retry_at": 1797418736.8,
+    "retry_at": 1797535508.7,
     "reason": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For",
-    "updated_at": "2026-12-15T10:58:56.836138+00:00"
+    "updated_at": "2026-12-16T19:25:08.689467+00:00"
   },
   "gemini-3.1-flash-image": {
-    "retry_at": 1797418736.9,
+    "retry_at": 1797535508.8,
     "reason": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For",
-    "updated_at": "2026-12-15T10:58:56.907119+00:00"
+    "updated_at": "2026-12-16T19:25:08.794136+00:00"
   },
   "gemini-3-pro-image": {
-    "retry_at": 1797418737.0,
+    "retry_at": 1797535508.9,
     "reason": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For",
-    "updated_at": "2026-12-15T10:58:56.979274+00:00"
+    "updated_at": "2026-12-16T19:25:08.894032+00:00"
   },
-  "gemini-3.7-flash": {
-    "retry_at": 1797396485.6,
+  "gemini-3.5-flash": {
+    "retry_at": 1797450143.3,
     "reason": "504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'",
-    "updated_at": "2026-12-16T04:33:05.579438+00:00"
-  },
-  "gemini-3.8-flash": {
-    "retry_at": 1797396542.7,
-    "reason": "504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'",
-    "updated_at": "2026-12-16T04:34:02.693295+00:00"
+    "updated_at": "2026-12-16T19:27:23.264447+00:00"
   }
 }
