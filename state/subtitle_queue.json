@@ -1,6 +1,6 @@
 {
   "quota": {
-    "2026-12-16": 1300
+    "2026-12-16": 1750
   },
   "videos": {
     "KNkAeiRp3so": {
@@ -6092,10 +6092,59 @@
       "comment_posted": false,
       "publish_at": "2026-12-17T16:00:00Z",
       "queued_at": "2026-12-16T19:26:23.421607+00:00"
+    },
+    "DpsRh_XogN4": {
+      "title": "Never Pitch Your Tent Under Switzerland's 72 Waterfalls",
+      "description": "Swiss alpine valleys hide more danger than breathtaking scenery. Would you survive a midnight flood beneath these vertical cliffs?\n\nWatch the Full Documentary: Tap @CampUncharted below (or the Related Video link) — Never Pitch a Tent Beneath Switzerland's 72 Waterfalls\n\nKey Takeaway: Lauterbrunnen's sheer U-shaped glacial valley funnels towering meltwater and rockfall directly onto unprotected alpine campsites.\n\nQ: Can you pitch a tent anywhere in Lauterbrunnen?\nA: Wild camping is strictly regulated and generally prohibited in the Lauterbrunnen valley floor and surrounding nature reserves.\n\nSubscribe to @CampUncharted for real outdoor stories, backcountry safety, and Earth's wildest places.\n\nReferences:\n- https://en.wikipedia.org/wiki/Lauterbrunnen\n\n#Lauterbrunnen #SwissAlps #CampingMistakes #GlacierValley #Shorts",
+      "cues": [
+        [
+          0.0,
+          4.278,
+          "Never pitch your tent directly beneath these seventy-two roaring waterfalls."
+        ],
+        [
+          4.298,
+          9.352,
+          "That towering U-shaped glacial valley concentrates sudden midnight flash floods."
+        ],
+        [
+          9.372,
+          13.95,
+          "Vertical limestone walls instantly launch loose boulders straight into camp."
+        ],
+        [
+          13.97,
+          17.567,
+          "High alpine winds funnel violently down the narrow gorge overnight."
+        ],
+        [
+          17.587,
+          21.865,
+          "Always scout elevated moraine ridges far away from sheer cliff bases."
+        ],
+        [
+          21.885,
+          24.12,
+          "Ignore those hidden valley hazard zones and"
+        ]
+      ],
+      "done_langs": [
+        "en"
+      ],
+      "localized_langs": [
+        "de",
+        "es",
+        "fr",
+        "tr"
+      ],
+      "pinned_comment": "Would you risk camping directly beneath a sheer three-thousand-foot rock wall for the view? Full documentary on @CampUncharted — tap our channel icon below to watch \"Never Pitch a Tent Beneath Switzerland's 72 Waterfalls\"!",
+      "comment_posted": false,
+      "publish_at": "2026-12-16T21:30:00Z",
+      "queued_at": "2026-12-16T19:37:57.620245+00:00"
     }
   },
-  "updated_at": "2026-12-16T19:27:57.113094+00:00",
+  "updated_at": "2026-12-16T19:38:02.641834+00:00",
   "en_quota": {
-    "2026-12-16": 900
+    "2026-12-16": 1350
   }
 }
