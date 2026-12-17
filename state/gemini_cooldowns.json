@@ -19,19 +19,29 @@
     "reason": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For",
     "updated_at": "2026-12-16T19:25:08.894032+00:00"
   },
+  "gemini-3.5-flash": {
+    "retry_at": 1797523830.0,
+    "reason": "504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'",
+    "updated_at": "2026-12-17T15:55:30.014555+00:00"
+  },
   "gemini-3.7-flash": {
-    "retry_at": 1797468360.5,
-    "reason": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporar",
-    "updated_at": "2026-12-17T00:31:00.547403+00:00"
+    "retry_at": 1797523888.7,
+    "reason": "504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'",
+    "updated_at": "2026-12-17T15:56:28.722728+00:00"
   },
   "gemini-3.8-flash": {
-    "retry_at": 1797468419.2,
-    "reason": "504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'",
-    "updated_at": "2026-12-17T00:31:59.186536+00:00"
+    "retry_at": 1797523898.9,
+    "reason": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporar",
+    "updated_at": "2026-12-17T15:56:38.881647+00:00"
   },
   "gemini-3.6-flash": {
-    "retry_at": 1797468419.4,
+    "retry_at": 1797523958.5,
+    "reason": "504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'",
+    "updated_at": "2026-12-17T15:57:38.452617+00:00"
+  },
+  "gemini-3.5-flash-lite": {
+    "retry_at": 1797523969.2,
     "reason": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporar",
-    "updated_at": "2026-12-17T00:31:59.360532+00:00"
+    "updated_at": "2026-12-17T15:57:49.208416+00:00"
   }
 }

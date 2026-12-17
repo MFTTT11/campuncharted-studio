@@ -1,6 +1,6 @@
 {
   "quota": {
-    "2026-12-17": 850
+    "2026-12-17": 1300
   },
   "videos": {
     "KNkAeiRp3so": {
@@ -6191,10 +6191,59 @@
       "comment_posted": true,
       "publish_at": "2026-12-17T11:30:00Z",
       "queued_at": "2026-12-17T01:53:49.210089+00:00"
+    },
+    "-L6bS6J0RoM": {
+      "title": "Living Inside an Active Volcano on Aogashima",
+      "description": "Would you risk living inside an active volcanic caldera for the ultimate isolation? See why fewer than 200 people call this dangerous island home.\n\nKey Takeaway: Aogashima is a Japanese volcanic island where 170 residents live inside a complex, nested double-caldera crater.\n\nQ: Can you visit Aogashima, Japan?\nA: Yes, Aogashima is accessible via helicopter or ferry from Hachijō-jima, though trips are frequently cancelled due to rough sea conditions and weather.\n\nFull Wilderness Documentary (Related Video): Never Pitch a Tent Beneath Switzerland's 72 Waterfalls — tap @CampUncharted below or the Related Video link\n\nSubscribe to @CampUncharted for real outdoor stories, backcountry safety, and Earth's wildest places.\n\nReferences:\n- https://en.wikipedia.org/wiki/Aogashima\n\n#Aogashima #Volcano #Japan #Survival #Shorts",
+      "cues": [
+        [
+          0.0,
+          2.624,
+          "Never build your home inside an active volcanic crater."
+        ],
+        [
+          2.644,
+          6.91,
+          "Aogashima is a massive double volcano hidden in the Philippine Sea."
+        ],
+        [
+          6.93,
+          10.246,
+          "Steep walls protect these one hundred seventy residents from the world."
+        ],
+        [
+          10.266,
+          14.77,
+          "They survive on this isolated rock despite the constant geological threat."
+        ],
+        [
+          14.79,
+          18.381,
+          "The ground actually vents steam from deep underground heat sources below."
+        ],
+        [
+          18.401,
+          21.562,
+          "It remains the most dangerous place to build your home because"
+        ]
+      ],
+      "done_langs": [
+        "en"
+      ],
+      "localized_langs": [
+        "de",
+        "es",
+        "fr",
+        "tr"
+      ],
+      "pinned_comment": "Would you trade modern city life to live inside an active volcanic crater?",
+      "comment_posted": false,
+      "publish_at": "2026-12-17T17:15:00Z",
+      "queued_at": "2026-12-17T16:01:14.407090+00:00"
     }
   },
-  "updated_at": "2026-12-17T11:40:28.765665+00:00",
+  "updated_at": "2026-12-17T16:01:19.378120+00:00",
   "en_quota": {
-    "2026-12-17": 450
+    "2026-12-17": 900
   }
 }

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T01:53:49.204706+00:00",
+  "updated_at": "2026-12-17T16:01:14.401235+00:00",
   "slots": [
     {
       "publish_at": "2026-11-23T13:15:00Z",
@@ -210,6 +210,13 @@
       "video_id": "hdDsMrSw1ps",
       "title": "Never Pitch Your Tent Facing Downhill",
       "recorded_at": "2026-12-17T01:53:49.204676+00:00"
+    },
+    {
+      "publish_at": "2026-12-17T17:15:00Z",
+      "format": "short",
+      "video_id": "-L6bS6J0RoM",
+      "title": "Living Inside an Active Volcano on Aogashima",
+      "recorded_at": "2026-12-17T16:01:14.401202+00:00"
     }
   ]
 }
