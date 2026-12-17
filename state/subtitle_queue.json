@@ -1,6 +1,6 @@
 {
   "quota": {
-    "2026-12-16": 1750
+    "2026-12-17": 400
   },
   "videos": {
     "KNkAeiRp3so": {
@@ -3635,7 +3635,8 @@
         ]
       ],
       "done_langs": [
-        "en"
+        "en",
+        "es"
       ],
       "localized_langs": [
         "de",
@@ -6138,13 +6139,13 @@
         "tr"
       ],
       "pinned_comment": "Would you risk camping directly beneath a sheer three-thousand-foot rock wall for the view? Full documentary on @CampUncharted — tap our channel icon below to watch \"Never Pitch a Tent Beneath Switzerland's 72 Waterfalls\"!",
-      "comment_posted": false,
+      "comment_posted": true,
       "publish_at": "2026-12-16T21:30:00Z",
       "queued_at": "2026-12-16T19:37:57.620245+00:00"
     }
   },
-  "updated_at": "2026-12-16T19:38:02.641834+00:00",
+  "updated_at": "2026-12-17T00:32:01.765642+00:00",
   "en_quota": {
-    "2026-12-16": 1350
+    "2026-12-17": 0
   }
 }
