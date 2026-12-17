@@ -6090,7 +6090,7 @@
         "tr"
       ],
       "pinned_comment": "If you were hiking through Lauterbrunnen, would you dare venture into the subterranean caves of Trümmelbach during peak summer snowmelt?",
-      "comment_posted": false,
+      "comment_posted": true,
       "publish_at": "2026-12-17T16:00:00Z",
       "queued_at": "2026-12-16T19:26:23.421607+00:00"
     },
@@ -6237,12 +6237,12 @@
         "tr"
       ],
       "pinned_comment": "Would you trade modern city life to live inside an active volcanic crater?",
-      "comment_posted": false,
+      "comment_posted": true,
       "publish_at": "2026-12-17T17:15:00Z",
       "queued_at": "2026-12-17T16:01:14.407090+00:00"
     }
   },
-  "updated_at": "2026-12-17T16:01:19.378120+00:00",
+  "updated_at": "2026-12-17T17:17:54.345648+00:00",
   "en_quota": {
     "2026-12-17": 900
   }
