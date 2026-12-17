@@ -1,6 +1,6 @@
 {
   "quota": {
-    "2026-12-17": 400
+    "2026-12-17": 850
   },
   "videos": {
     "KNkAeiRp3so": {
@@ -6142,10 +6142,59 @@
       "comment_posted": true,
       "publish_at": "2026-12-16T21:30:00Z",
       "queued_at": "2026-12-16T19:37:57.620245+00:00"
+    },
+    "hdDsMrSw1ps": {
+      "title": "Never Pitch Your Tent Facing Downhill",
+      "description": "Pitching your tent on even a slight downhill slope can ruin your overnight recovery and leave you waking up exhausted. Are you making this common campsite mistake on your backcountry trips?\n\nKey Takeaway: Sleeping with your head facing downhill causes blood to pool in your head overnight, leading to morning headaches and impaired recovery.\n\nQ: Why shouldn't you sleep head downhill while camping?\nA: Sleeping with your head on a downward slope causes gravity to pool blood in your upper body and skull, increasing pressure that leads to morning headaches, fluid buildup, and poor sleep quality.\n\nFull Wilderness Documentary (Related Video): Never Pitch a Tent Beneath Switzerland's 72 Waterfalls — tap @CampUncharted below or the Related Video link\n\nSubscribe to @CampUncharted for real outdoor stories, backcountry safety, and Earth's wildest places.\n\nReferences:\n- https://en.wikipedia.org/wiki/Campsite\n- https://en.wikipedia.org/wiki/Sleep_deprivation\n\n#CampingMistakes #TentSetup #CampsiteTips #OutdoorSurvival #Shorts",
+      "cues": [
+        [
+          0.0,
+          3.268,
+          "Sleeping on even a slight downhill slope destroys your body."
+        ],
+        [
+          3.288,
+          7.317,
+          "Gravity slowly forces excess blood right into your head all night."
+        ],
+        [
+          7.337,
+          11.448,
+          "This builds fluid pressure, causing throbbing morning headaches and heavy fatigue."
+        ],
+        [
+          11.468,
+          14.854,
+          "Always pitch your shelter with your head resting slightly uphill."
+        ],
+        [
+          14.874,
+          18.673,
+          "Elevating your head just two inches restores natural body circulation."
+        ],
+        [
+          18.693,
+          21.266,
+          "You avoid waking up completely exhausted because"
+        ]
+      ],
+      "done_langs": [
+        "en"
+      ],
+      "localized_langs": [
+        "de",
+        "es",
+        "fr",
+        "tr"
+      ],
+      "pinned_comment": "Have you ever pitched your tent on an incline and regretted it the next morning?",
+      "comment_posted": false,
+      "publish_at": "2026-12-17T11:30:00Z",
+      "queued_at": "2026-12-17T01:53:49.210089+00:00"
     }
   },
-  "updated_at": "2026-12-17T00:32:01.765642+00:00",
+  "updated_at": "2026-12-17T01:54:21.578837+00:00",
   "en_quota": {
-    "2026-12-17": 0
+    "2026-12-17": 450
   }
 }

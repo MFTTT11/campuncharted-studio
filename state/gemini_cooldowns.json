@@ -19,11 +19,6 @@
     "reason": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For",
     "updated_at": "2026-12-16T19:25:08.894032+00:00"
   },
-  "gemini-3.5-flash": {
-    "retry_at": 1797468358.9,
-    "reason": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporar",
-    "updated_at": "2026-12-17T00:30:58.893369+00:00"
-  },
   "gemini-3.7-flash": {
     "retry_at": 1797468360.5,
     "reason": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporar",

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T19:37:57.614105+00:00",
+  "updated_at": "2026-12-17T01:53:49.204706+00:00",
   "slots": [
     {
       "publish_at": "2026-11-23T13:15:00Z",
@@ -203,6 +203,13 @@
       "video_id": "DpsRh_XogN4",
       "title": "Never Pitch Your Tent Under Switzerland's 72 Waterfalls",
       "recorded_at": "2026-12-16T19:37:57.614080+00:00"
+    },
+    {
+      "publish_at": "2026-12-17T11:30:00Z",
+      "format": "short",
+      "video_id": "hdDsMrSw1ps",
+      "title": "Never Pitch Your Tent Facing Downhill",
+      "recorded_at": "2026-12-17T01:53:49.204676+00:00"
     }
   ]
 }
