@@ -6287,12 +6287,12 @@
         "tr"
       ],
       "pinned_comment": "Would you ever camp within fifty feet of a towering Canadian cliff face?",
-      "comment_posted": false,
+      "comment_posted": true,
       "publish_at": "2026-12-18T11:30:00Z",
       "queued_at": "2026-12-18T00:56:50.689216+00:00"
     }
   },
-  "updated_at": "2026-12-18T02:37:48.325794+00:00",
+  "updated_at": "2026-12-18T13:12:28.979785+00:00",
   "en_quota": {
     "2026-12-18": 450
   }
