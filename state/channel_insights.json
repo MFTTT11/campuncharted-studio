@@ -1,69 +1,69 @@
 {
   "period": {
-    "start": "2026-11-15",
-    "end": "2026-12-15"
+    "start": "2026-11-16",
+    "end": "2026-12-16"
   },
   "channel_stats": {
     "subscribers": 37,
-    "total_views": 57343,
-    "video_count": 276
+    "total_views": 59591,
+    "video_count": 278
   },
   "rolling_30d": {
-    "views": 24287,
-    "watch_minutes": 3699.0,
-    "watch_hours": 61.65,
+    "views": 24958,
+    "watch_minutes": 3787.0,
+    "watch_hours": 63.12,
     "avg_view_duration_sec": 19.0,
-    "avg_view_percentage": 65.7,
-    "shorts_avg_avp": 61.7,
-    "documentary_avg_avp": 5.4,
-    "subscribers_gained": 36,
+    "avg_view_percentage": 65.9,
+    "shorts_avg_avp": 62.5,
+    "documentary_avg_avp": 5.3,
+    "subscribers_gained": 38,
     "subscribers_lost": 26,
-    "net_subscribers": 10,
-    "likes": 225,
-    "comments": 31
+    "net_subscribers": 12,
+    "likes": 230,
+    "comments": 32
   },
   "format_metrics": {
     "shorts": {
       "count": 48,
-      "views": 23638,
-      "watch_hours": 59.96,
-      "avg_views": 492.5,
-      "avg_avp": 61.7,
-      "avg_avd_sec": 22.3,
-      "net_subs": 9
+      "views": 24312,
+      "watch_hours": 61.34,
+      "avg_views": 506.5,
+      "avg_avp": 62.5,
+      "avg_avd_sec": 22.4,
+      "net_subs": 11
     },
     "documentary": {
       "count": 2,
-      "views": 106,
-      "watch_hours": 0.21,
-      "avg_views": 53.0,
-      "avg_avp": 5.4,
-      "avg_avd_sec": 24.5,
+      "views": 110,
+      "watch_hours": 0.23,
+      "avg_views": 55.0,
+      "avg_avp": 5.3,
+      "avg_avd_sec": 24.0,
       "net_subs": 0
     }
   },
   "series_metrics": {
     "EXTREME_WEATHER_NATURE": {
       "count": 7,
-      "avg_views": 958.6,
-      "avg_avp": 72.4,
+      "avg_views": 967.0,
+      "avg_avp": 73.3,
       "net_subs": 2
     },
     "WILD_STAYS": {
       "count": 3,
-      "avg_views": 954.0,
-      "avg_avp": 86.3,
+      "avg_views": 988.0,
+      "avg_avp": 85.6,
       "net_subs": 0
     },
     "CAMP_MISTAKES": {
-      "count": 7,
-      "avg_views": 1067.1,
-      "avg_avp": 67.8,
-      "net_subs": 7
+      "count": 8,
+      "avg_views": 998.8,
+      "avg_avp": 66.8,
+      "net_subs": 9
     },
     "GEAR_AND_HACKS": {
       "count": 5,
-      "avg_views": 959.4,
+      "avg_views": 960.0,
       "avg_avp": 68.5,
       "net_subs": 0
     },
@@ -75,10 +75,10 @@
     }
   },
   "series_weights": {
-    "CAMP_MISTAKES": 0.3045,
-    "WILD_STAYS": 0.2219,
-    "GEAR_AND_HACKS": 0.1565,
-    "EXTREME_WEATHER_NATURE": 0.2171,
+    "CAMP_MISTAKES": 0.3076,
+    "WILD_STAYS": 0.2157,
+    "GEAR_AND_HACKS": 0.1577,
+    "EXTREME_WEATHER_NATURE": 0.219,
     "TURKEY_AND_EURASIA_HIDDEN": 0.1
   },
   "top_videos": [
@@ -97,7 +97,7 @@
       "title": "Why Sailors Feared Namibia's Skeleton Coast",
       "format": "short",
       "series": "WILD_STAYS",
-      "views": 1317,
+      "views": 1318,
       "avp": 64.2,
       "avd": 23.0,
       "net_subs": 0
@@ -178,8 +178,8 @@
       "title": "Joshua Tree National Park: A Calm Documentary",
       "format": "documentary",
       "series": "DOCUMENTARY",
-      "views": 92,
-      "avp": 10.3,
+      "views": 96,
+      "avp": 10.0,
       "published_at": "2026-09-28T09:30:11Z"
     },
     {
@@ -219,31 +219,13 @@
       "published_at": "2026-10-26T09:15:32Z"
     },
     {
-      "video_id": "pn99IF0L8MQ",
-      "title": "Hardangervidda, Norway: Europe's Largest Alpine Plateau |... #Shorts #Camp",
-      "format": "short",
-      "series": "LEGACY",
-      "views": 13,
-      "avp": 27.7,
-      "published_at": "2026-10-17T18:51:18Z"
-    },
-    {
       "video_id": "saB8Zs-cZYo",
       "title": "Mount Olympus: Exploring Greece's Highest Massif | Thessaly and... #Shorts #Camp",
       "format": "short",
       "series": "LEGACY",
-      "views": 13,
-      "avp": 36.1,
+      "views": 14,
+      "avp": 40.0,
       "published_at": "2026-10-03T20:03:22Z"
-    },
-    {
-      "video_id": "yatKq21Nes0",
-      "title": "Sochi National Park: Russia's Oldest Protected Caucasus Reserve |... #Shorts #Camp",
-      "format": "short",
-      "series": "LEGACY",
-      "views": 13,
-      "avp": 44.4,
-      "published_at": "2026-10-12T11:39:05Z"
     },
     {
       "video_id": "AhEPBFnFfBw",
@@ -255,6 +237,15 @@
       "published_at": "2026-09-18T18:17:15Z"
     },
     {
+      "video_id": "yatKq21Nes0",
+      "title": "Sochi National Park: Russia's Oldest Protected Caucasus Reserve |... #Shorts #Camp",
+      "format": "short",
+      "series": "LEGACY",
+      "views": 15,
+      "avp": 44.4,
+      "published_at": "2026-10-12T11:39:05Z"
+    },
+    {
       "video_id": "HOi119O1-oo",
       "title": "Mount Nemrut, Bitlis Province, Turkey | Eastern Anatolia Region... #Shorts #Camp",
       "format": "short",
@@ -264,20 +255,29 @@
       "published_at": "2026-09-29T18:51:22Z"
     },
     {
+      "video_id": "KsT-tFXZxJI",
+      "title": "Teide National Park: Spain's Volcanic Summit | Tenerife, Canary... #Shorts #Camp",
+      "format": "short",
+      "series": "LEGACY",
+      "views": 17,
+      "avp": 71.3,
+      "published_at": "2026-10-02T00:51:08Z"
+    },
+    {
       "video_id": "tPwndp5LdIQ",
       "title": "Sleeping Over a 3,000 Ft Granite Void: Trango Towers #shorts #shortvideo #short #shortsviral",
       "format": "short",
       "series": "LEGACY",
-      "views": 16,
+      "views": 17,
       "avp": 43.8,
       "published_at": "2026-09-17T09:49:39Z"
     }
   ],
-  "summary_guidance": "Last 30d channel performance: 24287 views, 61.6h watch time, 65.7% blended AVP, +10 net subscribers. Split AVP — Shorts: 61.7% (48 vids) | Documentaries: 5.4% (2 vids, 0.2h watch time). Top Shorts series: WILD_STAYS (86% avg AVP, 954 avg views). Keep Shorts ultra-tight (21-27s, 58-78 words), hit with a <=10-word danger/curiosity hook in Beat 1, deliver a save-worthy survival or gear fix, and end on a seamless loop lead-in with ZERO closing questions. Live YouTube trends: Silent gear breakdown hooks: Outdoor audiences engage heavily with warnings about micro-failures in basic essentials (like water filters or stove seals) that invisibly compromise safety. | Thermal shift hazards: Content explaining how rapid sun exposure after freezing nights triggers sudden physical hazards (like frost-wedged rockfalls) generates high curiosity and retention.",
+  "summary_guidance": "Last 30d channel performance: 24958 views, 63.1h watch time, 65.9% blended AVP, +12 net subscribers. Split AVP — Shorts: 62.5% (48 vids) | Documentaries: 5.3% (2 vids, 0.2h watch time). Top Shorts series: WILD_STAYS (86% avg AVP, 988 avg views). Keep Shorts ultra-tight (21-27s, 58-78 words), hit with a <=10-word danger/curiosity hook in Beat 1, deliver a save-worthy survival or gear fix, and end on a seamless loop lead-in with ZERO closing questions. Live YouTube trends: Silent gear breakdown hooks: Outdoor audiences engage heavily with warnings about micro-failures in basic essentials (like water filters or stove seals) that invisibly compromise safety. | Thermal shift hazards: Content explaining how rapid sun exposure after freezing nights triggers sudden physical hazards (like frost-wedged rockfalls) generates high curiosity and retention.",
   "live_youtube_trends": [
     "Silent gear breakdown hooks: Outdoor audiences engage heavily with warnings about micro-failures in basic essentials (like water filters or stove seals) that invisibly compromise safety.",
     "Thermal shift hazards: Content explaining how rapid sun exposure after freezing nights triggers sudden physical hazards (like frost-wedged rockfalls) generates high curiosity and retention.",
     "Micro-geometry campfire hacks: Explaining simple physical angles and radiant thermal principles using natural materials drives high save and share metrics."
   ],
-  "updated_at": "2026-12-17T11:40:25.208907+00:00"
+  "updated_at": "2026-12-18T11:18:16.297319+00:00"
 }
