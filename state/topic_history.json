@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T16:01:14.402224+00:00",
+  "updated_at": "2026-12-18T00:56:50.681411+00:00",
   "topics": [
     {
       "topic_id": "mistake_cotton_kills_trail",
@@ -324,6 +324,15 @@
       "duration_seconds": 21.6,
       "format": "short",
       "created_at": "2026-12-17T16:01:14.402213+00:00"
+    },
+    {
+      "topic_id": "trend_thermal_rockfall_hazard",
+      "series": "EXTREME_WEATHER_NATURE",
+      "title": "Never Pitch Your Tent Near Canadian Rock Faces",
+      "video_id": "lnavewc1Te0",
+      "duration_seconds": 22.3,
+      "format": "short",
+      "created_at": "2026-12-18T00:56:50.681399+00:00"
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "quota": {
-    "2026-12-17": 1300
+    "2026-12-18": 450
   },
   "videos": {
     "KNkAeiRp3so": {
@@ -6240,10 +6240,59 @@
       "comment_posted": true,
       "publish_at": "2026-12-17T17:15:00Z",
       "queued_at": "2026-12-17T16:01:14.407090+00:00"
+    },
+    "lnavewc1Te0": {
+      "title": "Never Pitch Your Tent Near Canadian Rock Faces",
+      "description": "Pitching your tent right beneath a frozen cliff in the Canadian Rockies can turn deadly in seconds. What causes sudden rockfalls the moment the sun hits?\n\nKey Takeaway: Rapid solar heating melts ice trapped in rock cracks, causing explosive frost wedging and sudden cliffside rockfalls.\n\nQ: Why do rocks fall from cliffs in the morning while camping?\nA: Morning sun rapidly heats ice trapped inside rock fractures, causing it to expand and break the stone apart, triggering sudden rockfalls.\n\nFull Wilderness Documentary (Related Video): Never Pitch a Tent Beneath Switzerland's 72 Waterfalls — tap @CampUncharted below or the Related Video link\n\nSubscribe to @CampUncharted for real outdoor stories, backcountry safety, and Earth's wildest places.\n\nReferences:\n- https://en.wikipedia.org/wiki/Frost_weathering\n- https://en.wikipedia.org/wiki/Rockfall\n\n#CanadianRockies #RockfallHazard #FrostWedging #MountainCamping #Shorts",
+      "cues": [
+        [
+          0.0,
+          2.923,
+          "Never pitch your tent against Canadian mountain cliff bases."
+        ],
+        [
+          2.943,
+          7.647,
+          "Freezing night water trapped inside micro fractures turns into solid ice."
+        ],
+        [
+          7.667,
+          11.427,
+          "The moment direct morning sunlight hits the stone surface, it warms up."
+        ],
+        [
+          11.447,
+          15.549,
+          "Trapped ice rapidly melts and expands, shattering the stone from within."
+        ],
+        [
+          15.569,
+          19.224,
+          "Always keep your backcountry tent fifty meters past the talus slope zone."
+        ],
+        [
+          19.244,
+          22.27,
+          "Avoid sleeping beneath unstable rock walls and"
+        ]
+      ],
+      "done_langs": [
+        "en"
+      ],
+      "localized_langs": [
+        "de",
+        "es",
+        "fr",
+        "tr"
+      ],
+      "pinned_comment": "Would you ever camp within fifty feet of a towering Canadian cliff face?",
+      "comment_posted": false,
+      "publish_at": "2026-12-18T11:30:00Z",
+      "queued_at": "2026-12-18T00:56:50.689216+00:00"
     }
   },
-  "updated_at": "2026-12-17T17:17:54.345648+00:00",
+  "updated_at": "2026-12-18T00:56:55.793968+00:00",
   "en_quota": {
-    "2026-12-17": 900
+    "2026-12-18": 450
   }
 }
