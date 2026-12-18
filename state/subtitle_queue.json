@@ -1,6 +1,6 @@
 {
   "quota": {
-    "2026-12-18": 850
+    "2026-12-18": 1300
   },
   "videos": {
     "KNkAeiRp3so": {
@@ -6290,10 +6290,59 @@
       "comment_posted": true,
       "publish_at": "2026-12-18T11:30:00Z",
       "queued_at": "2026-12-18T00:56:50.689216+00:00"
+    },
+    "6XkbeM0LGKg": {
+      "title": "Never Pitch Your Tent Under Fruiting Trees",
+      "description": "Ever wondered why your campsite suddenly gets swarmed by animals at night? You might be sleeping directly under a buffet.\n\nKey Takeaway: Fruiting and browsing trees attract nocturnal wildlife looking for food, making them dangerous spots to set up camp.\n\nQ: Why do animals visit my campsite at night?\nA: Animals are often drawn to campsites by the presence of food sources, including fruiting trees, improperly stored trash, or lingering cooking odors.\n\nFull Wilderness Documentary (Related Video): Never Pitch a Tent Beneath Switzerland's 72 Waterfalls — tap @CampUncharted below or the Related Video link\n\nSubscribe to @CampUncharted for real outdoor stories, backcountry safety, and Earth's wildest places.\n\nReferences:\n- https://en.wikipedia.org/wiki/Acacia\n- https://en.wikipedia.org/wiki/Savanna\n\n#CampingTips #SurvivalSkills #Bushcraft #WildlifeSafety #Shorts",
+      "cues": [
+        [
+          0.0,
+          2.204,
+          "Never pitch your tent under dark fruiting trees."
+        ],
+        [
+          2.224,
+          6.158,
+          "Those heavy branches act like a neon sign for hungry nocturnal wildlife."
+        ],
+        [
+          6.178,
+          10.496,
+          "Animals patrol these specific areas all night looking for falling food scraps."
+        ],
+        [
+          10.516,
+          13.956,
+          "You are literally setting up your sleeping bag inside a buffet line."
+        ],
+        [
+          13.976,
+          16.98,
+          "Always scout for clear open ground near the tree line instead."
+        ],
+        [
+          17.0,
+          19.83,
+          "Avoid the chaos of snacking animals by moving before"
+        ]
+      ],
+      "done_langs": [
+        "en"
+      ],
+      "localized_langs": [
+        "de",
+        "es",
+        "fr",
+        "tr"
+      ],
+      "pinned_comment": "Have you ever had a midnight animal encounter while camping, or is it just a myth?",
+      "comment_posted": false,
+      "publish_at": "2026-12-18T17:15:00Z",
+      "queued_at": "2026-12-18T15:58:25.578180+00:00"
     }
   },
-  "updated_at": "2026-12-18T13:12:28.979785+00:00",
+  "updated_at": "2026-12-18T15:58:31.148966+00:00",
   "en_quota": {
-    "2026-12-18": 450
+    "2026-12-18": 900
   }
 }
