@@ -19,24 +19,24 @@
     "reason": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For",
     "updated_at": "2026-12-18T00:56:20.889591+00:00"
   },
-  "gemini-3.7-flash": {
-    "retry_at": 1797610164.9,
+  "gemini-3.5-flash": {
+    "retry_at": 1797642008.5,
     "reason": "504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'",
-    "updated_at": "2026-12-18T15:54:24.893308+00:00"
+    "updated_at": "2026-12-19T00:45:08.459668+00:00"
+  },
+  "gemini-3.7-flash": {
+    "retry_at": 1797642067.0,
+    "reason": "504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'",
+    "updated_at": "2026-12-19T00:46:06.995068+00:00"
   },
   "gemini-3.8-flash": {
-    "retry_at": 1797610167.3,
-    "reason": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporar",
-    "updated_at": "2026-12-18T15:54:27.274059+00:00"
+    "retry_at": 1797642125.5,
+    "reason": "504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'",
+    "updated_at": "2026-12-19T00:47:05.536869+00:00"
   },
   "gemini-3.6-flash": {
-    "retry_at": 1797610226.3,
+    "retry_at": 1797642184.6,
     "reason": "504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'",
-    "updated_at": "2026-12-18T15:55:26.337438+00:00"
-  },
-  "gemini-3.5-flash-lite": {
-    "retry_at": 1797610227.5,
-    "reason": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporar",
-    "updated_at": "2026-12-18T15:55:27.513144+00:00"
+    "updated_at": "2026-12-19T00:48:04.574358+00:00"
   }
 }

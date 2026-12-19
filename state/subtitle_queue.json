@@ -1,6 +1,6 @@
 {
   "quota": {
-    "2026-12-18": 1300
+    "2026-12-19": 450
   },
   "videos": {
     "KNkAeiRp3so": {
@@ -6339,10 +6339,59 @@
       "comment_posted": true,
       "publish_at": "2026-12-18T17:15:00Z",
       "queued_at": "2026-12-18T15:58:25.578180+00:00"
+    },
+    "aEj8s2VLgrI": {
+      "title": "Stop Building Campfire Walls the Wrong Way",
+      "description": "Are you wasting half your campfire heat into the open night air? Discover the simple green-wood wall trick that doubles radiant warmth.\n\nKey Takeaway: Stacking green logs at a strict 45-degree angle behind a campfire blocks wind and reflects infrared radiation directly toward your shelter.\n\nQ: How do you build a green-wood campfire heat reflector wall?\nA: Stake green logs vertically or lean them at a 45-degree angle behind the fire to safely reflect infrared heat without catching fire easily.\n\nFull Wilderness Documentary (Related Video): Never Pitch a Tent Beneath Switzerland's 72 Waterfalls — tap @CampUncharted below or the Related Video link\n\nSubscribe to @CampUncharted for real outdoor stories, backcountry safety, and Earth's wildest places.\n\nReferences:\n- https://en.wikipedia.org/wiki/Campfire\n- https://en.wikipedia.org/wiki/Radiant_heating_and_cooling\n\n#CampfireHack #SurvivalSkills #BushcraftShelter #WinterCamping #Shorts",
+      "cues": [
+        [
+          0.0,
+          3.09,
+          "Never build an open campfire without a heat reflector wall."
+        ],
+        [
+          3.11,
+          6.571,
+          "Most campers waste over half their precious fire warmth into the dark."
+        ],
+        [
+          6.591,
+          9.386,
+          "Stack fresh green logs right behind your burning flames."
+        ],
+        [
+          9.406,
+          12.7,
+          "Lean those damp heavy logs at a strict forty-five degree angle."
+        ],
+        [
+          12.72,
+          16.916,
+          "This clever wooden shield blocks biting wind while bouncing infrared radiation forward."
+        ],
+        [
+          16.936,
+          18.574,
+          "Double your tent warmth tonight and..."
+        ]
+      ],
+      "done_langs": [
+        "en"
+      ],
+      "localized_langs": [
+        "de",
+        "es",
+        "fr",
+        "tr"
+      ],
+      "pinned_comment": "Would you trust a green-wood log wall to keep you warm through a sub-zero night?",
+      "comment_posted": false,
+      "publish_at": "2026-12-19T11:30:00Z",
+      "queued_at": "2026-12-19T00:50:19.216805+00:00"
     }
   },
-  "updated_at": "2026-12-18T18:17:49.305205+00:00",
+  "updated_at": "2026-12-19T00:50:23.859575+00:00",
   "en_quota": {
-    "2026-12-18": 900
+    "2026-12-19": 450
   }
 }

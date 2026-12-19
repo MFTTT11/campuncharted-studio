@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T15:58:25.572452+00:00",
+  "updated_at": "2026-12-19T00:50:19.211939+00:00",
   "slots": [
     {
       "publish_at": "2026-11-23T13:15:00Z",
@@ -231,6 +231,13 @@
       "video_id": "6XkbeM0LGKg",
       "title": "Never Pitch Your Tent Under Fruiting Trees",
       "recorded_at": "2026-12-18T15:58:25.572422+00:00"
+    },
+    {
+      "publish_at": "2026-12-19T11:30:00Z",
+      "format": "short",
+      "video_id": "aEj8s2VLgrI",
+      "title": "Stop Building Campfire Walls the Wrong Way",
+      "recorded_at": "2026-12-19T00:50:19.211914+00:00"
     }
   ]
 }
