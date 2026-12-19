@@ -6386,12 +6386,12 @@
         "tr"
       ],
       "pinned_comment": "Would you trust a green-wood log wall to keep you warm through a sub-zero night?",
-      "comment_posted": false,
+      "comment_posted": true,
       "publish_at": "2026-12-19T11:30:00Z",
       "queued_at": "2026-12-19T00:50:19.216805+00:00"
     }
   },
-  "updated_at": "2026-12-19T02:33:48.229396+00:00",
+  "updated_at": "2026-12-19T12:39:31.964591+00:00",
   "en_quota": {
     "2026-12-19": 450
   }
