@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T00:50:19.211939+00:00",
+  "updated_at": "2026-12-19T14:51:40.695295+00:00",
   "slots": [
     {
       "publish_at": "2026-11-23T13:15:00Z",
@@ -238,6 +238,13 @@
       "video_id": "aEj8s2VLgrI",
       "title": "Stop Building Campfire Walls the Wrong Way",
       "recorded_at": "2026-12-19T00:50:19.211914+00:00"
+    },
+    {
+      "publish_at": "2026-12-19T16:00:00Z",
+      "format": "documentary",
+      "video_id": "IGraVc-B2vE",
+      "title": "The 7-Meter Rain Trap Hiding in Fiordland's Sound",
+      "recorded_at": "2026-12-19T14:51:40.695265+00:00"
     }
   ]
 }

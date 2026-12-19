@@ -114,5 +114,13 @@
     "duration_seconds": 545.5,
     "published_at": "2026-12-16T19:26:23.416584+00:00",
     "status": "UPLOADED"
+  },
+  "fiordland_milford_sound": {
+    "place": "Fiordland & Milford Sound",
+    "video_id": "IGraVc-B2vE",
+    "title": "The 7-Meter Rain Trap Hiding in Fiordland's Sound",
+    "duration_seconds": 625.0,
+    "published_at": "2026-12-19T14:51:40.696548+00:00",
+    "status": "UPLOADED"
   }
 }

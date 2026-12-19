@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T00:50:19.213189+00:00",
+  "updated_at": "2026-12-19T14:51:40.697573+00:00",
   "topics": [
     {
       "topic_id": "mistake_cotton_kills_trail",
@@ -351,6 +351,15 @@
       "duration_seconds": 18.6,
       "format": "short",
       "created_at": "2026-12-19T00:50:19.213179+00:00"
+    },
+    {
+      "topic_id": "doc_fiordland_milford_sound",
+      "series": "DOCUMENTARY",
+      "title": "The 7-Meter Rain Trap Hiding in Fiordland's Sound",
+      "video_id": "IGraVc-B2vE",
+      "duration_seconds": 625.0,
+      "format": "documentary",
+      "created_at": "2026-12-19T14:51:40.697564+00:00"
     }
   ]
 }
