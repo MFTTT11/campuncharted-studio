@@ -1,6 +1,6 @@
 {
   "quota": {
-    "2026-12-19": 1300
+    "2026-12-19": 1750
   },
   "videos": {
     "KNkAeiRp3so": {
@@ -7133,10 +7133,69 @@
       "comment_posted": false,
       "publish_at": "2026-12-19T16:00:00Z",
       "queued_at": "2026-12-19T14:51:40.701906+00:00"
+    },
+    "kxa3ieT-Se8": {
+      "title": "Why Milford Sound's Seven-Meter Rain Destroys Cliffs",
+      "description": "Seven meters of annual rain transforms Milford Sound's vertical granite into hundreds of roaring temporary waterfalls. Can you survive the sheer hydraulic force of Fiordland's sudden flash floods?\n\nWatch the Full Documentary: Tap @CampUncharted below (or the Related Video link) — The 7-Meter Rain Trap Hiding in Fiordland's Sound\n\nKey Takeaway: Fiordland receives up to seven meters of annual rainfall, carving deep glacier valleys and spawning hundreds of temporary waterfalls down sheer vertical granite cliffs.\n\nQ: Why does Milford Sound get so much rain?\nA: Milford Sound experiences high annual rainfall because moisture-laden westerly winds hit the steep southern ranges of the Southern Alps, forcing warm air upward to cool and drop massive quantities of rain.\n\nSubscribe to @CampUncharted for real outdoor stories, backcountry safety, and Earth's wildest places.\n\nReferences:\n- https://en.wikipedia.org/wiki/Fiordland_National_Park\n\n#FiordlandNationalPark #MilfordSound #NewZealandCamping #ExtremeWeather #Shorts",
+      "cues": [
+        [
+          0.0,
+          3.628,
+          "Never stand beneath Milford Sound's vertical granite cliffs when storms strike."
+        ],
+        [
+          3.648,
+          7.852,
+          "Seven meters of annual rain pelts this isolated New Zealand wilderness."
+        ],
+        [
+          7.872,
+          13.349,
+          "Water instantly floods bare rock walls, birthing hundreds of roaring temporary waterfalls."
+        ],
+        [
+          13.369,
+          17.342,
+          "Loose boulders and heavy debris detach from the saturated upper ridges"
+        ],
+        [
+          17.43,
+          18.018,
+          "without warning"
+        ],
+        [
+          18.038,
+          22.188,
+          "Campers ignoring this massive weather trap risk getting crushed by sudden"
+        ],
+        [
+          22.188,
+          23.033,
+          "flash floods"
+        ],
+        [
+          23.053,
+          25.052,
+          "Always escape to high ground before"
+        ]
+      ],
+      "done_langs": [
+        "en"
+      ],
+      "localized_langs": [
+        "de",
+        "es",
+        "fr",
+        "tr"
+      ],
+      "pinned_comment": "Would you dare camp directly beneath a thousand-foot vertical waterfall in Milford Sound? Full documentary on @CampUncharted — tap our channel icon below to watch \"The 7-Meter Rain Trap Hiding in Fiordland's Sound\"!",
+      "comment_posted": false,
+      "publish_at": "2026-12-19T17:15:00Z",
+      "queued_at": "2026-12-19T15:07:10.227400+00:00"
     }
   },
-  "updated_at": "2026-12-19T14:53:55.363255+00:00",
+  "updated_at": "2026-12-19T15:08:14.242070+00:00",
   "en_quota": {
-    "2026-12-19": 900
+    "2026-12-19": 1350
   }
 }

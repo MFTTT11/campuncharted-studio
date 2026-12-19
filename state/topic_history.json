@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T14:51:40.697573+00:00",
+  "updated_at": "2026-12-19T15:07:10.220646+00:00",
   "topics": [
     {
       "topic_id": "mistake_cotton_kills_trail",
@@ -360,6 +360,15 @@
       "duration_seconds": 625.0,
       "format": "documentary",
       "created_at": "2026-12-19T14:51:40.697564+00:00"
+    },
+    {
+      "topic_id": "bridge_doc_fiordland_milford_sound",
+      "series": "EXTREME_WEATHER_NATURE",
+      "title": "Why Milford Sound's Seven-Meter Rain Destroys Cliffs",
+      "video_id": "kxa3ieT-Se8",
+      "duration_seconds": 25.1,
+      "format": "short",
+      "created_at": "2026-12-19T15:07:10.220637+00:00"
     }
   ]
 }
