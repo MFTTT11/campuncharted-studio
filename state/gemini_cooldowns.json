@@ -1,42 +1,22 @@
 {
-  "gemini-2.5-flash-image": {
-    "retry_at": 1797641780.7,
-    "reason": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For",
-    "updated_at": "2026-12-18T00:56:20.672832+00:00"
-  },
-  "gemini-3.1-flash-lite-image": {
-    "retry_at": 1797641780.7,
-    "reason": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For",
-    "updated_at": "2026-12-18T00:56:20.740021+00:00"
-  },
-  "gemini-3.1-flash-image": {
-    "retry_at": 1797641780.8,
-    "reason": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For",
-    "updated_at": "2026-12-18T00:56:20.831063+00:00"
-  },
-  "gemini-3-pro-image": {
-    "retry_at": 1797641780.9,
-    "reason": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For",
-    "updated_at": "2026-12-18T00:56:20.889591+00:00"
-  },
   "gemini-3.5-flash": {
-    "retry_at": 1797642008.5,
+    "retry_at": 1797648336.9,
     "reason": "504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'",
-    "updated_at": "2026-12-19T00:45:08.459668+00:00"
+    "updated_at": "2026-12-19T02:30:36.906399+00:00"
   },
   "gemini-3.7-flash": {
-    "retry_at": 1797642067.0,
+    "retry_at": 1797648395.9,
     "reason": "504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'",
-    "updated_at": "2026-12-19T00:46:06.995068+00:00"
+    "updated_at": "2026-12-19T02:31:35.885684+00:00"
   },
   "gemini-3.8-flash": {
-    "retry_at": 1797642125.5,
+    "retry_at": 1797648454.9,
     "reason": "504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'",
-    "updated_at": "2026-12-19T00:47:05.536869+00:00"
+    "updated_at": "2026-12-19T02:32:34.923124+00:00"
   },
   "gemini-3.6-flash": {
-    "retry_at": 1797642184.6,
+    "retry_at": 1797648514.0,
     "reason": "504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'",
-    "updated_at": "2026-12-19T00:48:04.574358+00:00"
+    "updated_at": "2026-12-19T02:33:34.035189+00:00"
   }
 }
