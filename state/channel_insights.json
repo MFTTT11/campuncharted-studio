@@ -1,84 +1,84 @@
 {
   "period": {
-    "start": "2026-11-16",
-    "end": "2026-12-16"
+    "start": "2026-11-17",
+    "end": "2026-12-17"
   },
   "channel_stats": {
     "subscribers": 37,
-    "total_views": 59591,
-    "video_count": 278
+    "total_views": 61039,
+    "video_count": 280
   },
   "rolling_30d": {
-    "views": 24958,
-    "watch_minutes": 3787.0,
-    "watch_hours": 63.12,
+    "views": 26475,
+    "watch_minutes": 4073.0,
+    "watch_hours": 67.88,
     "avg_view_duration_sec": 19.0,
-    "avg_view_percentage": 65.9,
-    "shorts_avg_avp": 62.5,
-    "documentary_avg_avp": 5.3,
-    "subscribers_gained": 38,
-    "subscribers_lost": 26,
-    "net_subscribers": 12,
-    "likes": 230,
-    "comments": 32
+    "avg_view_percentage": 68.0,
+    "shorts_avg_avp": 66.6,
+    "documentary_avg_avp": 5.8,
+    "subscribers_gained": 19,
+    "subscribers_lost": 21,
+    "net_subscribers": -2,
+    "likes": 241,
+    "comments": 34
   },
   "format_metrics": {
     "shorts": {
       "count": 48,
-      "views": 24312,
-      "watch_hours": 61.34,
-      "avg_views": 506.5,
-      "avg_avp": 62.5,
-      "avg_avd_sec": 22.4,
+      "views": 25819,
+      "watch_hours": 66.02,
+      "avg_views": 537.9,
+      "avg_avp": 66.6,
+      "avg_avd_sec": 23.0,
       "net_subs": 11
     },
     "documentary": {
       "count": 2,
       "views": 110,
-      "watch_hours": 0.23,
+      "watch_hours": 0.21,
       "avg_views": 55.0,
-      "avg_avp": 5.3,
-      "avg_avd_sec": 24.0,
+      "avg_avp": 5.8,
+      "avg_avd_sec": 26.0,
       "net_subs": 0
     }
   },
   "series_metrics": {
     "EXTREME_WEATHER_NATURE": {
-      "count": 7,
-      "avg_views": 967.0,
-      "avg_avp": 73.3,
+      "count": 8,
+      "avg_views": 965.4,
+      "avg_avp": 71.0,
       "net_subs": 2
     },
     "WILD_STAYS": {
       "count": 3,
-      "avg_views": 988.0,
-      "avg_avp": 85.6,
+      "avg_views": 987.3,
+      "avg_avp": 85.5,
       "net_subs": 0
     },
     "CAMP_MISTAKES": {
       "count": 8,
-      "avg_views": 998.8,
-      "avg_avp": 66.8,
+      "avg_views": 1016.0,
+      "avg_avp": 80.8,
       "net_subs": 9
     },
     "GEAR_AND_HACKS": {
-      "count": 5,
-      "avg_views": 960.0,
-      "avg_avp": 68.5,
+      "count": 6,
+      "avg_views": 872.3,
+      "avg_avp": 71.9,
       "net_subs": 0
     },
     "TURKEY_AND_EURASIA_HIDDEN": {
       "count": 1,
-      "avg_views": 649.0,
+      "avg_views": 651.0,
       "avg_avp": 71.0,
       "net_subs": 0
     }
   },
   "series_weights": {
-    "CAMP_MISTAKES": 0.3076,
-    "WILD_STAYS": 0.2157,
-    "GEAR_AND_HACKS": 0.1577,
-    "EXTREME_WEATHER_NATURE": 0.219,
+    "CAMP_MISTAKES": 0.3221,
+    "WILD_STAYS": 0.2072,
+    "GEAR_AND_HACKS": 0.1569,
+    "EXTREME_WEATHER_NATURE": 0.2138,
     "TURKEY_AND_EURASIA_HIDDEN": 0.1
   },
   "top_videos": [
@@ -97,7 +97,7 @@
       "title": "Why Sailors Feared Namibia's Skeleton Coast",
       "format": "short",
       "series": "WILD_STAYS",
-      "views": 1318,
+      "views": 1319,
       "avp": 64.2,
       "avd": 23.0,
       "net_subs": 0
@@ -179,26 +179,8 @@
       "format": "documentary",
       "series": "DOCUMENTARY",
       "views": 96,
-      "avp": 10.0,
+      "avp": 11.1,
       "published_at": "2026-09-28T09:30:11Z"
-    },
-    {
-      "video_id": "3ITOLXM9_iQ",
-      "title": "Mountain Zebra National Park: Saving the Cape Herd | Eastern Cape... #Shorts #Camp",
-      "format": "short",
-      "series": "LEGACY",
-      "views": 12,
-      "avp": 14.6,
-      "published_at": "2026-10-14T23:39:36Z"
-    },
-    {
-      "video_id": "HIN2-G1VSwk",
-      "title": "Hasan Mountain, Aksaray, Turkey | Central Anatolia Region, Turkey... #Shorts #Camp",
-      "format": "short",
-      "series": "LEGACY",
-      "views": 12,
-      "avp": 41.9,
-      "published_at": "2026-09-22T16:54:03Z"
     },
     {
       "video_id": "f0QWb0G5_ek",
@@ -264,20 +246,38 @@
       "published_at": "2026-10-02T00:51:08Z"
     },
     {
-      "video_id": "tPwndp5LdIQ",
-      "title": "Sleeping Over a 3,000 Ft Granite Void: Trango Towers #shorts #shortvideo #short #shortsviral",
+      "video_id": "6cUUyjpEi4c",
+      "title": "Kinabalu Park: Malaysia's First World Heritage Wonder | Sabah... #Shorts #Camp",
       "format": "short",
       "series": "LEGACY",
-      "views": 17,
-      "avp": 43.8,
-      "published_at": "2026-09-17T09:49:39Z"
+      "views": 18,
+      "avp": 36.7,
+      "published_at": "2026-10-03T12:51:04Z"
+    },
+    {
+      "video_id": "G3YDKzbQ7CA",
+      "title": "Paklenica: Ancient Canyons of Velebit | Zadar, Croatia #Shorts #Camp",
+      "format": "short",
+      "series": "LEGACY",
+      "views": 18,
+      "avp": 64.7,
+      "published_at": "2026-10-29T15:15:26Z"
+    },
+    {
+      "video_id": "OgwDxSnBFLc",
+      "title": "Aspromonte National Park: Calabria's High Mountain Summits |... #Shorts #Camp",
+      "format": "short",
+      "series": "LEGACY",
+      "views": 18,
+      "avp": 47.4,
+      "published_at": "2026-10-17T23:39:03Z"
     }
   ],
-  "summary_guidance": "Last 30d channel performance: 24958 views, 63.1h watch time, 65.9% blended AVP, +12 net subscribers. Split AVP — Shorts: 62.5% (48 vids) | Documentaries: 5.3% (2 vids, 0.2h watch time). Top Shorts series: WILD_STAYS (86% avg AVP, 988 avg views). Keep Shorts ultra-tight (21-27s, 58-78 words), hit with a <=10-word danger/curiosity hook in Beat 1, deliver a save-worthy survival or gear fix, and end on a seamless loop lead-in with ZERO closing questions. Live YouTube trends: Silent gear breakdown hooks: Outdoor audiences engage heavily with warnings about micro-failures in basic essentials (like water filters or stove seals) that invisibly compromise safety. | Thermal shift hazards: Content explaining how rapid sun exposure after freezing nights triggers sudden physical hazards (like frost-wedged rockfalls) generates high curiosity and retention.",
+  "summary_guidance": "Last 30d channel performance: 26475 views, 67.9h watch time, 68.0% blended AVP, -2 net subscribers. Split AVP — Shorts: 66.6% (48 vids) | Documentaries: 5.8% (2 vids, 0.2h watch time). Top Shorts series: WILD_STAYS (86% avg AVP, 987 avg views). Keep Shorts ultra-tight (21-27s, 58-78 words), hit with a <=10-word danger/curiosity hook in Beat 1, deliver a save-worthy survival or gear fix, and end on a seamless loop lead-in with ZERO closing questions. Live YouTube trends: Vulnerability-first solo camping hooks: Outliers exploit psychological paranoia of remote exposure, isolation, and uninvited outside threats around isolated campsites to hook instant retention. | Perimeter security & situational awareness: High engagement driven by tactical precautions against unseen night visitors (human or apex predator) before settling into sleep.",
   "live_youtube_trends": [
-    "Silent gear breakdown hooks: Outdoor audiences engage heavily with warnings about micro-failures in basic essentials (like water filters or stove seals) that invisibly compromise safety.",
-    "Thermal shift hazards: Content explaining how rapid sun exposure after freezing nights triggers sudden physical hazards (like frost-wedged rockfalls) generates high curiosity and retention.",
-    "Micro-geometry campfire hacks: Explaining simple physical angles and radiant thermal principles using natural materials drives high save and share metrics."
+    "Vulnerability-first solo camping hooks: Outliers exploit psychological paranoia of remote exposure, isolation, and uninvited outside threats around isolated campsites to hook instant retention.",
+    "Perimeter security & situational awareness: High engagement driven by tactical precautions against unseen night visitors (human or apex predator) before settling into sleep.",
+    "Real-stakes night mistakes: Audiences respond aggressively to simple setup oversights that transform a tranquil pitch into an exposed, vulnerable target overnight."
   ],
-  "updated_at": "2026-12-18T11:18:16.297319+00:00"
+  "updated_at": "2026-12-19T10:46:54.999185+00:00"
 }

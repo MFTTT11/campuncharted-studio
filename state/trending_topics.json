@@ -1,28 +1,46 @@
 {
-  "updated_at": "2026-12-16T15:59:08.367591+00:00",
+  "updated_at": "2026-12-19T10:46:54.254065+00:00",
   "patterns": [
-    "Silent gear breakdown hooks: Outdoor audiences engage heavily with warnings about micro-failures in basic essentials (like water filters or stove seals) that invisibly compromise safety.",
-    "Thermal shift hazards: Content explaining how rapid sun exposure after freezing nights triggers sudden physical hazards (like frost-wedged rockfalls) generates high curiosity and retention.",
-    "Micro-geometry campfire hacks: Explaining simple physical angles and radiant thermal principles using natural materials drives high save and share metrics."
+    "Vulnerability-first solo camping hooks: Outliers exploit psychological paranoia of remote exposure, isolation, and uninvited outside threats around isolated campsites to hook instant retention.",
+    "Perimeter security & situational awareness: High engagement driven by tactical precautions against unseen night visitors (human or apex predator) before settling into sleep.",
+    "Real-stakes night mistakes: Audiences respond aggressively to simple setup oversights that transform a tranquil pitch into an exposed, vulnerable target overnight."
   ],
   "recent_outliers": [
     {
-      "video_id": "vLXCAZ7xoc4",
-      "title": "5 Water Filter Mistakes Every Hiker Should Avoid",
-      "channel_title": "Nature Reliance",
-      "channel_subs": 314000,
-      "duration_sec": 127,
-      "views": 34493,
-      "likes": 2290,
-      "comments": 54,
-      "age_days": 12.7,
-      "query": "camping mistakes",
-      "views_per_day": 2723.5,
-      "outlier_ratio": 0.11,
-      "like_pct": 6.64,
-      "comment_pct": 0.157,
-      "engagement_pct": 7.11,
-      "viral_score": 8.39
+      "video_id": "PNXqhteNrc0",
+      "title": "This Man Wouldn't Leave Me Alone While I Was Solo Camping",
+      "channel_title": "Antonio Neal",
+      "channel_subs": 308000,
+      "duration_sec": 143,
+      "views": 402448,
+      "likes": 9598,
+      "comments": 1613,
+      "age_days": 2.6,
+      "query": "camping safety",
+      "views_per_day": 156404.6,
+      "outlier_ratio": 1.31,
+      "like_pct": 2.38,
+      "comment_pct": 0.401,
+      "engagement_pct": 3.59,
+      "viral_score": 15.81
+    },
+    {
+      "video_id": "07AZCVHpoyw",
+      "title": "A car kept circling my campsite #solofemale",
+      "channel_title": "Nikki Delventhal",
+      "channel_subs": 175000,
+      "duration_sec": 94,
+      "views": 199321,
+      "likes": 4070,
+      "comments": 354,
+      "age_days": 6.7,
+      "query": "camping safety",
+      "views_per_day": 29943.0,
+      "outlier_ratio": 1.14,
+      "like_pct": 2.04,
+      "comment_pct": 0.178,
+      "engagement_pct": 2.57,
+      "viral_score": 11.4
     }
   ],
   "topics": [
@@ -279,27 +297,6 @@
       "discovered_at": "2026-12-03T05:00:47.484261+00:00"
     },
     {
-      "topic_id": "trend_tilted_campsite_elevation_mistake",
-      "series": "CAMP_MISTAKES",
-      "subject": "Pitching shelter on slight downhill slopes causing blood pooling and impaired sleep recovery",
-      "angle_hook": "Pitching your tent on even a slight downhill incline forces blood to pool in your head and ruins your recovery overnight.",
-      "wiki_titles": [
-        "Campsite",
-        "Sleep_deprivation"
-      ],
-      "visual_queries": [
-        "tent pitch slope mountain",
-        "camper sleeping bag tent",
-        "alpine campsite sunset",
-        "camper waking up tent"
-      ],
-      "location_name": "",
-      "mood": "FOREST_RAIN",
-      "category_id": "27",
-      "inspired_by_pattern": "Micro-setup mistakes that ruin physical performance.",
-      "discovered_at": "2026-12-05T14:21:42.064684+00:00"
-    },
-    {
       "topic_id": "trend_feather_stick_fire_wet_wood_hack",
       "series": "GEAR_AND_HACKS",
       "subject": "Carving fine wood curls to reach dry inner heartwood during heavy rain conditions",
@@ -425,48 +422,6 @@
       "discovered_at": "2026-12-16T15:59:08.367591+00:00"
     },
     {
-      "topic_id": "trend_thermal_rockfall_hazard",
-      "series": "EXTREME_WEATHER_NATURE",
-      "subject": "Frost wedging and rapid morning sun heat causing unpredictable rockfall along mountain cliff bases.",
-      "angle_hook": "Pitching camp directly beneath freezing mountain cliffs right as sunrise hits can trigger sudden, silent rockfalls due to rapid ice expansion release.",
-      "wiki_titles": [
-        "Frost_weathering",
-        "Rockfall"
-      ],
-      "visual_queries": [
-        "mountain cliff face sunrise",
-        "rockfall falling stones mountain",
-        "hiker looking up alpine valley",
-        "rocky canyon wall morning light"
-      ],
-      "location_name": "Canadian Rockies",
-      "mood": "CANYON_BREEZE",
-      "category_id": "27",
-      "inspired_by_pattern": "Thermal shift hazards explaining counter-intuitive environmental dangers caused by morning sun exposure.",
-      "discovered_at": "2026-12-16T15:59:08.367591+00:00"
-    },
-    {
-      "topic_id": "trend_radiant_heat_reflector_angle",
-      "series": "GEAR_AND_HACKS",
-      "subject": "The physics of building a green-wood campfire heat reflector wall to maximize infrared radiation toward your shelter.",
-      "angle_hook": "Stacking green logs at a strict 45-degree angle behind your campfire doubles radiant heat transfer into your tarp shelter while blocking wind.",
-      "wiki_titles": [
-        "Campfire",
-        "Radiant_heating"
-      ],
-      "visual_queries": [
-        "campfire glowing night woods",
-        "building fire camp wood logs",
-        "tarp shelter fire wilderness",
-        "smoke rising campfire night"
-      ],
-      "location_name": "",
-      "mood": "CAMPFIRE_NIGHT",
-      "category_id": "27",
-      "inspired_by_pattern": "Micro-geometry campfire hacks showing how basic angles dramatically improve thermal output.",
-      "discovered_at": "2026-12-16T15:59:08.367591+00:00"
-    },
-    {
       "topic_id": "trend_kamchatka_gas_hollow_hazard",
       "series": "WILD_STAYS",
       "subject": "Heavier-than-air volcanic carbon dioxide gas accumulation in low-lying backcountry depression zones.",
@@ -486,6 +441,27 @@
       "category_id": "19",
       "inspired_by_pattern": "High-stakes wild destination survival risks linked to invisible atmospheric physics.",
       "discovered_at": "2026-12-16T15:59:08.367591+00:00"
+    },
+    {
+      "topic_id": "trend_perimeter_night_glow_campsite_mistake",
+      "series": "CAMP_MISTAKES",
+      "subject": "Why hanging a bright lantern inside a thin nylon tent silhouetting occupants destroys camp perimeter security",
+      "angle_hook": "Lighting the inside of your tent in pitch-black wilderness turns your shelter into a glowing projector screen for anyone or anything watching from the tree line.",
+      "wiki_titles": [
+        "Campsite",
+        "Night_vision"
+      ],
+      "visual_queries": [
+        "illuminated tent dark forest night",
+        "solo camper looking out tent dark",
+        "forest tree line shadow night",
+        "red headlamp wilderness darkness"
+      ],
+      "location_name": "",
+      "mood": "CAMPFIRE_NIGHT",
+      "category_id": "27",
+      "inspired_by_pattern": "Solo camping vulnerability and the dread of being watched without knowing what lurks beyond camp perimeter.",
+      "discovered_at": "2026-12-19T10:46:54.254065+00:00"
     }
   ]
 }

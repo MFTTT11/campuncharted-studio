@@ -1,22 +1,7 @@
 {
   "gemini-3.5-flash": {
-    "retry_at": 1797648336.9,
+    "retry_at": 1797678104.7,
     "reason": "504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'",
-    "updated_at": "2026-12-19T02:30:36.906399+00:00"
-  },
-  "gemini-3.7-flash": {
-    "retry_at": 1797648395.9,
-    "reason": "504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'",
-    "updated_at": "2026-12-19T02:31:35.885684+00:00"
-  },
-  "gemini-3.8-flash": {
-    "retry_at": 1797648454.9,
-    "reason": "504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'",
-    "updated_at": "2026-12-19T02:32:34.923124+00:00"
-  },
-  "gemini-3.6-flash": {
-    "retry_at": 1797648514.0,
-    "reason": "504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'",
-    "updated_at": "2026-12-19T02:33:34.035189+00:00"
+    "updated_at": "2026-12-19T10:46:44.712887+00:00"
   }
 }
