@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T15:07:10.220646+00:00",
+  "updated_at": "2026-12-20T15:24:25.657029+00:00",
   "topics": [
     {
       "topic_id": "mistake_cotton_kills_trail",
@@ -369,6 +369,15 @@
       "duration_seconds": 25.1,
       "format": "short",
       "created_at": "2026-12-19T15:07:10.220637+00:00"
+    },
+    {
+      "topic_id": "trend_perimeter_night_glow_campsite_mistake",
+      "series": "CAMP_MISTAKES",
+      "title": "Never Put a Bright Lantern Inside Your Tent",
+      "video_id": "MP5YNikBa6c",
+      "duration_seconds": 17.3,
+      "format": "short",
+      "created_at": "2026-12-20T15:24:25.657020+00:00"
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "quota": {
-    "2026-12-20": 400
+    "2026-12-20": 850
   },
   "videos": {
     "KNkAeiRp3so": {
@@ -7193,10 +7193,59 @@
       "comment_posted": true,
       "publish_at": "2026-12-19T17:15:00Z",
       "queued_at": "2026-12-19T15:07:10.227400+00:00"
+    },
+    "MP5YNikBa6c": {
+      "title": "Never Put a Bright Lantern Inside Your Tent",
+      "description": "Hanging a bright lantern inside a thin tent turns your shelter into a glowing beacon for anything lurking in the dark tree line. Do you keep your tent completely pitch black when camping off-grid?\n\nKey Takeaway: Illuminating the interior of a translucent nylon tent silhouettes campers to outside onlookers while destroying the occupants natural night vision.\n\nQ: Why should you not put a lantern inside your tent?\nA: Lanterns cast clear silhouettes of campers on thin tent fabric, revealing their exact movements to outside onlookers while blinding occupants to threats in the dark.\n\nFull Wilderness Documentary (Related Video): The 7-Meter Rain Trap Hiding in Fiordland's Sound — tap @CampUncharted below or the Related Video link\n\nSubscribe to @CampUncharted for real outdoor stories, backcountry safety, and Earth's wildest places.\n\nReferences:\n- https://en.wikipedia.org/wiki/Campsite\n- https://en.wikipedia.org/wiki/Night_vision\n\n#CampingMistakes #TentSafety #WildernessSurvival #BushcraftTips #Shorts",
+      "cues": [
+        [
+          0.0,
+          2.024,
+          "Never hang a bright lantern inside your tent."
+        ],
+        [
+          2.044,
+          5.09,
+          "Thin nylon walls act like a massive glowing projector screen."
+        ],
+        [
+          5.11,
+          8.652,
+          "Anyone watching from the pitch black tree line sees your exact silhouette."
+        ],
+        [
+          8.672,
+          12.629,
+          "Internal lighting destroys your natural night vision while exposing your position."
+        ],
+        [
+          12.649,
+          15.951,
+          "Keep shelter lights completely off and use a low red beam outside."
+        ],
+        [
+          15.971,
+          17.323,
+          "so before you pitch camp in the dark..."
+        ]
+      ],
+      "done_langs": [
+        "en"
+      ],
+      "localized_langs": [
+        "de",
+        "es",
+        "fr",
+        "tr"
+      ],
+      "pinned_comment": "Do you leave a small night light on inside your tent, or do you keep camp completely dark?",
+      "comment_posted": false,
+      "publish_at": "2026-12-20T17:15:00Z",
+      "queued_at": "2026-12-20T15:24:25.660935+00:00"
     }
   },
-  "updated_at": "2026-12-20T02:11:31.909585+00:00",
+  "updated_at": "2026-12-20T15:25:05.982584+00:00",
   "en_quota": {
-    "2026-12-20": 0
+    "2026-12-20": 450
   }
 }

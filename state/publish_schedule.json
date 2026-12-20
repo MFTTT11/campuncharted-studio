@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T15:07:10.219337+00:00",
+  "updated_at": "2026-12-20T15:24:25.655677+00:00",
   "slots": [
     {
       "publish_at": "2026-11-23T13:15:00Z",
@@ -252,6 +252,13 @@
       "video_id": "kxa3ieT-Se8",
       "title": "Why Milford Sound's Seven-Meter Rain Destroys Cliffs",
       "recorded_at": "2026-12-19T15:07:10.219304+00:00"
+    },
+    {
+      "publish_at": "2026-12-20T17:15:00Z",
+      "format": "short",
+      "video_id": "MP5YNikBa6c",
+      "title": "Never Put a Bright Lantern Inside Your Tent",
+      "recorded_at": "2026-12-20T15:24:25.655649+00:00"
     }
   ]
 }
