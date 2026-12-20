@@ -7239,12 +7239,12 @@
         "tr"
       ],
       "pinned_comment": "Do you leave a small night light on inside your tent, or do you keep camp completely dark?",
-      "comment_posted": false,
+      "comment_posted": true,
       "publish_at": "2026-12-20T17:15:00Z",
       "queued_at": "2026-12-20T15:24:25.660935+00:00"
     }
   },
-  "updated_at": "2026-12-20T15:25:05.982584+00:00",
+  "updated_at": "2026-12-20T17:53:19.539018+00:00",
   "en_quota": {
     "2026-12-20": 450
   }
