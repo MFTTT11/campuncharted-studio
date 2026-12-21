@@ -1,42 +1,42 @@
 {
   "period": {
-    "start": "2026-11-18",
-    "end": "2026-12-18"
+    "start": "2026-11-19",
+    "end": "2026-12-19"
   },
   "channel_stats": {
     "subscribers": 37,
-    "total_views": 61690,
-    "video_count": 283
+    "total_views": 61920,
+    "video_count": 285
   },
   "rolling_30d": {
-    "views": 27930,
-    "watch_minutes": 4248.0,
-    "watch_hours": 70.8,
+    "views": 29546,
+    "watch_minutes": 4464.0,
+    "watch_hours": 74.4,
     "avg_view_duration_sec": 19.0,
-    "avg_view_percentage": 67.8,
-    "shorts_avg_avp": 67.3,
+    "avg_view_percentage": 68.0,
+    "shorts_avg_avp": 68.1,
     "documentary_avg_avp": 5.9,
     "subscribers_gained": 15,
-    "subscribers_lost": 16,
-    "net_subscribers": -1,
-    "likes": 248,
-    "comments": 37
+    "subscribers_lost": 4,
+    "net_subscribers": 11,
+    "likes": 255,
+    "comments": 40
   },
   "format_metrics": {
     "shorts": {
       "count": 48,
-      "views": 27256,
-      "watch_hours": 68.82,
-      "avg_views": 567.8,
-      "avg_avp": 67.3,
-      "avg_avd_sec": 22.6,
+      "views": 28857,
+      "watch_hours": 72.5,
+      "avg_views": 601.2,
+      "avg_avp": 68.1,
+      "avg_avd_sec": 22.3,
       "net_subs": 11
     },
     "documentary": {
       "count": 2,
-      "views": 109,
-      "watch_hours": 0.19,
-      "avg_views": 54.5,
+      "views": 112,
+      "watch_hours": 0.21,
+      "avg_views": 56.0,
       "avg_avp": 5.9,
       "avg_avd_sec": 26.5,
       "net_subs": 0
@@ -44,26 +44,26 @@
   },
   "series_metrics": {
     "EXTREME_WEATHER_NATURE": {
-      "count": 8,
-      "avg_views": 999.1,
+      "count": 9,
+      "avg_views": 1004.4,
       "avg_avp": 71.2,
       "net_subs": 2
     },
     "WILD_STAYS": {
       "count": 4,
-      "avg_views": 780.5,
-      "avg_avp": 83.7,
+      "avg_views": 805.0,
+      "avg_avp": 83.4,
       "net_subs": 0
     },
     "CAMP_MISTAKES": {
-      "count": 9,
-      "avg_views": 999.1,
-      "avg_avp": 79.0,
+      "count": 10,
+      "avg_views": 944.3,
+      "avg_avp": 78.6,
       "net_subs": 9
     },
     "GEAR_AND_HACKS": {
       "count": 6,
-      "avg_views": 896.5,
+      "avg_views": 898.5,
       "avg_avp": 70.5,
       "net_subs": 0
     },
@@ -75,10 +75,10 @@
     }
   },
   "series_weights": {
-    "CAMP_MISTAKES": 0.3319,
-    "WILD_STAYS": 0.1994,
+    "CAMP_MISTAKES": 0.3379,
+    "WILD_STAYS": 0.1943,
     "GEAR_AND_HACKS": 0.1566,
-    "EXTREME_WEATHER_NATURE": 0.212,
+    "EXTREME_WEATHER_NATURE": 0.2111,
     "TURKEY_AND_EURASIA_HIDDEN": 0.1
   },
   "top_videos": [
@@ -133,6 +133,16 @@
       "net_subs": 0
     },
     {
+      "video_id": "DpsRh_XogN4",
+      "title": "Never Pitch Your Tent Under Switzerland's 72 Waterfalls",
+      "format": "short",
+      "series": "EXTREME_WEATHER_NATURE",
+      "views": 1186,
+      "avp": 57.6,
+      "avd": 14.0,
+      "net_subs": 0
+    },
+    {
       "video_id": "4Mkitwsv_uE",
       "title": "Your Sleeping Bag Is Useless Without Ground Insulation",
       "format": "short",
@@ -141,16 +151,6 @@
       "avp": 78.5,
       "avd": 27.0,
       "net_subs": 2
-    },
-    {
-      "video_id": "DpsRh_XogN4",
-      "title": "Never Pitch Your Tent Under Switzerland's 72 Waterfalls",
-      "format": "short",
-      "series": "EXTREME_WEATHER_NATURE",
-      "views": 1156,
-      "avp": 53.5,
-      "avd": 13.0,
-      "net_subs": 0
     },
     {
       "video_id": "tSwc6Mh0028",
@@ -178,7 +178,7 @@
       "title": "Joshua Tree National Park: A Calm Documentary",
       "format": "documentary",
       "series": "DOCUMENTARY",
-      "views": 95,
+      "views": 98,
       "avp": 11.2,
       "published_at": "2026-09-28T09:30:11Z"
     },
@@ -187,18 +187,9 @@
       "title": "Living Inside an Active Volcano on Aogashima",
       "format": "short",
       "series": "WILD_STAYS",
-      "views": 157,
-      "avp": 78.4,
+      "views": 254,
+      "avp": 77.3,
       "published_at": "2026-12-17T17:15:20Z"
-    },
-    {
-      "video_id": "f0QWb0G5_ek",
-      "title": "Bursa: Exploring the Green City of the Ottoman Empire | Bursa... #Shorts #Camp",
-      "format": "short",
-      "series": "LEGACY",
-      "views": 12,
-      "avp": 40.7,
-      "published_at": "2026-10-11T06:51:18Z"
     },
     {
       "video_id": "AhEPBFnFfBw",
@@ -210,13 +201,13 @@
       "published_at": "2026-09-18T18:17:15Z"
     },
     {
-      "video_id": "yatKq21Nes0",
-      "title": "Sochi National Park: Russia's Oldest Protected Caucasus Reserve |... #Shorts #Camp",
+      "video_id": "6cUUyjpEi4c",
+      "title": "Kinabalu Park: Malaysia's First World Heritage Wonder | Sabah... #Shorts #Camp",
       "format": "short",
       "series": "LEGACY",
-      "views": 15,
-      "avp": 48.5,
-      "published_at": "2026-10-12T11:39:05Z"
+      "views": 16,
+      "avp": 36.3,
+      "published_at": "2026-10-03T12:51:04Z"
     },
     {
       "video_id": "HOi119O1-oo",
@@ -246,6 +237,15 @@
       "published_at": "2026-10-02T00:51:08Z"
     },
     {
+      "video_id": "Tq0d_Ny6Uhw",
+      "title": "Blue Lagoon National Park: Zambia's Flooded Wildlife Haven |... #Shorts #Camp",
+      "format": "short",
+      "series": "LEGACY",
+      "views": 17,
+      "avp": 62.5,
+      "published_at": "2026-10-03T11:39:38Z"
+    },
+    {
       "video_id": "tPwndp5LdIQ",
       "title": "Sleeping Over a 3,000 Ft Granite Void: Trango Towers #shorts #shortvideo #short #shortsviral",
       "format": "short",
@@ -255,15 +255,6 @@
       "published_at": "2026-09-17T09:49:39Z"
     },
     {
-      "video_id": "6cUUyjpEi4c",
-      "title": "Kinabalu Park: Malaysia's First World Heritage Wonder | Sabah... #Shorts #Camp",
-      "format": "short",
-      "series": "LEGACY",
-      "views": 19,
-      "avp": 34.2,
-      "published_at": "2026-10-03T12:51:04Z"
-    },
-    {
       "video_id": "Xhq3X_zZF8A",
       "title": "Nairobi National Park: Kenya's Urban Wildlife Sanctuary #Shorts #Camp",
       "format": "short",
@@ -271,13 +262,23 @@
       "views": 19,
       "avp": 39.7,
       "published_at": "2026-10-01T23:39:32Z"
+    },
+    {
+      "video_id": "OgwDxSnBFLc",
+      "title": "Aspromonte National Park: Calabria's High Mountain Summits |... #Shorts #Camp",
+      "format": "short",
+      "series": "LEGACY",
+      "views": 21,
+      "avp": 42.7,
+      "published_at": "2026-10-17T23:39:03Z"
     }
   ],
-  "summary_guidance": "Last 30d channel performance: 27930 views, 70.8h watch time, 67.8% blended AVP, -1 net subscribers. Split AVP — Shorts: 67.3% (48 vids) | Documentaries: 5.9% (2 vids, 0.2h watch time). Top Shorts series: WILD_STAYS (84% avg AVP, 780 avg views). Keep Shorts ultra-tight (21-27s, 58-78 words), hit with a <=10-word danger/curiosity hook in Beat 1, deliver a save-worthy survival or gear fix, and end on a seamless loop lead-in with ZERO closing questions. Live YouTube trends: Vulnerability-first solo camping hooks: Outliers exploit psychological paranoia of remote exposure, isolation, and uninvited outside threats around isolated campsites to hook instant retention. | Perimeter security & situational awareness: High engagement driven by tactical precautions against unseen night visitors (human or apex predator) before settling into sleep.",
+  "summary_guidance": "Last 30d channel performance: 29546 views, 74.4h watch time, 68.0% blended AVP, +11 net subscribers. Split AVP — Shorts: 68.1% (48 vids) | Documentaries: 5.9% (2 vids, 0.2h watch time). Top Shorts series: WILD_STAYS (83% avg AVP, 805 avg views). Keep Shorts ultra-tight (21-27s, 58-78 words), hit with a <=10-word danger/curiosity hook in Beat 1, deliver a save-worthy survival or gear fix, and end on a seamless loop lead-in with ZERO closing questions. Live YouTube trends: Fear of invisible gear failure (e.g., micro-cracks in frozen water filters) is dominating retention because it exposes a hidden risk even experienced campers make. | Immediate consequence-driven hooks ('Never do X') combined with wilderness physics generate high immediate re-watches.",
   "live_youtube_trends": [
-    "Vulnerability-first solo camping hooks: Outliers exploit psychological paranoia of remote exposure, isolation, and uninvited outside threats around isolated campsites to hook instant retention.",
-    "Perimeter security & situational awareness: High engagement driven by tactical precautions against unseen night visitors (human or apex predator) before settling into sleep.",
-    "Real-stakes night mistakes: Audiences respond aggressively to simple setup oversights that transform a tranquil pitch into an exposed, vulnerable target overnight."
+    "Fear of invisible gear failure (e.g., micro-cracks in frozen water filters) is dominating retention because it exposes a hidden risk even experienced campers make.",
+    "Immediate consequence-driven hooks ('Never do X') combined with wilderness physics generate high immediate re-watches.",
+    "Raw survival hacks utilizing natural resin and wood grain outperform household DIY hacks by preserving authenticity.",
+    "Remote, harsh destination camping showing real physical vulnerability keeps viewers locked in until the final second."
   ],
-  "updated_at": "2026-12-20T10:49:27.146592+00:00"
+  "updated_at": "2026-12-21T13:02:14.597648+00:00"
 }

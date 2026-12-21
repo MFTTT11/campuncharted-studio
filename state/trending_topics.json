@@ -1,46 +1,29 @@
 {
-  "updated_at": "2026-12-19T10:46:54.254065+00:00",
+  "updated_at": "2026-12-21T13:02:13.348106+00:00",
   "patterns": [
-    "Vulnerability-first solo camping hooks: Outliers exploit psychological paranoia of remote exposure, isolation, and uninvited outside threats around isolated campsites to hook instant retention.",
-    "Perimeter security & situational awareness: High engagement driven by tactical precautions against unseen night visitors (human or apex predator) before settling into sleep.",
-    "Real-stakes night mistakes: Audiences respond aggressively to simple setup oversights that transform a tranquil pitch into an exposed, vulnerable target overnight."
+    "Fear of invisible gear failure (e.g., micro-cracks in frozen water filters) is dominating retention because it exposes a hidden risk even experienced campers make.",
+    "Immediate consequence-driven hooks ('Never do X') combined with wilderness physics generate high immediate re-watches.",
+    "Raw survival hacks utilizing natural resin and wood grain outperform household DIY hacks by preserving authenticity.",
+    "Remote, harsh destination camping showing real physical vulnerability keeps viewers locked in until the final second."
   ],
   "recent_outliers": [
     {
-      "video_id": "PNXqhteNrc0",
-      "title": "This Man Wouldn't Leave Me Alone While I Was Solo Camping",
-      "channel_title": "Antonio Neal",
-      "channel_subs": 308000,
-      "duration_sec": 143,
-      "views": 402448,
-      "likes": 9598,
-      "comments": 1613,
-      "age_days": 2.6,
-      "query": "camping safety",
-      "views_per_day": 156404.6,
-      "outlier_ratio": 1.31,
-      "like_pct": 2.38,
-      "comment_pct": 0.401,
-      "engagement_pct": 3.59,
-      "viral_score": 15.81
-    },
-    {
-      "video_id": "07AZCVHpoyw",
-      "title": "A car kept circling my campsite #solofemale",
-      "channel_title": "Nikki Delventhal",
-      "channel_subs": 175000,
-      "duration_sec": 94,
-      "views": 199321,
-      "likes": 4070,
-      "comments": 354,
-      "age_days": 6.7,
-      "query": "camping safety",
-      "views_per_day": 29943.0,
-      "outlier_ratio": 1.14,
-      "like_pct": 2.04,
-      "comment_pct": 0.178,
-      "engagement_pct": 2.57,
-      "viral_score": 11.4
+      "video_id": "vLXCAZ7xoc4",
+      "title": "5 Water Filter Mistakes Every Hiker Should Avoid",
+      "channel_title": "Nature Reliance",
+      "channel_subs": 314000,
+      "duration_sec": 127,
+      "views": 35060,
+      "likes": 2317,
+      "comments": 55,
+      "age_days": 17.5,
+      "query": "camping mistakes",
+      "views_per_day": 1998.9,
+      "outlier_ratio": 0.11,
+      "like_pct": 6.61,
+      "comment_pct": 0.157,
+      "engagement_pct": 7.08,
+      "viral_score": 8.06
     }
   ],
   "topics": [
@@ -443,25 +426,44 @@
       "discovered_at": "2026-12-16T15:59:08.367591+00:00"
     },
     {
-      "topic_id": "trend_perimeter_night_glow_campsite_mistake",
-      "series": "CAMP_MISTAKES",
-      "subject": "Why hanging a bright lantern inside a thin nylon tent silhouetting occupants destroys camp perimeter security",
-      "angle_hook": "Lighting the inside of your tent in pitch-black wilderness turns your shelter into a glowing projector screen for anyone or anything watching from the tree line.",
+      "topic_id": "trend_wet_driftwood_salt_corrosion",
+      "series": "EXTREME_WEATHER_NATURE",
+      "subject": "Explosive popping and toxic sodium flashover from burning ocean driftwood on coastal beaches",
+      "angle_hook": "That dry piece of beach driftwood looks like perfect campfire fuel, until the trapped salt starts throwing miniature shrapnel.",
       "wiki_titles": [
-        "Campsite",
-        "Night_vision"
+        "Driftwood"
       ],
       "visual_queries": [
-        "illuminated tent dark forest night",
-        "solo camper looking out tent dark",
-        "forest tree line shadow night",
-        "red headlamp wilderness darkness"
+        "ocean beach campfire at night",
+        "wild campfire sparks flying wind",
+        "coastal stormy sea wilderness",
+        "burning driftwood sparks explosion"
       ],
       "location_name": "",
       "mood": "CAMPFIRE_NIGHT",
       "category_id": "27",
-      "inspired_by_pattern": "Solo camping vulnerability and the dread of being watched without knowing what lurks beyond camp perimeter.",
-      "discovered_at": "2026-12-19T10:46:54.254065+00:00"
+      "inspired_by_pattern": "Raw natural element hazards that catch even seasoned wilderness campers off guard.",
+      "discovered_at": "2026-12-21T13:02:13.348106+00:00"
+    },
+    {
+      "topic_id": "trend_pitch_pocket_feather_sticks",
+      "series": "GEAR_AND_HACKS",
+      "subject": "Harvesting hidden internal resin pockets in spruce knots for instant fire ignition in a downpour",
+      "angle_hook": "Stop trying to shave wet outer bark when torrential rain hits; look strictly for the dark amber knots leaking raw sap.",
+      "wiki_titles": [
+        "Conifer_resin"
+      ],
+      "visual_queries": [
+        "bushcraft knife carving wood in rain",
+        "forest rain heavy downpour trees",
+        "lighting campfire with ferro rod",
+        "wet pine branch resin sap macro"
+      ],
+      "location_name": "",
+      "mood": "FOREST_RAIN",
+      "category_id": "27",
+      "inspired_by_pattern": "Authentic bushcraft survival techniques that outperform household DIY lifehacks.",
+      "discovered_at": "2026-12-21T13:02:13.348106+00:00"
     }
   ]
 }
