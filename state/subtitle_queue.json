@@ -1,6 +1,6 @@
 {
   "quota": {
-    "2026-12-21": 850
+    "2026-12-21": 1300
   },
   "videos": {
     "KNkAeiRp3so": {
@@ -7297,10 +7297,59 @@
       "comment_posted": true,
       "publish_at": "2026-12-21T11:30:00Z",
       "queued_at": "2026-12-21T00:35:26.858439+00:00"
+    },
+    "9w96j5MvL5Y": {
+      "title": "A Heavy Winter Jacket Fails Without This Fix",
+      "description": "Leaving your neck uncovered in freezing mountain gales pulls vital body heat away faster than you realize. Did you know a simple wool wrap protects your heart from rapid cooling?\n\nKey Takeaway: Covering your neck seals major arteries from freezing wind, preventing rapidly cooled blood from flowing directly to your heart and dropping your core temperature.\n\nQ: Why does cold wind hitting your neck cause hypothermia faster?\nA: Major blood vessels like the carotid arteries run close to the skin on your neck. When exposed to high wind, heat strips away quickly, pumping chilled blood directly toward your heart and core.\n\nFull Wilderness Documentary (Related Video): The 7-Meter Rain Trap Hiding in Fiordland's Sound — tap @CampUncharted below or the Related Video link\n\nSubscribe to @CampUncharted for real outdoor stories, backcountry safety, and Earth's wildest places.\n\nReferences:\n- https://en.wikipedia.org/wiki/Wind_chill\n- https://en.wikipedia.org/wiki/Hypothermia\n\n#WinterCamping #ColdWeatherSurvival #HypothermiaPrevention #WinterHikingGear #Shorts",
+      "cues": [
+        [
+          0.0,
+          2.791,
+          "Never hike in freezing wind with an exposed neck."
+        ],
+        [
+          2.811,
+          6.023,
+          "Blasts of cold air strip away the warm layer shielding your skin."
+        ],
+        [
+          6.043,
+          9.422,
+          "Massive blood vessels in your throat dump heat rapidly into the gale."
+        ],
+        [
+          9.442,
+          12.71,
+          "Chilled blood rushes straight to your heart and drops your body temperature."
+        ],
+        [
+          12.73,
+          15.824,
+          "Wrap a dense wool scarf tightly around your collar to lock in heat"
+        ],
+        [
+          15.844,
+          18.29,
+          "So before bitter mountain gusts drain your strength,..."
+        ]
+      ],
+      "done_langs": [
+        "en"
+      ],
+      "localized_langs": [
+        "de",
+        "es",
+        "fr",
+        "tr"
+      ],
+      "pinned_comment": "Do you always pack a dedicated wool neck gaiter for winter treks, or do you just rely on your jacket collar?",
+      "comment_posted": false,
+      "publish_at": "2026-12-21T21:30:00Z",
+      "queued_at": "2026-12-21T19:18:13.814085+00:00"
     }
   },
-  "updated_at": "2026-12-21T13:02:16.016758+00:00",
+  "updated_at": "2026-12-21T19:18:34.299205+00:00",
   "en_quota": {
-    "2026-12-21": 450
+    "2026-12-21": 900
   }
 }

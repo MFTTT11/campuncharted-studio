@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T00:35:26.849675+00:00",
+  "updated_at": "2026-12-21T19:18:13.809284+00:00",
   "slots": [
     {
       "publish_at": "2026-11-23T13:15:00Z",
@@ -266,6 +266,13 @@
       "video_id": "kX1BapfBDFo",
       "title": "Never Step Outside This Arctic Town Unarmed",
       "recorded_at": "2026-12-21T00:35:26.849645+00:00"
+    },
+    {
+      "publish_at": "2026-12-21T21:30:00Z",
+      "format": "short",
+      "video_id": "9w96j5MvL5Y",
+      "title": "A Heavy Winter Jacket Fails Without This Fix",
+      "recorded_at": "2026-12-21T19:18:13.809258+00:00"
     }
   ]
 }

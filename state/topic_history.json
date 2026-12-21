@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T00:35:26.851107+00:00",
+  "updated_at": "2026-12-21T19:18:13.810693+00:00",
   "topics": [
     {
       "topic_id": "mistake_cotton_kills_trail",
@@ -387,6 +387,15 @@
       "duration_seconds": 25.4,
       "format": "short",
       "created_at": "2026-12-21T00:35:26.851096+00:00"
+    },
+    {
+      "topic_id": "trend_thermal_cravat_windbreak",
+      "series": "EXTREME_WEATHER_NATURE",
+      "title": "A Heavy Winter Jacket Fails Without This Fix",
+      "video_id": "9w96j5MvL5Y",
+      "duration_seconds": 18.3,
+      "format": "short",
+      "created_at": "2026-12-21T19:18:13.810686+00:00"
     }
   ]
 }
