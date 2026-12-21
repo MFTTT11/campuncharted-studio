@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20T15:24:25.657029+00:00",
+  "updated_at": "2026-12-21T00:35:26.851107+00:00",
   "topics": [
     {
       "topic_id": "mistake_cotton_kills_trail",
@@ -378,6 +378,15 @@
       "duration_seconds": 17.3,
       "format": "short",
       "created_at": "2026-12-20T15:24:25.657020+00:00"
+    },
+    {
+      "topic_id": "wild_svalbard_polar_bear_law",
+      "series": "WILD_STAYS",
+      "title": "Never Step Outside This Arctic Town Unarmed",
+      "video_id": "kX1BapfBDFo",
+      "duration_seconds": 25.4,
+      "format": "short",
+      "created_at": "2026-12-21T00:35:26.851096+00:00"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20T15:24:25.655677+00:00",
+  "updated_at": "2026-12-21T00:35:26.849675+00:00",
   "slots": [
     {
       "publish_at": "2026-11-23T13:15:00Z",
@@ -259,6 +259,13 @@
       "video_id": "MP5YNikBa6c",
       "title": "Never Put a Bright Lantern Inside Your Tent",
       "recorded_at": "2026-12-20T15:24:25.655649+00:00"
+    },
+    {
+      "publish_at": "2026-12-21T11:30:00Z",
+      "format": "short",
+      "video_id": "kX1BapfBDFo",
+      "title": "Never Step Outside This Arctic Town Unarmed",
+      "recorded_at": "2026-12-21T00:35:26.849645+00:00"
     }
   ]
 }

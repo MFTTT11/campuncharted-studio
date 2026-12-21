@@ -1,6 +1,6 @@
 {
   "quota": {
-    "2026-12-20": 850
+    "2026-12-21": 450
   },
   "videos": {
     "KNkAeiRp3so": {
@@ -7242,10 +7242,64 @@
       "comment_posted": true,
       "publish_at": "2026-12-20T17:15:00Z",
       "queued_at": "2026-12-20T15:24:25.660935+00:00"
+    },
+    "kX1BapfBDFo": {
+      "title": "Never Step Outside This Arctic Town Unarmed",
+      "description": "In Svalbard, stepping outside the main town without polar bear protection breaks Norwegian law. Would you venture into a wilderness where apex predators outnumber human residents?\n\nKey Takeaway: Norwegian regulations require anyone traveling outside Longyearbyen settlements in Svalbard to carry polar bear defense gear, such as a high-powered firearm and flare gun.\n\nQ: Is it illegal to leave Longyearbyen without a firearm?\nA: Yes, Svalbard regulations mandate that anyone traveling outside human settlements must carry suitable means of defense and deterrence against polar bears, usually including a large-caliber rifle and flare gun.\n\nFull Wilderness Documentary (Related Video): The 7-Meter Rain Trap Hiding in Fiordland's Sound — tap @CampUncharted below or the Related Video link\n\nSubscribe to @CampUncharted for real outdoor stories, backcountry safety, and Earth's wildest places.\n\nReferences:\n- https://en.wikipedia.org/wiki/Svalbard\n- https://en.wikipedia.org/wiki/Longyearbyen\n\n#Svalbard #ArcticSurvival #Longyearbyen #PolarBearSafety #Shorts",
+      "cues": [
+        [
+          0.0,
+          2.153,
+          "Never walk outside this Arctic town unarmed."
+        ],
+        [
+          2.173,
+          7.5,
+          "In Svalbard, Norway, polar bears outnumber humans across the frozen wilderness."
+        ],
+        [
+          7.52,
+          11.98,
+          "Because apex predators actively hunt here Norwegian law requires lethal"
+        ],
+        [
+          11.991,
+          13.73,
+          "defense outside settlements"
+        ],
+        [
+          13.75,
+          17.555,
+          "Campers must carry a large-caliber rifle and set up perimeter warning flares."
+        ],
+        [
+          17.575,
+          22.278,
+          "Stepping past town limits unprotected triggers severe fines from local authorities."
+        ],
+        [
+          22.298,
+          25.36,
+          "Lethal arctic encounters happen without warning, so..."
+        ]
+      ],
+      "done_langs": [
+        "en"
+      ],
+      "localized_langs": [
+        "de",
+        "es",
+        "fr",
+        "tr"
+      ],
+      "pinned_comment": "Would carrying a rifle make you feel safe camping in Svalbard, or would the polar bears keep you away entirely?",
+      "comment_posted": false,
+      "publish_at": "2026-12-21T11:30:00Z",
+      "queued_at": "2026-12-21T00:35:26.858439+00:00"
     }
   },
-  "updated_at": "2026-12-20T17:53:19.539018+00:00",
+  "updated_at": "2026-12-21T00:35:47.763875+00:00",
   "en_quota": {
-    "2026-12-20": 450
+    "2026-12-21": 450
   }
 }
