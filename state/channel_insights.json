@@ -1,35 +1,35 @@
 {
   "period": {
-    "start": "2026-11-19",
-    "end": "2026-12-19"
+    "start": "2026-11-20",
+    "end": "2026-12-20"
   },
   "channel_stats": {
-    "subscribers": 37,
-    "total_views": 61920,
-    "video_count": 285
+    "subscribers": 38,
+    "total_views": 62038,
+    "video_count": 287
   },
   "rolling_30d": {
-    "views": 29546,
-    "watch_minutes": 4464.0,
-    "watch_hours": 74.4,
+    "views": 29770,
+    "watch_minutes": 4488.0,
+    "watch_hours": 74.8,
     "avg_view_duration_sec": 19.0,
-    "avg_view_percentage": 68.0,
-    "shorts_avg_avp": 68.1,
+    "avg_view_percentage": 67.6,
+    "shorts_avg_avp": 67.7,
     "documentary_avg_avp": 5.9,
     "subscribers_gained": 15,
     "subscribers_lost": 4,
     "net_subscribers": 11,
-    "likes": 255,
-    "comments": 40
+    "likes": 257,
+    "comments": 42
   },
   "format_metrics": {
     "shorts": {
       "count": 48,
-      "views": 28857,
-      "watch_hours": 72.5,
-      "avg_views": 601.2,
-      "avg_avp": 68.1,
-      "avg_avd_sec": 22.3,
+      "views": 29061,
+      "watch_hours": 72.87,
+      "avg_views": 605.4,
+      "avg_avp": 67.7,
+      "avg_avd_sec": 21.9,
       "net_subs": 11
     },
     "documentary": {
@@ -45,25 +45,25 @@
   "series_metrics": {
     "EXTREME_WEATHER_NATURE": {
       "count": 9,
-      "avg_views": 1004.4,
-      "avg_avp": 71.2,
+      "avg_views": 1010.1,
+      "avg_avp": 71.1,
       "net_subs": 2
     },
     "WILD_STAYS": {
       "count": 4,
-      "avg_views": 805.0,
-      "avg_avp": 83.4,
+      "avg_views": 807.2,
+      "avg_avp": 83.5,
       "net_subs": 0
     },
     "CAMP_MISTAKES": {
       "count": 10,
-      "avg_views": 944.3,
-      "avg_avp": 78.6,
+      "avg_views": 957.2,
+      "avg_avp": 78.5,
       "net_subs": 9
     },
     "GEAR_AND_HACKS": {
       "count": 6,
-      "avg_views": 898.5,
+      "avg_views": 898.8,
       "avg_avp": 70.5,
       "net_subs": 0
     },
@@ -75,10 +75,10 @@
     }
   },
   "series_weights": {
-    "CAMP_MISTAKES": 0.3379,
-    "WILD_STAYS": 0.1943,
+    "CAMP_MISTAKES": 0.3421,
+    "WILD_STAYS": 0.1908,
     "GEAR_AND_HACKS": 0.1566,
-    "EXTREME_WEATHER_NATURE": 0.2111,
+    "EXTREME_WEATHER_NATURE": 0.2104,
     "TURKEY_AND_EURASIA_HIDDEN": 0.1
   },
   "top_videos": [
@@ -127,8 +127,8 @@
       "title": "Why Zion's Desert Canyon Can Trap You in Minutes",
       "format": "short",
       "series": "EXTREME_WEATHER_NATURE",
-      "views": 1204,
-      "avp": 112.5,
+      "views": 1205,
+      "avp": 112.3,
       "avd": 28.0,
       "net_subs": 0
     },
@@ -137,8 +137,8 @@
       "title": "Never Pitch Your Tent Under Switzerland's 72 Waterfalls",
       "format": "short",
       "series": "EXTREME_WEATHER_NATURE",
-      "views": 1186,
-      "avp": 57.6,
+      "views": 1191,
+      "avp": 57.4,
       "avd": 14.0,
       "net_subs": 0
     },
@@ -147,7 +147,7 @@
       "title": "Your Sleeping Bag Is Useless Without Ground Insulation",
       "format": "short",
       "series": "CAMP_MISTAKES",
-      "views": 1156,
+      "views": 1158,
       "avp": 78.5,
       "avd": 27.0,
       "net_subs": 2
@@ -187,18 +187,18 @@
       "title": "Living Inside an Active Volcano on Aogashima",
       "format": "short",
       "series": "WILD_STAYS",
-      "views": 254,
-      "avp": 77.3,
+      "views": 262,
+      "avp": 77.8,
       "published_at": "2026-12-17T17:15:20Z"
     },
     {
-      "video_id": "AhEPBFnFfBw",
-      "title": "[Antofagasta Region, Chile] The Most Extreme Camp in Atacama Desert, Chile — Would You #Shorts #Camp",
+      "video_id": "zg2Y1Zgvd9A",
+      "title": "High Tatras: Exploring Slovakia's Alpine Mountain Range | Prešov... #Shorts #Camp",
       "format": "short",
       "series": "LEGACY",
       "views": 15,
-      "avp": 62.4,
-      "published_at": "2026-09-18T18:17:15Z"
+      "avp": 20.2,
+      "published_at": "2026-10-05T12:51:08Z"
     },
     {
       "video_id": "6cUUyjpEi4c",
@@ -210,6 +210,15 @@
       "published_at": "2026-10-03T12:51:04Z"
     },
     {
+      "video_id": "AhEPBFnFfBw",
+      "title": "[Antofagasta Region, Chile] The Most Extreme Camp in Atacama Desert, Chile — Would You #Shorts #Camp",
+      "format": "short",
+      "series": "LEGACY",
+      "views": 16,
+      "avp": 63.7,
+      "published_at": "2026-09-18T18:17:15Z"
+    },
+    {
       "video_id": "HOi119O1-oo",
       "title": "Mount Nemrut, Bitlis Province, Turkey | Eastern Anatolia Region... #Shorts #Camp",
       "format": "short",
@@ -219,66 +228,57 @@
       "published_at": "2026-09-29T18:51:22Z"
     },
     {
-      "video_id": "G3YDKzbQ7CA",
-      "title": "Paklenica: Ancient Canyons of Velebit | Zadar, Croatia #Shorts #Camp",
-      "format": "short",
-      "series": "LEGACY",
-      "views": 17,
-      "avp": 64.7,
-      "published_at": "2026-10-29T15:15:26Z"
-    },
-    {
-      "video_id": "KsT-tFXZxJI",
-      "title": "Teide National Park: Spain's Volcanic Summit | Tenerife, Canary... #Shorts #Camp",
-      "format": "short",
-      "series": "LEGACY",
-      "views": 17,
-      "avp": 71.3,
-      "published_at": "2026-10-02T00:51:08Z"
-    },
-    {
       "video_id": "Tq0d_Ny6Uhw",
       "title": "Blue Lagoon National Park: Zambia's Flooded Wildlife Haven |... #Shorts #Camp",
       "format": "short",
       "series": "LEGACY",
-      "views": 17,
+      "views": 16,
       "avp": 62.5,
       "published_at": "2026-10-03T11:39:38Z"
-    },
-    {
-      "video_id": "tPwndp5LdIQ",
-      "title": "Sleeping Over a 3,000 Ft Granite Void: Trango Towers #shorts #shortvideo #short #shortsviral",
-      "format": "short",
-      "series": "LEGACY",
-      "views": 18,
-      "avp": 46.2,
-      "published_at": "2026-09-17T09:49:39Z"
     },
     {
       "video_id": "Xhq3X_zZF8A",
       "title": "Nairobi National Park: Kenya's Urban Wildlife Sanctuary #Shorts #Camp",
       "format": "short",
       "series": "LEGACY",
-      "views": 19,
+      "views": 17,
       "avp": 39.7,
       "published_at": "2026-10-01T23:39:32Z"
+    },
+    {
+      "video_id": "G3YDKzbQ7CA",
+      "title": "Paklenica: Ancient Canyons of Velebit | Zadar, Croatia #Shorts #Camp",
+      "format": "short",
+      "series": "LEGACY",
+      "views": 18,
+      "avp": 57.6,
+      "published_at": "2026-10-29T15:15:26Z"
     },
     {
       "video_id": "OgwDxSnBFLc",
       "title": "Aspromonte National Park: Calabria's High Mountain Summits |... #Shorts #Camp",
       "format": "short",
       "series": "LEGACY",
-      "views": 21,
-      "avp": 42.7,
+      "views": 19,
+      "avp": 36.8,
       "published_at": "2026-10-17T23:39:03Z"
+    },
+    {
+      "video_id": "tPwndp5LdIQ",
+      "title": "Sleeping Over a 3,000 Ft Granite Void: Trango Towers #shorts #shortvideo #short #shortsviral",
+      "format": "short",
+      "series": "LEGACY",
+      "views": 20,
+      "avp": 84.2,
+      "published_at": "2026-09-17T09:49:39Z"
     }
   ],
-  "summary_guidance": "Last 30d channel performance: 29546 views, 74.4h watch time, 68.0% blended AVP, +11 net subscribers. Split AVP — Shorts: 68.1% (48 vids) | Documentaries: 5.9% (2 vids, 0.2h watch time). Top Shorts series: WILD_STAYS (83% avg AVP, 805 avg views). Keep Shorts ultra-tight (21-27s, 58-78 words), hit with a <=10-word danger/curiosity hook in Beat 1, deliver a save-worthy survival or gear fix, and end on a seamless loop lead-in with ZERO closing questions. Live YouTube trends: Fear of invisible gear failure (e.g., micro-cracks in frozen water filters) is dominating retention because it exposes a hidden risk even experienced campers make. | Immediate consequence-driven hooks ('Never do X') combined with wilderness physics generate high immediate re-watches.",
+  "summary_guidance": "Last 30d channel performance: 29770 views, 74.8h watch time, 67.6% blended AVP, +11 net subscribers. Split AVP — Shorts: 67.7% (48 vids) | Documentaries: 5.9% (2 vids, 0.2h watch time). Top Shorts series: WILD_STAYS (84% avg AVP, 807 avg views). Keep Shorts ultra-tight (21-27s, 58-78 words), hit with a <=10-word danger/curiosity hook in Beat 1, deliver a save-worthy survival or gear fix, and end on a seamless loop lead-in with ZERO closing questions. Live YouTube trends: Fear of invisible gear failure (e.g., micro-cracks in frozen water filters) is dominating retention because it exposes a hidden risk even experienced campers make. | Immediate consequence-driven hooks ('Never do X') combined with wilderness physics generate high immediate re-watches.",
   "live_youtube_trends": [
     "Fear of invisible gear failure (e.g., micro-cracks in frozen water filters) is dominating retention because it exposes a hidden risk even experienced campers make.",
     "Immediate consequence-driven hooks ('Never do X') combined with wilderness physics generate high immediate re-watches.",
     "Raw survival hacks utilizing natural resin and wood grain outperform household DIY hacks by preserving authenticity.",
     "Remote, harsh destination camping showing real physical vulnerability keeps viewers locked in until the final second."
   ],
-  "updated_at": "2026-12-21T13:02:14.597648+00:00"
+  "updated_at": "2026-12-22T12:41:33.262809+00:00"
 }

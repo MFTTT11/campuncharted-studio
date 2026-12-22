@@ -7393,12 +7393,12 @@
         "tr"
       ],
       "pinned_comment": "Would you risk a soaked sleeping bag just to wake up right next to the water?",
-      "comment_posted": false,
+      "comment_posted": true,
       "publish_at": "2026-12-22T11:30:00Z",
       "queued_at": "2026-12-22T02:50:00.486826+00:00"
     }
   },
-  "updated_at": "2026-12-22T02:51:14.153985+00:00",
+  "updated_at": "2026-12-22T12:41:36.945757+00:00",
   "en_quota": {
     "2026-12-22": 450
   }
