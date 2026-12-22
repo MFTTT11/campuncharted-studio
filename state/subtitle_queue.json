@@ -1,6 +1,6 @@
 {
   "quota": {
-    "2026-12-22": 850
+    "2026-12-22": 1300
   },
   "videos": {
     "KNkAeiRp3so": {
@@ -7396,10 +7396,59 @@
       "comment_posted": true,
       "publish_at": "2026-12-22T11:30:00Z",
       "queued_at": "2026-12-22T02:50:00.486826+00:00"
+    },
+    "k6iwFHFdT-M": {
+      "title": "1 Twig Hack That Burns Twice as Hot in Winter",
+      "description": "Open campfires dump most of their heat into freezing air instead of keeping you warm. Have you ever built a twig rocket stove in cold wilderness?\n\nKey Takeaway: Rocket stoves funnel air through an insulated vertical chimney, creating a strong draft that doubles heat output using 80 percent less wood than an open fire.\n\nQ: How does a twig rocket stove work in winter?\nA: A twig rocket stove uses an L-shaped insulated combustion chamber to draft air upwards, burning wood fuel almost completely and focusing heat directly onto cookware or shelter.\n\nFull Wilderness Documentary (Related Video): The 7-Meter Rain Trap Hiding in Fiordland's Sound — tap @CampUncharted below or the Related Video link\n\nSubscribe to @CampUncharted for real outdoor stories, backcountry safety, and Earth's wildest places.\n\nReferences:\n- https://en.wikipedia.org/wiki/Rocket_stove\n- https://en.wikipedia.org/wiki/Combustion\n\n#RocketStove #WinterSurvival #BushcraftFire #CampingHacks #Shorts",
+      "cues": [
+        [
+          0.0,
+          2.707,
+          "Open campfires waste eighty percent of your fuel heat."
+        ],
+        [
+          2.727,
+          5.685,
+          "Open flames dump most of their heat straight into cold air."
+        ],
+        [
+          5.705,
+          9.095,
+          "Feeding simple twigs into an L-shaped pipe fixes this."
+        ],
+        [
+          9.115,
+          12.66,
+          "The tall chimney creates a draft that pulls in fresh oxygen."
+        ],
+        [
+          12.68,
+          16.001,
+          "Complete burning doubles your heat while using eighty percent less wood."
+        ],
+        [
+          16.021,
+          17.94,
+          "You freeze much faster in winter when"
+        ]
+      ],
+      "done_langs": [
+        "en"
+      ],
+      "localized_langs": [
+        "de",
+        "es",
+        "fr",
+        "tr"
+      ],
+      "pinned_comment": "Would you trust a homemade twig rocket stove in sub-zero survival weather over a traditional campfire?",
+      "comment_posted": false,
+      "publish_at": "2026-12-22T21:30:00Z",
+      "queued_at": "2026-12-22T17:03:12.559115+00:00"
     }
   },
-  "updated_at": "2026-12-22T12:41:36.945757+00:00",
+  "updated_at": "2026-12-22T17:03:22.568160+00:00",
   "en_quota": {
-    "2026-12-22": 450
+    "2026-12-22": 900
   }
 }

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T02:50:00.481029+00:00",
+  "updated_at": "2026-12-22T17:03:12.554846+00:00",
   "topics": [
     {
       "topic_id": "mistake_cotton_kills_trail",
@@ -405,6 +405,15 @@
       "duration_seconds": 19.2,
       "format": "short",
       "created_at": "2026-12-22T02:50:00.481014+00:00"
+    },
+    {
+      "topic_id": "trend_rocket_stove_physics",
+      "series": "GEAR_AND_HACKS",
+      "title": "1 Twig Hack That Burns Twice as Hot in Winter",
+      "video_id": "k6iwFHFdT-M",
+      "duration_seconds": 18.0,
+      "format": "short",
+      "created_at": "2026-12-22T17:03:12.554837+00:00"
     }
   ]
 }
