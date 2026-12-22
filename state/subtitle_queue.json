@@ -1,6 +1,6 @@
 {
   "quota": {
-    "2026-12-22": 400
+    "2026-12-22": 850
   },
   "videos": {
     "KNkAeiRp3so": {
@@ -7347,10 +7347,59 @@
       "comment_posted": true,
       "publish_at": "2026-12-21T21:30:00Z",
       "queued_at": "2026-12-21T19:18:13.814085+00:00"
+    },
+    "q9zSPcwbWEs": {
+      "title": "The 200-Foot Rule Lake Campers Learn Too Late",
+      "description": "Pitching your tent right on the water looks incredible until condensation, insects, and park rangers ruin your trip. Did you know the famous 200-foot wilderness rule?\n\nKey Takeaway: Camping at least 200 feet away from lakes prevents cold condensation buildup, avoids insect swarms, and protects fragile shoreline habitats.\n\nQ: Why is there a 200-foot rule for camping near water?\nA: The 200-foot rule protects sensitive shoreline ecosystems and water quality while keeping campers away from cold air drainage, severe tent condensation, and dense insect swarms.\n\nFull Wilderness Documentary (Related Video): The 7-Meter Rain Trap Hiding in Fiordland's Sound — tap @CampUncharted below or the Related Video link\n\nSubscribe to @CampUncharted for real outdoor stories, backcountry safety, and Earth's wildest places.\n\nReferences:\n- https://en.wikipedia.org/wiki/Leave_No_Trace\n\n#CampingMistakes #LeaveNoTrace #TentCamping #CampingTips #Shorts",
+      "cues": [
+        [
+          0.0,
+          1.877,
+          "Never camp directly on the water edge."
+        ],
+        [
+          1.897,
+          4.996,
+          "Cold night air sinks across the lake and floods your campsite."
+        ],
+        [
+          5.016,
+          9.193,
+          "Heavy moisture coats your sleeping bag while mosquitoes swarm your vestibule."
+        ],
+        [
+          9.213,
+          13.189,
+          "Wilderness rangers also issue steep fines for damaging fragile shorelines."
+        ],
+        [
+          13.209,
+          16.12,
+          "Step back seventy paces or two hundred feet onto dry dirt."
+        ],
+        [
+          16.14,
+          19.189,
+          "Freezing fog and swarming bugs quickly ruin everything, so..."
+        ]
+      ],
+      "done_langs": [
+        "en"
+      ],
+      "localized_langs": [
+        "de",
+        "es",
+        "fr",
+        "tr"
+      ],
+      "pinned_comment": "Would you risk a soaked sleeping bag just to wake up right next to the water?",
+      "comment_posted": false,
+      "publish_at": "2026-12-22T11:30:00Z",
+      "queued_at": "2026-12-22T02:50:00.486826+00:00"
     }
   },
-  "updated_at": "2026-12-22T01:01:53.408236+00:00",
+  "updated_at": "2026-12-22T02:51:14.153985+00:00",
   "en_quota": {
-    "2026-12-22": 0
+    "2026-12-22": 450
   }
 }
