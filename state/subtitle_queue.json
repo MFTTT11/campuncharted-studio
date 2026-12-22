@@ -7442,12 +7442,12 @@
         "tr"
       ],
       "pinned_comment": "Would you trust a homemade twig rocket stove in sub-zero survival weather over a traditional campfire?",
-      "comment_posted": false,
+      "comment_posted": true,
       "publish_at": "2026-12-22T21:30:00Z",
       "queued_at": "2026-12-22T17:03:12.559115+00:00"
     }
   },
-  "updated_at": "2026-12-22T17:03:22.568160+00:00",
+  "updated_at": "2026-12-22T23:27:33.222339+00:00",
   "en_quota": {
     "2026-12-22": 900
   }
