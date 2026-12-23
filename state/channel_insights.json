@@ -1,70 +1,70 @@
 {
   "period": {
-    "start": "2026-11-20",
-    "end": "2026-12-20"
+    "start": "2026-11-21",
+    "end": "2026-12-21"
   },
   "channel_stats": {
     "subscribers": 38,
-    "total_views": 62038,
-    "video_count": 287
+    "total_views": 63109,
+    "video_count": 289
   },
   "rolling_30d": {
-    "views": 29770,
-    "watch_minutes": 4488.0,
-    "watch_hours": 74.8,
+    "views": 29448,
+    "watch_minutes": 4470.0,
+    "watch_hours": 74.5,
     "avg_view_duration_sec": 19.0,
-    "avg_view_percentage": 67.6,
-    "shorts_avg_avp": 67.7,
-    "documentary_avg_avp": 5.9,
+    "avg_view_percentage": 68.0,
+    "shorts_avg_avp": 68.0,
+    "documentary_avg_avp": 12.0,
     "subscribers_gained": 15,
     "subscribers_lost": 4,
     "net_subscribers": 11,
-    "likes": 257,
+    "likes": 253,
     "comments": 42
   },
   "format_metrics": {
     "shorts": {
-      "count": 48,
-      "views": 29061,
-      "watch_hours": 72.87,
-      "avg_views": 605.4,
-      "avg_avp": 67.7,
-      "avg_avd_sec": 21.9,
+      "count": 49,
+      "views": 28746,
+      "watch_hours": 72.35,
+      "avg_views": 586.7,
+      "avg_avp": 68.0,
+      "avg_avd_sec": 21.7,
       "net_subs": 11
     },
     "documentary": {
-      "count": 2,
-      "views": 112,
-      "watch_hours": 0.21,
-      "avg_views": 56.0,
-      "avg_avp": 5.9,
-      "avg_avd_sec": 26.5,
+      "count": 1,
+      "views": 97,
+      "watch_hours": 0.18,
+      "avg_views": 97.0,
+      "avg_avp": 12.0,
+      "avg_avd_sec": 53.0,
       "net_subs": 0
     }
   },
   "series_metrics": {
     "EXTREME_WEATHER_NATURE": {
       "count": 9,
-      "avg_views": 1010.1,
+      "avg_views": 1014.2,
       "avg_avp": 71.1,
       "net_subs": 2
     },
     "WILD_STAYS": {
       "count": 4,
-      "avg_views": 807.2,
+      "avg_views": 808.0,
       "avg_avp": 83.5,
       "net_subs": 0
     },
     "CAMP_MISTAKES": {
       "count": 10,
-      "avg_views": 957.2,
-      "avg_avp": 78.5,
+      "avg_views": 917.9,
+      "avg_avp": 77.7,
       "net_subs": 9
     },
     "GEAR_AND_HACKS": {
-      "count": 6,
-      "avg_views": 898.8,
-      "avg_avp": 70.5,
+      "count": 7,
+      "avg_views": 773.1,
+      "avg_avp": 74.4,
       "net_subs": 0
     },
     "TURKEY_AND_EURASIA_HIDDEN": {
@@ -75,10 +75,10 @@
     }
   },
   "series_weights": {
-    "CAMP_MISTAKES": 0.3421,
-    "WILD_STAYS": 0.1908,
-    "GEAR_AND_HACKS": 0.1566,
-    "EXTREME_WEATHER_NATURE": 0.2104,
+    "CAMP_MISTAKES": 0.3434,
+    "WILD_STAYS": 0.1884,
+    "GEAR_AND_HACKS": 0.1582,
+    "EXTREME_WEATHER_NATURE": 0.21,
     "TURKEY_AND_EURASIA_HIDDEN": 0.1
   },
   "top_videos": [
@@ -97,8 +97,8 @@
       "title": "Why Sailors Feared Namibia's Skeleton Coast",
       "format": "short",
       "series": "WILD_STAYS",
-      "views": 1319,
-      "avp": 64.2,
+      "views": 1320,
+      "avp": 64.1,
       "avd": 23.0,
       "net_subs": 0
     },
@@ -127,7 +127,7 @@
       "title": "Why Zion's Desert Canyon Can Trap You in Minutes",
       "format": "short",
       "series": "EXTREME_WEATHER_NATURE",
-      "views": 1205,
+      "views": 1206,
       "avp": 112.3,
       "avd": 28.0,
       "net_subs": 0
@@ -137,8 +137,8 @@
       "title": "Never Pitch Your Tent Under Switzerland's 72 Waterfalls",
       "format": "short",
       "series": "EXTREME_WEATHER_NATURE",
-      "views": 1191,
-      "avp": 57.4,
+      "views": 1195,
+      "avp": 57.3,
       "avd": 14.0,
       "net_subs": 0
     },
@@ -157,7 +157,7 @@
       "title": "Why Survivalists Pack Charcoal in Emergency Water Kits",
       "format": "short",
       "series": "GEAR_AND_HACKS",
-      "views": 1155,
+      "views": 1156,
       "avp": 72.3,
       "avd": 20.0,
       "net_subs": 0
@@ -165,29 +165,38 @@
   ],
   "underperforming_videos": [
     {
-      "video_id": "lU84VAdD12U",
-      "title": "Why Zion's Desert River Carved 2,000-Foot Vertical Walls",
-      "format": "documentary",
-      "series": "DOCUMENTARY",
-      "views": 14,
-      "avp": 0.5,
-      "published_at": "2026-12-03T16:00:15Z"
-    },
-    {
       "video_id": "T1h6_olKTxo",
       "title": "Joshua Tree National Park: A Calm Documentary",
       "format": "documentary",
       "series": "DOCUMENTARY",
-      "views": 98,
-      "avp": 11.2,
+      "views": 97,
+      "avp": 12.0,
       "published_at": "2026-09-28T09:30:11Z"
+    },
+    {
+      "video_id": "aEj8s2VLgrI",
+      "title": "Stop Building Campfire Walls the Wrong Way",
+      "format": "short",
+      "series": "GEAR_AND_HACKS",
+      "views": 17,
+      "avp": 97.6,
+      "published_at": "2026-12-19T11:30:06Z"
+    },
+    {
+      "video_id": "KNkAeiRp3so",
+      "title": "Why Outdoor Guides Call Cotton the Silent Killer",
+      "format": "short",
+      "series": "CAMP_MISTAKES",
+      "views": 128,
+      "avp": 28.7,
+      "published_at": "2026-11-20T19:26:03Z"
     },
     {
       "video_id": "-L6bS6J0RoM",
       "title": "Living Inside an Active Volcano on Aogashima",
       "format": "short",
       "series": "WILD_STAYS",
-      "views": 262,
+      "views": 264,
       "avp": 77.8,
       "published_at": "2026-12-17T17:15:20Z"
     },
@@ -208,15 +217,6 @@
       "views": 16,
       "avp": 36.3,
       "published_at": "2026-10-03T12:51:04Z"
-    },
-    {
-      "video_id": "AhEPBFnFfBw",
-      "title": "[Antofagasta Region, Chile] The Most Extreme Camp in Atacama Desert, Chile — Would You #Shorts #Camp",
-      "format": "short",
-      "series": "LEGACY",
-      "views": 16,
-      "avp": 63.7,
-      "published_at": "2026-09-18T18:17:15Z"
     },
     {
       "video_id": "HOi119O1-oo",
@@ -241,9 +241,27 @@
       "title": "Nairobi National Park: Kenya's Urban Wildlife Sanctuary #Shorts #Camp",
       "format": "short",
       "series": "LEGACY",
-      "views": 17,
-      "avp": 39.7,
+      "views": 16,
+      "avp": 45.4,
       "published_at": "2026-10-01T23:39:32Z"
+    },
+    {
+      "video_id": "AhEPBFnFfBw",
+      "title": "[Antofagasta Region, Chile] The Most Extreme Camp in Atacama Desert, Chile — Would You #Shorts #Camp",
+      "format": "short",
+      "series": "LEGACY",
+      "views": 17,
+      "avp": 63.7,
+      "published_at": "2026-09-18T18:17:15Z"
+    },
+    {
+      "video_id": "OgwDxSnBFLc",
+      "title": "Aspromonte National Park: Calabria's High Mountain Summits |... #Shorts #Camp",
+      "format": "short",
+      "series": "LEGACY",
+      "views": 17,
+      "avp": 22.5,
+      "published_at": "2026-10-17T23:39:03Z"
     },
     {
       "video_id": "G3YDKzbQ7CA",
@@ -253,32 +271,14 @@
       "views": 18,
       "avp": 57.6,
       "published_at": "2026-10-29T15:15:26Z"
-    },
-    {
-      "video_id": "OgwDxSnBFLc",
-      "title": "Aspromonte National Park: Calabria's High Mountain Summits |... #Shorts #Camp",
-      "format": "short",
-      "series": "LEGACY",
-      "views": 19,
-      "avp": 36.8,
-      "published_at": "2026-10-17T23:39:03Z"
-    },
-    {
-      "video_id": "tPwndp5LdIQ",
-      "title": "Sleeping Over a 3,000 Ft Granite Void: Trango Towers #shorts #shortvideo #short #shortsviral",
-      "format": "short",
-      "series": "LEGACY",
-      "views": 20,
-      "avp": 84.2,
-      "published_at": "2026-09-17T09:49:39Z"
     }
   ],
-  "summary_guidance": "Last 30d channel performance: 29770 views, 74.8h watch time, 67.6% blended AVP, +11 net subscribers. Split AVP — Shorts: 67.7% (48 vids) | Documentaries: 5.9% (2 vids, 0.2h watch time). Top Shorts series: WILD_STAYS (84% avg AVP, 807 avg views). Keep Shorts ultra-tight (21-27s, 58-78 words), hit with a <=10-word danger/curiosity hook in Beat 1, deliver a save-worthy survival or gear fix, and end on a seamless loop lead-in with ZERO closing questions. Live YouTube trends: Fear of invisible gear failure (e.g., micro-cracks in frozen water filters) is dominating retention because it exposes a hidden risk even experienced campers make. | Immediate consequence-driven hooks ('Never do X') combined with wilderness physics generate high immediate re-watches.",
+  "summary_guidance": "Last 30d channel performance: 29448 views, 74.5h watch time, 68.0% blended AVP, +11 net subscribers. Split AVP — Shorts: 68.0% (49 vids) | Documentaries: 12.0% (1 vids, 0.2h watch time). Top Shorts series: WILD_STAYS (84% avg AVP, 808 avg views). Keep Shorts ultra-tight (21-27s, 58-78 words), hit with a <=10-word danger/curiosity hook in Beat 1, deliver a save-worthy survival or gear fix, and end on a seamless loop lead-in with ZERO closing questions. Live YouTube trends: Fear of invisible gear failure (e.g., micro-cracks in frozen water filters) is dominating retention because it exposes a hidden risk even experienced campers make. | Immediate consequence-driven hooks ('Never do X') combined with wilderness physics generate high immediate re-watches.",
   "live_youtube_trends": [
     "Fear of invisible gear failure (e.g., micro-cracks in frozen water filters) is dominating retention because it exposes a hidden risk even experienced campers make.",
     "Immediate consequence-driven hooks ('Never do X') combined with wilderness physics generate high immediate re-watches.",
     "Raw survival hacks utilizing natural resin and wood grain outperform household DIY hacks by preserving authenticity.",
     "Remote, harsh destination camping showing real physical vulnerability keeps viewers locked in until the final second."
   ],
-  "updated_at": "2026-12-22T12:41:33.262809+00:00"
+  "updated_at": "2026-12-23T12:18:10.147530+00:00"
 }

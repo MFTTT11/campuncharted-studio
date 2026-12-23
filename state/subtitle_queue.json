@@ -7492,12 +7492,12 @@
         "tr"
       ],
       "pinned_comment": "If you heard a human scream outside your tent at 2 AM, would you unzip to check or stay hidden inside?",
-      "comment_posted": false,
+      "comment_posted": true,
       "publish_at": "2026-12-23T11:30:00Z",
       "queued_at": "2026-12-23T01:36:59.488949+00:00"
     }
   },
-  "updated_at": "2026-12-23T03:31:31.296591+00:00",
+  "updated_at": "2026-12-23T12:18:13.648417+00:00",
   "en_quota": {
     "2026-12-23": 450
   }
