@@ -1,9 +1,4 @@
 {
-  "gemini-3.5-flash": {
-    "retry_at": 1797990365.4,
-    "reason": "504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'",
-    "updated_at": "2026-12-23T01:31:05.353999+00:00"
-  },
   "gemini-3.7-flash": {
     "retry_at": 1797990424.9,
     "reason": "504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'",
