@@ -1,29 +1,64 @@
 {
-  "updated_at": "2026-12-21T13:02:13.348106+00:00",
+  "updated_at": "2026-12-24T12:29:18.988211+00:00",
   "patterns": [
-    "Fear of invisible gear failure (e.g., micro-cracks in frozen water filters) is dominating retention because it exposes a hidden risk even experienced campers make.",
-    "Immediate consequence-driven hooks ('Never do X') combined with wilderness physics generate high immediate re-watches.",
-    "Raw survival hacks utilizing natural resin and wood grain outperform household DIY hacks by preserving authenticity.",
-    "Remote, harsh destination camping showing real physical vulnerability keeps viewers locked in until the final second."
+    "Solo camping situational awareness and campsite security hooks are seeing massive viewership spikes due to psychological tension.",
+    "Counter-intuitive winter and alpine survival physics hooks retain viewers by challenging common outdoor instincts.",
+    "High-stakes localized weather hazards (wind funnels, ground currents) perform exceptionally well when paired with striking wilderness footage."
   ],
   "recent_outliers": [
     {
-      "video_id": "vLXCAZ7xoc4",
-      "title": "5 Water Filter Mistakes Every Hiker Should Avoid",
-      "channel_title": "Nature Reliance",
+      "video_id": "PNXqhteNrc0",
+      "title": "This Man Wouldn't Leave Me Alone While I Was Solo Camping",
+      "channel_title": "Antonio Neal",
       "channel_subs": 314000,
-      "duration_sec": 127,
-      "views": 35060,
-      "likes": 2317,
-      "comments": 55,
-      "age_days": 17.5,
-      "query": "camping mistakes",
-      "views_per_day": 1998.9,
-      "outlier_ratio": 0.11,
-      "like_pct": 6.61,
-      "comment_pct": 0.157,
-      "engagement_pct": 7.08,
-      "viral_score": 8.06
+      "duration_sec": 143,
+      "views": 575807,
+      "likes": 12975,
+      "comments": 2054,
+      "age_days": 7.6,
+      "query": "camping safety",
+      "views_per_day": 75335.5,
+      "outlier_ratio": 1.83,
+      "like_pct": 2.25,
+      "comment_pct": 0.357,
+      "engagement_pct": 3.32,
+      "viral_score": 17.09
+    },
+    {
+      "video_id": "07AZCVHpoyw",
+      "title": "A car kept circling my campsite #solofemale",
+      "channel_title": "Nikki Delventhal",
+      "channel_subs": 178000,
+      "duration_sec": 94,
+      "views": 223587,
+      "likes": 4357,
+      "comments": 379,
+      "age_days": 11.7,
+      "query": "camping safety",
+      "views_per_day": 19066.3,
+      "outlier_ratio": 1.26,
+      "like_pct": 1.95,
+      "comment_pct": 0.17,
+      "engagement_pct": 2.46,
+      "viral_score": 11.21
+    },
+    {
+      "video_id": "vQP6m36wGK4",
+      "title": "Solo female hiking safety tips and tricks ❤️‍🔥",
+      "channel_title": "Operation Adventure (Isabel & Sentry Kelly)",
+      "channel_subs": 119000,
+      "duration_sec": 61,
+      "views": 40390,
+      "likes": 1586,
+      "comments": 27,
+      "age_days": 3.6,
+      "query": "camping safety",
+      "views_per_day": 11320.0,
+      "outlier_ratio": 0.34,
+      "like_pct": 3.93,
+      "comment_pct": 0.067,
+      "engagement_pct": 4.13,
+      "viral_score": 8.63
     }
   ],
   "topics": [
@@ -47,27 +82,6 @@
       "category_id": "27",
       "inspired_by_pattern": "Counter-intuitive survival science explaining unexpected physical hazards in the wild.",
       "discovered_at": "2026-11-20T20:23:18.675286+00:00"
-    },
-    {
-      "topic_id": "trend_rocket_stove_physics",
-      "series": "GEAR_AND_HACKS",
-      "subject": "Draft physics behind twig rocket stoves for off-grid winter survival warmth",
-      "angle_hook": "Why burning twigs inside a vertical L-pipe burns twice as hot as an open campfire using eighty percent less fuel.",
-      "wiki_titles": [
-        "Rocket_stove",
-        "Combustion"
-      ],
-      "visual_queries": [
-        "rocket stove camping",
-        "twig fire burning",
-        "outdoor cooking firewood",
-        "winter survival fire"
-      ],
-      "location_name": "",
-      "mood": "CAMPFIRE_NIGHT",
-      "category_id": "27",
-      "inspired_by_pattern": "High-utility off-grid heating hacks that explain thermal efficiency.",
-      "discovered_at": "2026-11-21T13:11:17.582793+00:00"
     },
     {
       "topic_id": "trend_tarp_wind_dynamics",
@@ -193,27 +207,6 @@
       "mood": "FOREST_RAIN",
       "category_id": "27",
       "inspired_by_pattern": "Capitalizes on the massive viral traction of emergency stormproofing hack demonstrations with immediate practical payoffs.",
-      "discovered_at": "2026-11-26T15:15:00.334125+00:00"
-    },
-    {
-      "topic_id": "trend_thermal_cravat_windbreak",
-      "series": "EXTREME_WEATHER_NATURE",
-      "subject": "Sealing neck and carotid artery zones with a wool cravat to prevent rapid convective heat loss in high winds",
-      "angle_hook": "Leaving your neck exposed in high mountain winds drops your core body temperature twice as fast as freezing legs.",
-      "wiki_titles": [
-        "Wind_chill",
-        "Hypothermia"
-      ],
-      "visual_queries": [
-        "hiking in fierce mountain windstorm",
-        "tying wool scarf tight around neck outdoors",
-        "frost on jacket collar in freezing weather",
-        "dramatic snowy ridge landscape view"
-      ],
-      "location_name": "",
-      "mood": "ALPINE_WIND",
-      "category_id": "27",
-      "inspired_by_pattern": "Taps into quick survival anatomy hacks and micro-adjustments that prevent severe environmental injury.",
       "discovered_at": "2026-11-26T15:15:00.334125+00:00"
     },
     {
