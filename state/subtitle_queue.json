@@ -8286,12 +8286,12 @@
         "tr"
       ],
       "pinned_comment": "If you felt exhausted while camping in a low valley, would you suspect gas pooling or just normal exertion?",
-      "comment_posted": false,
+      "comment_posted": true,
       "publish_at": "2026-12-24T21:30:00Z",
       "queued_at": "2026-12-24T16:42:30.265238+00:00"
     }
   },
-  "updated_at": "2026-12-24T16:43:09.980120+00:00",
+  "updated_at": "2026-12-24T23:10:50.771912+00:00",
   "en_quota": {
     "2026-12-24": 450
   }
