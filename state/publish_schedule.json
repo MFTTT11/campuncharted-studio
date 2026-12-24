@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T16:34:51.435264+00:00",
+  "updated_at": "2026-12-24T16:42:30.258001+00:00",
   "slots": [
     {
       "publish_at": "2026-11-23T13:15:00Z",
@@ -301,6 +301,13 @@
       "video_id": "ZBTfmAqOOMQ",
       "title": "The 12,000-Foot Cloud Trap Hikers Discover Too Late",
       "recorded_at": "2026-12-23T16:34:51.435236+00:00"
+    },
+    {
+      "publish_at": "2026-12-24T21:30:00Z",
+      "format": "short",
+      "video_id": "ChnJr6aadcA",
+      "title": "Never Pitch Your Tent in Low Volcanic Ground",
+      "recorded_at": "2026-12-24T16:42:30.257973+00:00"
     }
   ]
 }

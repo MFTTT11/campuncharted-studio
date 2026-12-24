@@ -1,6 +1,6 @@
 {
   "quota": {
-    "2026-12-24": 400
+    "2026-12-24": 850
   },
   "videos": {
     "KNkAeiRp3so": {
@@ -8232,13 +8232,67 @@
         "tr"
       ],
       "pinned_comment": "Would you camp above a sea of clouds at 10,000 feet knowing dense fog could trap you in minutes? Let us know your thoughts below!",
-      "comment_posted": false,
+      "comment_posted": true,
       "publish_at": "2026-12-24T16:00:00Z",
       "queued_at": "2026-12-23T16:34:51.443964+00:00"
+    },
+    "ChnJr6aadcA": {
+      "title": "Never Pitch Your Tent in Low Volcanic Ground",
+      "description": "Pitching camp in low terrain near volcanic zones can turn deadly as odorless carbon dioxide pools near the ground. Would you know how to choose a safe elevated campsite in geothermal territory?\n\nKey Takeaway: Volcanic carbon dioxide is roughly 1.5 times heavier than air and pools invisibly in low-lying ground depressions, creating silent asphyxiation hazards for campers.\n\nQ: Why is pitching a tent in low ground near volcanoes dangerous?\nA: Volcanic fissures release carbon dioxide gas that is about 1.5 times heavier than air, causing it to flow downhill and displace breathable oxygen in low-lying hollows.\n\nFull Wilderness Documentary (Related Video): The 12,000-Foot Cloud Trap Hikers Discover Too Late — tap @CampUncharted below or the Related Video link\n\nSubscribe to @CampUncharted for real outdoor stories, backcountry safety, and Earth's wildest places.\n\nReferences:\n- https://en.wikipedia.org/wiki/Valley_of_Geysers\n- https://en.wikipedia.org/wiki/Mazuku\n\n#CampingSafety #KamchatkaPeninsula #VolcanicGasDanger #CarbonDioxideTrap #Shorts",
+      "cues": [
+        [
+          0.0,
+          2.249,
+          "Never pitch your tent in low volcanic ground."
+        ],
+        [
+          2.269,
+          6.979,
+          "On Kamchatka Peninsula, volcanic fissures constantly vent odorless carbon dioxide."
+        ],
+        [
+          6.999,
+          10.961,
+          "Because carbon dioxide is heavier than air it sinks into low terrain"
+        ],
+        [
+          10.972,
+          11.568,
+          "depressions"
+        ],
+        [
+          11.588,
+          15.713,
+          "Lying low to the earth this toxic fog displaces oxygen while you sleep"
+        ],
+        [
+          15.733,
+          17.714,
+          "Always pitch camp on high windy ridges."
+        ],
+        [
+          17.734,
+          19.476,
+          "Heavy gas pools in low ground, so..."
+        ]
+      ],
+      "done_langs": [
+        "en"
+      ],
+      "localized_langs": [
+        "de",
+        "es",
+        "fr",
+        "tr"
+      ],
+      "pinned_comment": "If you felt exhausted while camping in a low valley, would you suspect gas pooling or just normal exertion?",
+      "comment_posted": false,
+      "publish_at": "2026-12-24T21:30:00Z",
+      "queued_at": "2026-12-24T16:42:30.265238+00:00"
     }
   },
-  "updated_at": "2026-12-24T01:39:25.124554+00:00",
+  "updated_at": "2026-12-24T16:43:09.980120+00:00",
   "en_quota": {
-    "2026-12-24": 0
+    "2026-12-24": 450
   }
 }

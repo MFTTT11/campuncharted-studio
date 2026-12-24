@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T01:39:08.644696+00:00",
+  "updated_at": "2026-12-24T16:42:30.259438+00:00",
   "topics": [
     {
       "topic_id": "mistake_cotton_kills_trail",
@@ -441,6 +441,15 @@
       "duration_seconds": 20.2,
       "format": "short",
       "created_at": "2026-12-24T01:39:08.644677+00:00"
+    },
+    {
+      "topic_id": "trend_kamchatka_gas_hollow_hazard",
+      "series": "WILD_STAYS",
+      "title": "Never Pitch Your Tent in Low Volcanic Ground",
+      "video_id": "ChnJr6aadcA",
+      "duration_seconds": 19.5,
+      "format": "short",
+      "created_at": "2026-12-24T16:42:30.259431+00:00"
     }
   ]
 }
