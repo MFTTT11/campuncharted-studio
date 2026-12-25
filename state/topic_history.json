@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T16:42:30.259438+00:00",
+  "updated_at": "2026-12-25T01:34:35.447709+00:00",
   "topics": [
     {
       "topic_id": "mistake_cotton_kills_trail",
@@ -450,6 +450,15 @@
       "duration_seconds": 19.5,
       "format": "short",
       "created_at": "2026-12-24T16:42:30.259431+00:00"
+    },
+    {
+      "topic_id": "mistake_sweating_in_winter_camp",
+      "series": "CAMP_MISTAKES",
+      "title": "1 Layering Mistake That Freezes Winter Campers",
+      "video_id": "gJj91XBfSyM",
+      "duration_seconds": 20.3,
+      "format": "short",
+      "created_at": "2026-12-25T01:34:35.447699+00:00"
     }
   ]
 }

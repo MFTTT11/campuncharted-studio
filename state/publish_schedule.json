@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T16:42:30.258001+00:00",
+  "updated_at": "2026-12-25T01:34:35.446630+00:00",
   "slots": [
     {
       "publish_at": "2026-11-23T13:15:00Z",
@@ -308,6 +308,13 @@
       "video_id": "ChnJr6aadcA",
       "title": "Never Pitch Your Tent in Low Volcanic Ground",
       "recorded_at": "2026-12-24T16:42:30.257973+00:00"
+    },
+    {
+      "publish_at": "2026-12-25T11:30:00Z",
+      "format": "short",
+      "video_id": "gJj91XBfSyM",
+      "title": "1 Layering Mistake That Freezes Winter Campers",
+      "recorded_at": "2026-12-25T01:34:35.446595+00:00"
     }
   ]
 }

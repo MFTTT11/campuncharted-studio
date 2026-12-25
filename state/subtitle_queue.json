@@ -1,6 +1,6 @@
 {
   "quota": {
-    "2026-12-24": 850
+    "2026-12-25": 450
   },
   "videos": {
     "KNkAeiRp3so": {
@@ -8289,10 +8289,59 @@
       "comment_posted": true,
       "publish_at": "2026-12-24T21:30:00Z",
       "queued_at": "2026-12-24T16:42:30.265238+00:00"
+    },
+    "gJj91XBfSyM": {
+      "title": "1 Layering Mistake That Freezes Winter Campers",
+      "description": "Sweating during a winter hike can cause severe hypothermia once you stop moving. Do you remove your outer jacket before starting a heavy uphill climb?\n\nKey Takeaway: Sweat trapped in clothing conducts heat away from the body roughly twenty times faster than air, making moisture management critical for winter survival.\n\nQ: Why is sweating dangerous during winter camping?\nA: Sweat saturates your base layer, dramatically accelerating body heat loss through conduction once activity stops and triggering rapid hypothermia in freezing weather.\n\nFull Wilderness Documentary (Related Video): The 12,000-Foot Cloud Trap Hikers Discover Too Late — tap @CampUncharted below or the Related Video link\n\nSubscribe to @CampUncharted for real outdoor stories, backcountry safety, and Earth's wildest places.\n\nReferences:\n- https://en.wikipedia.org/wiki/Hypothermia\n- https://en.wikipedia.org/wiki/Layered_clothing\n\n#WinterCamping #Hypothermia #LayeringSystem #SurvivalTips #Shorts",
+      "cues": [
+        [
+          0.0,
+          2.957,
+          "Sweating in freezing weather turns your clothes into ice."
+        ],
+        [
+          2.977,
+          6.252,
+          "Wet fabric pulls heat away twenty times faster than dry air."
+        ],
+        [
+          6.272,
+          10.411,
+          "Trekking uphill dumps moisture directly into your inner thermal layer."
+        ],
+        [
+          10.431,
+          14.725,
+          "Once you stop, that trapped water freezes and triggers rapid hypothermia."
+        ],
+        [
+          14.745,
+          18.468,
+          "Mountaineers avoid this by stripping off heavy jackets before climbing."
+        ],
+        [
+          18.488,
+          20.252,
+          "so if you want to survive the cold, remember..."
+        ]
+      ],
+      "done_langs": [
+        "en"
+      ],
+      "localized_langs": [
+        "de",
+        "es",
+        "fr",
+        "tr"
+      ],
+      "pinned_comment": "Do you start winter hikes feeling warm or cold?",
+      "comment_posted": false,
+      "publish_at": "2026-12-25T11:30:00Z",
+      "queued_at": "2026-12-25T01:34:35.450899+00:00"
     }
   },
-  "updated_at": "2026-12-24T23:10:50.771912+00:00",
+  "updated_at": "2026-12-25T01:34:47.172035+00:00",
   "en_quota": {
-    "2026-12-24": 450
+    "2026-12-25": 450
   }
 }
