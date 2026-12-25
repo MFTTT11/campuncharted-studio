@@ -1,88 +1,31 @@
 {
-  "updated_at": "2026-12-24T12:29:18.988211+00:00",
+  "updated_at": "2026-12-25T12:13:13.454664+00:00",
   "patterns": [
-    "Solo camping situational awareness and campsite security hooks are seeing massive viewership spikes due to psychological tension.",
-    "Counter-intuitive winter and alpine survival physics hooks retain viewers by challenging common outdoor instincts.",
-    "High-stakes localized weather hazards (wind funnels, ground currents) perform exceptionally well when paired with striking wilderness footage."
+    "High-stakes safety warnings about deceptive atmospheric and terrain conditions (e.g. silent river level rises, katabatic winds) attract massive curiosity.",
+    "Fast physics-backed hacks that solve common gear failures in extreme cold or rain generate high completion rates.",
+    "Visually stunning wild stay locations with hidden environmental dangers trigger strong engagement and shares."
   ],
   "recent_outliers": [
-    {
-      "video_id": "PNXqhteNrc0",
-      "title": "This Man Wouldn't Leave Me Alone While I Was Solo Camping",
-      "channel_title": "Antonio Neal",
-      "channel_subs": 314000,
-      "duration_sec": 143,
-      "views": 575807,
-      "likes": 12975,
-      "comments": 2054,
-      "age_days": 7.6,
-      "query": "camping safety",
-      "views_per_day": 75335.5,
-      "outlier_ratio": 1.83,
-      "like_pct": 2.25,
-      "comment_pct": 0.357,
-      "engagement_pct": 3.32,
-      "viral_score": 17.09
-    },
-    {
-      "video_id": "07AZCVHpoyw",
-      "title": "A car kept circling my campsite #solofemale",
-      "channel_title": "Nikki Delventhal",
-      "channel_subs": 178000,
-      "duration_sec": 94,
-      "views": 223587,
-      "likes": 4357,
-      "comments": 379,
-      "age_days": 11.7,
-      "query": "camping safety",
-      "views_per_day": 19066.3,
-      "outlier_ratio": 1.26,
-      "like_pct": 1.95,
-      "comment_pct": 0.17,
-      "engagement_pct": 2.46,
-      "viral_score": 11.21
-    },
     {
       "video_id": "vQP6m36wGK4",
       "title": "Solo female hiking safety tips and tricks ❤️‍🔥",
       "channel_title": "Operation Adventure (Isabel & Sentry Kelly)",
       "channel_subs": 119000,
       "duration_sec": 61,
-      "views": 40390,
-      "likes": 1586,
-      "comments": 27,
-      "age_days": 3.6,
-      "query": "camping safety",
-      "views_per_day": 11320.0,
-      "outlier_ratio": 0.34,
-      "like_pct": 3.93,
+      "views": 44543,
+      "likes": 1713,
+      "comments": 30,
+      "age_days": 4.6,
+      "query": "solo camping tips",
+      "views_per_day": 9771.7,
+      "outlier_ratio": 0.37,
+      "like_pct": 3.85,
       "comment_pct": 0.067,
-      "engagement_pct": 4.13,
-      "viral_score": 8.63
+      "engagement_pct": 4.05,
+      "viral_score": 8.58
     }
   ],
   "topics": [
-    {
-      "topic_id": "trend_hypothermia_sweat_trap_layering",
-      "series": "EXTREME_WEATHER_NATURE",
-      "subject": "How sweating inside cotton base layers during cold hikes triggers rapid hypothermia during campsite rest.",
-      "angle_hook": "The dangerous winter camping mistake most hikers make before even pitching their tent happens during their first mile.",
-      "wiki_titles": [
-        "Hypothermia",
-        "Layered_clothing"
-      ],
-      "visual_queries": [
-        "winter hiker sweat cold trail",
-        "snow hiking thermal base layer",
-        "freezing mountain trek storm",
-        "camper resting winter forest"
-      ],
-      "location_name": "",
-      "mood": "CANYON_BREEZE",
-      "category_id": "27",
-      "inspired_by_pattern": "Counter-intuitive survival science explaining unexpected physical hazards in the wild.",
-      "discovered_at": "2026-11-20T20:23:18.675286+00:00"
-    },
     {
       "topic_id": "trend_tarp_wind_dynamics",
       "series": "EXTREME_WEATHER_NATURE",
@@ -398,27 +341,6 @@
       "discovered_at": "2026-12-16T15:59:08.367591+00:00"
     },
     {
-      "topic_id": "trend_kamchatka_gas_hollow_hazard",
-      "series": "WILD_STAYS",
-      "subject": "Heavier-than-air volcanic carbon dioxide gas accumulation in low-lying backcountry depression zones.",
-      "angle_hook": "Pitching a tent in low terrain depressions near volcanic fields can cause silent asphyxiation as heavy, odorless carbon dioxide pools in the ground.",
-      "wiki_titles": [
-        "Valley_of_Geysers",
-        "Mazuku"
-      ],
-      "visual_queries": [
-        "volcanic landscape steam vents",
-        "wild camping valley fog steam",
-        "wilderness expedition mountain tundra",
-        "steaming geothermal river valley"
-      ],
-      "location_name": "Kamchatka Peninsula",
-      "mood": "EPIC_DISCOVERY",
-      "category_id": "19",
-      "inspired_by_pattern": "High-stakes wild destination survival risks linked to invisible atmospheric physics.",
-      "discovered_at": "2026-12-16T15:59:08.367591+00:00"
-    },
-    {
       "topic_id": "trend_wet_driftwood_salt_corrosion",
       "series": "EXTREME_WEATHER_NATURE",
       "subject": "Explosive popping and toxic sodium flashover from burning ocean driftwood on coastal beaches",
@@ -457,6 +379,27 @@
       "category_id": "27",
       "inspired_by_pattern": "Authentic bushcraft survival techniques that outperform household DIY lifehacks.",
       "discovered_at": "2026-12-21T13:02:13.348106+00:00"
+    },
+    {
+      "topic_id": "trend_iceland_geothermal_tent_danger",
+      "series": "WILD_STAYS",
+      "subject": "Hidden gas hazards and thin crust risks when camping near geothermal vents",
+      "angle_hook": "Pitching a tent near wild thermal vents risks ground crust collapse and heavy gas accumulation in low shelter spots overnight.",
+      "wiki_titles": [
+        "Geothermal_area",
+        "Hydrogen_sulfide"
+      ],
+      "visual_queries": [
+        "iceland geothermal steam",
+        "tent mossy lava field",
+        "hot spring wilderness",
+        "volcanic steam vents"
+      ],
+      "location_name": "Reykjanes Peninsula, Iceland",
+      "mood": "EPIC_DISCOVERY",
+      "category_id": "19",
+      "inspired_by_pattern": "Visually arresting wild locations paired with unexpected survival hazards.",
+      "discovered_at": "2026-12-25T12:13:13.454664+00:00"
     }
   ]
 }

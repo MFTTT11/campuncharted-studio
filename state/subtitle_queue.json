@@ -8336,12 +8336,12 @@
         "tr"
       ],
       "pinned_comment": "Do you start winter hikes feeling warm or cold?",
-      "comment_posted": false,
+      "comment_posted": true,
       "publish_at": "2026-12-25T11:30:00Z",
       "queued_at": "2026-12-25T01:34:35.450899+00:00"
     }
   },
-  "updated_at": "2026-12-25T03:19:06.493426+00:00",
+  "updated_at": "2026-12-25T12:13:15.314041+00:00",
   "en_quota": {
     "2026-12-25": 450
   }

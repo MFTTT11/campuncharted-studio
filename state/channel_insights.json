@@ -1,70 +1,70 @@
 {
   "period": {
-    "start": "2026-11-22",
-    "end": "2026-12-22"
+    "start": "2026-11-23",
+    "end": "2026-12-23"
   },
   "channel_stats": {
     "subscribers": 38,
-    "total_views": 64556,
-    "video_count": 290
+    "total_views": 65525,
+    "video_count": 293
   },
   "rolling_30d": {
-    "views": 29521,
-    "watch_minutes": 4474.0,
-    "watch_hours": 74.57,
-    "avg_view_duration_sec": 19.0,
-    "avg_view_percentage": 68.3,
-    "shorts_avg_avp": 69.0,
-    "documentary_avg_avp": 12.6,
-    "subscribers_gained": 15,
-    "subscribers_lost": 4,
-    "net_subscribers": 11,
-    "likes": 253,
+    "views": 31197,
+    "watch_minutes": 4626.0,
+    "watch_hours": 77.1,
+    "avg_view_duration_sec": 18.0,
+    "avg_view_percentage": 68.5,
+    "shorts_avg_avp": 69.9,
+    "documentary_avg_avp": 13.8,
+    "subscribers_gained": 17,
+    "subscribers_lost": 5,
+    "net_subscribers": 12,
+    "likes": 258,
     "comments": 45
   },
   "format_metrics": {
     "shorts": {
       "count": 49,
-      "views": 28796,
-      "watch_hours": 72.4,
-      "avg_views": 587.7,
-      "avg_avp": 69.0,
-      "avg_avd_sec": 21.4,
-      "net_subs": 11
+      "views": 30450,
+      "watch_hours": 74.93,
+      "avg_views": 621.4,
+      "avg_avp": 69.9,
+      "avg_avd_sec": 20.5,
+      "net_subs": 13
     },
     "documentary": {
       "count": 1,
       "views": 96,
       "watch_hours": 0.18,
       "avg_views": 96.0,
-      "avg_avp": 12.6,
-      "avg_avd_sec": 56.0,
+      "avg_avp": 13.8,
+      "avg_avd_sec": 62.0,
       "net_subs": 0
     }
   },
   "series_metrics": {
     "EXTREME_WEATHER_NATURE": {
       "count": 11,
-      "avg_views": 835.7,
-      "avg_avp": 71.0,
+      "avg_views": 838.3,
+      "avg_avp": 71.2,
       "net_subs": 2
     },
     "WILD_STAYS": {
       "count": 4,
-      "avg_views": 808.8,
-      "avg_avp": 83.6,
+      "avg_views": 810.5,
+      "avg_avp": 83.5,
       "net_subs": 0
     },
     "CAMP_MISTAKES": {
-      "count": 10,
-      "avg_views": 917.4,
-      "avg_avp": 78.0,
-      "net_subs": 9
+      "count": 11,
+      "avg_views": 912.0,
+      "avg_avp": 81.5,
+      "net_subs": 11
     },
     "GEAR_AND_HACKS": {
-      "count": 7,
-      "avg_views": 773.6,
-      "avg_avp": 71.9,
+      "count": 8,
+      "avg_views": 774.1,
+      "avg_avp": 66.1,
       "net_subs": 0
     },
     "TURKEY_AND_EURASIA_HIDDEN": {
@@ -75,10 +75,10 @@
     }
   },
   "series_weights": {
-    "CAMP_MISTAKES": 0.3459,
-    "WILD_STAYS": 0.1874,
-    "GEAR_AND_HACKS": 0.1582,
-    "EXTREME_WEATHER_NATURE": 0.2086,
+    "CAMP_MISTAKES": 0.3518,
+    "WILD_STAYS": 0.1864,
+    "GEAR_AND_HACKS": 0.1542,
+    "EXTREME_WEATHER_NATURE": 0.2076,
     "TURKEY_AND_EURASIA_HIDDEN": 0.1
   },
   "top_videos": [
@@ -137,9 +137,19 @@
       "title": "Never Pitch Your Tent Under Switzerland's 72 Waterfalls",
       "format": "short",
       "series": "EXTREME_WEATHER_NATURE",
-      "views": 1200,
+      "views": 1201,
       "avp": 57.3,
       "avd": 14.0,
+      "net_subs": 0
+    },
+    {
+      "video_id": "O9vNmpJPXaw",
+      "title": "Why Scotland Lets You Camp Anywhere on Skye",
+      "format": "short",
+      "series": "EXTREME_WEATHER_NATURE",
+      "views": 1163,
+      "avp": 74.5,
+      "avd": 19.0,
       "net_subs": 0
     },
     {
@@ -151,16 +161,6 @@
       "avp": 78.5,
       "avd": 27.0,
       "net_subs": 2
-    },
-    {
-      "video_id": "O9vNmpJPXaw",
-      "title": "Why Scotland Lets You Camp Anywhere on Skye",
-      "format": "short",
-      "series": "EXTREME_WEATHER_NATURE",
-      "views": 1156,
-      "avp": 74.5,
-      "avd": 19.0,
-      "net_subs": 0
     }
   ],
   "underperforming_videos": [
@@ -170,8 +170,17 @@
       "format": "documentary",
       "series": "DOCUMENTARY",
       "views": 96,
-      "avp": 12.6,
+      "avp": 13.8,
       "published_at": "2026-09-28T09:30:11Z"
+    },
+    {
+      "video_id": "MP5YNikBa6c",
+      "title": "Never Put a Bright Lantern Inside Your Tent",
+      "format": "short",
+      "series": "CAMP_MISTAKES",
+      "views": 16,
+      "avp": 74.2,
+      "published_at": "2026-12-20T17:15:28Z"
     },
     {
       "video_id": "kxa3ieT-Se8",
@@ -187,8 +196,8 @@
       "title": "Stop Building Campfire Walls the Wrong Way",
       "format": "short",
       "series": "GEAR_AND_HACKS",
-      "views": 20,
-      "avp": 80.2,
+      "views": 23,
+      "avp": 75.0,
       "published_at": "2026-12-19T11:30:06Z"
     },
     {
@@ -196,45 +205,27 @@
       "title": "A Heavy Winter Jacket Fails Without This Fix",
       "format": "short",
       "series": "EXTREME_WEATHER_NATURE",
-      "views": 23,
-      "avp": 55.7,
+      "views": 34,
+      "avp": 57.6,
       "published_at": "2026-12-21T21:30:09Z"
     },
     {
-      "video_id": "KNkAeiRp3so",
-      "title": "Why Outdoor Guides Call Cotton the Silent Killer",
+      "video_id": "tfYyd6e93jM",
+      "title": "Why Wise Campers Collect Pine Resin in Rain",
       "format": "short",
-      "series": "CAMP_MISTAKES",
-      "views": 119,
-      "avp": 31.6,
-      "published_at": "2026-11-20T19:26:03Z"
+      "series": "GEAR_AND_HACKS",
+      "views": 146,
+      "avp": 26.5,
+      "published_at": "2026-11-22T09:12:42Z"
     },
     {
       "video_id": "-L6bS6J0RoM",
       "title": "Living Inside an Active Volcano on Aogashima",
       "format": "short",
       "series": "WILD_STAYS",
-      "views": 264,
-      "avp": 77.8,
+      "views": 267,
+      "avp": 77.7,
       "published_at": "2026-12-17T17:15:20Z"
-    },
-    {
-      "video_id": "6cUUyjpEi4c",
-      "title": "Kinabalu Park: Malaysia's First World Heritage Wonder | Sabah... #Shorts #Camp",
-      "format": "short",
-      "series": "LEGACY",
-      "views": 16,
-      "avp": 36.3,
-      "published_at": "2026-10-03T12:51:04Z"
-    },
-    {
-      "video_id": "AhEPBFnFfBw",
-      "title": "[Antofagasta Region, Chile] The Most Extreme Camp in Atacama Desert, Chile — Would You #Shorts #Camp",
-      "format": "short",
-      "series": "LEGACY",
-      "views": 16,
-      "avp": 63.7,
-      "published_at": "2026-09-18T18:17:15Z"
     },
     {
       "video_id": "HOi119O1-oo",
@@ -271,13 +262,22 @@
       "views": 18,
       "avp": 57.6,
       "published_at": "2026-10-29T15:15:26Z"
+    },
+    {
+      "video_id": "tPwndp5LdIQ",
+      "title": "Sleeping Over a 3,000 Ft Granite Void: Trango Towers #shorts #shortvideo #short #shortsviral",
+      "format": "short",
+      "series": "LEGACY",
+      "views": 20,
+      "avp": 86.6,
+      "published_at": "2026-09-17T09:49:39Z"
     }
   ],
-  "summary_guidance": "Last 30d channel performance: 29521 views, 74.6h watch time, 68.3% blended AVP, +11 net subscribers. Split AVP — Shorts: 69.0% (49 vids) | Documentaries: 12.6% (1 vids, 0.2h watch time). Top Shorts series: WILD_STAYS (84% avg AVP, 809 avg views). Keep Shorts ultra-tight (21-27s, 58-78 words), hit with a <=10-word danger/curiosity hook in Beat 1, deliver a save-worthy survival or gear fix, and end on a seamless loop lead-in with ZERO closing questions. Live YouTube trends: Solo camping situational awareness and campsite security hooks are seeing massive viewership spikes due to psychological tension. | Counter-intuitive winter and alpine survival physics hooks retain viewers by challenging common outdoor instincts.",
+  "summary_guidance": "Last 30d channel performance: 31197 views, 77.1h watch time, 68.5% blended AVP, +12 net subscribers. Split AVP — Shorts: 69.9% (49 vids) | Documentaries: 13.8% (1 vids, 0.2h watch time). Top Shorts series: WILD_STAYS (84% avg AVP, 810 avg views). Keep Shorts ultra-tight (21-27s, 58-78 words), hit with a <=10-word danger/curiosity hook in Beat 1, deliver a save-worthy survival or gear fix, and end on a seamless loop lead-in with ZERO closing questions. Live YouTube trends: High-stakes safety warnings about deceptive atmospheric and terrain conditions (e.g. silent river level rises, katabatic winds) attract massive curiosity. | Fast physics-backed hacks that solve common gear failures in extreme cold or rain generate high completion rates.",
   "live_youtube_trends": [
-    "Solo camping situational awareness and campsite security hooks are seeing massive viewership spikes due to psychological tension.",
-    "Counter-intuitive winter and alpine survival physics hooks retain viewers by challenging common outdoor instincts.",
-    "High-stakes localized weather hazards (wind funnels, ground currents) perform exceptionally well when paired with striking wilderness footage."
+    "High-stakes safety warnings about deceptive atmospheric and terrain conditions (e.g. silent river level rises, katabatic winds) attract massive curiosity.",
+    "Fast physics-backed hacks that solve common gear failures in extreme cold or rain generate high completion rates.",
+    "Visually stunning wild stay locations with hidden environmental dangers trigger strong engagement and shares."
   ],
-  "updated_at": "2026-12-24T12:29:19.002384+00:00"
+  "updated_at": "2026-12-25T12:13:13.854646+00:00"
 }
