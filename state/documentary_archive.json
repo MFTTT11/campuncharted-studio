@@ -130,5 +130,13 @@
     "duration_seconds": 604.0,
     "published_at": "2026-12-23T16:34:51.436756+00:00",
     "status": "UPLOADED"
+  },
+  "arches_national_park": {
+    "place": "Arches National Park",
+    "video_id": "vK4WL0QSQ28",
+    "title": "Why 2,000 Stone Arches Are Collapsing in Utah",
+    "duration_seconds": 613.1,
+    "published_at": "2026-12-26T15:32:11.246218+00:00",
+    "status": "UPLOADED"
   }
 }

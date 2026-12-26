@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T01:29:55.758069+00:00",
+  "updated_at": "2026-12-26T15:32:11.211124+00:00",
   "slots": [
     {
       "publish_at": "2026-11-23T13:15:00Z",
@@ -322,6 +322,13 @@
       "video_id": "qeLjOpQKe_g",
       "title": "Never Pitch a Tent Near Iceland Geothermal Vents",
       "recorded_at": "2026-12-26T01:29:55.758041+00:00"
+    },
+    {
+      "publish_at": "2026-12-27T16:00:00Z",
+      "format": "documentary",
+      "video_id": "vK4WL0QSQ28",
+      "title": "Why 2,000 Stone Arches Are Collapsing in Utah",
+      "recorded_at": "2026-12-26T15:32:11.211095+00:00"
     }
   ]
 }
