@@ -8386,12 +8386,12 @@
         "tr"
       ],
       "pinned_comment": "Would you ever pitch a camp near active geothermal steam vents?",
-      "comment_posted": false,
+      "comment_posted": true,
       "publish_at": "2026-12-26T11:30:00Z",
       "queued_at": "2026-12-26T01:29:55.769274+00:00"
     }
   },
-  "updated_at": "2026-12-26T03:16:10.207010+00:00",
+  "updated_at": "2026-12-26T11:43:00.987160+00:00",
   "en_quota": {
     "2026-12-26": 450
   }

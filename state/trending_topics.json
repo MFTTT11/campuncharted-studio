@@ -1,28 +1,28 @@
 {
-  "updated_at": "2026-12-25T12:13:13.454664+00:00",
+  "updated_at": "2026-12-26T11:42:58.629813+00:00",
   "patterns": [
-    "High-stakes safety warnings about deceptive atmospheric and terrain conditions (e.g. silent river level rises, katabatic winds) attract massive curiosity.",
-    "Fast physics-backed hacks that solve common gear failures in extreme cold or rain generate high completion rates.",
-    "Visually stunning wild stay locations with hidden environmental dangers trigger strong engagement and shares."
+    "Vivid shelter failure breakdowns: Content highlighting subtle insulation errors or ground thermal loss triggers rapid comment debate among winter campers.",
+    "Unseen distant atmospheric hazards: Videos revealing how off-site weather events cause immediate site danger (like remote rain flooding dry canyons) generate massive watch retention.",
+    "Natural primitive physics: Demonstrating water-resistant natural compounds like birch bark oils starting fires in wet conditions yields high save-and-share rates."
   ],
   "recent_outliers": [
     {
-      "video_id": "vQP6m36wGK4",
-      "title": "Solo female hiking safety tips and tricks ❤️‍🔥",
-      "channel_title": "Operation Adventure (Isabel & Sentry Kelly)",
-      "channel_subs": 119000,
-      "duration_sec": 61,
-      "views": 44543,
-      "likes": 1713,
-      "comments": 30,
-      "age_days": 4.6,
-      "query": "solo camping tips",
-      "views_per_day": 9771.7,
-      "outlier_ratio": 0.37,
-      "like_pct": 3.85,
-      "comment_pct": 0.067,
-      "engagement_pct": 4.05,
-      "viral_score": 8.58
+      "video_id": "1bW2kL3QWW8",
+      "title": "Follow along for more mistakes! 😂#offgrid #offgridliving #homestead #cabin #snow #winter",
+      "channel_title": "Wild North Family",
+      "channel_subs": 70000,
+      "duration_sec": 86,
+      "views": 23045,
+      "likes": 631,
+      "comments": 16,
+      "age_days": 2.3,
+      "query": "camping mistakes",
+      "views_per_day": 9823.1,
+      "outlier_ratio": 0.33,
+      "like_pct": 2.74,
+      "comment_pct": 0.069,
+      "engagement_pct": 2.95,
+      "viral_score": 7.42
     }
   ],
   "topics": [
@@ -381,25 +381,25 @@
       "discovered_at": "2026-12-21T13:02:13.348106+00:00"
     },
     {
-      "topic_id": "trend_iceland_geothermal_tent_danger",
-      "series": "WILD_STAYS",
-      "subject": "Hidden gas hazards and thin crust risks when camping near geothermal vents",
-      "angle_hook": "Pitching a tent near wild thermal vents risks ground crust collapse and heavy gas accumulation in low shelter spots overnight.",
+      "topic_id": "trend_birch_betulin_rain_flame",
+      "series": "GEAR_AND_HACKS",
+      "subject": "Harvesting water-repellent betulin oil from dead outer birch bark for reliable rain ignition.",
+      "angle_hook": "Why birch bark burns with intense heat even after being submerged under freezing river water.",
       "wiki_titles": [
-        "Geothermal_area",
-        "Hydrogen_sulfide"
+        "Betula_papyrifera",
+        "Betulin"
       ],
       "visual_queries": [
-        "iceland geothermal steam",
-        "tent mossy lava field",
-        "hot spring wilderness",
-        "volcanic steam vents"
+        "peeling birch bark",
+        "campfire in rain",
+        "survival fire lighting",
+        "wet pine forest"
       ],
-      "location_name": "Reykjanes Peninsula, Iceland",
-      "mood": "EPIC_DISCOVERY",
-      "category_id": "19",
-      "inspired_by_pattern": "Visually arresting wild locations paired with unexpected survival hazards.",
-      "discovered_at": "2026-12-25T12:13:13.454664+00:00"
+      "location_name": "",
+      "mood": "CAMPFIRE_NIGHT",
+      "category_id": "27",
+      "inspired_by_pattern": "Natural primitive physics demonstrating reliable wilderness fire lighting under extreme downpours.",
+      "discovered_at": "2026-12-26T11:42:58.629813+00:00"
     }
   ]
 }

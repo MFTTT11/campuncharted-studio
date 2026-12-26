@@ -1,70 +1,70 @@
 {
   "period": {
-    "start": "2026-11-23",
-    "end": "2026-12-23"
+    "start": "2026-11-24",
+    "end": "2026-12-24"
   },
   "channel_stats": {
     "subscribers": 38,
-    "total_views": 65525,
-    "video_count": 293
+    "total_views": 66113,
+    "video_count": 294
   },
   "rolling_30d": {
-    "views": 31197,
-    "watch_minutes": 4626.0,
-    "watch_hours": 77.1,
+    "views": 30735,
+    "watch_minutes": 4444.0,
+    "watch_hours": 74.07,
     "avg_view_duration_sec": 18.0,
-    "avg_view_percentage": 68.5,
-    "shorts_avg_avp": 69.9,
-    "documentary_avg_avp": 13.8,
-    "subscribers_gained": 17,
-    "subscribers_lost": 5,
+    "avg_view_percentage": 69.2,
+    "shorts_avg_avp": 70.3,
+    "documentary_avg_avp": 17.2,
+    "subscribers_gained": 18,
+    "subscribers_lost": 6,
     "net_subscribers": 12,
-    "likes": 258,
+    "likes": 246,
     "comments": 45
   },
   "format_metrics": {
     "shorts": {
       "count": 49,
-      "views": 30450,
-      "watch_hours": 74.93,
-      "avg_views": 621.4,
-      "avg_avp": 69.9,
-      "avg_avd_sec": 20.5,
+      "views": 29973,
+      "watch_hours": 71.88,
+      "avg_views": 611.7,
+      "avg_avp": 70.3,
+      "avg_avd_sec": 20.4,
       "net_subs": 13
     },
     "documentary": {
       "count": 1,
-      "views": 96,
-      "watch_hours": 0.18,
-      "avg_views": 96.0,
-      "avg_avp": 13.8,
-      "avg_avd_sec": 62.0,
+      "views": 92,
+      "watch_hours": 0.17,
+      "avg_views": 92.0,
+      "avg_avp": 17.2,
+      "avg_avd_sec": 77.0,
       "net_subs": 0
     }
   },
   "series_metrics": {
     "EXTREME_WEATHER_NATURE": {
-      "count": 11,
-      "avg_views": 838.3,
-      "avg_avp": 71.2,
+      "count": 12,
+      "avg_views": 831.1,
+      "avg_avp": 67.6,
       "net_subs": 2
-    },
-    "WILD_STAYS": {
-      "count": 4,
-      "avg_views": 810.5,
-      "avg_avp": 83.5,
-      "net_subs": 0
     },
     "CAMP_MISTAKES": {
       "count": 11,
-      "avg_views": 912.0,
-      "avg_avp": 81.5,
+      "avg_views": 917.0,
+      "avg_avp": 84.0,
       "net_subs": 11
     },
     "GEAR_AND_HACKS": {
-      "count": 8,
-      "avg_views": 774.1,
-      "avg_avp": 66.1,
+      "count": 7,
+      "avg_views": 873.7,
+      "avg_avp": 71.8,
+      "net_subs": 0
+    },
+    "WILD_STAYS": {
+      "count": 4,
+      "avg_views": 507.2,
+      "avg_avp": 84.5,
       "net_subs": 0
     },
     "TURKEY_AND_EURASIA_HIDDEN": {
@@ -75,10 +75,10 @@
     }
   },
   "series_weights": {
-    "CAMP_MISTAKES": 0.3518,
-    "WILD_STAYS": 0.1864,
-    "GEAR_AND_HACKS": 0.1542,
-    "EXTREME_WEATHER_NATURE": 0.2076,
+    "CAMP_MISTAKES": 0.3588,
+    "WILD_STAYS": 0.1822,
+    "GEAR_AND_HACKS": 0.1557,
+    "EXTREME_WEATHER_NATURE": 0.2033,
     "TURKEY_AND_EURASIA_HIDDEN": 0.1
   },
   "top_videos": [
@@ -90,16 +90,6 @@
       "views": 1420,
       "avp": 75.7,
       "avd": 15.0,
-      "net_subs": 0
-    },
-    {
-      "video_id": "TH7tpGQNVfQ",
-      "title": "Why Sailors Feared Namibia's Skeleton Coast",
-      "format": "short",
-      "series": "WILD_STAYS",
-      "views": 1321,
-      "avp": 64.1,
-      "avd": 23.0,
       "net_subs": 0
     },
     {
@@ -127,7 +117,7 @@
       "title": "Why Zion's Desert Canyon Can Trap You in Minutes",
       "format": "short",
       "series": "EXTREME_WEATHER_NATURE",
-      "views": 1208,
+      "views": 1209,
       "avp": 112.1,
       "avd": 28.0,
       "net_subs": 0
@@ -147,9 +137,19 @@
       "title": "Why Scotland Lets You Camp Anywhere on Skye",
       "format": "short",
       "series": "EXTREME_WEATHER_NATURE",
-      "views": 1163,
-      "avp": 74.5,
+      "views": 1171,
+      "avp": 74.6,
       "avd": 19.0,
+      "net_subs": 0
+    },
+    {
+      "video_id": "k6iwFHFdT-M",
+      "title": "1 Twig Hack That Burns Twice as Hot in Winter",
+      "format": "short",
+      "series": "GEAR_AND_HACKS",
+      "views": 1167,
+      "avp": 79.4,
+      "avd": 14.0,
       "net_subs": 0
     },
     {
@@ -169,8 +169,8 @@
       "title": "Joshua Tree National Park: A Calm Documentary",
       "format": "documentary",
       "series": "DOCUMENTARY",
-      "views": 96,
-      "avp": 13.8,
+      "views": 92,
+      "avp": 17.2,
       "published_at": "2026-09-28T09:30:11Z"
     },
     {
@@ -178,25 +178,16 @@
       "title": "Never Put a Bright Lantern Inside Your Tent",
       "format": "short",
       "series": "CAMP_MISTAKES",
-      "views": 16,
-      "avp": 74.2,
+      "views": 19,
+      "avp": 80.8,
       "published_at": "2026-12-20T17:15:28Z"
-    },
-    {
-      "video_id": "kxa3ieT-Se8",
-      "title": "Why Milford Sound's Seven-Meter Rain Destroys Cliffs",
-      "format": "short",
-      "series": "EXTREME_WEATHER_NATURE",
-      "views": 16,
-      "avp": 86.0,
-      "published_at": "2026-12-19T17:15:00Z"
     },
     {
       "video_id": "aEj8s2VLgrI",
       "title": "Stop Building Campfire Walls the Wrong Way",
       "format": "short",
       "series": "GEAR_AND_HACKS",
-      "views": 23,
+      "views": 24,
       "avp": 75.0,
       "published_at": "2026-12-19T11:30:06Z"
     },
@@ -205,25 +196,43 @@
       "title": "A Heavy Winter Jacket Fails Without This Fix",
       "format": "short",
       "series": "EXTREME_WEATHER_NATURE",
-      "views": 34,
+      "views": 33,
       "avp": 57.6,
       "published_at": "2026-12-21T21:30:09Z"
     },
     {
-      "video_id": "tfYyd6e93jM",
-      "title": "Why Wise Campers Collect Pine Resin in Rain",
+      "video_id": "TH7tpGQNVfQ",
+      "title": "Why Sailors Feared Namibia's Skeleton Coast",
       "format": "short",
-      "series": "GEAR_AND_HACKS",
-      "views": 146,
-      "avp": 26.5,
-      "published_at": "2026-11-22T09:12:42Z"
+      "series": "WILD_STAYS",
+      "views": 107,
+      "avp": 68.0,
+      "published_at": "2026-11-23T13:15:27Z"
+    },
+    {
+      "video_id": "bkmbj6XY8LA",
+      "title": "Why You Must Never Camp on a Canyon Floor",
+      "format": "short",
+      "series": "EXTREME_WEATHER_NATURE",
+      "views": 222,
+      "avp": 66.6,
+      "published_at": "2026-11-23T23:15:29Z"
+    },
+    {
+      "video_id": "ICdt1Tgeg-E",
+      "title": "Never Run Outside When You Hear Night Screams",
+      "format": "short",
+      "series": "EXTREME_WEATHER_NATURE",
+      "views": 226,
+      "avp": 56.9,
+      "published_at": "2026-12-23T11:30:35Z"
     },
     {
       "video_id": "-L6bS6J0RoM",
       "title": "Living Inside an Active Volcano on Aogashima",
       "format": "short",
       "series": "WILD_STAYS",
-      "views": 267,
+      "views": 268,
       "avp": 77.7,
       "published_at": "2026-12-17T17:15:20Z"
     },
@@ -246,15 +255,6 @@
       "published_at": "2026-10-01T23:39:32Z"
     },
     {
-      "video_id": "OgwDxSnBFLc",
-      "title": "Aspromonte National Park: Calabria's High Mountain Summits |... #Shorts #Camp",
-      "format": "short",
-      "series": "LEGACY",
-      "views": 17,
-      "avp": 22.5,
-      "published_at": "2026-10-17T23:39:03Z"
-    },
-    {
       "video_id": "G3YDKzbQ7CA",
       "title": "Paklenica: Ancient Canyons of Velebit | Zadar, Croatia #Shorts #Camp",
       "format": "short",
@@ -264,20 +264,20 @@
       "published_at": "2026-10-29T15:15:26Z"
     },
     {
-      "video_id": "tPwndp5LdIQ",
-      "title": "Sleeping Over a 3,000 Ft Granite Void: Trango Towers #shorts #shortvideo #short #shortsviral",
+      "video_id": "OgwDxSnBFLc",
+      "title": "Aspromonte National Park: Calabria's High Mountain Summits |... #Shorts #Camp",
       "format": "short",
       "series": "LEGACY",
-      "views": 20,
-      "avp": 86.6,
-      "published_at": "2026-09-17T09:49:39Z"
+      "views": 19,
+      "avp": 19.4,
+      "published_at": "2026-10-17T23:39:03Z"
     }
   ],
-  "summary_guidance": "Last 30d channel performance: 31197 views, 77.1h watch time, 68.5% blended AVP, +12 net subscribers. Split AVP — Shorts: 69.9% (49 vids) | Documentaries: 13.8% (1 vids, 0.2h watch time). Top Shorts series: WILD_STAYS (84% avg AVP, 810 avg views). Keep Shorts ultra-tight (21-27s, 58-78 words), hit with a <=10-word danger/curiosity hook in Beat 1, deliver a save-worthy survival or gear fix, and end on a seamless loop lead-in with ZERO closing questions. Live YouTube trends: High-stakes safety warnings about deceptive atmospheric and terrain conditions (e.g. silent river level rises, katabatic winds) attract massive curiosity. | Fast physics-backed hacks that solve common gear failures in extreme cold or rain generate high completion rates.",
+  "summary_guidance": "Last 30d channel performance: 30735 views, 74.1h watch time, 69.2% blended AVP, +12 net subscribers. Split AVP — Shorts: 70.3% (49 vids) | Documentaries: 17.2% (1 vids, 0.2h watch time). Top Shorts series: WILD_STAYS (84% avg AVP, 507 avg views). Keep Shorts ultra-tight (21-27s, 58-78 words), hit with a <=10-word danger/curiosity hook in Beat 1, deliver a save-worthy survival or gear fix, and end on a seamless loop lead-in with ZERO closing questions. Live YouTube trends: Vivid shelter failure breakdowns: Content highlighting subtle insulation errors or ground thermal loss triggers rapid comment debate among winter campers. | Unseen distant atmospheric hazards: Videos revealing how off-site weather events cause immediate site danger (like remote rain flooding dry canyons) generate massive watch retention.",
   "live_youtube_trends": [
-    "High-stakes safety warnings about deceptive atmospheric and terrain conditions (e.g. silent river level rises, katabatic winds) attract massive curiosity.",
-    "Fast physics-backed hacks that solve common gear failures in extreme cold or rain generate high completion rates.",
-    "Visually stunning wild stay locations with hidden environmental dangers trigger strong engagement and shares."
+    "Vivid shelter failure breakdowns: Content highlighting subtle insulation errors or ground thermal loss triggers rapid comment debate among winter campers.",
+    "Unseen distant atmospheric hazards: Videos revealing how off-site weather events cause immediate site danger (like remote rain flooding dry canyons) generate massive watch retention.",
+    "Natural primitive physics: Demonstrating water-resistant natural compounds like birch bark oils starting fires in wet conditions yields high save-and-share rates."
   ],
-  "updated_at": "2026-12-25T12:13:13.854646+00:00"
+  "updated_at": "2026-12-26T11:42:59.577367+00:00"
 }
