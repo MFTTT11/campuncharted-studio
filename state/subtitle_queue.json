@@ -1,6 +1,6 @@
 {
   "quota": {
-    "2026-12-25": 850
+    "2026-12-26": 450
   },
   "videos": {
     "KNkAeiRp3so": {
@@ -8339,10 +8339,59 @@
       "comment_posted": true,
       "publish_at": "2026-12-25T11:30:00Z",
       "queued_at": "2026-12-25T01:34:35.450899+00:00"
+    },
+    "qeLjOpQKe_g": {
+      "title": "Never Pitch a Tent Near Iceland Geothermal Vents",
+      "description": "Pitching camp near active thermal vents in Iceland poses hidden lethal threats from sinking toxic gas and thin ground crust. Would you know how to pick a safe campsite near volcanic terrain?\n\nKey Takeaway: Camping near geothermal vents risks terrain collapse and heavy toxic hydrogen sulfide gas accumulating in low shelter spots.\n\nQ: Is it safe to camp near geothermal vents in Iceland?\nA: No, camping near geothermal vents is dangerous because thin ground crust can collapse and heavy toxic hydrogen sulfide gas pools in low spots overnight.\n\nFull Wilderness Documentary (Related Video): The 12,000-Foot Cloud Trap Hikers Discover Too Late — tap @CampUncharted below or the Related Video link\n\nSubscribe to @CampUncharted for real outdoor stories, backcountry safety, and Earth's wildest places.\n\nReferences:\n- https://en.wikipedia.org/wiki/Hydrogen_sulfide\n\n#Survival #Iceland #CampingMistakes #GeothermalVents #Shorts",
+      "cues": [
+        [
+          0.0,
+          3.247,
+          "Camping near Reykjanes geothermal vents can easily kill you."
+        ],
+        [
+          3.267,
+          7.248,
+          "Thin volcanic crust on Iceland's peninsula can crack under body weight."
+        ],
+        [
+          7.268,
+          11.396,
+          "Heavy hydrogen sulfide gas pools inside low tent hollows overnight."
+        ],
+        [
+          11.416,
+          14.792,
+          "High concentrations of this volcanic fume starve your lungs of oxygen."
+        ],
+        [
+          14.812,
+          18.026,
+          "Always pitch your shelter on high ground far from steam cracks."
+        ],
+        [
+          18.046,
+          20.449,
+          "Low hollows trap lethal silent gas, so"
+        ]
+      ],
+      "done_langs": [
+        "en"
+      ],
+      "localized_langs": [
+        "de",
+        "es",
+        "fr",
+        "tr"
+      ],
+      "pinned_comment": "Would you ever pitch a camp near active geothermal steam vents?",
+      "comment_posted": false,
+      "publish_at": "2026-12-26T11:30:00Z",
+      "queued_at": "2026-12-26T01:29:55.769274+00:00"
     }
   },
-  "updated_at": "2026-12-25T12:13:15.314041+00:00",
+  "updated_at": "2026-12-26T01:30:26.395245+00:00",
   "en_quota": {
-    "2026-12-25": 450
+    "2026-12-26": 450
   }
 }

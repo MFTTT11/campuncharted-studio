@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T01:34:35.446630+00:00",
+  "updated_at": "2026-12-26T01:29:55.758069+00:00",
   "slots": [
     {
       "publish_at": "2026-11-23T13:15:00Z",
@@ -315,6 +315,13 @@
       "video_id": "gJj91XBfSyM",
       "title": "1 Layering Mistake That Freezes Winter Campers",
       "recorded_at": "2026-12-25T01:34:35.446595+00:00"
+    },
+    {
+      "publish_at": "2026-12-26T11:30:00Z",
+      "format": "short",
+      "video_id": "qeLjOpQKe_g",
+      "title": "Never Pitch a Tent Near Iceland Geothermal Vents",
+      "recorded_at": "2026-12-26T01:29:55.758041+00:00"
     }
   ]
 }

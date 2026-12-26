@@ -1,12 +1,37 @@
 {
-  "gemini-3.7-flash": {
-    "retry_at": 1798169620.5,
+  "gemini-3.5-flash": {
+    "retry_at": 1798249219.0,
     "reason": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporar",
-    "updated_at": "2026-12-25T03:18:40.453117+00:00"
+    "updated_at": "2026-12-26T01:25:19.019983+00:00"
+  },
+  "gemini-3.7-flash": {
+    "retry_at": 1798249277.7,
+    "reason": "504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'",
+    "updated_at": "2026-12-26T01:26:17.682519+00:00"
   },
   "gemini-3.8-flash": {
-    "retry_at": 1798169623.3,
+    "retry_at": 1798249299.5,
     "reason": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporar",
-    "updated_at": "2026-12-25T03:18:43.271640+00:00"
+    "updated_at": "2026-12-26T01:26:39.518951+00:00"
+  },
+  "gemini-2.5-flash-image": {
+    "retry_at": 1798334981.9,
+    "reason": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For",
+    "updated_at": "2026-12-26T01:29:41.948008+00:00"
+  },
+  "gemini-3.1-flash-lite-image": {
+    "retry_at": 1798334982.0,
+    "reason": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For",
+    "updated_at": "2026-12-26T01:29:42.007310+00:00"
+  },
+  "gemini-3.1-flash-image": {
+    "retry_at": 1798334982.1,
+    "reason": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For",
+    "updated_at": "2026-12-26T01:29:42.072010+00:00"
+  },
+  "gemini-3-pro-image": {
+    "retry_at": 1798334982.1,
+    "reason": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For",
+    "updated_at": "2026-12-26T01:29:42.135153+00:00"
   }
 }

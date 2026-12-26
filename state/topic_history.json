@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T01:34:35.447709+00:00",
+  "updated_at": "2026-12-26T01:29:55.759669+00:00",
   "topics": [
     {
       "topic_id": "mistake_cotton_kills_trail",
@@ -459,6 +459,15 @@
       "duration_seconds": 20.3,
       "format": "short",
       "created_at": "2026-12-25T01:34:35.447699+00:00"
+    },
+    {
+      "topic_id": "trend_iceland_geothermal_tent_danger",
+      "series": "WILD_STAYS",
+      "title": "Never Pitch a Tent Near Iceland Geothermal Vents",
+      "video_id": "qeLjOpQKe_g",
+      "duration_seconds": 20.5,
+      "format": "short",
+      "created_at": "2026-12-26T01:29:55.759657+00:00"
     }
   ]
 }
