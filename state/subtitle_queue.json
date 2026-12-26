@@ -1,6 +1,6 @@
 {
   "quota": {
-    "2026-12-26": 1300
+    "2026-12-26": 1750
   },
   "videos": {
     "KNkAeiRp3so": {
@@ -9123,10 +9123,59 @@
       "comment_posted": false,
       "publish_at": "2026-12-27T16:00:00Z",
       "queued_at": "2026-12-26T15:32:11.252951+00:00"
+    },
+    "m8tFJE1sp-8": {
+      "title": "The Hidden Salt Bed Destroying 2,000 Utah Arches",
+      "description": "Underneath the red desert of Utah lies a hidden geological force shaping thousands of massive stone structures. How did buried salt beds create the highest density of natural arches on Earth?\n\nWatch the Full Documentary: Tap @CampUncharted below (or the Related Video link) — Why 2,000 Stone Arches Are Collapsing in Utah\n\nKey Takeaway: Arches National Park formed when an underground salt bed shifted under heavy rock weight, causing overlying sandstone fins to fracture and erode into over 2,000 stone arches.\n\nQ: How were the natural arches in Arches National Park formed?\nA: Arches National Park formed over millions of years as an underground salt bed shifted under heavy sandstone, causing the rock above to crack into thin fins that water and ice sculpted into stone arches.\n\nSubscribe to @CampUncharted for real outdoor stories, backcountry safety, and Earth's wildest places.\n\nReferences:\n- https://www.nps.gov/arch/index.htm\n- https://en.wikipedia.org/wiki/Arches_National_Park\n\n#ArchesNationalPark #UtahDesert #GeologySecrets #DesertSurvival #Shorts",
+      "cues": [
+        [
+          0.0,
+          3.13,
+          "Giant stone arches collapse without warning in Utah."
+        ],
+        [
+          3.15,
+          6.973,
+          "Rain and freezing ice carved sandstone fins over millions of years."
+        ],
+        [
+          6.993,
+          10.138,
+          "Deep beneath the red desert dirt sits a massive layer of salt."
+        ],
+        [
+          10.158,
+          14.398,
+          "Groundwater slowly dissolves this salt, causing the heavy ground to shift."
+        ],
+        [
+          14.418,
+          18.475,
+          "Top-heavy sandstone slabs crack and break into fragile hollow arches."
+        ],
+        [
+          18.495,
+          20.816,
+          "until shifting buried salt beds make these..."
+        ]
+      ],
+      "done_langs": [
+        "en"
+      ],
+      "localized_langs": [
+        "de",
+        "es",
+        "fr",
+        "tr"
+      ],
+      "pinned_comment": "Should national parks restrict foot traffic under unstable stone arches to prevent sudden collapses? Full documentary on @CampUncharted — tap our channel icon below to watch \"Why 2,000 Stone Arches Are Collapsing in Utah\"!",
+      "comment_posted": false,
+      "publish_at": "2026-12-26T17:15:00Z",
+      "queued_at": "2026-12-26T15:50:54.248759+00:00"
     }
   },
-  "updated_at": "2026-12-26T15:32:54.761598+00:00",
+  "updated_at": "2026-12-26T15:53:07.016774+00:00",
   "en_quota": {
-    "2026-12-26": 900
+    "2026-12-26": 1350
   }
 }

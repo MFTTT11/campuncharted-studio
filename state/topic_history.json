@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T15:32:11.247439+00:00",
+  "updated_at": "2026-12-26T15:50:54.242262+00:00",
   "topics": [
     {
       "topic_id": "mistake_cotton_kills_trail",
@@ -477,6 +477,15 @@
       "duration_seconds": 613.1,
       "format": "documentary",
       "created_at": "2026-12-26T15:32:11.247429+00:00"
+    },
+    {
+      "topic_id": "bridge_doc_arches_national_park",
+      "series": "EXTREME_WEATHER_NATURE",
+      "title": "The Hidden Salt Bed Destroying 2,000 Utah Arches",
+      "video_id": "m8tFJE1sp-8",
+      "duration_seconds": 20.8,
+      "format": "short",
+      "created_at": "2026-12-26T15:50:54.242250+00:00"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T15:32:11.211124+00:00",
+  "updated_at": "2026-12-26T15:50:54.240713+00:00",
   "slots": [
     {
       "publish_at": "2026-11-23T13:15:00Z",
@@ -329,6 +329,13 @@
       "video_id": "vK4WL0QSQ28",
       "title": "Why 2,000 Stone Arches Are Collapsing in Utah",
       "recorded_at": "2026-12-26T15:32:11.211095+00:00"
+    },
+    {
+      "publish_at": "2026-12-26T17:15:00Z",
+      "format": "short",
+      "video_id": "m8tFJE1sp-8",
+      "title": "The Hidden Salt Bed Destroying 2,000 Utah Arches",
+      "recorded_at": "2026-12-26T15:50:54.240689+00:00"
     }
   ]
 }
