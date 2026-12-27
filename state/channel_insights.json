@@ -1,42 +1,42 @@
 {
   "period": {
-    "start": "2026-11-24",
-    "end": "2026-12-24"
+    "start": "2026-11-25",
+    "end": "2026-12-25"
   },
   "channel_stats": {
     "subscribers": 38,
-    "total_views": 66113,
-    "video_count": 294
+    "total_views": 67194,
+    "video_count": 295
   },
   "rolling_30d": {
-    "views": 30735,
-    "watch_minutes": 4444.0,
-    "watch_hours": 74.07,
-    "avg_view_duration_sec": 18.0,
-    "avg_view_percentage": 69.2,
-    "shorts_avg_avp": 70.3,
+    "views": 28452,
+    "watch_minutes": 4000.0,
+    "watch_hours": 66.67,
+    "avg_view_duration_sec": 17.0,
+    "avg_view_percentage": 68.4,
+    "shorts_avg_avp": 70.0,
     "documentary_avg_avp": 17.2,
-    "subscribers_gained": 18,
+    "subscribers_gained": 16,
     "subscribers_lost": 6,
-    "net_subscribers": 12,
-    "likes": 246,
-    "comments": 45
+    "net_subscribers": 10,
+    "likes": 217,
+    "comments": 44
   },
   "format_metrics": {
     "shorts": {
       "count": 49,
-      "views": 29973,
-      "watch_hours": 71.88,
-      "avg_views": 611.7,
-      "avg_avp": 70.3,
-      "avg_avd_sec": 20.4,
-      "net_subs": 13
+      "views": 27694,
+      "watch_hours": 64.42,
+      "avg_views": 565.2,
+      "avg_avp": 70.0,
+      "avg_avd_sec": 19.9,
+      "net_subs": 11
     },
     "documentary": {
       "count": 1,
-      "views": 92,
+      "views": 86,
       "watch_hours": 0.17,
-      "avg_views": 92.0,
+      "avg_views": 86.0,
       "avg_avp": 17.2,
       "avg_avd_sec": 77.0,
       "net_subs": 0
@@ -45,40 +45,40 @@
   "series_metrics": {
     "EXTREME_WEATHER_NATURE": {
       "count": 12,
-      "avg_views": 831.1,
-      "avg_avp": 67.6,
+      "avg_views": 826.0,
+      "avg_avp": 69.1,
       "net_subs": 2
     },
     "CAMP_MISTAKES": {
       "count": 11,
-      "avg_views": 917.0,
-      "avg_avp": 84.0,
-      "net_subs": 11
+      "avg_views": 820.3,
+      "avg_avp": 82.6,
+      "net_subs": 9
     },
     "GEAR_AND_HACKS": {
       "count": 7,
-      "avg_views": 873.7,
-      "avg_avp": 71.8,
+      "avg_views": 789.6,
+      "avg_avp": 73.3,
       "net_subs": 0
     },
     "WILD_STAYS": {
-      "count": 4,
-      "avg_views": 507.2,
-      "avg_avp": 84.5,
+      "count": 5,
+      "avg_views": 408.6,
+      "avg_avp": 75.8,
       "net_subs": 0
     },
     "TURKEY_AND_EURASIA_HIDDEN": {
       "count": 1,
-      "avg_views": 652.0,
-      "avg_avp": 71.0,
+      "avg_views": 86.0,
+      "avg_avp": 47.6,
       "net_subs": 0
     }
   },
   "series_weights": {
-    "CAMP_MISTAKES": 0.3588,
-    "WILD_STAYS": 0.1822,
-    "GEAR_AND_HACKS": 0.1557,
-    "EXTREME_WEATHER_NATURE": 0.2033,
+    "CAMP_MISTAKES": 0.3638,
+    "WILD_STAYS": 0.1739,
+    "GEAR_AND_HACKS": 0.1587,
+    "EXTREME_WEATHER_NATURE": 0.2036,
     "TURKEY_AND_EURASIA_HIDDEN": 0.1
   },
   "top_videos": [
@@ -127,8 +127,18 @@
       "title": "Never Pitch Your Tent Under Switzerland's 72 Waterfalls",
       "format": "short",
       "series": "EXTREME_WEATHER_NATURE",
-      "views": 1201,
+      "views": 1202,
       "avp": 57.3,
+      "avd": 14.0,
+      "net_subs": 0
+    },
+    {
+      "video_id": "k6iwFHFdT-M",
+      "title": "1 Twig Hack That Burns Twice as Hot in Winter",
+      "format": "short",
+      "series": "GEAR_AND_HACKS",
+      "views": 1187,
+      "avp": 79.5,
       "avd": 14.0,
       "net_subs": 0
     },
@@ -137,30 +147,20 @@
       "title": "Why Scotland Lets You Camp Anywhere on Skye",
       "format": "short",
       "series": "EXTREME_WEATHER_NATURE",
-      "views": 1171,
-      "avp": 74.6,
+      "views": 1185,
+      "avp": 74.7,
       "avd": 19.0,
       "net_subs": 0
     },
     {
-      "video_id": "k6iwFHFdT-M",
-      "title": "1 Twig Hack That Burns Twice as Hot in Winter",
+      "video_id": "tSwc6Mh0028",
+      "title": "Why Survivalists Pack Charcoal in Emergency Water Kits",
       "format": "short",
       "series": "GEAR_AND_HACKS",
-      "views": 1167,
-      "avp": 79.4,
-      "avd": 14.0,
+      "views": 1160,
+      "avp": 72.4,
+      "avd": 20.0,
       "net_subs": 0
-    },
-    {
-      "video_id": "4Mkitwsv_uE",
-      "title": "Your Sleeping Bag Is Useless Without Ground Insulation",
-      "format": "short",
-      "series": "CAMP_MISTAKES",
-      "views": 1159,
-      "avp": 78.5,
-      "avd": 27.0,
-      "net_subs": 2
     }
   ],
   "underperforming_videos": [
@@ -169,7 +169,7 @@
       "title": "Joshua Tree National Park: A Calm Documentary",
       "format": "documentary",
       "series": "DOCUMENTARY",
-      "views": 92,
+      "views": 86,
       "avp": 17.2,
       "published_at": "2026-09-28T09:30:11Z"
     },
@@ -178,7 +178,7 @@
       "title": "Never Put a Bright Lantern Inside Your Tent",
       "format": "short",
       "series": "CAMP_MISTAKES",
-      "views": 19,
+      "views": 18,
       "avp": 80.8,
       "published_at": "2026-12-20T17:15:28Z"
     },
@@ -192,40 +192,58 @@
       "published_at": "2026-12-19T11:30:06Z"
     },
     {
+      "video_id": "ChnJr6aadcA",
+      "title": "Never Pitch Your Tent in Low Volcanic Ground",
+      "format": "short",
+      "series": "WILD_STAYS",
+      "views": 31,
+      "avp": 47.1,
+      "published_at": "2026-12-24T21:30:18Z"
+    },
+    {
       "video_id": "9w96j5MvL5Y",
       "title": "A Heavy Winter Jacket Fails Without This Fix",
       "format": "short",
       "series": "EXTREME_WEATHER_NATURE",
-      "views": 33,
-      "avp": 57.6,
+      "views": 38,
+      "avp": 57.4,
       "published_at": "2026-12-21T21:30:09Z"
-    },
-    {
-      "video_id": "TH7tpGQNVfQ",
-      "title": "Why Sailors Feared Namibia's Skeleton Coast",
-      "format": "short",
-      "series": "WILD_STAYS",
-      "views": 107,
-      "avp": 68.0,
-      "published_at": "2026-11-23T13:15:27Z"
     },
     {
       "video_id": "bkmbj6XY8LA",
       "title": "Why You Must Never Camp on a Canyon Floor",
       "format": "short",
       "series": "EXTREME_WEATHER_NATURE",
-      "views": 222,
-      "avp": 66.6,
+      "views": 54,
+      "avp": 79.9,
       "published_at": "2026-11-23T23:15:29Z"
     },
     {
-      "video_id": "ICdt1Tgeg-E",
-      "title": "Never Run Outside When You Hear Night Screams",
+      "video_id": "eM9KEwi1S1M",
+      "title": "The Mountain Lake Born From a Catastrophic Earthquake",
       "format": "short",
-      "series": "EXTREME_WEATHER_NATURE",
-      "views": 226,
-      "avp": 56.9,
-      "published_at": "2026-12-23T11:30:35Z"
+      "series": "TURKEY_AND_EURASIA_HIDDEN",
+      "views": 86,
+      "avp": 47.6,
+      "published_at": "2026-11-24T13:15:27Z"
+    },
+    {
+      "video_id": "TH7tpGQNVfQ",
+      "title": "Why Sailors Feared Namibia's Skeleton Coast",
+      "format": "short",
+      "series": "WILD_STAYS",
+      "views": 90,
+      "avp": 61.9,
+      "published_at": "2026-11-23T13:15:27Z"
+    },
+    {
+      "video_id": "4Mkitwsv_uE",
+      "title": "Your Sleeping Bag Is Useless Without Ground Insulation",
+      "format": "short",
+      "series": "CAMP_MISTAKES",
+      "views": 93,
+      "avp": 63.4,
+      "published_at": "2026-11-24T23:15:17Z"
     },
     {
       "video_id": "-L6bS6J0RoM",
@@ -237,6 +255,15 @@
       "published_at": "2026-12-17T17:15:20Z"
     },
     {
+      "video_id": "ICdt1Tgeg-E",
+      "title": "Never Run Outside When You Hear Night Screams",
+      "format": "short",
+      "series": "EXTREME_WEATHER_NATURE",
+      "views": 292,
+      "avp": 61.8,
+      "published_at": "2026-12-23T11:30:35Z"
+    },
+    {
       "video_id": "HOi119O1-oo",
       "title": "Mount Nemrut, Bitlis Province, Turkey | Eastern Anatolia Region... #Shorts #Camp",
       "format": "short",
@@ -244,40 +271,13 @@
       "views": 16,
       "avp": 61.9,
       "published_at": "2026-09-29T18:51:22Z"
-    },
-    {
-      "video_id": "Xhq3X_zZF8A",
-      "title": "Nairobi National Park: Kenya's Urban Wildlife Sanctuary #Shorts #Camp",
-      "format": "short",
-      "series": "LEGACY",
-      "views": 16,
-      "avp": 45.4,
-      "published_at": "2026-10-01T23:39:32Z"
-    },
-    {
-      "video_id": "G3YDKzbQ7CA",
-      "title": "Paklenica: Ancient Canyons of Velebit | Zadar, Croatia #Shorts #Camp",
-      "format": "short",
-      "series": "LEGACY",
-      "views": 18,
-      "avp": 57.6,
-      "published_at": "2026-10-29T15:15:26Z"
-    },
-    {
-      "video_id": "OgwDxSnBFLc",
-      "title": "Aspromonte National Park: Calabria's High Mountain Summits |... #Shorts #Camp",
-      "format": "short",
-      "series": "LEGACY",
-      "views": 19,
-      "avp": 19.4,
-      "published_at": "2026-10-17T23:39:03Z"
     }
   ],
-  "summary_guidance": "Last 30d channel performance: 30735 views, 74.1h watch time, 69.2% blended AVP, +12 net subscribers. Split AVP — Shorts: 70.3% (49 vids) | Documentaries: 17.2% (1 vids, 0.2h watch time). Top Shorts series: WILD_STAYS (84% avg AVP, 507 avg views). Keep Shorts ultra-tight (21-27s, 58-78 words), hit with a <=10-word danger/curiosity hook in Beat 1, deliver a save-worthy survival or gear fix, and end on a seamless loop lead-in with ZERO closing questions. Live YouTube trends: Vivid shelter failure breakdowns: Content highlighting subtle insulation errors or ground thermal loss triggers rapid comment debate among winter campers. | Unseen distant atmospheric hazards: Videos revealing how off-site weather events cause immediate site danger (like remote rain flooding dry canyons) generate massive watch retention.",
+  "summary_guidance": "Last 30d channel performance: 28452 views, 66.7h watch time, 68.4% blended AVP, +10 net subscribers. Split AVP — Shorts: 70.0% (49 vids) | Documentaries: 17.2% (1 vids, 0.2h watch time). Top Shorts series: CAMP_MISTAKES (83% avg AVP, 820 avg views). Keep Shorts ultra-tight (21-27s, 58-78 words), hit with a <=10-word danger/curiosity hook in Beat 1, deliver a save-worthy survival or gear fix, and end on a seamless loop lead-in with ZERO closing questions. Live YouTube trends: Vivid shelter failure breakdowns: Content highlighting subtle insulation errors or ground thermal loss triggers rapid comment debate among winter campers. | Unseen distant atmospheric hazards: Videos revealing how off-site weather events cause immediate site danger (like remote rain flooding dry canyons) generate massive watch retention.",
   "live_youtube_trends": [
     "Vivid shelter failure breakdowns: Content highlighting subtle insulation errors or ground thermal loss triggers rapid comment debate among winter campers.",
     "Unseen distant atmospheric hazards: Videos revealing how off-site weather events cause immediate site danger (like remote rain flooding dry canyons) generate massive watch retention.",
     "Natural primitive physics: Demonstrating water-resistant natural compounds like birch bark oils starting fires in wet conditions yields high save-and-share rates."
   ],
-  "updated_at": "2026-12-26T11:42:59.577367+00:00"
+  "updated_at": "2026-12-27T11:47:55.641710+00:00"
 }
