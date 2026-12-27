@@ -1,6 +1,6 @@
 {
   "quota": {
-    "2026-12-27": 400
+    "2026-12-27": 850
   },
   "videos": {
     "KNkAeiRp3so": {
@@ -9121,7 +9121,7 @@
         "tr"
       ],
       "pinned_comment": "If you were hiking in Arches National Park and blue skies suddenly gave way to a distant flash flood warning, what would be your immediate first step?",
-      "comment_posted": false,
+      "comment_posted": true,
       "publish_at": "2026-12-27T16:00:00Z",
       "queued_at": "2026-12-26T15:32:11.252951+00:00"
     },
@@ -9173,10 +9173,59 @@
       "comment_posted": true,
       "publish_at": "2026-12-26T17:15:00Z",
       "queued_at": "2026-12-26T15:50:54.248759+00:00"
+    },
+    "fohnnx20OS4": {
+      "title": "Stop Packing Pine Needles Against Your Tent Wall",
+      "description": "Piling pine needles against tent walls seems like a smart way to block freezing wind. But does this cold weather hack actually soak your sleeping bag overnight?\n\nKey Takeaway: Piling organic debris directly against nylon tent fabric creates a wet bridge that wicks moisture inside and rapidly drains sleeping bag warmth.\n\nQ: Why shouldn't you pile pine needles against tent walls?\nA: Placing pine needles against nylon tent fabric traps morning dew and creates a direct water bridge, wicking wetness inside the shelter and draining body heat.\n\nFull Wilderness Documentary (Related Video): Why 2,000 Stone Arches Are Collapsing in Utah — tap @CampUncharted below or the Related Video link\n\nSubscribe to @CampUncharted for real outdoor stories, backcountry safety, and Earth's wildest places.\n\nReferences:\n- https://en.wikipedia.org/wiki/Pine\n- https://en.wikipedia.org/wiki/Capillary_action\n\n#CampingMistakes #WinterCamping #TentInsulation #SurvivalTips #Shorts",
+      "cues": [
+        [
+          0.0,
+          2.51,
+          "Never pile dry pine needles against your tent wall."
+        ],
+        [
+          2.53,
+          5.88,
+          "They look like easy insulation, but trapped morning dew wicks inside."
+        ],
+        [
+          5.9,
+          9.132,
+          "Damp needles create a direct water bridge straight through nylon fabric."
+        ],
+        [
+          9.152,
+          12.471,
+          "This cold moisture layer rapidly drains heat from your sleeping gear."
+        ],
+        [
+          12.491,
+          15.623,
+          "Always pack dry needles beneath your heavy ground tarp for safety,"
+        ],
+        [
+          15.643,
+          16.671,
+          "and make certain that you..."
+        ]
+      ],
+      "done_langs": [
+        "en"
+      ],
+      "localized_langs": [
+        "de",
+        "es",
+        "fr",
+        "tr"
+      ],
+      "pinned_comment": "Have you ever tried using leaves or pine needles to insulate your shelter in cold weather?",
+      "comment_posted": false,
+      "publish_at": "2026-12-27T17:15:00Z",
+      "queued_at": "2026-12-27T16:25:37.336329+00:00"
     }
   },
-  "updated_at": "2026-12-27T02:46:03.953738+00:00",
+  "updated_at": "2026-12-27T16:26:08.754282+00:00",
   "en_quota": {
-    "2026-12-27": 0
+    "2026-12-27": 450
   }
 }

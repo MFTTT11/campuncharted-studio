@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T15:50:54.242262+00:00",
+  "updated_at": "2026-12-27T16:25:37.330466+00:00",
   "topics": [
     {
       "topic_id": "mistake_cotton_kills_trail",
@@ -486,6 +486,15 @@
       "duration_seconds": 20.8,
       "format": "short",
       "created_at": "2026-12-26T15:50:54.242250+00:00"
+    },
+    {
+      "topic_id": "trend_pine_needles_nesting_error",
+      "series": "CAMP_MISTAKES",
+      "title": "Stop Packing Pine Needles Against Your Tent Wall",
+      "video_id": "fohnnx20OS4",
+      "duration_seconds": 16.7,
+      "format": "short",
+      "created_at": "2026-12-27T16:25:37.330453+00:00"
     }
   ]
 }
