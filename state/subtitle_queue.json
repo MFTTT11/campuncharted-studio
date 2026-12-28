@@ -1,6 +1,6 @@
 {
   "quota": {
-    "2026-12-27": 850
+    "2026-12-28": 450
   },
   "videos": {
     "KNkAeiRp3so": {
@@ -9222,10 +9222,59 @@
       "comment_posted": true,
       "publish_at": "2026-12-27T17:15:00Z",
       "queued_at": "2026-12-27T16:25:37.336329+00:00"
+    },
+    "vlsExb-9uDY": {
+      "title": "This Soaking Wet Tree Bark Ignites Instantly",
+      "description": "White birch bark contains high concentrations of natural waterproof oil that ignites even after heavy rain. Have you ever used birch bark to start a campfire during a storm?\n\nKey Takeaway: White birch bark contains up to thirty percent natural oil that repels moisture and ignites quickly in wet survival conditions.\n\nQ: Why does white birch bark burn when it is wet?\nA: Birch bark contains up to 30% betulin, a natural oil resin that makes the outer bark waterproof and instantly flammable even after heavy rain.\n\nFull Wilderness Documentary (Related Video): Why 2,000 Stone Arches Are Collapsing in Utah — tap @CampUncharted below or the Related Video link\n\nSubscribe to @CampUncharted for real outdoor stories, backcountry safety, and Earth's wildest places.\n\nReferences:\n- https://en.wikipedia.org/wiki/Birch_bark\n- https://en.wikipedia.org/wiki/Betulin\n\n#BirchBark #WetFireStarter #BushcraftHacks #CampingFire #Shorts",
+      "cues": [
+        [
+          0.0,
+          2.897,
+          "Soaking wet white birch bark ignites in torrential rain."
+        ],
+        [
+          2.917,
+          6.444,
+          "Its thin outer layer naturally contains up to thirty percent oil."
+        ],
+        [
+          6.464,
+          10.896,
+          "This waterproof resin repels moisture while locking volatile energy inside."
+        ],
+        [
+          10.916,
+          13.784,
+          "Simply scrape off fine papery shavings with your camp knife."
+        ],
+        [
+          13.804,
+          17.014,
+          "A single ferro rod spark catches fire even on drenched ground."
+        ],
+        [
+          17.034,
+          20.56,
+          "Smart wilderness survivalists ignore soggy forest twigs because..."
+        ]
+      ],
+      "done_langs": [
+        "en"
+      ],
+      "localized_langs": [
+        "de",
+        "es",
+        "fr",
+        "tr"
+      ],
+      "pinned_comment": "Would you rely on white birch bark in a real rainstorm, or do you always pack synthetic fire starters?",
+      "comment_posted": false,
+      "publish_at": "2026-12-28T11:30:00Z",
+      "queued_at": "2026-12-28T01:40:42.319445+00:00"
     }
   },
-  "updated_at": "2026-12-27T22:35:11.395590+00:00",
+  "updated_at": "2026-12-28T01:41:15.364890+00:00",
   "en_quota": {
-    "2026-12-27": 450
+    "2026-12-28": 450
   }
 }
