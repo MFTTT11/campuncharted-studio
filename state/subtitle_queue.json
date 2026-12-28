@@ -1,6 +1,6 @@
 {
   "quota": {
-    "2026-12-28": 850
+    "2026-12-28": 1300
   },
   "videos": {
     "KNkAeiRp3so": {
@@ -9272,10 +9272,64 @@
       "comment_posted": true,
       "publish_at": "2026-12-28T11:30:00Z",
       "queued_at": "2026-12-28T01:40:42.319445+00:00"
+    },
+    "JyjcxStziOI": {
+      "title": "Why Fast Warming Causes Fatal Afterdrop",
+      "description": "Warming cold limbs too quickly can push freezing blood straight to your heart. Do you know the safest way to rewarm a hypothermia victim?\n\nKey Takeaway: Rapid rewarming of cold extremities forces chilled blood into the core, causing a dangerous drop in body temperature known as afterdrop.\n\nQ: What is hypothermia afterdrop and how do you prevent it?\nA: Afterdrop occurs when cold blood from the limbs rushes back to the heart during rapid rewarming, lowering core temperature. Prevent it by warming the trunk and core first before applying heat to the extremities.\n\nFull Wilderness Documentary (Related Video): Why 2,000 Stone Arches Are Collapsing in Utah — tap @CampUncharted below or the Related Video link\n\nSubscribe to @CampUncharted for real outdoor stories, backcountry safety, and Earth's wildest places.\n\nReferences:\n- https://en.wikipedia.org/wiki/Hypothermia\n- https://en.wikipedia.org/wiki/Cold_shock_response\n\n#Hypothermia #ColdWeatherSurvival #WinterCamping #BackcountrySafety #Shorts",
+      "cues": [
+        [
+          0.0,
+          3.556,
+          "Stop warming frozen limbs right now because it triggers fatal afterdrop."
+        ],
+        [
+          3.576,
+          6.421,
+          "Hot water bottles on your arms and legs flood your heart with"
+        ],
+        [
+          6.432,
+          7.121,
+          "freezing blood"
+        ],
+        [
+          7.141,
+          10.293,
+          "This sudden rush drops your core temperature even lower than before."
+        ],
+        [
+          10.313,
+          13.442,
+          "Always warm the chest and core first to protect your vital organs."
+        ],
+        [
+          13.462,
+          16.642,
+          "Save your extremities for last so you avoid sudden cardiac shock."
+        ],
+        [
+          16.662,
+          18.713,
+          "Ignore this crucial core heating rule and"
+        ]
+      ],
+      "done_langs": [
+        "en"
+      ],
+      "localized_langs": [
+        "de",
+        "es",
+        "fr",
+        "tr"
+      ],
+      "pinned_comment": "Would you use hot water bottles or warm drinks first if your partner showed severe hypothermia signs?",
+      "comment_posted": false,
+      "publish_at": "2026-12-28T21:30:00Z",
+      "queued_at": "2026-12-28T20:14:12.460941+00:00"
     }
   },
-  "updated_at": "2026-12-28T14:15:43.648787+00:00",
+  "updated_at": "2026-12-28T20:14:18.408568+00:00",
   "en_quota": {
-    "2026-12-28": 450
+    "2026-12-28": 900
   }
 }

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T01:40:42.312087+00:00",
+  "updated_at": "2026-12-28T20:14:12.455574+00:00",
   "topics": [
     {
       "topic_id": "mistake_cotton_kills_trail",
@@ -504,6 +504,15 @@
       "duration_seconds": 20.6,
       "format": "short",
       "created_at": "2026-12-28T01:40:42.312074+00:00"
+    },
+    {
+      "topic_id": "trend_hypothermia_afterdrop_rule",
+      "series": "EXTREME_WEATHER_NATURE",
+      "title": "Why Fast Warming Causes Fatal Afterdrop",
+      "video_id": "JyjcxStziOI",
+      "duration_seconds": 18.7,
+      "format": "short",
+      "created_at": "2026-12-28T20:14:12.455562+00:00"
     }
   ]
 }
