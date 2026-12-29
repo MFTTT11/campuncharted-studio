@@ -1,36 +1,36 @@
 {
   "period": {
-    "start": "2026-11-26",
-    "end": "2026-12-26"
+    "start": "2026-11-27",
+    "end": "2026-12-27"
   },
   "channel_stats": {
     "subscribers": 38,
-    "total_views": 67735,
-    "video_count": 298
+    "total_views": 68773,
+    "video_count": 300
   },
   "rolling_30d": {
-    "views": 27364,
-    "watch_minutes": 3814.0,
-    "watch_hours": 63.57,
-    "avg_view_duration_sec": 17.0,
-    "avg_view_percentage": 68.2,
-    "shorts_avg_avp": 69.5,
+    "views": 27058,
+    "watch_minutes": 3743.0,
+    "watch_hours": 62.38,
+    "avg_view_duration_sec": 18.0,
+    "avg_view_percentage": 67.9,
+    "shorts_avg_avp": 71.1,
     "documentary_avg_avp": 17.2,
-    "subscribers_gained": 16,
+    "subscribers_gained": 15,
     "subscribers_lost": 6,
-    "net_subscribers": 10,
-    "likes": 193,
+    "net_subscribers": 9,
+    "likes": 187,
     "comments": 45
   },
   "format_metrics": {
     "shorts": {
       "count": 49,
-      "views": 26593,
-      "watch_hours": 61.29,
-      "avg_views": 542.7,
-      "avg_avp": 69.5,
-      "avg_avd_sec": 19.7,
-      "net_subs": 11
+      "views": 26249,
+      "watch_hours": 59.98,
+      "avg_views": 535.7,
+      "avg_avp": 71.1,
+      "avg_avd_sec": 19.6,
+      "net_subs": 10
     },
     "documentary": {
       "count": 1,
@@ -44,41 +44,35 @@
   },
   "series_metrics": {
     "EXTREME_WEATHER_NATURE": {
-      "count": 11,
-      "avg_views": 897.7,
-      "avg_avp": 68.4,
-      "net_subs": 2
-    },
-    "CAMP_MISTAKES": {
       "count": 12,
-      "avg_views": 690.8,
-      "avg_avp": 82.2,
-      "net_subs": 9
+      "avg_views": 877.4,
+      "avg_avp": 68.7,
+      "net_subs": 2
     },
     "GEAR_AND_HACKS": {
       "count": 7,
-      "avg_views": 751.1,
-      "avg_avp": 70.3,
+      "avg_views": 741.3,
+      "avg_avp": 72.7,
       "net_subs": 0
     },
     "WILD_STAYS": {
-      "count": 5,
-      "avg_views": 410.0,
-      "avg_avp": 75.9,
+      "count": 6,
+      "avg_views": 363.8,
+      "avg_avp": 74.9,
       "net_subs": 0
     },
-    "TURKEY_AND_EURASIA_HIDDEN": {
-      "count": 1,
-      "avg_views": 19.0,
-      "avg_avp": 44.6,
-      "net_subs": 0
+    "CAMP_MISTAKES": {
+      "count": 12,
+      "avg_views": 605.2,
+      "avg_avp": 83.8,
+      "net_subs": 8
     }
   },
   "series_weights": {
-    "CAMP_MISTAKES": 0.3662,
-    "WILD_STAYS": 0.1692,
-    "GEAR_AND_HACKS": 0.1594,
-    "EXTREME_WEATHER_NATURE": 0.2052,
+    "CAMP_MISTAKES": 0.3678,
+    "WILD_STAYS": 0.1644,
+    "GEAR_AND_HACKS": 0.1614,
+    "EXTREME_WEATHER_NATURE": 0.2064,
     "TURKEY_AND_EURASIA_HIDDEN": 0.1
   },
   "top_videos": [
@@ -87,20 +81,10 @@
       "title": "Why Banff's Lakes Turn Neon Turquoise",
       "format": "short",
       "series": "EXTREME_WEATHER_NATURE",
-      "views": 1420,
-      "avp": 75.7,
+      "views": 1419,
+      "avp": 75.8,
       "avd": 15.0,
       "net_subs": 0
-    },
-    {
-      "video_id": "kVjPP4e1Pkk",
-      "title": "Why Placing Hot Cast Iron on Cold Ground Destroys It",
-      "format": "short",
-      "series": "CAMP_MISTAKES",
-      "views": 1299,
-      "avp": 74.5,
-      "avd": 14.0,
-      "net_subs": 1
     },
     {
       "video_id": "4E0g94xSsMw",
@@ -110,6 +94,16 @@
       "views": 1209,
       "avp": 112.1,
       "avd": 28.0,
+      "net_subs": 0
+    },
+    {
+      "video_id": "k6iwFHFdT-M",
+      "title": "1 Twig Hack That Burns Twice as Hot in Winter",
+      "format": "short",
+      "series": "GEAR_AND_HACKS",
+      "views": 1207,
+      "avp": 79.8,
+      "avd": 14.0,
       "net_subs": 0
     },
     {
@@ -123,21 +117,11 @@
       "net_subs": 0
     },
     {
-      "video_id": "k6iwFHFdT-M",
-      "title": "1 Twig Hack That Burns Twice as Hot in Winter",
-      "format": "short",
-      "series": "GEAR_AND_HACKS",
-      "views": 1203,
-      "avp": 79.8,
-      "avd": 14.0,
-      "net_subs": 0
-    },
-    {
       "video_id": "O9vNmpJPXaw",
       "title": "Why Scotland Lets You Camp Anywhere on Skye",
       "format": "short",
       "series": "EXTREME_WEATHER_NATURE",
-      "views": 1191,
+      "views": 1194,
       "avp": 74.7,
       "avd": 19.0,
       "net_subs": 0
@@ -161,6 +145,16 @@
       "avp": 58.7,
       "avd": 12.0,
       "net_subs": 0
+    },
+    {
+      "video_id": "SW1X5fRj054",
+      "title": "Why Torres del Paine Winds Will Snap Your Tent Poles",
+      "format": "short",
+      "series": "WILD_STAYS",
+      "views": 1096,
+      "avp": 134.0,
+      "avd": 25.0,
+      "net_subs": 0
     }
   ],
   "underperforming_videos": [
@@ -174,31 +168,40 @@
       "published_at": "2026-09-28T09:30:11Z"
     },
     {
+      "video_id": "BIrh6btPydk",
+      "title": "Why Your 10-Foot Bear Bag Is Failing You",
+      "format": "short",
+      "series": "CAMP_MISTAKES",
+      "views": 19,
+      "avp": 80.0,
+      "published_at": "2026-11-25T23:15:12Z"
+    },
+    {
       "video_id": "MP5YNikBa6c",
       "title": "Never Put a Bright Lantern Inside Your Tent",
       "format": "short",
       "series": "CAMP_MISTAKES",
-      "views": 19,
-      "avp": 72.7,
+      "views": 23,
+      "avp": 90.5,
       "published_at": "2026-12-20T17:15:28Z"
-    },
-    {
-      "video_id": "eM9KEwi1S1M",
-      "title": "The Mountain Lake Born From a Catastrophic Earthquake",
-      "format": "short",
-      "series": "TURKEY_AND_EURASIA_HIDDEN",
-      "views": 19,
-      "avp": 44.6,
-      "published_at": "2026-11-24T13:15:27Z"
     },
     {
       "video_id": "aEj8s2VLgrI",
       "title": "Stop Building Campfire Walls the Wrong Way",
       "format": "short",
       "series": "GEAR_AND_HACKS",
-      "views": 24,
+      "views": 26,
       "avp": 75.0,
       "published_at": "2026-12-19T11:30:06Z"
+    },
+    {
+      "video_id": "kVjPP4e1Pkk",
+      "title": "Why Placing Hot Cast Iron on Cold Ground Destroys It",
+      "format": "short",
+      "series": "CAMP_MISTAKES",
+      "views": 26,
+      "avp": 71.3,
+      "published_at": "2026-11-26T23:15:34Z"
     },
     {
       "video_id": "9w96j5MvL5Y",
@@ -210,21 +213,12 @@
       "published_at": "2026-12-21T21:30:09Z"
     },
     {
-      "video_id": "BIrh6btPydk",
-      "title": "Why Your 10-Foot Bear Bag Is Failing You",
-      "format": "short",
-      "series": "CAMP_MISTAKES",
-      "views": 47,
-      "avp": 78.0,
-      "published_at": "2026-11-25T23:15:12Z"
-    },
-    {
       "video_id": "ChnJr6aadcA",
       "title": "Never Pitch Your Tent in Low Volcanic Ground",
       "format": "short",
       "series": "WILD_STAYS",
-      "views": 49,
-      "avp": 47.1,
+      "views": 54,
+      "avp": 50.3,
       "published_at": "2026-12-24T21:30:18Z"
     },
     {
@@ -232,52 +226,52 @@
       "title": "Your Sleeping Bag Is Useless Without Ground Insulation",
       "format": "short",
       "series": "CAMP_MISTAKES",
-      "views": 71,
-      "avp": 73.8,
+      "views": 57,
+      "avp": 75.7,
       "published_at": "2026-11-24T23:15:17Z"
-    },
-    {
-      "video_id": "TH7tpGQNVfQ",
-      "title": "Why Sailors Feared Namibia's Skeleton Coast",
-      "format": "short",
-      "series": "WILD_STAYS",
-      "views": 79,
-      "avp": 62.4,
-      "published_at": "2026-11-23T13:15:27Z"
     },
     {
       "video_id": "K2wRMQHo-XQ",
       "title": "Why Tight Space Blankets Can Still Freeze You",
       "format": "short",
       "series": "GEAR_AND_HACKS",
-      "views": 135,
-      "avp": 66.8,
+      "views": 58,
+      "avp": 84.3,
       "published_at": "2026-11-24T23:25:40Z"
+    },
+    {
+      "video_id": "TH7tpGQNVfQ",
+      "title": "Why Sailors Feared Namibia's Skeleton Coast",
+      "format": "short",
+      "series": "WILD_STAYS",
+      "views": 69,
+      "avp": 67.4,
+      "published_at": "2026-11-23T13:15:27Z"
+    },
+    {
+      "video_id": "qeLjOpQKe_g",
+      "title": "Never Pitch a Tent Near Iceland Geothermal Vents",
+      "format": "short",
+      "series": "WILD_STAYS",
+      "views": 137,
+      "avp": 61.8,
+      "published_at": "2026-12-26T11:30:28Z"
     },
     {
       "video_id": "-L6bS6J0RoM",
       "title": "Living Inside an Active Volcano on Aogashima",
       "format": "short",
       "series": "WILD_STAYS",
-      "views": 268,
+      "views": 269,
       "avp": 77.7,
       "published_at": "2026-12-17T17:15:20Z"
-    },
-    {
-      "video_id": "ICdt1Tgeg-E",
-      "title": "Never Run Outside When You Hear Night Screams",
-      "format": "short",
-      "series": "EXTREME_WEATHER_NATURE",
-      "views": 298,
-      "avp": 61.0,
-      "published_at": "2026-12-23T11:30:35Z"
     }
   ],
-  "summary_guidance": "Last 30d channel performance: 27364 views, 63.6h watch time, 68.2% blended AVP, +10 net subscribers. Split AVP — Shorts: 69.5% (49 vids) | Documentaries: 17.2% (1 vids, 0.1h watch time). Top Shorts series: CAMP_MISTAKES (82% avg AVP, 691 avg views). Keep Shorts ultra-tight (21-27s, 58-78 words), hit with a <=10-word danger/curiosity hook in Beat 1, deliver a save-worthy survival or gear fix, and end on a seamless loop lead-in with ZERO closing questions. Live YouTube trends: Vivid shelter failure breakdowns: Content highlighting subtle insulation errors or ground thermal loss triggers rapid comment debate among winter campers. | Unseen distant atmospheric hazards: Videos revealing how off-site weather events cause immediate site danger (like remote rain flooding dry canyons) generate massive watch retention.",
+  "summary_guidance": "Last 30d channel performance: 27058 views, 62.4h watch time, 67.9% blended AVP, +9 net subscribers. Split AVP — Shorts: 71.1% (49 vids) | Documentaries: 17.2% (1 vids, 0.1h watch time). Top Shorts series: CAMP_MISTAKES (84% avg AVP, 605 avg views). Keep Shorts ultra-tight (21-27s, 58-78 words), hit with a <=10-word danger/curiosity hook in Beat 1, deliver a save-worthy survival or gear fix, and end on a seamless loop lead-in with ZERO closing questions. Live YouTube trends: High-tension perimeter security and solo camping situational awareness hooks are pulling massive click-through rates. | Hidden campsite selection dangers (dead trees, micro-climate weather traps) drive high retention through fear-of-failure psychology.",
   "live_youtube_trends": [
-    "Vivid shelter failure breakdowns: Content highlighting subtle insulation errors or ground thermal loss triggers rapid comment debate among winter campers.",
-    "Unseen distant atmospheric hazards: Videos revealing how off-site weather events cause immediate site danger (like remote rain flooding dry canyons) generate massive watch retention.",
-    "Natural primitive physics: Demonstrating water-resistant natural compounds like birch bark oils starting fires in wet conditions yields high save-and-share rates."
+    "High-tension perimeter security and solo camping situational awareness hooks are pulling massive click-through rates.",
+    "Hidden campsite selection dangers (dead trees, micro-climate weather traps) drive high retention through fear-of-failure psychology.",
+    "Counter-intuitive backcountry shelter mistakes where standard setup actions accidentally ruin equipment or trap water."
   ],
-  "updated_at": "2026-12-28T14:15:40.128997+00:00"
+  "updated_at": "2026-12-29T13:31:21.307892+00:00"
 }

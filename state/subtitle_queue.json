@@ -9373,12 +9373,12 @@
         "tr"
       ],
       "pinned_comment": "If a black bear entered your tent at night, would you fight back or try to run?",
-      "comment_posted": false,
+      "comment_posted": true,
       "publish_at": "2026-12-29T11:30:00Z",
       "queued_at": "2026-12-29T03:53:11.303676+00:00"
     }
   },
-  "updated_at": "2026-12-29T03:53:47.940400+00:00",
+  "updated_at": "2026-12-29T13:31:22.564837+00:00",
   "en_quota": {
     "2026-12-29": 450
   }
