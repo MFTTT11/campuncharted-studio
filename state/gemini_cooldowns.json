@@ -1,19 +1,4 @@
 {
-  "gemini-3.7-flash": {
-    "retry_at": 1798489575.7,
-    "reason": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporar",
-    "updated_at": "2026-12-28T20:11:15.731717+00:00"
-  },
-  "gemini-3.8-flash": {
-    "retry_at": 1798489576.4,
-    "reason": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporar",
-    "updated_at": "2026-12-28T20:11:16.376922+00:00"
-  },
-  "gemini-3.6-flash": {
-    "retry_at": 1798489583.3,
-    "reason": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporar",
-    "updated_at": "2026-12-28T20:11:23.269322+00:00"
-  },
   "gemini-2.5-flash-image": {
     "retry_at": 1798575240.6,
     "reason": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For",
@@ -33,5 +18,20 @@
     "retry_at": 1798575240.8,
     "reason": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For",
     "updated_at": "2026-12-28T20:14:00.841971+00:00"
+  },
+  "gemini-3.5-flash": {
+    "retry_at": 1798517031.3,
+    "reason": "504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'",
+    "updated_at": "2026-12-29T03:48:51.284721+00:00"
+  },
+  "gemini-3.7-flash": {
+    "retry_at": 1798517090.1,
+    "reason": "504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'",
+    "updated_at": "2026-12-29T03:49:50.104470+00:00"
+  },
+  "gemini-3.8-flash": {
+    "retry_at": 1798517093.2,
+    "reason": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporar",
+    "updated_at": "2026-12-29T03:49:53.168703+00:00"
   }
 }

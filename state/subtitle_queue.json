@@ -1,6 +1,6 @@
 {
   "quota": {
-    "2026-12-29": 400
+    "2026-12-29": 850
   },
   "videos": {
     "KNkAeiRp3so": {
@@ -9327,10 +9327,59 @@
       "comment_posted": true,
       "publish_at": "2026-12-28T21:30:00Z",
       "queued_at": "2026-12-28T20:14:12.460941+00:00"
+    },
+    "VhQ7LPesOmM": {
+      "title": "Never Play Dead With a Black Bear in the Wild",
+      "description": "Knowing the visual difference between a grizzly and a black bear can save your life in a sudden backcountry encounter. Do you know which bear requires you to fight back?\n\nKey Takeaway: A prominent muscle hump between the shoulders identifies a grizzly bear, requiring you to play dead, while black bears lack this hump and must be fought back against.\n\nQ: How do you tell a grizzly bear from a black bear?\nA: Look directly at the upper back: grizzly bears possess a distinct, powerful muscle hump above their shoulders, whereas black bears lack a shoulder hump completely.\n\nFull Wilderness Documentary (Related Video): Why 2,000 Stone Arches Are Collapsing in Utah — tap @CampUncharted below or the Related Video link\n\nSubscribe to @CampUncharted for real outdoor stories, backcountry safety, and Earth's wildest places.\n\nReferences:\n- https://www.nps.gov/subjects/bears/safety.htm\n- https://en.wikipedia.org/wiki/Grizzly_bear\n\n#BearSafety #GrizzlyBear #BlackBear #WildernessSurvival #Shorts",
+      "cues": [
+        [
+          0.0,
+          1.745,
+          "Playing dead with the wrong bear will kill you."
+        ],
+        [
+          1.765,
+          4.598,
+          "Before taking any action, look directly at its upper back."
+        ],
+        [
+          4.618,
+          7.307,
+          "A prominent shoulder hump signals you are facing a grizzly."
+        ],
+        [
+          7.327,
+          9.792,
+          "Lie flat on your stomach and cover your neck to play dead."
+        ],
+        [
+          9.812,
+          13.086,
+          "Black bears lack this hump entirely, so fight back with everything."
+        ],
+        [
+          13.106,
+          16.549,
+          "Spotting this critical shoulder difference is essential because..."
+        ]
+      ],
+      "done_langs": [
+        "en"
+      ],
+      "localized_langs": [
+        "de",
+        "es",
+        "fr",
+        "tr"
+      ],
+      "pinned_comment": "If a black bear entered your tent at night, would you fight back or try to run?",
+      "comment_posted": false,
+      "publish_at": "2026-12-29T11:30:00Z",
+      "queued_at": "2026-12-29T03:53:11.303676+00:00"
     }
   },
-  "updated_at": "2026-12-29T02:03:28.299380+00:00",
+  "updated_at": "2026-12-29T03:53:47.940400+00:00",
   "en_quota": {
-    "2026-12-29": 0
+    "2026-12-29": 450
   }
 }
