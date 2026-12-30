@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T03:53:11.298011+00:00",
+  "updated_at": "2026-12-30T02:03:28.425420+00:00",
   "slots": [
     {
       "publish_at": "2026-11-23T13:15:00Z",
@@ -364,6 +364,13 @@
       "video_id": "VhQ7LPesOmM",
       "title": "Never Play Dead With a Black Bear in the Wild",
       "recorded_at": "2026-12-29T03:53:11.297985+00:00"
+    },
+    {
+      "publish_at": "2026-12-30T11:30:00Z",
+      "format": "short",
+      "video_id": "qaus6TFpQnw",
+      "title": "Never Pitch Your Tent Facing a Norwegian Cliff",
+      "recorded_at": "2026-12-30T02:03:28.425396+00:00"
     }
   ]
 }

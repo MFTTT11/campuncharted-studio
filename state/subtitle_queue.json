@@ -1,6 +1,6 @@
 {
   "quota": {
-    "2026-12-29": 850
+    "2026-12-30": 450
   },
   "videos": {
     "KNkAeiRp3so": {
@@ -9376,10 +9376,59 @@
       "comment_posted": true,
       "publish_at": "2026-12-29T11:30:00Z",
       "queued_at": "2026-12-29T03:53:11.303676+00:00"
+    },
+    "qaus6TFpQnw": {
+      "title": "Never Pitch Your Tent Facing a Norwegian Cliff",
+      "description": "Norway's ancient right to roam lets campers pitch tents high above stunning fjords like Nærøyfjord, but night mist creates lethal hazards on cliff edges. Would you ever camp 2,000 feet above a Norwegian fjord?\n\nKey Takeaway: Norway's Allemannsretten grants public access to wild camping, but cliffside sites require positioning tent doors away from ledges due to slippery night mist.\n\nQ: Is cliffside camping legal in Norway under Allemannsretten?\nA: Yes, Norway's freedom to roam allows wild camping on uncultivated land, provided campers remain at least 150 meters from inhabited structures and practice safe outdoor responsibility.\n\nFull Wilderness Documentary (Related Video): Why 2,000 Stone Arches Are Collapsing in Utah — tap @CampUncharted below or the Related Video link\n\nSubscribe to @CampUncharted for real outdoor stories, backcountry safety, and Earth's wildest places.\n\nReferences:\n- https://en.wikipedia.org/wiki/Freedom_to_roam\n- https://en.wikipedia.org/wiki/N%C3%A6r%C3%B8yfjord\n\n#Allemannsretten #NorwayCamping #Nryfjord #CliffsideCamping #Shorts",
+      "cues": [
+        [
+          0.0,
+          2.281,
+          "Stepping out of a Norwegian cliff tent can kill you."
+        ],
+        [
+          2.301,
+          6.83,
+          "Norway's ancient law allows free camping above massive fjords like Nærøyfjord."
+        ],
+        [
+          6.85,
+          10.081,
+          "But pitching camp two thousand feet up hides a deadly trap."
+        ],
+        [
+          10.101,
+          13.593,
+          "Night mist coats smooth rocks in ice-slick water within minutes."
+        ],
+        [
+          13.613,
+          17.224,
+          "Always face tent doors inland toward ground anchor points before dark."
+        ],
+        [
+          17.244,
+          19.406,
+          "Skip this setup on wet cliff edges and..."
+        ]
+      ],
+      "done_langs": [
+        "en"
+      ],
+      "localized_langs": [
+        "de",
+        "es",
+        "fr",
+        "tr"
+      ],
+      "pinned_comment": "Is camping on a 2,000-foot fjord cliff edge worth the view, or is it an unnecessary risk?",
+      "comment_posted": false,
+      "publish_at": "2026-12-30T11:30:00Z",
+      "queued_at": "2026-12-30T02:03:28.432295+00:00"
     }
   },
-  "updated_at": "2026-12-29T13:31:22.564837+00:00",
+  "updated_at": "2026-12-30T02:04:00.358444+00:00",
   "en_quota": {
-    "2026-12-29": 450
+    "2026-12-30": 450
   }
 }
