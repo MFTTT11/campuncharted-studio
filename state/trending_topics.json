@@ -1,46 +1,28 @@
 {
-  "updated_at": "2026-12-29T13:31:19.987962+00:00",
+  "updated_at": "2026-12-30T12:50:05.340954+00:00",
   "patterns": [
-    "High-tension perimeter security and solo camping situational awareness hooks are pulling massive click-through rates.",
-    "Hidden campsite selection dangers (dead trees, micro-climate weather traps) drive high retention through fear-of-failure psychology.",
-    "Counter-intuitive backcountry shelter mistakes where standard setup actions accidentally ruin equipment or trap water."
+    "Gear omission anxiety: Viewers actively engage with content highlighting small, easily forgotten gear specs or maintenance oversights that cause major wilderness failures.",
+    "Hidden terrain hazards: High traction on counter-intuitive natural threats where benign-looking weather or landscapes turn deadly fast.",
+    "Campsite selection mistakes: High curiosity around subtle mistakes made while pitching tents that compromise safety during overnight stays."
   ],
   "recent_outliers": [
     {
-      "video_id": "PNXqhteNrc0",
-      "title": "This Man Wouldn't Leave Me Alone While I Was Solo Camping",
-      "channel_title": "Antonio Neal",
-      "channel_subs": 318000,
-      "duration_sec": 143,
-      "views": 618431,
-      "likes": 13669,
-      "comments": 2130,
-      "age_days": 12.7,
-      "query": "camping safety",
-      "views_per_day": 48743.2,
-      "outlier_ratio": 1.94,
-      "like_pct": 2.21,
-      "comment_pct": 0.344,
-      "engagement_pct": 3.24,
-      "viral_score": 16.81
-    },
-    {
-      "video_id": "07AZCVHpoyw",
-      "title": "A car kept circling my campsite #solofemale",
-      "channel_title": "Nikki Delventhal",
-      "channel_subs": 180000,
-      "duration_sec": 94,
-      "views": 225910,
-      "likes": 4398,
-      "comments": 385,
-      "age_days": 16.8,
-      "query": "camping safety",
-      "views_per_day": 13470.2,
-      "outlier_ratio": 1.26,
-      "like_pct": 1.95,
-      "comment_pct": 0.17,
-      "engagement_pct": 2.46,
-      "viral_score": 10.82
+      "video_id": "JgXNVWqGdjo",
+      "title": "Top 5 Backpacking Gear Hikers Forget #backpacking #ultralightbackpacking #appalachiantrail #outdoors",
+      "channel_title": "Coach - Marion Outdoors",
+      "channel_subs": 55200,
+      "duration_sec": 50,
+      "views": 57289,
+      "likes": 1471,
+      "comments": 64,
+      "age_days": 9.8,
+      "query": "backpacking hacks",
+      "views_per_day": 5830.4,
+      "outlier_ratio": 1.04,
+      "like_pct": 2.57,
+      "comment_pct": 0.112,
+      "engagement_pct": 2.9,
+      "viral_score": 9.6
     },
     {
       "video_id": "vQP6m36wGK4",
@@ -48,17 +30,17 @@
       "channel_title": "Operation Adventure (Isabel & Sentry Kelly)",
       "channel_subs": 120000,
       "duration_sec": 61,
-      "views": 51269,
-      "likes": 1893,
-      "comments": 32,
-      "age_days": 8.6,
-      "query": "camping safety",
-      "views_per_day": 5953.0,
+      "views": 52057,
+      "likes": 1916,
+      "comments": 33,
+      "age_days": 9.6,
+      "query": "solo camping tips",
+      "views_per_day": 5431.7,
       "outlier_ratio": 0.43,
-      "like_pct": 3.69,
-      "comment_pct": 0.062,
-      "engagement_pct": 3.88,
-      "viral_score": 8.19
+      "like_pct": 3.68,
+      "comment_pct": 0.063,
+      "engagement_pct": 3.87,
+      "viral_score": 8.13
     }
   ],
   "topics": [
@@ -270,27 +252,6 @@
       "category_id": "19",
       "inspired_by_pattern": "Highlighting severe everyday camping comfort and safety oversights with immediate stakes.",
       "discovered_at": "2026-12-09T18:58:35.795510+00:00"
-    },
-    {
-      "topic_id": "trend_fjords_norway_wild_camping",
-      "series": "WILD_STAYS",
-      "subject": "Allemannsretten and cliffside camping safety in Norwegian Fjords",
-      "angle_hook": "Norway's ancient wilderness law lets you pitch a tent on cliff edges 2,000 feet above the fjords, but night mist makes rocky exits lethal.",
-      "wiki_titles": [
-        "Freedom_to_roam",
-        "Nærøyfjord"
-      ],
-      "visual_queries": [
-        "norway fjord camping tent",
-        "cliffside tent view",
-        "norwegian fjords mist",
-        "alpine fjord hiking"
-      ],
-      "location_name": "Nærøyfjord, Norway",
-      "mood": "EPIC_DISCOVERY",
-      "category_id": "19",
-      "inspired_by_pattern": "High-risk, breathtaking wild-camping locations combining extreme scenery with genuine physical danger.",
-      "discovered_at": "2026-12-14T22:38:04.656749+00:00"
     },
     {
       "topic_id": "trend_sarek_arctic_wilderness_nav",

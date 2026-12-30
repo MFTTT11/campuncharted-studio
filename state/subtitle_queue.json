@@ -9423,12 +9423,12 @@
         "tr"
       ],
       "pinned_comment": "Is camping on a 2,000-foot fjord cliff edge worth the view, or is it an unnecessary risk?",
-      "comment_posted": false,
+      "comment_posted": true,
       "publish_at": "2026-12-30T11:30:00Z",
       "queued_at": "2026-12-30T02:03:28.432295+00:00"
     }
   },
-  "updated_at": "2026-12-30T08:21:34.695642+00:00",
+  "updated_at": "2026-12-30T12:50:07.206024+00:00",
   "en_quota": {
     "2026-12-30": 450
   }
