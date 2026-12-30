@@ -138,5 +138,13 @@
     "duration_seconds": 613.1,
     "published_at": "2026-12-26T15:32:11.246218+00:00",
     "status": "UPLOADED"
+  },
+  "sequoia_national_park": {
+    "place": "Sequoia National Park",
+    "video_id": "C1L5dF_56VA",
+    "title": "The Tree That Only Survives When Its Forest Burns to Ash",
+    "duration_seconds": 552.2,
+    "published_at": "2026-12-30T16:50:58.817913+00:00",
+    "status": "UPLOADED"
   }
 }

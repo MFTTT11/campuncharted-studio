@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T02:03:28.425420+00:00",
+  "updated_at": "2026-12-30T16:50:58.816613+00:00",
   "slots": [
     {
       "publish_at": "2026-11-23T13:15:00Z",
@@ -371,6 +371,13 @@
       "video_id": "qaus6TFpQnw",
       "title": "Never Pitch Your Tent Facing a Norwegian Cliff",
       "recorded_at": "2026-12-30T02:03:28.425396+00:00"
+    },
+    {
+      "publish_at": "2026-12-31T16:00:00Z",
+      "format": "documentary",
+      "video_id": "C1L5dF_56VA",
+      "title": "The Tree That Only Survives When Its Forest Burns to Ash",
+      "recorded_at": "2026-12-30T16:50:58.816588+00:00"
     }
   ]
 }
