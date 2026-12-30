@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T16:50:58.818993+00:00",
+  "updated_at": "2026-12-30T17:12:57.876595+00:00",
   "topics": [
     {
       "topic_id": "mistake_cotton_kills_trail",
@@ -540,6 +540,15 @@
       "duration_seconds": 552.2,
       "format": "documentary",
       "created_at": "2026-12-30T16:50:58.818984+00:00"
+    },
+    {
+      "topic_id": "bridge_doc_sequoia_national_park",
+      "series": "EXTREME_WEATHER_NATURE",
+      "title": "Why Earth's Largest Trees Need Fire to Survive",
+      "video_id": "svpuIDZ9dJo",
+      "duration_seconds": 20.2,
+      "format": "short",
+      "created_at": "2026-12-30T17:12:57.876584+00:00"
     }
   ]
 }

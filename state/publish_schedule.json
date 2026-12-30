@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T16:50:58.816613+00:00",
+  "updated_at": "2026-12-30T17:12:57.866444+00:00",
   "slots": [
     {
       "publish_at": "2026-11-23T13:15:00Z",
@@ -378,6 +378,13 @@
       "video_id": "C1L5dF_56VA",
       "title": "The Tree That Only Survives When Its Forest Burns to Ash",
       "recorded_at": "2026-12-30T16:50:58.816588+00:00"
+    },
+    {
+      "publish_at": "2026-12-30T21:30:00Z",
+      "format": "short",
+      "video_id": "svpuIDZ9dJo",
+      "title": "Why Earth's Largest Trees Need Fire to Survive",
+      "recorded_at": "2026-12-30T17:12:57.866405+00:00"
     }
   ]
 }
