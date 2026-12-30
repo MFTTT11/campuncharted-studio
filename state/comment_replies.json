@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-18T18:17:50.897045+00:00",
+  "updated_at": "2026-12-30T18:39:50.938876+00:00",
   "quota": {
-    "2026-12-18": 50
+    "2026-12-30": 50
   },
   "processed": {
     "UgySm9RWfxiTyDUu0Wh4AaABAg": {
@@ -93,6 +93,13 @@
       "sentiment": "story_or_debate",
       "reply": "Hey, to each their own! Just stay safe out there—rockfalls can happen when you least expect them. ⛰️",
       "at": "2026-12-18T18:17:50.897045+00:00"
+    },
+    "UgxM_QxImyKoqkBiFn94AaABAg": {
+      "video_id": "qaus6TFpQnw",
+      "status": "REPLIED",
+      "sentiment": "positive",
+      "reply": "So true! Safety definitely comes before the photo op, especially when waking up half-asleep. Have you ever camped along the Norwegian fjords yourself? 🏕️",
+      "at": "2026-12-30T18:39:50.938876+00:00"
     }
   }
 }
