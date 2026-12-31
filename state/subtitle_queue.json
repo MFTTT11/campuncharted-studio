@@ -10235,12 +10235,12 @@
         "tr"
       ],
       "pinned_comment": "If you get caught above treeline in a sudden thunderstorm, would you sprint downhill or crouch immediately?",
-      "comment_posted": false,
+      "comment_posted": true,
       "publish_at": "2026-12-31T21:30:00Z",
       "queued_at": "2026-12-31T17:26:06.343885+00:00"
     }
   },
-  "updated_at": "2026-12-31T17:28:18.061677+00:00",
+  "updated_at": "2026-12-31T23:50:31.139546+00:00",
   "en_quota": {
     "2026-12-31": 900
   }
