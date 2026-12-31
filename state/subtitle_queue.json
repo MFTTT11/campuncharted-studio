@@ -10186,12 +10186,12 @@
         "tr"
       ],
       "pinned_comment": "Do you use your knife spine or a dedicated metal striker to start campfires?",
-      "comment_posted": false,
+      "comment_posted": true,
       "publish_at": "2026-12-31T11:30:00Z",
       "queued_at": "2026-12-31T01:49:30.931993+00:00"
     }
   },
-  "updated_at": "2026-12-31T03:48:21.245785+00:00",
+  "updated_at": "2026-12-31T13:07:49.537714+00:00",
   "en_quota": {
     "2026-12-31": 450
   }

@@ -1,46 +1,29 @@
 {
-  "updated_at": "2026-12-30T12:50:05.340954+00:00",
+  "updated_at": "2026-12-31T13:07:46.197231+00:00",
   "patterns": [
-    "Gear omission anxiety: Viewers actively engage with content highlighting small, easily forgotten gear specs or maintenance oversights that cause major wilderness failures.",
-    "Hidden terrain hazards: High traction on counter-intuitive natural threats where benign-looking weather or landscapes turn deadly fast.",
-    "Campsite selection mistakes: High curiosity around subtle mistakes made while pitching tents that compromise safety during overnight stays."
+    "High-urgency winter camping failure warnings focused on instant structural collapses or physical miscalculations in sub-zero weather.",
+    "Counterintuitive natural material physics in the wilderness (e.g., why certain environmental features behave opposite to expectations under stress).",
+    "Micro-hazard awareness in pristine-looking remote wild landscapes that catch experienced hikers off guard.",
+    "Immediate, high-stakes physical risks associated with gear storage mistakes during extreme cold snaps."
   ],
   "recent_outliers": [
     {
-      "video_id": "JgXNVWqGdjo",
-      "title": "Top 5 Backpacking Gear Hikers Forget #backpacking #ultralightbackpacking #appalachiantrail #outdoors",
-      "channel_title": "Coach - Marion Outdoors",
-      "channel_subs": 55200,
-      "duration_sec": 50,
-      "views": 57289,
-      "likes": 1471,
-      "comments": 64,
-      "age_days": 9.8,
-      "query": "backpacking hacks",
-      "views_per_day": 5830.4,
-      "outlier_ratio": 1.04,
-      "like_pct": 2.57,
-      "comment_pct": 0.112,
-      "engagement_pct": 2.9,
-      "viral_score": 9.6
-    },
-    {
-      "video_id": "vQP6m36wGK4",
-      "title": "Solo female hiking safety tips and tricks ❤️‍🔥",
-      "channel_title": "Operation Adventure (Isabel & Sentry Kelly)",
-      "channel_subs": 120000,
-      "duration_sec": 61,
-      "views": 52057,
-      "likes": 1916,
-      "comments": 33,
-      "age_days": 9.6,
-      "query": "solo camping tips",
-      "views_per_day": 5431.7,
-      "outlier_ratio": 0.43,
-      "like_pct": 3.68,
-      "comment_pct": 0.063,
-      "engagement_pct": 3.87,
-      "viral_score": 8.13
+      "video_id": "1bW2kL3QWW8",
+      "title": "Follow along for more mistakes! 😂#offgrid #offgridliving #homestead #cabin #snow #winter",
+      "channel_title": "Wild North Family",
+      "channel_subs": 70000,
+      "duration_sec": 86,
+      "views": 34809,
+      "likes": 764,
+      "comments": 21,
+      "age_days": 7.4,
+      "query": "camping mistakes",
+      "views_per_day": 4700.7,
+      "outlier_ratio": 0.5,
+      "like_pct": 2.19,
+      "comment_pct": 0.06,
+      "engagement_pct": 2.38,
+      "viral_score": 6.94
     }
   ],
   "topics": [
@@ -213,27 +196,6 @@
       "discovered_at": "2026-12-05T14:21:42.064684+00:00"
     },
     {
-      "topic_id": "trend_flint_striker_back_of_knife",
-      "series": "GEAR_AND_HACKS",
-      "subject": "Using the 90-degree unsharpened spine of a fixed blade knife on a ferro rod to protect the cutting edge",
-      "angle_hook": "Stop dulling your knife edge on a ferro rod when the 90-degree spine throws twice as many high-heat sparks without damaging your blade.",
-      "wiki_titles": [
-        "Ferrocerium",
-        "Bushcraft"
-      ],
-      "visual_queries": [
-        "ferro rod fire starter sparks",
-        "bushcraft knife preparing tinder",
-        "campfire igniting dry tinder",
-        "hands lighting fire wilderness"
-      ],
-      "location_name": "",
-      "mood": "CAMPFIRE_NIGHT",
-      "category_id": "27",
-      "inspired_by_pattern": "Demonstrating high-efficiency tool mechanics that protect gear while maximizing survival performance.",
-      "discovered_at": "2026-12-06T14:25:20.531407+00:00"
-    },
-    {
       "topic_id": "trend_sub_zero_boot_freezing_mistake",
       "series": "WILD_STAYS",
       "subject": "Leaving hiking boots outside freezing tents causing moisture inside the leather to solidify solid rock",
@@ -376,6 +338,69 @@
       "category_id": "27",
       "inspired_by_pattern": "High curiosity around solo camper security and night-time campsite perimeter awareness.",
       "discovered_at": "2026-12-29T13:31:19.987962+00:00"
+    },
+    {
+      "topic_id": "trend_winter_gas_pressure_drop",
+      "series": "CAMP_MISTAKES",
+      "subject": "Isobutane canister pressure drop and liquid phase delivery failure at sub-freezing alpine temperatures",
+      "angle_hook": "Your camping stove isn't broken in the cold—you're about to trigger a dangerous flare-up.",
+      "wiki_titles": [
+        "Isobutane",
+        "Camping_stove"
+      ],
+      "visual_queries": [
+        "winter camping stove snow",
+        "frozen gas canister outdoors",
+        "snow camping tent morning",
+        "alpine winter mountaineering"
+      ],
+      "location_name": "",
+      "mood": "ALPINE_WIND",
+      "category_id": "27",
+      "inspired_by_pattern": "Winter camping failure warnings and gear physics miscalculations.",
+      "discovered_at": "2026-12-31T13:07:46.197231+00:00"
+    },
+    {
+      "topic_id": "trend_avalanche_chute_wind_slab",
+      "series": "EXTREME_WEATHER_NATURE",
+      "subject": "Wind slab formation and hidden hollow pockets under fresh snow in alpine couloirs",
+      "angle_hook": "That flat, wind-scoured snow shelf outside your tent is actually a loaded spring.",
+      "wiki_titles": [
+        "Wind_slab",
+        "Avalanche"
+      ],
+      "visual_queries": [
+        "snowy mountain ridge wind",
+        "winter alpine wilderness drone",
+        "snow slope avalanche risk",
+        "cold mountain peak winter"
+      ],
+      "location_name": "Alps",
+      "mood": "ALPINE_WIND",
+      "category_id": "27",
+      "inspired_by_pattern": "Micro-hazard awareness in pristine-looking remote wild landscapes.",
+      "discovered_at": "2026-12-31T13:07:46.197231+00:00"
+    },
+    {
+      "topic_id": "trend_quick_release_guyline_trap",
+      "series": "GEAR_AND_HACKS",
+      "subject": "Using truckers hitch variations and tautline friction failures under dynamic high wind loads",
+      "angle_hook": "Stop tying standard knots on your tent guylines before a high-wind storm rips your fly.",
+      "wiki_titles": [
+        "Taut-line_hitch",
+        "Guy-wire"
+      ],
+      "visual_queries": [
+        "tent flapping heavy wind storm",
+        "camping gear in heavy rain",
+        "outdoor survival gear setup",
+        "forest storm weather tree"
+      ],
+      "location_name": "",
+      "mood": "FOREST_RAIN",
+      "category_id": "27",
+      "inspired_by_pattern": "Counterintuitive natural material physics and shelter integrity under stress.",
+      "discovered_at": "2026-12-31T13:07:46.197231+00:00"
     }
   ]
 }
