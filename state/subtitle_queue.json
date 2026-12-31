@@ -1,6 +1,6 @@
 {
   "quota": {
-    "2026-12-31": 850
+    "2026-12-31": 1300
   },
   "videos": {
     "KNkAeiRp3so": {
@@ -10088,7 +10088,7 @@
         "tr"
       ],
       "pinned_comment": "If you were standing in a forest that required fire to live, would you feel safe or terrified? Let us know below.",
-      "comment_posted": false,
+      "comment_posted": true,
       "publish_at": "2026-12-31T16:00:00Z",
       "queued_at": "2026-12-30T16:50:58.824527+00:00"
     },
@@ -10189,10 +10189,59 @@
       "comment_posted": true,
       "publish_at": "2026-12-31T11:30:00Z",
       "queued_at": "2026-12-31T01:49:30.931993+00:00"
+    },
+    "9jLKkqmT7pQ": {
+      "title": "Never Stand Under a Lone Tree in a Storm",
+      "description": "Hiding under a lone tree during a mountain thunderstorm feels safe, but it actually creates a deadly electrical trap. Do you know where to shelter when lightning strikes an open ridge?\n\nKey Takeaway: Never shelter under tall, isolated trees during a thunderstorm because ground currents from a strike spread outward through the soil and travel directly through your body.\n\nQ: Why is it dangerous to stand under a tree during lightning?\nA: Tall isolated trees attract lightning strikes, causing explosive side flashes and deadly electrical currents that surge outward through the surrounding ground.\n\nFull Wilderness Documentary (Related Video): The Tree That Only Survives When Its Forest Burns to Ash — tap @CampUncharted below or the Related Video link\n\nSubscribe to @CampUncharted for real outdoor stories, backcountry safety, and Earth's wildest places.\n\nReferences:\n- https://en.wikipedia.org/wiki/Lightning_strike\n\n#LightningSafety #CampingMistakes #MountainSurvival #ThunderstormSafety #Shorts",
+      "cues": [
+        [
+          0.0,
+          2.791,
+          "Never hide under a lone tree during mountain storms."
+        ],
+        [
+          2.811,
+          5.389,
+          "Tall trees act like lightning rods on exposed high ground."
+        ],
+        [
+          5.409,
+          9.451,
+          "When high voltage hits the trunk, electricity blasts outward through the soil."
+        ],
+        [
+          9.471,
+          13.197,
+          "That massive ground current jumps between your feet and stops your heart."
+        ],
+        [
+          13.217,
+          17.455,
+          "Sprint downhill immediately and crouch tightly on your insulating foam pad."
+        ],
+        [
+          17.475,
+          19.285,
+          "So when thunder cracks across the peak..."
+        ]
+      ],
+      "done_langs": [
+        "en"
+      ],
+      "localized_langs": [
+        "de",
+        "es",
+        "fr",
+        "tr"
+      ],
+      "pinned_comment": "If you get caught above treeline in a sudden thunderstorm, would you sprint downhill or crouch immediately?",
+      "comment_posted": false,
+      "publish_at": "2026-12-31T21:30:00Z",
+      "queued_at": "2026-12-31T17:26:06.343885+00:00"
     }
   },
-  "updated_at": "2026-12-31T13:07:49.537714+00:00",
+  "updated_at": "2026-12-31T17:28:18.061677+00:00",
   "en_quota": {
-    "2026-12-31": 450
+    "2026-12-31": 900
   }
 }
