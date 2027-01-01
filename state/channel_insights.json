@@ -1,36 +1,36 @@
 {
   "period": {
-    "start": "2026-11-29",
-    "end": "2026-12-29"
+    "start": "2026-11-30",
+    "end": "2026-12-30"
   },
   "channel_stats": {
     "subscribers": 39,
-    "total_views": 71177,
-    "video_count": 303
+    "total_views": 71616,
+    "video_count": 306
   },
   "rolling_30d": {
-    "views": 26944,
-    "watch_minutes": 3719.0,
-    "watch_hours": 61.98,
-    "avg_view_duration_sec": 17.0,
-    "avg_view_percentage": 67.1,
-    "shorts_avg_avp": 70.6,
+    "views": 28063,
+    "watch_minutes": 3972.0,
+    "watch_hours": 66.2,
+    "avg_view_duration_sec": 18.0,
+    "avg_view_percentage": 70.3,
+    "shorts_avg_avp": 71.9,
     "documentary_avg_avp": 7.0,
-    "subscribers_gained": 15,
+    "subscribers_gained": 16,
     "subscribers_lost": 6,
-    "net_subscribers": 9,
-    "likes": 184,
-    "comments": 46
+    "net_subscribers": 10,
+    "likes": 199,
+    "comments": 47
   },
   "format_metrics": {
     "shorts": {
       "count": 49,
-      "views": 26127,
-      "watch_hours": 59.77,
-      "avg_views": 533.2,
-      "avg_avp": 70.6,
-      "avg_avd_sec": 20.1,
-      "net_subs": 10
+      "views": 27252,
+      "watch_hours": 64.07,
+      "avg_views": 556.2,
+      "avg_avp": 71.9,
+      "avg_avd_sec": 19.6,
+      "net_subs": 11
     },
     "documentary": {
       "count": 1,
@@ -45,34 +45,34 @@
   "series_metrics": {
     "GEAR_AND_HACKS": {
       "count": 8,
-      "avg_views": 671.4,
+      "avg_views": 671.9,
       "avg_avp": 73.0,
       "net_subs": 0
     },
     "EXTREME_WEATHER_NATURE": {
       "count": 11,
-      "avg_views": 834.0,
+      "avg_views": 834.4,
       "avg_avp": 68.5,
       "net_subs": 2
     },
-    "WILD_STAYS": {
-      "count": 6,
-      "avg_views": 388.8,
-      "avg_avp": 74.6,
-      "net_subs": 0
-    },
     "CAMP_MISTAKES": {
       "count": 11,
-      "avg_views": 740.5,
-      "avg_avp": 86.2,
-      "net_subs": 8
+      "avg_views": 844.5,
+      "avg_avp": 93.5,
+      "net_subs": 9
+    },
+    "WILD_STAYS": {
+      "count": 6,
+      "avg_views": 386.2,
+      "avg_avp": 74.3,
+      "net_subs": 0
     }
   },
   "series_weights": {
-    "CAMP_MISTAKES": 0.3742,
-    "WILD_STAYS": 0.158,
-    "GEAR_AND_HACKS": 0.1632,
-    "EXTREME_WEATHER_NATURE": 0.2046,
+    "CAMP_MISTAKES": 0.3844,
+    "WILD_STAYS": 0.1537,
+    "GEAR_AND_HACKS": 0.1604,
+    "EXTREME_WEATHER_NATURE": 0.2014,
     "TURKEY_AND_EURASIA_HIDDEN": 0.1
   },
   "top_videos": [
@@ -81,8 +81,8 @@
       "title": "1 Twig Hack That Burns Twice as Hot in Winter",
       "format": "short",
       "series": "GEAR_AND_HACKS",
-      "views": 1212,
-      "avp": 79.9,
+      "views": 1216,
+      "avp": 79.7,
       "avd": 14.0,
       "net_subs": 0
     },
@@ -91,7 +91,7 @@
       "title": "Why Zion's Desert Canyon Can Trap You in Minutes",
       "format": "short",
       "series": "EXTREME_WEATHER_NATURE",
-      "views": 1210,
+      "views": 1209,
       "avp": 112.1,
       "avd": 28.0,
       "net_subs": 0
@@ -101,8 +101,8 @@
       "title": "Why Scotland Lets You Camp Anywhere on Skye",
       "format": "short",
       "series": "EXTREME_WEATHER_NATURE",
-      "views": 1204,
-      "avp": 74.6,
+      "views": 1207,
+      "avp": 74.3,
       "avd": 19.0,
       "net_subs": 0
     },
@@ -127,6 +127,16 @@
       "net_subs": 0
     },
     {
+      "video_id": "VhQ7LPesOmM",
+      "title": "Never Play Dead With a Black Bear in the Wild",
+      "format": "short",
+      "series": "CAMP_MISTAKES",
+      "views": 1152,
+      "avp": 182.9,
+      "avd": 31.0,
+      "net_subs": 1
+    },
+    {
       "video_id": "8o91gdmpLfo",
       "title": "How to Saw Wood With Paracord in Seconds",
       "format": "short",
@@ -141,19 +151,9 @@
       "title": "Why Torres del Paine Winds Will Snap Your Tent Poles",
       "format": "short",
       "series": "WILD_STAYS",
-      "views": 1100,
-      "avp": 133.9,
+      "views": 1103,
+      "avp": 134.1,
       "avd": 25.0,
-      "net_subs": 0
-    },
-    {
-      "video_id": "oKo0tioc9F4",
-      "title": "Why Patagonia Traps Hikers in Savage Storms",
-      "format": "short",
-      "series": "EXTREME_WEATHER_NATURE",
-      "views": 1096,
-      "avp": 49.6,
-      "avd": 13.0,
       "net_subs": 0
     }
   ],
@@ -168,20 +168,11 @@
       "published_at": "2026-09-28T09:30:11Z"
     },
     {
-      "video_id": "4Mkitwsv_uE",
-      "title": "Your Sleeping Bag Is Useless Without Ground Insulation",
-      "format": "short",
-      "series": "CAMP_MISTAKES",
-      "views": 17,
-      "avp": 102.6,
-      "published_at": "2026-11-24T23:15:17Z"
-    },
-    {
       "video_id": "K2wRMQHo-XQ",
       "title": "Why Tight Space Blankets Can Still Freeze You",
       "format": "short",
       "series": "GEAR_AND_HACKS",
-      "views": 23,
+      "views": 21,
       "avp": 93.8,
       "published_at": "2026-11-24T23:25:40Z"
     },
@@ -190,7 +181,7 @@
       "title": "Never Put a Bright Lantern Inside Your Tent",
       "format": "short",
       "series": "CAMP_MISTAKES",
-      "views": 23,
+      "views": 24,
       "avp": 90.5,
       "published_at": "2026-12-20T17:15:28Z"
     },
@@ -213,6 +204,15 @@
       "published_at": "2026-12-21T21:30:09Z"
     },
     {
+      "video_id": "TH7tpGQNVfQ",
+      "title": "Why Sailors Feared Namibia's Skeleton Coast",
+      "format": "short",
+      "series": "WILD_STAYS",
+      "views": 50,
+      "avp": 70.6,
+      "published_at": "2026-11-23T13:15:27Z"
+    },
+    {
       "video_id": "ChnJr6aadcA",
       "title": "Never Pitch Your Tent in Low Volcanic Ground",
       "format": "short",
@@ -222,20 +222,11 @@
       "published_at": "2026-12-24T21:30:18Z"
     },
     {
-      "video_id": "TH7tpGQNVfQ",
-      "title": "Why Sailors Feared Namibia's Skeleton Coast",
-      "format": "short",
-      "series": "WILD_STAYS",
-      "views": 70,
-      "avp": 73.0,
-      "published_at": "2026-11-23T13:15:27Z"
-    },
-    {
       "video_id": "vlsExb-9uDY",
       "title": "This Soaking Wet Tree Bark Ignites Instantly",
       "format": "short",
       "series": "GEAR_AND_HACKS",
-      "views": 208,
+      "views": 210,
       "avp": 64.9,
       "published_at": "2026-12-28T11:30:26Z"
     },
@@ -253,7 +244,7 @@
       "title": "Never Pitch a Tent Near Iceland Geothermal Vents",
       "format": "short",
       "series": "WILD_STAYS",
-      "views": 281,
+      "views": 282,
       "avp": 54.7,
       "published_at": "2026-12-26T11:30:28Z"
     },
@@ -265,14 +256,23 @@
       "views": 302,
       "avp": 61.8,
       "published_at": "2026-12-23T11:30:35Z"
+    },
+    {
+      "video_id": "KsT-tFXZxJI",
+      "title": "Teide National Park: Spain's Volcanic Summit | Tenerife, Canary... #Shorts #Camp",
+      "format": "short",
+      "series": "LEGACY",
+      "views": 17,
+      "avp": 35.8,
+      "published_at": "2026-10-02T00:51:08Z"
     }
   ],
-  "summary_guidance": "Last 30d channel performance: 26944 views, 62.0h watch time, 67.1% blended AVP, +9 net subscribers. Split AVP — Shorts: 70.6% (49 vids) | Documentaries: 7.0% (1 vids, 0.1h watch time). Top Shorts series: CAMP_MISTAKES (86% avg AVP, 740 avg views). Keep Shorts ultra-tight (21-27s, 58-78 words), hit with a <=10-word danger/curiosity hook in Beat 1, deliver a save-worthy survival or gear fix, and end on a seamless loop lead-in with ZERO closing questions. Live YouTube trends: High-urgency winter camping failure warnings focused on instant structural collapses or physical miscalculations in sub-zero weather. | Counterintuitive natural material physics in the wilderness (e.g., why certain environmental features behave opposite to expectations under stress).",
+  "summary_guidance": "Last 30d channel performance: 28063 views, 66.2h watch time, 70.3% blended AVP, +10 net subscribers. Split AVP — Shorts: 71.9% (49 vids) | Documentaries: 7.0% (1 vids, 0.1h watch time). Top Shorts series: CAMP_MISTAKES (94% avg AVP, 844 avg views). Keep Shorts ultra-tight (21-27s, 58-78 words), hit with a <=10-word danger/curiosity hook in Beat 1, deliver a save-worthy survival or gear fix, and end on a seamless loop lead-in with ZERO closing questions. Live YouTube trends: High-urgency winter camping failure warnings focused on instant structural collapses or physical miscalculations in sub-zero weather. | Counterintuitive natural material physics in the wilderness (e.g., why certain environmental features behave opposite to expectations under stress).",
   "live_youtube_trends": [
     "High-urgency winter camping failure warnings focused on instant structural collapses or physical miscalculations in sub-zero weather.",
     "Counterintuitive natural material physics in the wilderness (e.g., why certain environmental features behave opposite to expectations under stress).",
     "Micro-hazard awareness in pristine-looking remote wild landscapes that catch experienced hikers off guard.",
     "Immediate, high-stakes physical risks associated with gear storage mistakes during extreme cold snaps."
   ],
-  "updated_at": "2026-12-31T13:07:47.954506+00:00"
+  "updated_at": "2027-01-01T13:39:01.996443+00:00"
 }

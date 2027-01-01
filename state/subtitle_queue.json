@@ -10182,12 +10182,12 @@
         "tr"
       ],
       "pinned_comment": "If an alpine thunderstorm traps you tonight, are you crouching on your sleeping pad or running down the mountain?",
-      "comment_posted": false,
+      "comment_posted": true,
       "publish_at": "2027-01-01T11:30:00Z",
       "queued_at": "2027-01-01T02:02:35.321185+00:00"
     }
   },
-  "updated_at": "2027-01-01T08:48:30.732988+00:00",
+  "updated_at": "2027-01-01T13:39:05.378478+00:00",
   "en_quota": {
     "2027-01-01": 450
   }
