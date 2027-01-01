@@ -1,116 +1,8 @@
 {
   "quota": {
-    "2027-01-01": 850
+    "2027-01-01": 1300
   },
   "videos": {
-    "tfYyd6e93jM": {
-      "title": "Why Wise Campers Collect Pine Resin in Rain",
-      "description": "When heavy rain renders your kindling soaked and useless, natural pine resin can ignite in seconds. Have you ever used sticky pine sap to start a fire in the wild?\n\nKey Takeaway: Pine resin is water-insoluble and rich in flammable terpenes, making it a reliable natural fire starter even in wet conditions.\n\nQ: How do you start a campfire in heavy rain using pine resin?\nA: Pine resin contains flammable compounds called terpenes that repel water. Scraping resin from pine bark and striking sparks onto it creates a long-burning, rain-resistant flame that dries nearby wet kindling.\n\nSubscribe to @CampUncharted for real outdoor stories, backcountry safety, and Earth's wildest places.\n\nReferences:\n- https://en.wikipedia.org/wiki/Resin\n- https://en.wikipedia.org/wiki/Fire_making\n\n#BushcraftHacks #PineResinFire #WetWeatherCamping #CampFireStarter #Shorts",
-      "cues": [
-        [
-          0.0,
-          4.097,
-          "Torrential rain just soaked all your kindling making a standard campfire"
-        ],
-        [
-          4.097,
-          5.32,
-          "completely impossible"
-        ],
-        [
-          5.44,
-          8.521,
-          "Instead of searching for dry wood look closely at the bark of"
-        ],
-        [
-          8.521,
-          9.341,
-          "pine trees"
-        ],
-        [
-          9.461,
-          14.013,
-          "Trees secrete sticky resin rich in flammable terpenes whenever their outer"
-        ],
-        [
-          14.013,
-          14.997,
-          "bark gets damaged"
-        ],
-        [
-          15.117,
-          20.114,
-          "Because resin is entirely insoluble in water rain rolls straight off"
-        ],
-        [
-          20.125,
-          20.827,
-          "without weakening it"
-        ],
-        [
-          20.947,
-          24.612,
-          "Scrape a chunk of dried hardened resin off using a knife or"
-        ],
-        [
-          24.623,
-          25.149,
-          "sharp rock"
-        ],
-        [
-          25.269,
-          28.561,
-          "Place the pitch directly onto wet tinder and strike it with a"
-        ],
-        [
-          28.561,
-          29.15,
-          "ferro rod"
-        ],
-        [
-          29.27,
-          34.395,
-          "The terpenes catch instantly creating an intense wind-resistant flame that"
-        ],
-        [
-          34.395,
-          35.747,
-          "burns extremely hot"
-        ],
-        [
-          35.867,
-          40.104,
-          "This natural pitch acts like torch fuel melting slow enough to dry"
-        ],
-        [
-          40.116,
-          41.341,
-          "surrounding damp logs"
-        ],
-        [
-          41.461,
-          43.625,
-          "Will you keep a lump of resin in your pack next time?"
-        ]
-      ],
-      "done_langs": [
-        "de",
-        "en",
-        "es",
-        "fr",
-        "tr"
-      ],
-      "localized_langs": [
-        "de",
-        "es",
-        "fr",
-        "tr"
-      ],
-      "pinned_comment": "Have you ever used tree resin to light a fire in bad weather?",
-      "comment_posted": true,
-      "publish_at": "",
-      "queued_at": "2026-11-22T09:12:13.417592+00:00"
-    },
     "TH7tpGQNVfQ": {
       "title": "Why Sailors Feared Namibia's Skeleton Coast",
       "description": "Namibia's Skeleton Coast is where towering desert dunes meet the Atlantic Ocean under dense sea fog. Would you ever dare to camp near these iconic shipwrecks?\n\nKey Takeaway: The Skeleton Coast became a famous ship graveyard because strong ocean surf allowed boats to land, but severe onshore winds and vast dunes trapped sailors on shore.\n\nQ: Why is it called the Skeleton Coast in Namibia?\nA: It was named for the countless whale bones that once littered the shore alongside hundreds of rusting shipwrecks stranded by heavy ocean fog and violent surf.\n\nSubscribe to @CampUncharted for real outdoor stories, backcountry safety, and Earth's wildest places.\n\nReferences:\n- https://en.wikipedia.org/wiki/Skeleton_Coast\n\n#SkeletonCoast #NamibiaDesert #WildStays #NamibDesert #Shorts",
@@ -10185,10 +10077,59 @@
       "comment_posted": true,
       "publish_at": "2027-01-01T11:30:00Z",
       "queued_at": "2027-01-01T02:02:35.321185+00:00"
+    },
+    "pcZnu-lbhkY": {
+      "title": "Stop Putting River Rocks Near Your Campfire",
+      "description": "Building a fire ring out of smooth river stones might seem convenient, but it hides a hidden danger. Did you know wet rocks can violently explode when heated?\n\nKey Takeaway: Trapped water inside porous river stones rapidly boils into superheated steam under intense fire heat, causing the rock to explode violently.\n\nQ: Why do river rocks explode in a campfire?\nA: River rocks absorb water into microscopic cracks and pores. When placed near a hot campfire, the trapped water rapidly vaporizes into superheated steam, creating extreme pressure until the rock shatters violently.\n\nFull Wilderness Documentary (Related Video): The Tree That Only Survives When Its Forest Burns to Ash — tap @CampUncharted below or the Related Video link\n\nSubscribe to @CampUncharted for real outdoor stories, backcountry safety, and Earth's wildest places.\n\nReferences:\n- https://en.wikipedia.org/wiki/Campfire\n- https://en.wikipedia.org/wiki/Steam_explosion\n\n#CampingMistakes #RiverRocksFire #CampfireSafety #BushcraftTips #Shorts",
+      "cues": [
+        [
+          0.0,
+          2.886,
+          "Never line your campfire ring with smooth river stones."
+        ],
+        [
+          2.906,
+          6.642,
+          "Water trapped deep inside the rock pores rapidly turns to steam."
+        ],
+        [
+          6.662,
+          10.532,
+          "Because that steam cannot escape, massive internal pressure builds up."
+        ],
+        [
+          10.552,
+          14.736,
+          "The stone detonates without warning, launching razor sharp rock shrapnel."
+        ],
+        [
+          14.756,
+          17.661,
+          "Always harvest bone dry rocks from high above the riverbank."
+        ],
+        [
+          17.681,
+          20.632,
+          "Trapped water causes a sudden steam explosion, so..."
+        ]
+      ],
+      "done_langs": [
+        "en"
+      ],
+      "localized_langs": [
+        "de",
+        "es",
+        "fr",
+        "tr"
+      ],
+      "pinned_comment": "Have you ever had a stone shatter or pop near your campfire while camping?",
+      "comment_posted": false,
+      "publish_at": "2027-01-01T21:30:00Z",
+      "queued_at": "2027-01-01T17:41:27.915166+00:00"
     }
   },
-  "updated_at": "2027-01-01T13:39:05.378478+00:00",
+  "updated_at": "2027-01-01T17:41:46.227718+00:00",
   "en_quota": {
-    "2027-01-01": 450
+    "2027-01-01": 900
   }
 }
