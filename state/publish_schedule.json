@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T17:26:06.333414+00:00",
+  "updated_at": "2027-01-01T02:02:35.312680+00:00",
   "slots": [
     {
       "publish_at": "2026-11-23T13:15:00Z",
@@ -399,6 +399,13 @@
       "video_id": "9jLKkqmT7pQ",
       "title": "Never Stand Under a Lone Tree in a Storm",
       "recorded_at": "2026-12-31T17:26:06.333380+00:00"
+    },
+    {
+      "publish_at": "2027-01-01T11:30:00Z",
+      "format": "short",
+      "video_id": "ki3quM6ipj8",
+      "title": "Never Lie Flat in a Wet Tent During Storms",
+      "recorded_at": "2027-01-01T02:02:35.312652+00:00"
     }
   ]
 }

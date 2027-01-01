@@ -1,111 +1,8 @@
 {
   "quota": {
-    "2026-12-31": 1300
+    "2027-01-01": 450
   },
   "videos": {
-    "KNkAeiRp3so": {
-      "title": "Why Outdoor Guides Call Cotton the Silent Killer",
-      "description": "Wearing a soaked cotton hoodie on a chilly trail can drain your body heat faster than you realize. Outdoor experts rely on wool and synthetic layers to survive sudden temperature drops. What base layer do you wear on cold hikes?\n\nSubscribe to @CampUncharted for real outdoor stories, backcountry safety, and Earth's wildest places.\n\nReferences:\n- https://en.wikipedia.org/wiki/Hypothermia\n- https://en.wikipedia.org/wiki/Wool\n\n#CampingMistakes #OutdoorSurvival #HikingGear #Hypothermia #Shorts",
-      "cues": [
-        [
-          0.0,
-          3.91,
-          "That ordinary cotton hoodie in your backpack might be your most dangerous"
-        ],
-        [
-          3.922,
-          4.867,
-          "mistake outdoors"
-        ],
-        [
-          4.987,
-          9.014,
-          "When you sweat cotton absorbs moisture like a sponge and holds twenty"
-        ],
-        [
-          9.014,
-          9.621,
-          "times its weight"
-        ],
-        [
-          9.741,
-          14.516,
-          "Unlike wool wet cotton flattens out completely destroying its air pockets"
-        ],
-        [
-          14.528,
-          15.299,
-          "and insulation"
-        ],
-        [
-          15.419,
-          19.33,
-          "Chilly wind then pulls heat from wet fabric twenty-five times faster than"
-        ],
-        [
-          19.341,
-          19.909,
-          "dry skin"
-        ],
-        [
-          20.029,
-          23.413,
-          "When core body temperature dips below ninety-five degrees Fahrenheit"
-        ],
-        [
-          23.939,
-          25.292,
-          "violent shivering sets in"
-        ],
-        [
-          25.412,
-          30.597,
-          "If cooling continues, shivering stops completely and dangerous mental confusion takes over."
-        ],
-        [
-          30.717,
-          34.499,
-          "Merino wool and synthetic fleece continue trapping body heat even when"
-        ],
-        [
-          34.51,
-          35.142,
-          "thoroughly soaked"
-        ],
-        [
-          35.262,
-          38.951,
-          "Ditching cotton base layers for wool is the simplest survival rule in"
-        ],
-        [
-          38.962,
-          39.603,
-          "the backcountry"
-        ],
-        [
-          39.723,
-          42.105,
-          "Would you still wear a cotton hoodie on a cold trail?"
-        ]
-      ],
-      "done_langs": [
-        "de",
-        "en",
-        "es",
-        "fr",
-        "tr"
-      ],
-      "localized_langs": [
-        "de",
-        "es",
-        "fr",
-        "tr"
-      ],
-      "pinned_comment": "Have you ever been caught in soaked clothing on a freezing trail?",
-      "comment_posted": true,
-      "publish_at": "",
-      "queued_at": "2026-11-20T19:25:44.174455+00:00"
-    },
     "tfYyd6e93jM": {
       "title": "Why Wise Campers Collect Pine Resin in Rain",
       "description": "When heavy rain renders your kindling soaked and useless, natural pine resin can ignite in seconds. Have you ever used sticky pine sap to start a fire in the wild?\n\nKey Takeaway: Pine resin is water-insoluble and rich in flammable terpenes, making it a reliable natural fire starter even in wet conditions.\n\nQ: How do you start a campfire in heavy rain using pine resin?\nA: Pine resin contains flammable compounds called terpenes that repel water. Scraping resin from pine bark and striking sparks onto it creates a long-burning, rain-resistant flame that dries nearby wet kindling.\n\nSubscribe to @CampUncharted for real outdoor stories, backcountry safety, and Earth's wildest places.\n\nReferences:\n- https://en.wikipedia.org/wiki/Resin\n- https://en.wikipedia.org/wiki/Fire_making\n\n#BushcraftHacks #PineResinFire #WetWeatherCamping #CampFireStarter #Shorts",
@@ -10238,10 +10135,59 @@
       "comment_posted": true,
       "publish_at": "2026-12-31T21:30:00Z",
       "queued_at": "2026-12-31T17:26:06.343885+00:00"
+    },
+    "ki3quM6ipj8": {
+      "title": "Never Lie Flat in a Wet Tent During Storms",
+      "description": "Ground currents from nearby lightning strikes travel easily through saturated soil right into your campsite. Do you carry a non-conductive sleeping pad when storms roll in?\n\nKey Takeaway: Nearby lightning strikes radiate ground current through wet soil and tent floors, requiring campers to insulate themselves atop a dry foam pad.\n\nQ: Can lightning travel through a wet tent floor?\nA: Yes, electrical ground current from nearby strikes travels across soaked earth and enters wet tent fabrics, posing a severe electrocution hazard to anyone lying down.\n\nFull Wilderness Documentary (Related Video): The Tree That Only Survives When Its Forest Burns to Ash — tap @CampUncharted below or the Related Video link\n\nSubscribe to @CampUncharted for real outdoor stories, backcountry safety, and Earth's wildest places.\n\nReferences:\n- https://en.wikipedia.org/wiki/Lightning_strike\n- https://en.wikipedia.org/wiki/Earth_potential_rise\n\n#LightningSafety #CampingMistakes #GroundCurrent #BackcountrySurvival #Shorts",
+      "cues": [
+        [
+          0.0,
+          1.946,
+          "A soaked tent floor can silently kill you."
+        ],
+        [
+          1.966,
+          5.26,
+          "Nearby lightning bolts never need a direct hit to stop your heart."
+        ],
+        [
+          5.28,
+          9.978,
+          "Thousands of volts instantly surge across saturated mountain soil during downpours."
+        ],
+        [
+          9.998,
+          14.605,
+          "Water pooling beneath your thin shelter readily conducts that deadly charge inside."
+        ],
+        [
+          14.625,
+          16.932,
+          "Squat with your boots together on top of a dry foam pad."
+        ],
+        [
+          16.952,
+          18.7,
+          "Disconnect your body from the earth before..."
+        ]
+      ],
+      "done_langs": [
+        "en"
+      ],
+      "localized_langs": [
+        "de",
+        "es",
+        "fr",
+        "tr"
+      ],
+      "pinned_comment": "If an alpine thunderstorm traps you tonight, are you crouching on your sleeping pad or running down the mountain?",
+      "comment_posted": false,
+      "publish_at": "2027-01-01T11:30:00Z",
+      "queued_at": "2027-01-01T02:02:35.321185+00:00"
     }
   },
-  "updated_at": "2026-12-31T23:50:31.139546+00:00",
+  "updated_at": "2027-01-01T02:04:36.676454+00:00",
   "en_quota": {
-    "2026-12-31": 900
+    "2027-01-01": 450
   }
 }

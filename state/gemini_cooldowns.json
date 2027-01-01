@@ -1,9 +1,4 @@
 {
-  "gemini-3.5-flash": {
-    "retry_at": 1798738635.7,
-    "reason": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporar",
-    "updated_at": "2026-12-31T17:22:15.729170+00:00"
-  },
   "gemini-2.5-flash-image": {
     "retry_at": 1798824352.7,
     "reason": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For",
@@ -24,19 +19,24 @@
     "reason": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For",
     "updated_at": "2026-12-31T17:25:52.891128+00:00"
   },
-  "gemini-3.7-flash": {
-    "retry_at": 1798738926.5,
+  "gemini-3.5-flash": {
+    "retry_at": 1798769619.5,
     "reason": "504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'",
-    "updated_at": "2026-12-31T17:27:06.502595+00:00"
+    "updated_at": "2027-01-01T01:58:39.508058+00:00"
+  },
+  "gemini-3.7-flash": {
+    "retry_at": 1798769678.3,
+    "reason": "504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'",
+    "updated_at": "2027-01-01T01:59:38.264501+00:00"
   },
   "gemini-3.8-flash": {
-    "retry_at": 1798738933.5,
-    "reason": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporar",
-    "updated_at": "2026-12-31T17:27:13.508175+00:00"
+    "retry_at": 1798769913.9,
+    "reason": "504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'",
+    "updated_at": "2027-01-01T02:03:33.875071+00:00"
   },
   "gemini-3.6-flash": {
-    "retry_at": 1798738992.9,
+    "retry_at": 1798769972.9,
     "reason": "504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'",
-    "updated_at": "2026-12-31T17:28:12.898252+00:00"
+    "updated_at": "2027-01-01T02:04:32.929421+00:00"
   }
 }
