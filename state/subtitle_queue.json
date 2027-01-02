@@ -10092,12 +10092,12 @@
         "tr"
       ],
       "pinned_comment": "Do you bring dirty hiking boots inside your tent liner or leave them outside?",
-      "comment_posted": false,
+      "comment_posted": true,
       "publish_at": "2027-01-02T11:30:00Z",
       "queued_at": "2027-01-02T02:06:07.695510+00:00"
     }
   },
-  "updated_at": "2027-01-02T03:37:55.301007+00:00",
+  "updated_at": "2027-01-02T12:15:23.475327+00:00",
   "en_quota": {
     "2027-01-02": 450
   }

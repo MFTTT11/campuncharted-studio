@@ -1,29 +1,46 @@
 {
-  "updated_at": "2026-12-31T13:07:46.197231+00:00",
+  "updated_at": "2027-01-02T12:15:22.046261+00:00",
   "patterns": [
-    "High-urgency winter camping failure warnings focused on instant structural collapses or physical miscalculations in sub-zero weather.",
-    "Counterintuitive natural material physics in the wilderness (e.g., why certain environmental features behave opposite to expectations under stress).",
-    "Micro-hazard awareness in pristine-looking remote wild landscapes that catch experienced hikers off guard.",
-    "Immediate, high-stakes physical risks associated with gear storage mistakes during extreme cold snaps."
+    "Sub-zero winter shelter hacks perform exceptionally well when exposing counter-intuitive thermal traps, like how breathing or sealing a shelter actually accelerates hypothermia.",
+    "High-stakes micro-climate mechanics (gravity-driven cold sinks, radiant freezing, and katabatic drafts) hook audiences by proving calm winter conditions can turn lethal without warning.",
+    "Physics-first survival tactics that rely solely on natural terrain manipulation (snow compaction, elevated shelves, air density wells) generate high watch-time by avoiding cheap DIY gimmicks."
   ],
   "recent_outliers": [
     {
-      "video_id": "1bW2kL3QWW8",
-      "title": "Follow along for more mistakes! 😂#offgrid #offgridliving #homestead #cabin #snow #winter",
-      "channel_title": "Wild North Family",
-      "channel_subs": 70000,
-      "duration_sec": 86,
-      "views": 34809,
-      "likes": 764,
-      "comments": 21,
+      "video_id": "yL8yWaD9qFk",
+      "title": "How We Keep From Freezing to Death During Winter Vanlife",
+      "channel_title": "From North To Nowhere",
+      "channel_subs": 2870,
+      "duration_sec": 180,
+      "views": 51248,
+      "likes": 1024,
+      "comments": 62,
+      "age_days": 13.9,
+      "query": "winter camping tips",
+      "views_per_day": 3691.2,
+      "outlier_ratio": 17.86,
+      "like_pct": 2.0,
+      "comment_pct": 0.121,
+      "engagement_pct": 2.36,
+      "viral_score": 35.59
+    },
+    {
+      "video_id": "SHCTeO_3-SI",
+      "title": "Winter Survival Shelter Camping in the Snow  #camping #bushcraft",
+      "channel_title": "Jarrett Robinson",
+      "channel_subs": 65200,
+      "duration_sec": 43,
+      "views": 25934,
+      "likes": 723,
+      "comments": 23,
       "age_days": 7.4,
-      "query": "camping mistakes",
-      "views_per_day": 4700.7,
-      "outlier_ratio": 0.5,
-      "like_pct": 2.19,
-      "comment_pct": 0.06,
-      "engagement_pct": 2.38,
-      "viral_score": 6.94
+      "query": "winter camping tips",
+      "views_per_day": 3493.6,
+      "outlier_ratio": 0.4,
+      "like_pct": 2.79,
+      "comment_pct": 0.089,
+      "engagement_pct": 3.05,
+      "viral_score": 6.91
     }
   ],
   "topics": [
@@ -68,27 +85,6 @@
       "category_id": "27",
       "inspired_by_pattern": "Viral popularity of heavy rain camping shorts and shelter weatherproofing tactics.",
       "discovered_at": "2026-11-23T10:29:57.117594+00:00"
-    },
-    {
-      "topic_id": "trend_lightning_tent_ground_current",
-      "series": "EXTREME_WEATHER_NATURE",
-      "subject": "Ground current conduction risks during backcountry alpine lightning storms",
-      "angle_hook": "Why a wet tent floor can turn into a ground-current conductor during an alpine electrical storm.",
-      "wiki_titles": [
-        "Lightning_strike",
-        "Earth_potential_rise"
-      ],
-      "visual_queries": [
-        "lightning striking mountain peak",
-        "dark storm clouds alpine lake",
-        "rain pounding tent outer",
-        "dramatic mountain storm sky"
-      ],
-      "location_name": "",
-      "mood": "ALPINE_WIND",
-      "category_id": "27",
-      "inspired_by_pattern": "Inspired by extreme storm survival rules and severe weather physical hazard warnings.",
-      "discovered_at": "2026-11-24T15:53:09.996552+00:00"
     },
     {
       "topic_id": "trend_spruce_gum_waterproofing_hack",
@@ -194,26 +190,6 @@
       "category_id": "27",
       "inspired_by_pattern": "Pure timber firecraft under extreme weather pressure.",
       "discovered_at": "2026-12-05T14:21:42.064684+00:00"
-    },
-    {
-      "topic_id": "trend_sub_zero_boot_freezing_mistake",
-      "series": "WILD_STAYS",
-      "subject": "Leaving hiking boots outside freezing tents causing moisture inside the leather to solidify solid rock",
-      "angle_hook": "Leaving your hiking boots outside your tent in sub-zero weather means starting tomorrow with frozen concrete blocks on your feet.",
-      "wiki_titles": [
-        "Frostbite"
-      ],
-      "visual_queries": [
-        "hiking boots covered in morning frost",
-        "winter camping tent morning light",
-        "snow covered boots in wilderness",
-        "cold winter mountain landscape"
-      ],
-      "location_name": "",
-      "mood": "ALPINE_WIND",
-      "category_id": "19",
-      "inspired_by_pattern": "Highlighting severe everyday camping comfort and safety oversights with immediate stakes.",
-      "discovered_at": "2026-12-09T18:58:35.795510+00:00"
     },
     {
       "topic_id": "trend_sarek_arctic_wilderness_nav",
