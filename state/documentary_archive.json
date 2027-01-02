@@ -146,5 +146,13 @@
     "duration_seconds": 552.2,
     "published_at": "2026-12-30T16:50:58.817913+00:00",
     "status": "UPLOADED"
+  },
+  "death_valley_national_park": {
+    "place": "Death Valley National Park",
+    "video_id": "7ZA0yu9nyAM",
+    "title": "Never Walk Alone Into Death Valley When the Ground Begins to Move",
+    "duration_seconds": 574.7,
+    "published_at": "2027-01-02T16:05:39.236491+00:00",
+    "status": "UPLOADED"
   }
 }

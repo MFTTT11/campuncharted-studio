@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T02:06:07.691374+00:00",
+  "updated_at": "2027-01-02T16:05:39.237824+00:00",
   "topics": [
     {
       "topic_id": "mistake_cotton_kills_trail",
@@ -603,6 +603,15 @@
       "duration_seconds": 18.6,
       "format": "short",
       "created_at": "2027-01-02T02:06:07.691366+00:00"
+    },
+    {
+      "topic_id": "doc_death_valley_national_park",
+      "series": "DOCUMENTARY",
+      "title": "Never Walk Alone Into Death Valley When the Ground Begins to Move",
+      "video_id": "7ZA0yu9nyAM",
+      "duration_seconds": 574.7,
+      "format": "documentary",
+      "created_at": "2027-01-02T16:05:39.237815+00:00"
     }
   ]
 }

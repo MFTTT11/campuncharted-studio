@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T02:06:07.689972+00:00",
+  "updated_at": "2027-01-02T16:05:39.235103+00:00",
   "slots": [
     {
       "publish_at": "2026-11-23T13:15:00Z",
@@ -427,6 +427,13 @@
       "video_id": "96JD1jZNv1w",
       "title": "Leave Boots Outside a Tent and This Happens",
       "recorded_at": "2027-01-02T02:06:07.689942+00:00"
+    },
+    {
+      "publish_at": "2027-01-03T16:00:00Z",
+      "format": "documentary",
+      "video_id": "7ZA0yu9nyAM",
+      "title": "Never Walk Alone Into Death Valley When the Ground Begins to Move",
+      "recorded_at": "2027-01-02T16:05:39.235076+00:00"
     }
   ]
 }
