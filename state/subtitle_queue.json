@@ -1,89 +1,8 @@
 {
   "quota": {
-    "2027-01-01": 1300
+    "2027-01-02": 450
   },
   "videos": {
-    "TH7tpGQNVfQ": {
-      "title": "Why Sailors Feared Namibia's Skeleton Coast",
-      "description": "Namibia's Skeleton Coast is where towering desert dunes meet the Atlantic Ocean under dense sea fog. Would you ever dare to camp near these iconic shipwrecks?\n\nKey Takeaway: The Skeleton Coast became a famous ship graveyard because strong ocean surf allowed boats to land, but severe onshore winds and vast dunes trapped sailors on shore.\n\nQ: Why is it called the Skeleton Coast in Namibia?\nA: It was named for the countless whale bones that once littered the shore alongside hundreds of rusting shipwrecks stranded by heavy ocean fog and violent surf.\n\nSubscribe to @CampUncharted for real outdoor stories, backcountry safety, and Earth's wildest places.\n\nReferences:\n- https://en.wikipedia.org/wiki/Skeleton_Coast\n\n#SkeletonCoast #NamibiaDesert #WildStays #NamibDesert #Shorts",
-      "cues": [
-        [
-          0.0,
-          4.193,
-          "Sailor legends called this foggy African coastline the gates of hell for"
-        ],
-        [
-          4.193,
-          5.604,
-          "one terrifying reason"
-        ],
-        [
-          5.664,
-          10.405,
-          "Here, massive desert sand dunes crash directly into the freezing Atlantic Ocean."
-        ],
-        [
-          10.465,
-          14.411,
-          "Cold ocean currents collide with scorching air trapping the shore under"
-        ],
-        [
-          14.422,
-          15.502,
-          "blinding sea fog"
-        ],
-        [
-          15.562,
-          19.497,
-          "Ancient wooden ships easily rode the massive waves onto the sandy beach."
-        ],
-        [
-          19.557,
-          23.142,
-          "But launching back into the ocean against the violent surf was physically"
-        ],
-        [
-          23.142,
-          23.64,
-          "impossible"
-        ],
-        [
-          23.7,
-          28.161,
-          "With no freshwater for hundreds of miles, survivors faced endless barren desert."
-        ],
-        [
-          28.221,
-          32.47,
-          "That left stranded sailors with only one choice march into a waterless"
-        ],
-        [
-          32.481,
-          32.96,
-          "wasteland"
-        ],
-        [
-          33.02,
-          36.167,
-          "Would you brave a night along this deadly coastline, or—"
-        ]
-      ],
-      "done_langs": [
-        "en",
-        "es",
-        "tr"
-      ],
-      "localized_langs": [
-        "de",
-        "es",
-        "fr",
-        "tr"
-      ],
-      "pinned_comment": "If your boat washed ashore here, would you wait on the beach or hike into the desert?",
-      "comment_posted": true,
-      "publish_at": "2026-11-23T13:15:00Z",
-      "queued_at": "2026-11-23T10:41:10.905203+00:00"
-    },
     "bkmbj6XY8LA": {
       "title": "Why You Must Never Camp on a Canyon Floor",
       "description": "Your perfect canyon campsite could turn into a violent wind tunnel overnight. Do you know how to spot the signs of incoming katabatic winds?\n\nKey Takeaway: Katabatic winds occur when cold, dense air rapidly descends from mountain slopes into canyon floors, creating sudden, powerful nocturnal gusts that can destroy tents.\n\nQ: What is a katabatic wind and why is it dangerous for camping?\nA: A katabatic wind is a downslope wind caused by cold, dense air flowing down mountain peaks; it is dangerous because it can suddenly surge into valley camps with destructive force.\n\nSubscribe to @CampUncharted for real outdoor stories, backcountry safety, and Earth's wildest places.\n\nReferences:\n- https://en.wikipedia.org/wiki/Katabatic_wind\n- https://en.wikipedia.org/wiki/Canyon\n\n#WildCamping #CampingSafety #KatabaticWind #CanyonCamping #Shorts",
@@ -10123,13 +10042,62 @@
         "tr"
       ],
       "pinned_comment": "Have you ever had a stone shatter or pop near your campfire while camping?",
-      "comment_posted": false,
+      "comment_posted": true,
       "publish_at": "2027-01-01T21:30:00Z",
       "queued_at": "2027-01-01T17:41:27.915166+00:00"
+    },
+    "96JD1jZNv1w": {
+      "title": "Leave Boots Outside a Tent and This Happens",
+      "description": "Leaving hiking boots outside your tent in sub-zero weather turns damp leather into solid blocks of ice overnight. How do you keep your winter boots warm during freezing nights?\n\nKey Takeaway: Leaving damp leather boots in freezing temperatures causes trapped moisture to freeze solid, restricting blood circulation and causing rapid frostbite when worn.\n\nQ: How do you stop hiking boots from freezing overnight when camping?\nA: Remove the insoles and place your boots inside your tent or wrapped near the foot of your sleeping bag so residual body heat prevents moisture from freezing.\n\nFull Wilderness Documentary (Related Video): The Tree That Only Survives When Its Forest Burns to Ash — tap @CampUncharted below or the Related Video link\n\nSubscribe to @CampUncharted for real outdoor stories, backcountry safety, and Earth's wildest places.\n\nReferences:\n- https://en.wikipedia.org/wiki/Frostbite\n\n#WinterCamping #CampingMistakes #SurvivalTips #HikingBoots #Shorts",
+      "cues": [
+        [
+          0.0,
+          2.781,
+          "You will freeze your feet leaving boots outside your tent."
+        ],
+        [
+          2.801,
+          6.355,
+          "Moisture trapped in wet leather solidifies into rock overnight."
+        ],
+        [
+          6.375,
+          9.821,
+          "Jamming warm toes into frozen leather cuts off blood flow."
+        ],
+        [
+          9.841,
+          13.691,
+          "This rapid chilling triggers severe frostbite in under thirty minutes."
+        ],
+        [
+          13.711,
+          16.344,
+          "Keep boots inside your tent liner to stay soft and dry."
+        ],
+        [
+          16.364,
+          18.617,
+          "so always protect your feet at night because"
+        ]
+      ],
+      "done_langs": [
+        "en"
+      ],
+      "localized_langs": [
+        "de",
+        "es",
+        "fr",
+        "tr"
+      ],
+      "pinned_comment": "Do you bring dirty hiking boots inside your tent liner or leave them outside?",
+      "comment_posted": false,
+      "publish_at": "2027-01-02T11:30:00Z",
+      "queued_at": "2027-01-02T02:06:07.695510+00:00"
     }
   },
-  "updated_at": "2027-01-01T17:41:46.227718+00:00",
+  "updated_at": "2027-01-02T02:06:46.598994+00:00",
   "en_quota": {
-    "2027-01-01": 900
+    "2027-01-02": 450
   }
 }

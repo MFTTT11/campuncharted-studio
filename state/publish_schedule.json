@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T17:41:27.903299+00:00",
+  "updated_at": "2027-01-02T02:06:07.689972+00:00",
   "slots": [
     {
       "publish_at": "2026-11-23T13:15:00Z",
@@ -420,6 +420,13 @@
       "video_id": "pcZnu-lbhkY",
       "title": "Stop Putting River Rocks Near Your Campfire",
       "recorded_at": "2027-01-01T17:41:27.903263+00:00"
+    },
+    {
+      "publish_at": "2027-01-02T11:30:00Z",
+      "format": "short",
+      "video_id": "96JD1jZNv1w",
+      "title": "Leave Boots Outside a Tent and This Happens",
+      "recorded_at": "2027-01-02T02:06:07.689942+00:00"
     }
   ]
 }
