@@ -1,70 +1,8 @@
 {
   "quota": {
-    "2027-01-02": 1300
+    "2027-01-02": 1750
   },
   "videos": {
-    "eM9KEwi1S1M": {
-      "title": "The Mountain Lake Born From a Catastrophic Earthquake",
-      "description": "In 1139, a powerful earthquake split Mount Kapaz and created Azerbaijan's stunning Lake Göygöl in minutes. Would you visit this ancient catastrophe turned natural wonder?\n\nKey Takeaway: Lake Göygöl in Azerbaijan was formed on September 25, 1139, when a massive earthquake collapsed Mount Kapaz and dammed the Kürəkçay River.\n\nQ: How was Lake Goygol formed in Azerbaijan?\nA: Lake Göygöl was created on September 25, 1139, when a massive earthquake collapsed parts of Mount Kapaz, blocking the Kürəkçay River and trapping pure subalpine water.\n\nSubscribe to @CampUncharted for real outdoor stories, backcountry safety, and Earth's wildest places.\n\nReferences:\n- https://en.wikipedia.org/wiki/G%C3%B6yg%C3%B6l_(lake)\n- https://en.wikipedia.org/wiki/G%C3%B6yg%C3%B6l_National_Park\n\n#LakeGoygol #GoygolNationalPark #AzerbaijanNature #MountKapaz #Shorts",
-      "cues": [
-        [
-          0.0,
-          4.002,
-          "This crystal blue mountain lake did not exist nine hundred years ago."
-        ],
-        [
-          4.062,
-          8.483,
-          "In 1139, a violent earthquake fractured Mount Kapaz in Azerbaijan."
-        ],
-        [
-          8.543,
-          12.485,
-          "Massive rockslides shattered the mountain and dammed the roaring Kürəkçay River."
-        ],
-        [
-          12.545,
-          16.822,
-          "Pure subalpine water trapped behind stone flooded the valley instantly."
-        ],
-        [
-          16.882,
-          20.154,
-          "Sitting fifteen hundred meters high, it created Lake Göygöl."
-        ],
-        [
-          20.214,
-          24.796,
-          "Today, dense oak forests and rare endemic plants envelope these shores."
-        ],
-        [
-          24.856,
-          28.73,
-          "Cataclysmic destruction produced one of the purest lakes in Eurasia."
-        ],
-        [
-          28.79,
-          32.678,
-          "Would you trek into these ancient Caucasus mountains, or stay far away?"
-        ]
-      ],
-      "done_langs": [
-        "de",
-        "en",
-        "es",
-        "tr"
-      ],
-      "localized_langs": [
-        "de",
-        "es",
-        "fr",
-        "tr"
-      ],
-      "pinned_comment": "If you could explore any landscape formed by a historical earthquake, where would you go?",
-      "comment_posted": true,
-      "publish_at": "2026-11-24T13:15:00Z",
-      "queued_at": "2026-11-24T04:22:05.341010+00:00"
-    },
     "4Mkitwsv_uE": {
       "title": "Your Sleeping Bag Is Useless Without Ground Insulation",
       "description": "Your expensive winter sleeping bag could still leave you freezing in sub-zero temperatures. Do you know why frozen ground drains your heat sixty-four times faster than cold air?\n\nKey Takeaway: Thermal conduction steals body heat into frozen ground sixty-four times faster than air, making high R-value ground insulation essential for survival.\n\nQ: Why do you get cold camping even with a warm sleeping bag?\nA: Down and synthetic sleeping bag insulation compress under body weight, eliminating trapped air pockets. Without an insulated sleeping pad, body heat transfers directly into the frozen ground via conduction.\n\nSubscribe to @CampUncharted for real outdoor stories, backcountry safety, and Earth's wildest places.\n\nReferences:\n- https://en.wikipedia.org/wiki/Hypothermia\n- https://en.wikipedia.org/wiki/Thermal_conduction\n\n#WinterCamping #CampingMistakes #Hypothermia #SleepingPad #Shorts",
@@ -10753,10 +10691,59 @@
       "comment_posted": false,
       "publish_at": "2027-01-03T16:00:00Z",
       "queued_at": "2027-01-02T16:05:39.244422+00:00"
+    },
+    "mn7CcF-rd8M": {
+      "title": "Why Heavy Rocks Move Alone In Death Valley",
+      "description": "Death Valley is the hottest place in North America, yet giant boulders slide across the dry desert floor on their own. How do moving rocks and hidden pupfish survive this extreme landscape?\n\nWatch the Full Documentary: Tap @CampUncharted below (or the Related Video link) — Never Walk Alone Into Death Valley When the Ground Begins to Move\n\nKey Takeaway: Death Valley's sailing stones move when rare winter ice sheets float boulders across wind-blown mud.\n\nQ: How do the sailing stones move in Death Valley?\nA: Sailing stones move when rare rain creates shallow water that freezes overnight, allowing wind to push thin ice sheets carrying heavy rocks across slippery clay.\n\nSubscribe to @CampUncharted for real outdoor stories, backcountry safety, and Earth's wildest places.\n\nReferences:\n- https://www.nps.gov/deva/index.htm\n- https://en.wikipedia.org/wiki/Death_Valley_National_Park\n\n#DeathValley #SailingStones #DesertSurvival #ExtremeWeather #Shorts",
+      "cues": [
+        [
+          0.0,
+          2.809,
+          "Heavy rocks move across Death Valley all by themselves."
+        ],
+        [
+          2.829,
+          5.971,
+          "Thin winter ice sheets push giant boulders over wet slick mud."
+        ],
+        [
+          5.991,
+          9.41,
+          "Ground temperatures surge past one hundred thirty degrees in daytime."
+        ],
+        [
+          9.43,
+          13.38,
+          "Tiny ancient pupfish still thrive inside scorching salty desert pools."
+        ],
+        [
+          13.4,
+          16.567,
+          "Dry desert winds drain your body water faster than you drink."
+        ],
+        [
+          16.587,
+          19.528,
+          "You face constant lethal natural hazards out here because..."
+        ]
+      ],
+      "done_langs": [
+        "en"
+      ],
+      "localized_langs": [
+        "de",
+        "es",
+        "fr",
+        "tr"
+      ],
+      "pinned_comment": "Would you hike alone across Death Valley in peak summer for ten thousand dollars? Full documentary on @CampUncharted — tap our channel icon below to watch \"Never Walk Alone Into Death Valley When the Ground Begins to Move\"!",
+      "comment_posted": false,
+      "publish_at": "2027-01-02T21:30:00Z",
+      "queued_at": "2027-01-02T16:31:05.352453+00:00"
     }
   },
-  "updated_at": "2027-01-02T16:06:21.539508+00:00",
+  "updated_at": "2027-01-02T16:31:12.549066+00:00",
   "en_quota": {
-    "2027-01-02": 900
+    "2027-01-02": 1350
   }
 }

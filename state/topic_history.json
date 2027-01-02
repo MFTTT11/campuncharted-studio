@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T16:05:39.237824+00:00",
+  "updated_at": "2027-01-02T16:31:05.343416+00:00",
   "topics": [
     {
       "topic_id": "mistake_cotton_kills_trail",
@@ -612,6 +612,15 @@
       "duration_seconds": 574.7,
       "format": "documentary",
       "created_at": "2027-01-02T16:05:39.237815+00:00"
+    },
+    {
+      "topic_id": "bridge_doc_death_valley_national_park",
+      "series": "EXTREME_WEATHER_NATURE",
+      "title": "Why Heavy Rocks Move Alone In Death Valley",
+      "video_id": "mn7CcF-rd8M",
+      "duration_seconds": 19.5,
+      "format": "short",
+      "created_at": "2027-01-02T16:31:05.343401+00:00"
     }
   ]
 }
